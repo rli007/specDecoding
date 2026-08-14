@@ -1,0 +1,316 @@
+W0813 23:57:23.303000 64041 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W0813 23:57:23.320000 64041 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0813 23:57:25.671000 64041 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+nodes: [1]
+config: pe=(64, 64) freq=1.0GHz bw=64.0GB/s scratchpad=2097152B double_buffered_l2=True
+mixed precision: True, decoder layers compiled: 2
+voyager compiler: 2fc1428b0348da5397243cc458338642b5c49501
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<00:53,  5.39it/s]Loading weights:   7%|▋         | 19/291 [00:00<00:03, 81.38it/s]Loading weights:  10%|█         | 30/291 [00:00<00:02, 87.38it/s]Loading weights:  14%|█▍        | 41/291 [00:00<00:03, 72.70it/s]Loading weights:  17%|█▋        | 50/291 [00:00<00:03, 74.43it/s]Loading weights:  20%|██        | 59/291 [00:00<00:03, 74.31it/s]Loading weights:  23%|██▎       | 67/291 [00:01<00:03, 59.95it/s]Loading weights:  25%|██▌       | 74/291 [00:01<00:03, 59.10it/s]Loading weights:  28%|██▊       | 81/291 [00:01<00:05, 40.12it/s]Loading weights:  30%|██▉       | 87/291 [00:01<00:06, 30.24it/s]Loading weights:  32%|███▏      | 94/291 [00:02<00:10, 19.14it/s]Loading weights:  34%|███▎      | 98/291 [00:02<00:09, 20.97it/s]Loading weights:  35%|███▌      | 102/291 [00:02<00:08, 23.38it/s]Loading weights:  36%|███▋      | 106/291 [00:03<00:11, 16.81it/s]Loading weights:  38%|███▊      | 112/291 [00:03<00:10, 17.37it/s]Loading weights:  40%|███▉      | 115/291 [00:03<00:09, 17.62it/s]Loading weights:  42%|████▏     | 121/291 [00:04<00:09, 17.43it/s]Loading weights:  44%|████▎     | 127/291 [00:04<00:07, 21.74it/s]Loading weights:  45%|████▍     | 130/291 [00:04<00:09, 16.45it/s]Loading weights:  47%|████▋     | 136/291 [00:04<00:07, 19.84it/s]Loading weights:  48%|████▊     | 139/291 [00:05<00:10, 14.21it/s]Loading weights:  48%|████▊     | 141/291 [00:05<00:10, 14.46it/s]Loading weights:  51%|█████     | 148/291 [00:05<00:09, 15.34it/s]Loading weights:  52%|█████▏    | 150/291 [00:05<00:09, 15.18it/s]Loading weights:  53%|█████▎    | 155/291 [00:05<00:06, 19.57it/s]Loading weights:  54%|█████▍    | 158/291 [00:06<00:10, 13.20it/s]Loading weights:  56%|█████▌    | 163/291 [00:06<00:07, 17.17it/s]Loading weights:  57%|█████▋    | 166/291 [00:07<00:09, 12.62it/s]Loading weights:  58%|█████▊    | 168/291 [00:07<00:09, 13.18it/s]Loading weights:  59%|█████▉    | 172/291 [00:07<00:07, 16.69it/s]Loading weights:  60%|██████    | 175/291 [00:07<00:08, 14.03it/s]Loading weights:  61%|██████    | 177/291 [00:07<00:07, 14.33it/s]Loading weights:  63%|██████▎   | 184/291 [00:08<00:06, 15.59it/s]Loading weights:  64%|██████▍   | 186/291 [00:08<00:06, 15.94it/s]Loading weights:  66%|██████▌   | 191/291 [00:08<00:04, 21.06it/s]Loading weights:  67%|██████▋   | 194/291 [00:08<00:06, 14.55it/s]Loading weights:  68%|██████▊   | 199/291 [00:08<00:04, 18.50it/s]Loading weights:  69%|██████▉   | 202/291 [00:09<00:06, 13.49it/s]Loading weights:  70%|███████   | 204/291 [00:09<00:06, 13.63it/s]Loading weights:  73%|███████▎  | 211/291 [00:09<00:05, 14.21it/s]Loading weights:  73%|███████▎  | 213/291 [00:09<00:05, 14.76it/s]Loading weights:  75%|███████▍  | 218/291 [00:10<00:03, 18.94it/s]Loading weights:  76%|███████▌  | 221/291 [00:10<00:05, 13.77it/s]Loading weights:  78%|███████▊  | 226/291 [00:10<00:03, 17.27it/s]Loading weights:  79%|███████▊  | 229/291 [00:11<00:04, 13.41it/s]Loading weights:  79%|███████▉  | 231/291 [00:11<00:04, 13.25it/s]Loading weights:  81%|████████  | 236/291 [00:11<00:02, 18.47it/s]Loading weights:  82%|████████▏ | 239/291 [00:11<00:04, 12.39it/s]Loading weights:  84%|████████▍ | 244/291 [00:11<00:02, 17.05it/s]Loading weights:  85%|████████▍ | 247/291 [00:12<00:03, 12.83it/s]Loading weights:  87%|████████▋ | 253/291 [00:12<00:02, 16.95it/s]Loading weights:  88%|████████▊ | 256/291 [00:12<00:02, 13.82it/s]Loading weights:  90%|█████████ | 262/291 [00:13<00:01, 18.45it/s]Loading weights:  91%|█████████ | 265/291 [00:13<00:01, 14.54it/s]Loading weights:  92%|█████████▏| 268/291 [00:13<00:01, 15.80it/s]Loading weights:  94%|█████████▍| 274/291 [00:13<00:01, 15.44it/s]Loading weights:  95%|█████████▍| 276/291 [00:14<00:00, 15.59it/s]Loading weights:  97%|█████████▋| 281/291 [00:14<00:00, 20.06it/s]Loading weights:  98%|█████████▊| 284/291 [00:14<00:00, 15.36it/s]Loading weights:  99%|█████████▉| 289/291 [00:14<00:00, 20.11it/s]Loading weights: 100%|██████████| 291/291 [00:14<00:00, 19.85it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (11801 > 2048). Running this sequence through the model will result in indexing errors
+prefilling 512 tokens (max_cache_len=640) ...
+
+=== N=1 ===
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943] failed while attempting to run meta for aten.mul.Tensor
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943] Traceback (most recent call last):
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 2939, in _dispatch_impl
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     r = func(*args, **kwargs)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_ops.py", line 871, in __call__
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     return self._op(*args, **kwargs)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]            ~~~~~~~~^^^^^^^^^^^^^^^^^
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_prims_common/wrappers.py", line 315, in _fn
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     result = fn(*args, **kwargs)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     return disable_fn(*args, **kwargs)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1297, in _fn
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     return fn(*args, **kwargs)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_prims_common/wrappers.py", line 153, in _fn
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     result = fn(**bound.arguments)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_refs/__init__.py", line 1174, in _ref
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     a, b = _maybe_broadcast(a, b)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]            ~~~~~~~~~~~~~~~~^^^^^^
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_refs/__init__.py", line 475, in _maybe_broadcast
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     common_shape = _broadcast_shapes(
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]         *(t.shape if isinstance(t, TensorLike) else None for t in args)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     )
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/_refs/__init__.py", line 463, in _broadcast_shapes
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     torch._check(
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     ~~~~~~~~~~~~^
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]         common_shape[idx] == shape[idx],
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     ...<2 lines>...
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]         f"should be broadcastable to {common_shape}",
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     )
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     ^
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/__init__.py", line 1761, in _check
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     _check_with(RuntimeError, cond, message)  # pyrefly: ignore [bad-argument-type]
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]   File "/opt/anaconda3/lib/python3.13/site-packages/torch/__init__.py", line 1743, in _check_with
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943]     raise error_type(message_evaluated)
+E0813 23:57:45.942000 64041 site-packages/torch/_subclasses/fake_tensor.py:2943] RuntimeError: Attempting to broadcast a dimension of length 128 at -1! Mismatching argument at index 1 had torch.Size([1, 1, 1, 128]); but expected shape should be broadcastable to [1, 1, 128, 32]
+Traceback (most recent call last):
+  File "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone1_decode_sweep.py", line 400, in <module>
+    main()
+    ~~~~^^
+  File "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone1_decode_sweep.py", line 314, in main
+    gm = export_model(DecodeStepWrapper(), example_args)
+  File "/Users/rli7/Desktop/voyager/voyager-compiler/src/voyager_compiler/export_utils.py", line 78, in export_model
+    gm = torch.export.export(*export_args, **export_kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/__init__.py", line 205, in export
+    raise e
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/__init__.py", line 171, in export
+    return _export(
+        mod,
+    ...<6 lines>...
+        prefer_deferred_runtime_asserts_over_guards=prefer_deferred_runtime_asserts_over_guards,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1344, in wrapper
+    raise e
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1310, in wrapper
+    ep = fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/exported_program.py", line 124, in wrapper
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+    return function(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2512, in _export
+    ep = _export_for_training(
+        mod,
+    ...<5 lines>...
+        prefer_deferred_runtime_asserts_over_guards=prefer_deferred_runtime_asserts_over_guards,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1344, in wrapper
+    raise e
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1310, in wrapper
+    ep = fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/exported_program.py", line 124, in wrapper
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2300, in _export_for_training
+    export_artifact = export_func(
+        mod=mod,
+    ...<6 lines>...
+        _to_aten_func=_export_to_aten_ir_make_fx,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2229, in _non_strict_export
+    aten_export_artifact = _to_aten_func(
+        patched_mod,
+    ...<5 lines>...
+        transform=_tuplify_outputs,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2006, in _export_to_aten_ir_make_fx
+    gm, graph_signature = transform(_make_fx_helper)(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        stack,
+        ^^^^^^
+    ...<3 lines>...
+        kwargs=fake_kwargs,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2136, in _aot_export_non_strict
+    gm, sig = aot_export(stack, wrapped_mod, args, kwargs=kwargs, **flags)
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1914, in _make_fx_helper
+    gm = make_fx(
+    ...<2 lines>...
+        pre_dispatch=True,
+    )(*flat_args)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2965, in wrapped
+    return make_fx_tracer.trace(f, *args)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2867, in trace
+    return self._trace_inner(f, *args)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2828, in _trace_inner
+    t = dispatch_trace(
+        wrap_key(func, args, self.fx_tracer, self.pre_dispatch),
+        tracer=self.fx_tracer,
+        concrete_args=tuple(phs),
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1297, in _fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 1673, in dispatch_trace
+    graph = tracer.trace(root, concrete_args)  # type: ignore[arg-type]
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2402, in trace
+    res = super().trace(root, concrete_args)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 912, in trace
+    (self.create_arg(fn(*args)),),
+                     ~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 1743, in wrapped
+    out = f(*tensors)  # type:ignore[call-arg]
+  File "<string>", line 1, in <lambda>
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1798, in wrapped_fn
+    return tuple(flat_fn(*args))
+                 ~~~~~~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 192, in flat_fn
+    tree_out = fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_capture_wrappers.py", line 1536, in functional_call
+    out = mod(*args[params_len:], **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 886, in module_call_wrapper
+    return self.call_module(mod, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2491, in call_module
+    return Tracer.call_module(self, m, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 577, in call_module
+    ret_val = forward(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 879, in forward
+    return _orig_module_call(mod, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2120, in forward
+    tree_out = mod(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 886, in module_call_wrapper
+    return self.call_module(mod, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2491, in call_module
+    return Tracer.call_module(self, m, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 577, in call_module
+    ret_val = forward(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 879, in forward
+    return _orig_module_call(mod, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone1_decode_sweep.py", line 303, in forward
+    layer_outputs = decoder_layer(
+        hidden_states,
+    ...<3 lines>...
+        cache_position=cache_position,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/transformers/modeling_layers.py", line 93, in __call__
+    return super().__call__(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 886, in module_call_wrapper
+    return self.call_module(mod, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2491, in call_module
+    return Tracer.call_module(self, m, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 577, in call_module
+    ret_val = forward(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 879, in forward
+    return _orig_module_call(mod, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/transformers/models/llama/modeling_llama.py", line 316, in forward
+    hidden_states, _ = self.self_attn(
+                       ~~~~~~~~~~~~~~^
+        hidden_states=hidden_states,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 886, in module_call_wrapper
+    return self.call_module(mod, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2491, in call_module
+    return Tracer.call_module(self, m, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 577, in call_module
+    ret_val = forward(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 879, in forward
+    return _orig_module_call(mod, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/transformers/models/llama/modeling_llama.py", line 267, in forward
+    query_states, key_states = apply_rotary_pos_emb(query_states, key_states, cos, sin)
+                               ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/transformers/models/llama/modeling_llama.py", line 166, in apply_rotary_pos_emb
+    q_embed = (q * cos) + (rotate_half(q) * sin)
+               ~~^~~~~
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 1798, in __torch_function__
+    return func(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 1869, in __torch_function__
+    return func(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_export/non_strict_utils.py", line 1167, in __torch_function__
+    return func(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_ops.py", line 994, in handler
+    return torch._library.utils.handle_dispatch_mode(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        curr_mode, self, *args, **kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_library/utils.py", line 325, in handle_dispatch_mode
+    return curr_mode.__torch_dispatch__(op_overload, overload_types, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1298, in _fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/utils/_stats.py", line 29, in wrapper
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 1929, in __torch_dispatch__
+    return proxy_call(self, func, self.pre_dispatch, args, kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 1268, in proxy_call
+    out = func(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_ops.py", line 871, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1298, in _fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/utils/_stats.py", line 29, in wrapper
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1465, in __torch_dispatch__
+    return self.dispatch(func, types, args, kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 2242, in dispatch
+    return self._cached_dispatch_impl(func, types, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1613, in _cached_dispatch_impl
+    output = self._dispatch_impl(func, types, args, kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 2939, in _dispatch_impl
+    r = func(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_ops.py", line 871, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_prims_common/wrappers.py", line 315, in _fn
+    result = fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1297, in _fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_prims_common/wrappers.py", line 153, in _fn
+    result = fn(**bound.arguments)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_refs/__init__.py", line 1174, in _ref
+    a, b = _maybe_broadcast(a, b)
+           ~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_refs/__init__.py", line 475, in _maybe_broadcast
+    common_shape = _broadcast_shapes(
+        *(t.shape if isinstance(t, TensorLike) else None for t in args)
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_refs/__init__.py", line 463, in _broadcast_shapes
+    torch._check(
+    ~~~~~~~~~~~~^
+        common_shape[idx] == shape[idx],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        f"should be broadcastable to {common_shape}",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/__init__.py", line 1761, in _check
+    _check_with(RuntimeError, cond, message)  # pyrefly: ignore [bad-argument-type]
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/__init__.py", line 1743, in _check_with
+    raise error_type(message_evaluated)
+RuntimeError: Attempting to broadcast a dimension of length 128 at -1! Mismatching argument at index 1 had torch.Size([1, 1, 1, 128]); but expected shape should be broadcastable to [1, 1, 128, 32]

@@ -1,0 +1,2 @@
+cycles,latency_ms,latency_us,frequency_ghz,dram_read_bytes,dram_write_bytes,dram_total_bytes,dram_weight_bytes,dram_activation_bytes,dram_kv_bytes,scratchpad_peak_bytes,num_parameters,num_layers_compiled,quantize_or_dequantize_node_count,host_compile_and_estimate_seconds,scope
+219623101,219.623101,219623.101,1.0,13563233984,11686076,13574920060,13214758928,24092524,336068608,1431296,6738415616,32,0,179.24040487500315,full_model

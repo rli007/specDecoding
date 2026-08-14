@@ -1,0 +1,2 @@
+label,size,cycles,ms,dram_read_bytes,dram_write_bytes,dram_weight_bytes,dram_activation_bytes,dram_kv_bytes
+medusa_heads_P1,1,11685804,11.685804,381656192,699776,381214720,1141248,0

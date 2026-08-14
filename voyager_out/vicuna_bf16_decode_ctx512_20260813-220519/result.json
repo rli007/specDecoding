@@ -1,0 +1,19 @@
+{
+  "cycles": 219623101,
+  "dram_activation_bytes": 24092524,
+  "dram_kv_bytes": 336068608,
+  "dram_read_bytes": 13563233984,
+  "dram_total_bytes": 13574920060,
+  "dram_weight_bytes": 13214758928,
+  "dram_write_bytes": 11686076,
+  "frequency_ghz": 1.0,
+  "host_compile_and_estimate_seconds": 179.24040487500315,
+  "latency_ms": 219.623101,
+  "latency_us": 219623.101,
+  "num_layers_compiled": 32,
+  "num_parameters": 6738415616,
+  "quantize_or_dequantize_node_count": 0,
+  "quantize_or_dequantize_nodes": [],
+  "scope": "full_model",
+  "scratchpad_peak_bytes": 1431296
+}

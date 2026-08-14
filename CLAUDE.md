@@ -3,7 +3,9 @@
 Context for future sessions. Written 2026-07-28 after a full read of the repo,
 the working diff, `run_logs/`, and the Voyager compiler source. Updated
 2026-07-29: re-verified the working diff and line references; added notes on
-the timing instrumentation and `NOTES_FOR_MENTOR.md`.
+the timing instrumentation and `NOTES_FOR_MENTOR.md`. Updated 2026-08-13:
+reconciled Sphinx hardware parameters against the presentation; see
+`docs/sphinx_hardware_parameters.md`.
 
 ---
 
@@ -12,7 +14,8 @@ the timing instrumentation and `NOTES_FOR_MENTOR.md`.
 The owner is a first-year undergrad researcher in a Stanford hardware group
 (Raina lab) working on **Sphinx**, a 2 mm² TSMC 7nm edge LLM accelerator
 (64×64 systolic Matrix Unit, 128-wide Matrix-Vector Unit, SpMM unit, Vector
-Unit, 2.5 MB scratchpad, 8.192 TOPS peak, 1 GHz, tapeout Mar 2026). Sphinx's
+Unit, 2 MB general scratchpad plus dedicated 24/54/64 KB matrix buffers,
+2.5 MB total on-chip SRAM, 8.192 TOPS peak, 1 GHz+, tapeout Mar 2026). Sphinx's
 three published contributions are mixed-precision codebook quantization
 (NF4-in-INT6 + FP8 E5M3 microscaling scales), dynamic activation outlier
 filtering via a sparse unit, and 2-bit KIVI KV cache with a fused
@@ -35,10 +38,17 @@ to grow as a software/hardware engineer.
 implementation of speculative decoding methods, built so their tensor
 operations can be mapped onto Sphinx and cost-modeled.
 
+**Hardware source of truth:** use
+`docs/sphinx_hardware_parameters.md`. It distinguishes presentation-stated
+numbers from Voyager mappings and assumptions. In particular, 2.5 MB is total
+on-chip SRAM, not Voyager's general `scratchpad_size`; DRAM bandwidth/latency,
+DRAM capacity, and L2 bank geometry are not specified by the presentation.
+
 ### The one-paragraph thesis
 
-On Sphinx, autoregressive decode is **memory-bound**: one token requires
-streaming all ~3.4 GB of 4-bit weights from DRAM (~50 ms at ~68 GB/s) but only
+Under the historical ~68 GB/s DRAM assumption, autoregressive decode is
+**memory-bound**: one token requires streaming all ~3.4 GB of 4-bit weights
+from DRAM (~50 ms) but only
 13.5 GOP of arithmetic (~1.6 ms at 8.192 TOPS), so the Matrix Unit sits ~3%
 utilized. Prefill, which shares one weight load across many tokens, hits ~97%
 utilization (presentation slide 15). Speculative decoding makes decode look
@@ -46,9 +56,11 @@ like prefill: it converts the sequential token dependency into a batch of
 tokens that share a single weight load. The chip has idle MACs and idle
 bandwidth headroom in exactly the dimension speculative decoding supplies.
 
-> **The two most important results in this file are in §6: the free-tree-size
-> ridge point (N\* ≈ 30 nodes on Sphinx, vs the 63-node tree Medusa ships) and
-> the quantization/speculation tension. Read §6 before proposing any work.**
+> **Current Medusa result:** after compiling all five heads, the modeled greedy
+> speedup peaks at **1.87x for N=32**; see
+> `docs/voyager_medusa_results_2026-08-12.md`. The historical N*≈30 roofline in
+> §6 remains useful intuition, and the quantization/speculation tension remains
+> important, but neither substitutes for the current component accounting.
 
 ---
 
@@ -268,7 +280,15 @@ reshape a custom tree mask.
 
 ---
 
-## 6. The central hardware finding (order-of-magnitude, to be replaced by Voyager)
+## 6. Historical roofline sketch (superseded by current Voyager results)
+
+> **2026-08-12 correction:** this section's ~0.9x Medusa conclusion and 0.18 ms
+> P=1 head estimate are obsolete. They omitted the compiler's GEMV mapping and
+> were later combined with a target-only sweep that omitted the Medusa heads.
+> Current compiler-backed head and combined results are in
+> `docs/voyager_medusa_results_2026-08-12.md`: the present best estimate is
+> **1.87x at N=32** (current P=N implementation), not the old target-only ~2.1x.
+> Keep the equations below as intuition, not as the paper result.
 
 Cost model: Vicuna-7B, 6.74B params at ~0.5 bytes/param (Sphinx mixed
 precision), ~68 GB/s DRAM, 8.192 TOPS.
@@ -395,20 +415,19 @@ logits are ever used — sliced out at :1163. Reordering to
 equivalent.
 
 Per head per position: `4096×4096` residual + `4096×32000` output
-= 147.9M MAC = 295.7 MOP. × 5 heads = **1.48 GOP per position.**
-- 64 positions: 94.6 GOP → **11.5 ms** on Sphinx
-- 1 position: 1.48 GOP → **0.18 ms**
+= 147.9M MAC. Across five heads that is **739.2M MAC per position**.
 
-Frame the benefit as **budget, not time.** Setting T_memory = T_compute with
-M = 3.4 GB weights + 0.37 GB head weights = 3.77 GB → T_memory ≈ 55.4 ms:
+The resource mapping changes with P:
 
-    heads at 64 positions:  N × 1.648 ms + 11.5 ms = 55.4  →  N* ≈ 27
-    heads at  1 position:   N × 1.648 ms +  0.18 ms = 55.4  →  N* ≈ 34
+- P=1: 739.2M MAC / 64 vector lanes = **11.551 ms ideal**;
+  Voyager schedules **11.686 ms**.
+- P=64: 64 × 739.2M MAC / 4096 matrix MAC/cycle = **11.551 ms ideal**;
+  Voyager schedules **12.798 ms**.
 
-**The optimization buys ~25% more free tree nodes**, which converts to
-acceptance and then to speedup. In the memory-bound (small-tree) regime it
-saves almost no wall-clock directly, because the heads' 370 MB weight *load* is
-unchanged — only their arithmetic shrinks.
+Thus reordering P=64 to P=1 saves **1.113 ms**, not 11.3 ms. It removes 64x
+logical work, but both endpoints have almost the same hardware time because
+P=64 fills the matrix array and P=1 does not. All five heads' 381.2 MB of NF4
+weights are still streamed once per step.
 
 **(b) Quantize the Medusa heads much harder than the backbone.** ← strong idea
 
@@ -497,10 +516,19 @@ The mask is already a graph input upstream (they even quantize it to int1 at
 ### Sphinx-matching flags
 
 - `--pe_array_size 64,64` — the systolic array
-- `--frequency 1.0` — 1 GHz
-- `--cache_size` — the 2–2.5 MB scratchpad (slide 42)
-- `--dram_bandwidth`, `--dram_access_latency`, `--dram_size` — memory model
+- `--vector_unit_width 128` — likely mapping for the slide-39 MVU; do not leave
+  this unset because Voyager then falls back to 64 lanes
+- `--frequency 1.0` — conservative model of the stated 1 GHz+
+- `--scratchpad_size 2097152` — the slide-7 2 MB general scratchpad; slide
+  42's 2.5 MB is total on-chip SRAM, not this field. Voyager
+  `>=0776c20` divides it into slots when double buffering is enabled
+- `--input_buffer_size 512`, `--weight_buffer_size 1152`,
+  `--accum_buffer_size 512` — provisional conversions of the deck's
+  24/54/64 KB local buffers; assumptions and derivation are in the hardware doc
+- `--double_buffered_accum_buffer` — slide-7 accumulation-buffer ping-pong
 - `--double_buffered_l2` — slide 13's ping-pong
+- `--dram_bandwidth`, `--dram_access_latency`, `--dram_size`, `--num_banks`,
+  `--bank_width` — model assumptions; the presentation gives none of these
 - `--enable_mixed_precision` — activates `get_llama_qconfig`
   (`test_codegen.py:117-143`), which **is** the Sphinx scheme: `nf4_6` weights,
   `int6` activations, `bs=64` microscaling blocks, `scale=fp8_e5m3`
@@ -529,8 +557,8 @@ the real branch becomes load-bearing.
 
 ### Sweep scripts (written 2026-07-29, in this repo)
 
-- `tools/voyager_common.py` — Sphinx defaults (64×64 PE, 1 GHz, 68 GB/s
-  ASSUMED bw, 2.5 MB scratchpad, double-buffered L2), the fusion pipeline +
+- `tools/voyager_common.py` — historical modeling defaults (64×64 PE, 1 GHz,
+  assumed DRAM bandwidth, and double-buffered L2), the fusion pipeline +
   `get_llama_qconfig` copied from upstream `test_codegen.py` (main), CSV/report
   helpers. `set_qconfig` is imported from the clone's
   `examples/language_modeling` via `--voyager_root`.
@@ -541,7 +569,7 @@ the real branch becomes load-bearing.
   `voyager_compiler.codegen.reporting.report()` → cycles + DRAM bytes per N →
   `decode_sweep.csv`.
 - `tools/voyager_milestone3_medusa_heads.py` — MedusaHeadStack exported alone
-  at P ∈ {1,64} positions; prices §6(a) directly, and `--head_weight_spec`
+  at P ∈ {1,4,8,16,32,64} positions; prices §6(a) directly, and `--head_weight_spec`
   makes the §6(b) 2-bit-heads experiment a one-flag change. Verified
   end-to-end 2026-07-29 with tiny random geometry (export→…→report all work).
 - Environment notes: `voyager_compiler` is pip-installed editable from the
@@ -696,6 +724,25 @@ the real branch becomes load-bearing.
   scales ≈ 94 MB @ 64 GB/s).
 - **Bandwidth assumption is now 64 GB/s** (`SPHINX_DRAM_BANDWIDTH_GBS` in
   `tools/voyager_common.py`; was 68 — all §6/§7 prose figures above used 68).
+- **Voyager refreshed 2026-08-12:** checkout updated from `900be4fc` to
+  `2fc1428b`; the upstream `cache_size`→`scratchpad_size` API/semantics change
+  broke both local sweeps until `tools/voyager_common.py` was updated. Current
+  target and head reports use `2fc1428b`, 2.5 MiB total L2, and 64 GB/s.
+  **Presentation review 2026-08-13:** preserve these as historical results,
+  but do not call that hardware configuration presentation-faithful. The deck
+  specifies a 2 MB general scratchpad and a 128-wide MVU; these runs used the
+  earlier 2.5 MiB scratchpad interpretation and Voyager's 64-lane fallback.
+  Rerun before quoting corrected Sphinx latency; see
+  `docs/sphinx_hardware_parameters.md`.
+- **Medusa heads compiled and included 2026-08-12:** NF4 head latency is
+  P=1 11.686 ms, P=4 12.055, P=8 12.098, P=16 12.198, P=32 12.399,
+  P=64 12.798. Combining these with the traced 32-layer target extrapolation
+  and measured greedy acceptance gives current-implementation speedups
+  {N4:1.538x, N8:1.670x, N16:1.771x, N32:**1.872x**, N64:1.824x}.
+  Selected-position P=1 evaluation peaks at 1.881x. Full provenance, formulas,
+  caveats, and the surprising negative affine-uint2 result are in
+  `docs/voyager_medusa_results_2026-08-12.md`; reproducible combination is
+  `tools/summarize_voyager_medusa.py`.
 - **New run-count pipeline** (per-component invocation logging for the
   run-counts × per-run-latency cost model). One CSV schema for all methods:
   `*.components.csv` = one row per model forward, in order
@@ -726,9 +773,12 @@ the real branch becomes load-bearing.
 Data: `run_logs/modal/gpu_suite_limit20/` (also on the results volume).
 tokens/step — greedy / typical(t=0.7): tree64 2.40/2.58, tree32 2.28/2.46,
 tree16 2.07/2.25, tree8 1.91/2.02, tree4 1.74/1.86; assisted k=5 2.51;
-baseline 1.00. Combined with the refreshed sweep (step cost 1.15× at N=64,
-1.09× at N=32): **predicted Sphinx speedup ~2.1× for Medusa greedy with a
-flat optimum across N=32..64** (2.25× typical); assisted lands ~1.9–2.2×
+baseline 1.00. The old target-only combination gave ~2.1x but omitted all five
+Medusa heads. Including compiled head costs and the labeled 32-layer target
+extrapolation gives **1.872x at N=32 and 1.824x at N=64 for greedy**; the
+selected-position head reordering changes these only to 1.881x/1.837x.
+Typical-mode combined values must be regenerated from the same table before
+quotation. Assisted lands ~1.9–2.2×
 (draft cost roofline-bounded, see export bug above) — **too close to call
 until the draft model compiles.** Assisted acceptance at real lengths (2.51)
 beats Medusa tree-64 (2.40): the smoke run's short-generation bias had
@@ -782,14 +832,31 @@ convention (fc cat order emb-first taken from upstream, position-id
 convention). A differential run vs official EAGLE code is the way to close
 it if the gap matters.
 
-**Remaining:** (1) compile the drafter through Voyager — ONE decoder layer,
-NOT blocked by the multi-layer export bug → EAGLE can be the first method
-with a measured drafting cost. Note for the cost model: each of the 5 draft
-depths also streams the 76 MB lm_head (~380 MB/step of head traffic alone) —
-EAGLE's hidden tax on memory-bound hardware, quantifiable via §6(b)-style
-head quantization. (2) Optional differential vs official EAGLE to close the
-τ gap. (3) Roofline sketch: tree ~1.08x + drafting ~0.29x → step ~1.37x →
-**~2.3x predicted speedup**, edging Medusa's 2.10.
+**Drafter COMPILED 2026-08-06 (`tools/voyager_eagle_drafter_sweep.py`,
+`voyager_out/eagle_drafter/drafter_sweep.csv`):** one draft forward costs
+**~6.0–6.25 ms flat across widths P ∈ {1,2,3,4,8}** (199.8 MB weight stream
+= fc + layer + lm_head ≈ 3.1 ms floor at 64 GB/s, + ~2.9 ms schedule
+overhead — same overhead floor the N\* analysis found). `dram_kv_bytes` = 0
+again (bug-report issue 3). Simplifications disclosed in the script
+docstring: embeddings precomputed (gather DMA), lm_head random-weights
+(shape-only), single-depth mask shape.
+
+**Historical assembly — MUST BE RECOMPUTED:** EAGLE step = 1.077×B (26-node
+verify) + 6 draft forwards ≈ 37 ms (B = full-model baseline step, absolute
+value blocked by the export bug; range 64–90 ms, B≈70 headline):
+EAGLE was estimated at **~1.9×** vs the old target-only Medusa-64 **2.09×**.
+The Medusa number is now 1.82× after including its five heads, so the claimed
+ranking inversion is no longer supported. Recompute EAGLE with the same
+Voyager revision, target extrapolation, and all component costs before comparing.
+The mechanism under investigation remains meaningful: EAGLE has a τ advantage
+(3.12 vs 2.40), but each sequential drafter pass re-streams ~200 MB and pays
+the ~3 ms schedule floor, while Medusa instead pays a separate ~12 ms head
+schedule. The earlier ~2.3x/~2.45x recovery estimates must also be recomputed;
+the relevant knobs are tighter scheduling and role-specific drafter precision.
+
+**Remaining (optional):** differential vs official EAGLE code to close the
+τ gap (3.12 vs paper ~3.9); EAGLE typical-acceptance variant; re-run drafter
+sweep with `--head_weight_spec 'uint2,...'` for the measured 2-bit-head row.
 
 ### Modal GPU infrastructure (account `ryan10035869`)
 

@@ -1,0 +1,6 @@
+tree_nodes,tokens_per_step,compiled_target_fragment_cycles,decoder_layer_interval_cycles,lm_head_interval_cycles,target_full_extrapolated_cycles,heads_current_p_equals_n_cycles,heads_selected_p1_cycles,step_current_extrapolated_cycles,speedup_current_extrapolated,step_selected_p1_extrapolated_cycles,speedup_selected_p1_extrapolated,scope
+4,1.74,5978656,3855160,2123496,125488616,12054710,11685804,137543326,1.5383021014047602,137174420,1.5424390890079942,32x traced layer interval + traced lm_head + compiled heads
+8,1.91,6025146,3901314,2123832,126965880,12097796,11685804,139063676,1.6701349677395267,138651684,1.6750976355252922,32x traced layer interval + traced lm_head + compiled heads
+16,2.07,6117310,3993006,2124304,129900496,12197948,11685804,142098444,1.7713848668884788,141586300,1.7777922956528984,32x traced layer interval + traced lm_head + compiled heads
+32,2.28,6300724,4175276,2125448,135734280,12399220,11685804,148133500,1.871601867504649,147420084,1.8806591864375817,32x traced layer interval + traced lm_head + compiled heads
+64,2.4,6660935,4533299,2127636,147193204,12798376,11685804,159991580,1.8240889876829767,158879008,1.83686242049044,32x traced layer interval + traced lm_head + compiled heads

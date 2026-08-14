@@ -1,0 +1,16 @@
+quantize_mx_default     quantize_mx_default_alloc  cond_38   0    1
+heads_0_0_linear_fused  heads_0_0_linear_alloc_5   cond_42   1   16
+add_fused               add_alloc_12               cond_50   2    1
+heads_0_1               heads_0_1_alloc_18         cond_54   3  125
+heads_1_0_linear_fused  heads_1_0_linear_alloc_24  cond_58   1   16
+add_1_fused             add_1_alloc_31             cond_66   2    1
+heads_1_1               heads_1_1_alloc_37         cond_70   3  125
+heads_2_0_linear_fused  heads_2_0_linear_alloc_43  cond_74   1   16
+add_2_fused             add_2_alloc_50             cond_82   2    1
+heads_2_1               heads_2_1_alloc_56         cond_86   3  125
+heads_3_0_linear_fused  heads_3_0_linear_alloc_62  cond_90   1   16
+add_3_fused             add_3_alloc_69             cond_98   2    1
+heads_3_1               heads_3_1_alloc_75         cond_102  3  125
+heads_4_0_linear_fused  heads_4_0_linear_alloc_81  cond_106  1   16
+add_4_fused             add_4_alloc_88             cond_114  2    1
+heads_4_1               heads_4_1_alloc_94         cond_118  3  125

@@ -1,5 +1,8 @@
 # Research Progress deck — 2026-07-31
 
+> Historical deck. Its target-only speedup model omits all five Medusa heads.
+> Superseding compiler result: `voyager_medusa_results_2026-08-12.md`.
+
 Draft outline in the style of the July update deck (plain bullets, one idea per
 slide, Stanford Engineering footer). Paste into Google Slides; speaker notes
 under each slide are for you, not the slide.

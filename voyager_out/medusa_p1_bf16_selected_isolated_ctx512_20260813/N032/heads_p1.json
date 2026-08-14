@@ -1,0 +1,12 @@
+{
+  "cycles": 23788240,
+  "dram_activation_bytes": 1287680,
+  "dram_kv_bytes": 0,
+  "dram_read_bytes": 1479057920,
+  "dram_total_bytes": 1479820800,
+  "dram_weight_bytes": 1478533120,
+  "dram_write_bytes": 762880,
+  "latency_ms": 23.78824,
+  "num_parameters": 739266560,
+  "scratchpad_peak_bytes": 1088256
+}

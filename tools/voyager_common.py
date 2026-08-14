@@ -7,13 +7,15 @@ like the reference flow the mentor pointed at. Copied blocks are marked with
 their upstream source; if a Voyager update breaks one of these, diff against
 the current `test/test_codegen.py` first.
 
-Requires `pip install -e <voyager clone>` (done 2026-07-29 against origin/main,
-commit 946a222).
+Requires `pip install -e <voyager clone>`. The checkout is intentionally
+editable; call :func:`voyager_revision` in entry points so every run says which
+moving upstream revision produced it.
 """
 
 from __future__ import annotations
 
 import csv
+import subprocess
 import sys
 from pathlib import Path
 
@@ -32,12 +34,27 @@ SPHINX_FREQUENCY_GHZ = 1.0
 # confirm the real target with the mentor before quoting any N*
 # (NOTES_FOR_MENTOR.md Q1). Runs before 2026-08-05 used 68.0.
 SPHINX_DRAM_BANDWIDTH_GBS = 64.0
-# Slide 42: 2.5 MB on-chip scratchpad. AcceleratorConfig documents
-# scratchpad_size as the PER-BUFFER budget under double buffering, while the
-# --cache_size CLI help says "total L2"; the two docstrings disagree. We pass
-# the full 2.5 MB — if tiles come out impossibly large in the step-0 sanity
-# check, halve this. Worth confirming which semantics the tiler uses.
-SPHINX_CACHE_SIZE_BYTES = int(2.5 * 1024 * 1024)
+# Slide 7: 2 MiB general scratchpad. Slide 42's 2.5 MiB is total on-chip SRAM,
+# not Voyager's ``scratchpad_size`` field.
+SPHINX_SCRATCHPAD_SIZE_BYTES = 2 * 1024 * 1024
+SPHINX_VECTOR_UNIT_WIDTH = 128
+SPHINX_INPUT_BUFFER_SIZE = 512
+SPHINX_WEIGHT_BUFFER_SIZE = 1152
+SPHINX_ACCUM_BUFFER_SIZE = 512
+
+
+def voyager_revision(voyager_root: str | Path) -> str:
+    """Return the compiler checkout revision for run provenance."""
+    try:
+        completed = subprocess.run(
+            ["git", "-C", str(Path(voyager_root).expanduser()), "rev-parse", "HEAD"],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+    return completed.stdout.strip() or "unknown"
 
 
 def add_sphinx_defaults(parser) -> None:
@@ -50,8 +67,19 @@ def add_sphinx_defaults(parser) -> None:
         pe_array_size=SPHINX_PE_ARRAY,
         frequency=SPHINX_FREQUENCY_GHZ,
         dram_bandwidth=SPHINX_DRAM_BANDWIDTH_GBS,
-        cache_size=SPHINX_CACHE_SIZE_BYTES,
+        scratchpad_size=SPHINX_SCRATCHPAD_SIZE_BYTES,
+        num_banks=16,
+        bank_width=128,
         double_buffered_l2=True,  # slide 13 ping-pong
+        input_buffer_size=SPHINX_INPUT_BUFFER_SIZE,
+        weight_buffer_size=SPHINX_WEIGHT_BUFFER_SIZE,
+        accum_buffer_size=SPHINX_ACCUM_BUFFER_SIZE,
+        double_buffered_accum_buffer=True,
+        dram_size=64.0,
+        dram_access_latency=100.0,
+        vector_unit_width=SPHINX_VECTOR_UNIT_WIDTH,
+        layout_policy="systolic",
+        bf16=True,
     )
 
 

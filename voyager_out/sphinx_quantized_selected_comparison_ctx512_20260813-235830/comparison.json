@@ -1,0 +1,280 @@
+{
+  "baselines": {
+    "bf16_ms": 219.623101,
+    "quantization_speedup": 2.9677511674291512,
+    "sphinx_quantized_ms": 74.003206
+  },
+  "context_length": 512,
+  "heads": {
+    "bf16_ms": 23.78824,
+    "quantization_speedup": 3.787183693431624,
+    "sphinx_quantized_ms": 6.281248
+  },
+  "points": [
+    {
+      "bf16_break_even_accepted_tokens": 1.1083139245902915,
+      "bf16_medusa_ms": 243.411341,
+      "bf16_target_ms": 219.623101,
+      "medusa_quantization_speedup": 3.031861448543948,
+      "quant_break_even_accepted_tokens": 1.0848780524454575,
+      "quant_medusa_ms": 80.28445400000001,
+      "quant_target_cycles": 74003206,
+      "quant_target_dram_total_bytes": 4293575296,
+      "quant_target_ms": 74.003206,
+      "tree_nodes": 1
+    },
+    {
+      "bf16_break_even_accepted_tokens": 1.113815772959148,
+      "bf16_medusa_ms": 244.619674,
+      "bf16_target_ms": 220.831434,
+      "medusa_quantization_speedup": 1.856379775344509,
+      "quant_break_even_accepted_tokens": 1.7806313688625865,
+      "quant_medusa_ms": 131.77242999999999,
+      "quant_target_cycles": 125491182,
+      "quant_target_dram_total_bytes": 4340605952,
+      "quant_target_ms": 125.49118199999998,
+      "tree_nodes": 4
+    },
+    {
+      "bf16_break_even_accepted_tokens": 1.1208530108132841,
+      "bf16_medusa_ms": 246.165214,
+      "bf16_target_ms": 222.376974,
+      "medusa_quantization_speedup": 1.8473229663308057,
+      "quant_break_even_accepted_tokens": 1.800666635983311,
+      "quant_medusa_ms": 133.255104,
+      "quant_target_cycles": 126973856,
+      "quant_target_dram_total_bytes": 4403070976,
+      "quant_target_ms": 126.973856,
+      "tree_nodes": 8
+    },
+    {
+      "bf16_break_even_accepted_tokens": 1.1347377842552182,
+      "bf16_medusa_ms": 249.214631,
+      "bf16_target_ms": 225.426391,
+      "medusa_quantization_speedup": 1.8296690927887895,
+      "quant_break_even_accepted_tokens": 1.8405619886251958,
+      "quant_medusa_ms": 136.20748800000004,
+      "quant_target_cycles": 129926240,
+      "quant_target_dram_total_bytes": 4528001024,
+      "quant_target_ms": 129.92624000000004,
+      "tree_nodes": 16
+    },
+    {
+      "bf16_break_even_accepted_tokens": 1.161982750621484,
+      "bf16_medusa_ms": 255.198255,
+      "bf16_target_ms": 231.410015,
+      "medusa_quantization_speedup": 1.7962522924545088,
+      "quant_break_even_accepted_tokens": 1.9198169873883573,
+      "quant_medusa_ms": 142.07261200000002,
+      "quant_target_cycles": 135791364,
+      "quant_target_dram_total_bytes": 4777861120,
+      "quant_target_ms": 135.79136400000002,
+      "tree_nodes": 32
+    },
+    {
+      "bf16_break_even_accepted_tokens": 1.2225346412898523,
+      "bf16_medusa_ms": 268.496849,
+      "bf16_target_ms": 244.708609,
+      "medusa_quantization_speedup": 1.7508550516735553,
+      "quant_break_even_accepted_tokens": 2.0722324246330626,
+      "quant_medusa_ms": 153.35184300000003,
+      "quant_target_cycles": 147070595,
+      "quant_target_dram_total_bytes": 5300830208,
+      "quant_target_ms": 147.07059500000003,
+      "tree_nodes": 64
+    },
+    {
+      "bf16_break_even_accepted_tokens": 1.3751255656844585,
+      "bf16_medusa_ms": 302.00934099999995,
+      "bf16_target_ms": 278.221101,
+      "medusa_quantization_speedup": 1.4139600792517901,
+      "quant_break_even_accepted_tokens": 2.8862416717459505,
+      "quant_medusa_ms": 213.59113699999997,
+      "quant_target_cycles": 207309889,
+      "quant_target_dram_total_bytes": 5759864832,
+      "quant_target_ms": 207.30988899999997,
+      "tree_nodes": 96
+    },
+    {
+      "bf16_break_even_accepted_tokens": 1.5990821748755837,
+      "bf16_medusa_ms": 351.195386,
+      "bf16_target_ms": 327.407146,
+      "medusa_quantization_speedup": 1.3464097894662812,
+      "quant_break_even_accepted_tokens": 3.524690646510639,
+      "quant_medusa_ms": 260.838408,
+      "quant_target_cycles": 254557160,
+      "quant_target_dram_total_bytes": 6282866688,
+      "quant_target_ms": 254.55716000000004,
+      "tree_nodes": 120
+    },
+    {
+      "bf16_break_even_accepted_tokens": 1.631890485873797,
+      "bf16_medusa_ms": 358.400849,
+      "bf16_target_ms": 334.612609,
+      "medusa_quantization_speedup": 1.2955784110212343,
+      "quant_break_even_accepted_tokens": 3.7381333722217374,
+      "quant_medusa_ms": 276.6338539999999,
+      "quant_target_cycles": 270352606,
+      "quant_target_dram_total_bytes": 6416515072,
+      "quant_target_ms": 270.3526059999999,
+      "tree_nodes": 128
+    }
+  ],
+  "quantization": {
+    "attention_mask": "int1",
+    "attention_matmuls": "int6 microscaling bs=64 scale=fp8_e5m3",
+    "kv_cache": "bf16",
+    "linear_inputs_and_weights": "nf4_6 microscaling bs=64 scale=fp8_e5m3",
+    "medusa_residual_linears": "nf4_6 activations and weights, block=64, scale=fp8_e5m3",
+    "medusa_vocab_linears": "int6 activations, nf4_6 weights, block=64, scale=fp8_e5m3"
+  },
+  "quantized_target_details": [
+    {
+      "cycles": 74003206,
+      "dram_activation_bytes": 194740608,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 3977143744,
+      "dram_total_bytes": 4293575296,
+      "dram_weight_bytes": 4098834688,
+      "dram_write_bytes": 316431552,
+      "ms": 74.003206,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 1
+    },
+    {
+      "cycles": 125491182,
+      "dram_activation_bytes": 240196608,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 4002083072,
+      "dram_total_bytes": 4340605952,
+      "dram_weight_bytes": 4100409344,
+      "dram_write_bytes": 338522880,
+      "ms": 125.49118199999998,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 4
+    },
+    {
+      "cycles": 126973856,
+      "dram_activation_bytes": 300562432,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 4035092992,
+      "dram_total_bytes": 4403070976,
+      "dram_weight_bytes": 4102508544,
+      "dram_write_bytes": 367977984,
+      "ms": 126.973856,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 8
+    },
+    {
+      "cycles": 129926240,
+      "dram_activation_bytes": 421294080,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 4101112832,
+      "dram_total_bytes": 4528001024,
+      "dram_weight_bytes": 4106706944,
+      "dram_write_bytes": 426888192,
+      "ms": 129.92624000000004,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 16
+    },
+    {
+      "cycles": 135791364,
+      "dram_activation_bytes": 662757376,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 4233152512,
+      "dram_total_bytes": 4777861120,
+      "dram_weight_bytes": 4115103744,
+      "dram_write_bytes": 544708608,
+      "ms": 135.79136400000002,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 32
+    },
+    {
+      "cycles": 147070595,
+      "dram_activation_bytes": 1168932864,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 4520480768,
+      "dram_total_bytes": 5300830208,
+      "dram_weight_bytes": 4131897344,
+      "dram_write_bytes": 780349440,
+      "ms": 147.07059500000003,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 64
+    },
+    {
+      "cycles": 207309889,
+      "dram_activation_bytes": 1611173888,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 4743874560,
+      "dram_total_bytes": 5759864832,
+      "dram_weight_bytes": 4148690944,
+      "dram_write_bytes": 1015990272,
+      "ms": 207.30988899999997,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 96
+    },
+    {
+      "cycles": 254557160,
+      "dram_activation_bytes": 2121580544,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 5090145792,
+      "dram_total_bytes": 6282866688,
+      "dram_weight_bytes": 4161286144,
+      "dram_write_bytes": 1192720896,
+      "ms": 254.55716000000004,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 120
+    },
+    {
+      "cycles": 270352606,
+      "dram_activation_bytes": 2251030528,
+      "dram_kv_bytes": 0,
+      "dram_read_bytes": 5164883968,
+      "dram_total_bytes": 6416515072,
+      "dram_weight_bytes": 4165484544,
+      "dram_write_bytes": 1251631104,
+      "ms": 270.3526059999999,
+      "probe_layers": [
+        1,
+        2
+      ],
+      "tree_nodes": 128
+    }
+  ],
+  "status": "complete",
+  "tree_nodes": [
+    1,
+    4,
+    8,
+    16,
+    32,
+    64,
+    96,
+    120,
+    128
+  ]
+}

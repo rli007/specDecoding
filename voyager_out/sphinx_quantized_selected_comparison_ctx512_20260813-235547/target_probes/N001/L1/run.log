@@ -1,0 +1,57 @@
+W0813 23:55:48.443000 63691 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W0813 23:55:48.462000 63691 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0813 23:55:50.895000 63691 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+nodes: [1]
+config: pe=(64, 64) freq=1.0GHz bw=64.0GB/s scratchpad=2097152B double_buffered_l2=True
+mixed precision: True, decoder layers compiled: 1
+voyager compiler: 2fc1428b0348da5397243cc458338642b5c49501
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<02:33,  1.89it/s]Loading weights:   4%|▍         | 13/291 [00:00<00:12, 22.89it/s]Loading weights:   6%|▌         | 17/291 [00:00<00:11, 24.11it/s]Loading weights:   8%|▊         | 22/291 [00:01<00:12, 21.33it/s]Loading weights:  10%|▉         | 28/291 [00:01<00:09, 27.47it/s]Loading weights:  11%|█         | 32/291 [00:01<00:11, 22.91it/s]Loading weights:  12%|█▏        | 35/291 [00:01<00:10, 23.91it/s]Loading weights:  14%|█▎        | 40/291 [00:01<00:12, 19.49it/s]Loading weights:  15%|█▍        | 43/291 [00:02<00:11, 21.13it/s]Loading weights:  17%|█▋        | 49/291 [00:02<00:13, 17.85it/s]Loading weights:  19%|█▉        | 55/291 [00:02<00:10, 22.76it/s]Loading weights:  20%|█▉        | 58/291 [00:02<00:12, 19.07it/s]Loading weights:  21%|██        | 61/291 [00:02<00:11, 20.67it/s]Loading weights:  23%|██▎       | 67/291 [00:03<00:10, 20.49it/s]Loading weights:  24%|██▍       | 70/291 [00:03<00:10, 21.73it/s]Loading weights:  26%|██▌       | 76/291 [00:03<00:10, 19.56it/s]Loading weights:  28%|██▊       | 82/291 [00:03<00:08, 25.66it/s]Loading weights:  30%|██▉       | 86/291 [00:04<00:10, 18.89it/s]Loading weights:  31%|███▏      | 91/291 [00:04<00:08, 23.36it/s]Loading weights:  33%|███▎      | 95/291 [00:04<00:10, 17.98it/s]Loading weights:  34%|███▍      | 100/291 [00:04<00:08, 22.48it/s]Loading weights:  36%|███▌      | 104/291 [00:05<00:10, 18.27it/s]Loading weights:  37%|███▋      | 109/291 [00:05<00:07, 22.81it/s]Loading weights:  39%|███▉      | 113/291 [00:05<00:10, 16.40it/s]Loading weights:  41%|████      | 119/291 [00:05<00:08, 20.70it/s]Loading weights:  42%|████▏     | 122/291 [00:06<00:11, 15.13it/s]Loading weights:  44%|████▎     | 127/291 [00:06<00:08, 18.68it/s]Loading weights:  45%|████▍     | 130/291 [00:06<00:11, 14.23it/s]Loading weights:  46%|████▌     | 133/291 [00:06<00:09, 16.20it/s]Loading weights:  48%|████▊     | 139/291 [00:07<00:10, 14.78it/s]Loading weights:  49%|████▉     | 142/291 [00:07<00:09, 15.93it/s]Loading weights:  51%|█████     | 148/291 [00:07<00:09, 14.33it/s]Loading weights:  52%|█████▏    | 150/291 [00:08<00:09, 14.66it/s]Loading weights:  53%|█████▎    | 155/291 [00:08<00:07, 18.79it/s]Loading weights:  54%|█████▍    | 158/291 [00:08<00:10, 13.14it/s]Loading weights:  56%|█████▌    | 163/291 [00:08<00:07, 16.97it/s]Loading weights:  57%|█████▋    | 166/291 [00:09<00:09, 13.44it/s]Loading weights:  58%|█████▊    | 168/291 [00:09<00:08, 14.18it/s]Loading weights:  59%|█████▉    | 173/291 [00:09<00:06, 18.72it/s]Loading weights:  60%|██████    | 176/291 [00:09<00:08, 13.86it/s]Loading weights:  61%|██████    | 178/291 [00:09<00:07, 14.32it/s]Loading weights:  63%|██████▎   | 184/291 [00:10<00:08, 13.14it/s]Loading weights:  64%|██████▍   | 186/291 [00:10<00:07, 13.77it/s]Loading weights:  66%|██████▋   | 193/291 [00:11<00:07, 13.77it/s]Loading weights:  68%|██████▊   | 199/291 [00:11<00:05, 16.98it/s]Loading weights:  69%|██████▉   | 202/291 [00:11<00:06, 13.16it/s]Loading weights:  70%|███████   | 204/291 [00:11<00:06, 13.31it/s]Loading weights:  73%|███████▎  | 211/291 [00:12<00:05, 14.76it/s]Loading weights:  73%|███████▎  | 213/291 [00:12<00:05, 15.25it/s]Loading weights:  75%|███████▍  | 218/291 [00:12<00:03, 19.82it/s]Loading weights:  76%|███████▌  | 221/291 [00:12<00:04, 15.25it/s]Loading weights:  78%|███████▊  | 226/291 [00:12<00:03, 18.43it/s]Loading weights:  79%|███████▊  | 229/291 [00:13<00:04, 14.35it/s]Loading weights:  79%|███████▉  | 231/291 [00:13<00:04, 14.39it/s]Loading weights:  81%|████████  | 236/291 [00:13<00:02, 19.89it/s]Loading weights:  82%|████████▏ | 239/291 [00:14<00:03, 13.03it/s]Loading weights:  84%|████████▍ | 244/291 [00:14<00:02, 17.31it/s]Loading weights:  85%|████████▍ | 247/291 [00:14<00:03, 12.97it/s]Loading weights:  87%|████████▋ | 253/291 [00:14<00:02, 17.25it/s]Loading weights:  88%|████████▊ | 256/291 [00:15<00:02, 14.06it/s]Loading weights:  89%|████████▊ | 258/291 [00:15<00:02, 14.11it/s]Loading weights:  91%|█████████ | 265/291 [00:15<00:01, 15.06it/s]Loading weights:  92%|█████████▏| 267/291 [00:15<00:01, 15.38it/s]Loading weights:  93%|█████████▎| 272/291 [00:15<00:00, 19.56it/s]Loading weights:  95%|█████████▍| 275/291 [00:16<00:01, 14.07it/s]Loading weights:  96%|█████████▌| 280/291 [00:16<00:00, 17.63it/s]Loading weights:  97%|█████████▋| 283/291 [00:16<00:00, 13.31it/s]Loading weights:  99%|█████████▉| 289/291 [00:16<00:00, 19.03it/s]Loading weights: 100%|██████████| 291/291 [00:16<00:00, 17.13it/s]
+'[Errno 8] nodename nor servname provided, or not known' thrown while requesting HEAD https://huggingface.co/datasets/wikitext/resolve/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext.py
+Retrying in 1s [Retry 1/5].
+Using the latest cached version of the dataset since wikitext couldn't be found on the Hugging Face Hub
+Found the latest cached dataset configuration 'wikitext-2-raw-v1' at /Users/rli7/.cache/huggingface/datasets/wikitext/wikitext-2-raw-v1/0.0.0/b08601e04326c79dfdd32d625aee71d232d685c3 (last modified on Wed Jul 29 18:38:37 2026).
+Traceback (most recent call last):
+  File "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone1_decode_sweep.py", line 390, in <module>
+    main()
+    ~~~~^^
+  File "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone1_decode_sweep.py", line 201, in main
+    test = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
+  File "/opt/anaconda3/lib/python3.13/site-packages/datasets/load.py", line 1488, in load_dataset
+    builder_instance = load_dataset_builder(
+        path=path,
+    ...<10 lines>...
+        **config_kwargs,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/datasets/load.py", line 1167, in load_dataset_builder
+    builder_instance: DatasetBuilder = builder_cls(
+                                       ~~~~~~~~~~~^
+        cache_dir=cache_dir,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+        **config_kwargs,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/datasets/packaged_modules/cache/cache.py", line 134, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        cache_dir=cache_dir,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+        writer_batch_size=writer_batch_size,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/datasets/builder.py", line 389, in __init__
+    with FileLock(lock_path):
+         ~~~~~~~~^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/filelock/_api.py", line 376, in __enter__
+    self.acquire()
+    ~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/filelock/_api.py", line 332, in acquire
+    self._acquire()
+    ~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/filelock/_unix.py", line 44, in _acquire
+    fd = os.open(self.lock_file, open_flags, self._context.mode)
+PermissionError: [Errno 1] Operation not permitted: '/Users/rli7/.cache/huggingface/datasets/_Users_rli7_.cache_huggingface_datasets_wikitext_wikitext-2-raw-v1_0.0.0_b08601e04326c79dfdd32d625aee71d232d685c3.lock'

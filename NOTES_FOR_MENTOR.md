@@ -1,5 +1,10 @@
 # Speculative decoding on Sphinx — status + one finding
 
+> **Historical note (superseded 2026-08-12):** this July memo predates the
+> compiler head sweep. Its N≈30, net-slowdown, 11 ms wasted-head-work, and
+> automatic 2-bit benefit claims should not be quoted. Current result:
+> `docs/voyager_medusa_results_2026-08-12.md` (1.87x peak at N=32, with heads).
+
 Ryan Li, 2026-07-29
 
 **Implementation.** From-scratch Medusa decoder on `vicuna-7b-v1.3` +

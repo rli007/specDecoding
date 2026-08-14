@@ -4,10 +4,11 @@
 The stock `llm_decode` graph (milestone 1) contains only the backbone and
 lm_head; a real Medusa step also runs the 5 Medusa heads. This script exports
 `MedusaHeadStack` as its own graph on hidden states of shape [1, P, 4096] and
-prices it with Voyager. Sweeping P (default 1 and 64) prices the §6(a)
-optimization directly: upstream Medusa evaluates the heads at all tree
-positions but only ever uses one, so cycles(P=64) - cycles(P=1) is pure waste
-recoverable by reordering the step.
+prices it with Voyager. Sweeping all measured tree widths prices the §6(a)
+optimization directly: the current decoder evaluates the heads at all tree
+positions but only carries one position forward. Whether P=1 is faster is a
+mapping question, not an assumption: P=1 is a vector-unit GEMV while P>=4 may
+use the matrix array.
 
 The head weights (~739M params, ~370 MB at nf4_6) dominate the head cost in
 the memory-bound regime; the report splits weight vs activation DRAM traffic
@@ -63,6 +64,7 @@ from tools.voyager_common import (
     print_rows,
     schedule_row,
     sphinx_transform_args,
+    voyager_revision,
     write_csv,
 )
 
@@ -73,8 +75,8 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument(
         "--positions",
-        default="1,64",
-        help="Comma-separated P values (positions the heads are evaluated at). 1 = §6(a) optimized, 64 = upstream.",
+        default="1,4,8,16,32,64",
+        help="Comma-separated P values (positions the heads are evaluated at). 1 = selected-position optimization.",
     )
     parser.add_argument("--heads_path", default=DEFAULT_HEADS)
     parser.add_argument(
@@ -139,6 +141,7 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = Path(args.csv) if args.csv else output_dir / "heads_sweep.csv"
     config = AcceleratorConfig.from_args(args)
+    compiler_commit = voyager_revision(args.voyager_root)
 
     param_count = args.num_heads * (
         args.num_layers * (args.hidden_size * args.hidden_size + args.hidden_size)
@@ -146,6 +149,7 @@ def main() -> None:
     )
     print(f"positions: {positions}")
     print(f"head stack: {args.num_heads} heads x {args.num_layers} residual layer(s), {param_count / 1e6:.0f}M params")
+    print(f"voyager compiler: {compiler_commit}")
 
     dtype = torch.bfloat16 if args.bf16 else torch.float16
     heads = load_heads(args, dtype)
@@ -169,14 +173,31 @@ def main() -> None:
         )
         if args.enable_mixed_precision:
             bs = args.pe_array_size[1]
-            # Mirror the backbone lm_head entry (int6 activations); the weight
-            # spec is a flag so the speculation path can go 2-bit (§6(b)).
+            nf4_activation = (
+                f"nf4_6,qs=microscaling,bs={bs},ax=-1,scale=fp8_e5m3"
+            )
+            int6_activation = (
+                f"int6,qs=microscaling,bs={bs},ax=-1,scale=fp8_e5m3"
+            )
+            weight_spec = args.head_weight_spec.format(bs=bs)
+            # Ordinary Medusa residual projections follow the backbone Linear
+            # rule (NF4 activation + NF4 weight). The last Sequential module
+            # in each head is the vocabulary projection and mirrors lm_head:
+            # INT6 activation + NF4 weight.
             set_qconfig(
                 quantizer,
                 {
                     torch.nn.Linear: [
-                        f"int6,qs=microscaling,bs={bs},ax=-1,scale=fp8_e5m3",
-                        args.head_weight_spec.format(bs=bs),
+                        nf4_activation,
+                        weight_spec,
+                    ],
+                    (
+                        rf"heads\.\d+\.{args.num_layers}$",
+                        torch.ops.aten.linear.default,
+                        0,
+                    ): [
+                        int6_activation,
+                        weight_spec,
                     ],
                 },
             )
@@ -208,11 +229,14 @@ def main() -> None:
     write_csv(csv_path, rows)
 
     if len(rows) >= 2:
-        saved = rows[-1]["cycles"] - rows[0]["cycles"]
+        delta = rows[-1]["cycles"] - rows[0]["cycles"]
+        if delta >= 0:
+            outcome = f"saves {delta:,} cycles/step ({delta / (config.frequency * 1e6):.3f} ms)"
+        else:
+            outcome = f"costs {-delta:,} extra cycles/step ({-delta / (config.frequency * 1e6):.3f} ms)"
         print(
-            f"\n§6(a) reordering recovers {saved:,} cycles/step "
-            f"({saved / (config.frequency * 1e6):.3f} ms) by evaluating heads at "
-            f"P={rows[0]['size']} instead of P={rows[-1]['size']}."
+            f"\nEvaluating at P={rows[0]['size']} instead of P={rows[-1]['size']} {outcome}. "
+            "This comparison includes the compiler's different GEMV/GEMM mappings."
         )
 
 

@@ -14,11 +14,11 @@ calibrate / convert) -> transform -> compile -> report, and records cycles +
 DRAM traffic. N=1 is the plain-decode baseline; the speedup denominator is
 cycles(N) / cycles(1).
 
-Defaults are the Sphinx configuration (64x64 PE array, 1 GHz, 64 GB/s ASSUMED
-bandwidth, 2.5 MB scratchpad, double-buffered L2, nf4_6 mixed precision) and a
-SINGLE decoder layer + lm_head (~1/32 of the model) so it fits in laptop RAM.
-Pass --full_model on a big machine for true totals; the knee's position in N
-does not depend on layer count.
+Defaults are the presentation-derived Sphinx configuration and a SINGLE
+decoder layer + lm_head so it fits in laptop RAM. Use ``--num_layers 1`` and
+``--num_layers 2`` to affine-extrapolate full-model latency without multiplying
+the fixed embedding/lm_head costs by 32. Pass ``--full_model`` only on a
+high-memory machine.
 
 Example:
     python tools/voyager_milestone1_decode_sweep.py \
@@ -80,6 +80,7 @@ from tools.voyager_common import (
     schedule_row,
     sphinx_transform_args,
     stamp_unplaced_constants_as_dram,
+    voyager_revision,
     write_csv,
 )
 
@@ -99,6 +100,12 @@ def parse_args() -> argparse.Namespace:
         "--full_model",
         action="store_true",
         help="Compile all decoder layers instead of one. Needs ~16+ GB RAM and much longer compiles.",
+    )
+    parser.add_argument(
+        "--num_layers",
+        type=int,
+        default=1,
+        help="Decoder layers to compile when --full_model is absent (default: 1).",
     )
     parser.add_argument(
         "--enable_mixed_precision",
@@ -134,6 +141,10 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
+    if args.num_layers < 1:
+        raise ValueError("--num_layers must be positive")
+    if args.full_model and args.num_layers != 1:
+        raise ValueError("Do not combine --full_model with --num_layers")
     torch.manual_seed(0)
     torch.set_grad_enabled(False)
 
@@ -142,6 +153,7 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = Path(args.csv) if args.csv else output_dir / "decode_sweep.csv"
     config = AcceleratorConfig.from_args(args)
+    compiler_commit = voyager_revision(args.voyager_root)
 
     print(f"nodes: {nodes}")
     print(
@@ -149,7 +161,12 @@ def main() -> None:
         f"bw={config.dram_bandwidth}GB/s scratchpad={config.scratchpad_size}B "
         f"double_buffered_l2={config.double_buffered_l2}"
     )
-    print(f"mixed precision: {args.enable_mixed_precision}, single layer: {not args.full_model}")
+    compiled_layers = "all" if args.full_model else args.num_layers
+    print(
+        f"mixed precision: {args.enable_mixed_precision}, "
+        f"decoder layers compiled: {compiled_layers}"
+    )
+    print(f"voyager compiler: {compiler_commit}")
 
     dtype = torch.bfloat16 if args.bf16 else torch.float16
     head_overrides = {}
@@ -172,16 +189,27 @@ def main() -> None:
     ).eval()
 
     if not args.full_model:
-        # Same trick as the reference llm_kivi branch: keep one decoder layer.
-        # Cost scaling to the full model: cycles ~= 32 * layer + lm_head.
-        model.model.layers = nn.ModuleList(model.model.layers[:1])
-        model.config.num_hidden_layers = 1
+        # Same trick as the reference llm_kivi branch: keep a small layer
+        # prefix. Two layer counts let the caller isolate the incremental
+        # decoder-layer cost from fixed embeddings/final norm/lm_head work.
+        model.model.layers = nn.ModuleList(model.model.layers[: args.num_layers])
+        model.config.num_hidden_layers = args.num_layers
 
     tokenizer = AutoTokenizer.from_pretrained(args.model_name_or_path)
-    from datasets import load_dataset
-
-    test = load_dataset("wikitext", "wikitext-2-raw-v1", split="test")
-    encodings = tokenizer("\n\n".join(test["text"]), return_tensors="pt")
+    # Calibration values affect quantization scales, but Voyager's cycle model
+    # depends on tensor shapes. Keep the run self-contained instead of making
+    # compilation depend on a writable Hugging Face datasets cache.
+    required_tokens = args.context_length + max(nodes)
+    calibration_sentence = (
+        "The compiler profiles a language model decode step on the Sphinx "
+        "accelerator using deterministic local calibration text. "
+    )
+    encodings = tokenizer(
+        calibration_sentence * required_tokens,
+        return_tensors="pt",
+    )
+    if encodings.input_ids.shape[1] < required_tokens:
+        raise RuntimeError("Local calibration text did not produce enough tokens")
     input_ids = encodings.input_ids[:, : args.context_length]
 
     # One fixed cache length for every N so the QK^T shape differs only in N.
@@ -279,7 +307,15 @@ def main() -> None:
                         past_key_values=self.static_cache,
                         cache_position=cache_position,
                     )
-                    hidden_states = layer_outputs[0]
+                    # Transformers 5 returns the hidden-state tensor directly;
+                    # older releases returned a tuple whose first item was the
+                    # tensor. Indexing the new tensor here silently removed the
+                    # batch axis and made a second layer impossible to export.
+                    hidden_states = (
+                        layer_outputs[0]
+                        if isinstance(layer_outputs, tuple)
+                        else layer_outputs
+                    )
                 logits = self.lm_head(hidden_states)
                 return logits
 

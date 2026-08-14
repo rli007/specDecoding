@@ -1,0 +1,126 @@
+{
+  "accelerator_config": {
+    "accum_buffer_size": 512,
+    "bank_width": 128,
+    "double_buffered_accum_buffer": true,
+    "double_buffered_l2": true,
+    "dram_access_latency": 100.0,
+    "dram_bandwidth": 64.0,
+    "dram_size": 64.0,
+    "frequency": 1.0,
+    "input_buffer_size": 512,
+    "num_banks": 16,
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "scratchpad_size": 2097152,
+    "vector_unit_width": 128,
+    "weight_buffer_size": 1152
+  },
+  "assumptions": [
+    "64 GB/s DRAM bandwidth is not specified by the Sphinx presentation.",
+    "100 ns DRAM latency is not specified by the Sphinx presentation.",
+    "64 GB DRAM capacity is not specified by the Sphinx presentation.",
+    "16 L2 banks and bank width are not specified by the Sphinx presentation.",
+    "512/1152/512 local-buffer slots are provisional Voyager mappings.",
+    "BF16 is a comparison point; Sphinx's native throughput path is MXINT6/NF4."
+  ],
+  "command": [
+    "tools/run_voyager_medusa_p1_latency.py",
+    "--tree-nodes",
+    "32",
+    "--target-method",
+    "extrapolate",
+    "--output-dir",
+    "voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N032"
+  ],
+  "derived_metrics_deliberately_excluded": [
+    "accepted tokens per step",
+    "normal baseline comparison",
+    "latency per output token",
+    "tokens per second",
+    "speedup"
+  ],
+  "dynamic_work_excluded": [
+    "candidate and top-k construction",
+    "posterior evaluation and accepted-length selection",
+    "selected hidden-state gather",
+    "KV-cache compaction",
+    "controller synchronization and loop control"
+  ],
+  "experiment": {
+    "context_length": 512,
+    "head_positions_p": 1,
+    "heads_path": "FasterDecoding/medusa-vicuna-7b-v1.3",
+    "medusa_residual_layers": 1,
+    "model_id": "lmsys/vicuna-7b-v1.3",
+    "name": "medusa_p1_bf16_raw_latency_sweep",
+    "num_medusa_heads": 5,
+    "precision": "BF16_unquantized",
+    "probe_layers": [
+      1,
+      2
+    ],
+    "target_mask": "dense_causal_cost_proxy_for_dense_tree_mask",
+    "target_method": "extrapolate",
+    "tree_nodes": [
+      32
+    ]
+  },
+  "generated_at": "2026-08-13 23:36:03 PDT",
+  "repositories": {
+    "specDecoding": {
+      "commit": "f834c0b8c8d7dd6f802e0aa2fd2bfd507761ad26",
+      "dirty": true,
+      "path": "/Users/rli7/Desktop/specDecoding",
+      "short_commit": "f834c0b",
+      "status": "M CLAUDE.md\n M NOTES_FOR_MENTOR.md\n M docs/progress_deck_2026-07-31.md\n M tools/voyager_common.py\n M tools/voyager_milestone1_decode_sweep.py\n M tools/voyager_milestone3_medusa_heads.py\n?? LESSON.md\n?? docs/specdecoding_learning_map.md\n?? docs/sphinx_hardware_parameters.md\n?? docs/voyager_medusa_results_2026-08-12.md\n?? tools/run_voyager_medusa_p1_latency.py\n?? tools/run_voyager_medusa_p1_modal.py\n?? tools/run_voyager_vicuna_bf16_decode.py\n?? tools/summarize_voyager_medusa.py\n?? tools/voyager_eagle_drafter_sweep.py\n?? voyager_out/eagle_drafter/\n?? voyager_out/medusa_combined_current.csv\n?? voyager_out/medusa_p1_bf16_N64_ctx512_20260813-223309/\n?? voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/\n?? voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-225955/\n?? voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-231923/\n?? voyager_out/milestone1_64gbs_current/\n?? voyager_out/milestone3_2bit_64gbs_current/\n?? voyager_out/milestone3_64gbs/\n?? voyager_out/milestone3_64gbs_current/\n?? voyager_out/vicuna_bf16_decode_ctx512_20260813-220519/"
+    },
+    "voyager_compiler": {
+      "commit": "2fc1428b0348da5397243cc458338642b5c49501",
+      "dirty": false,
+      "path": "/Users/rli7/Desktop/voyager/voyager-compiler",
+      "short_commit": "2fc1428",
+      "status": ""
+    }
+  },
+  "sweep_config": {
+    "accum_buffer_size": 512,
+    "act_bits": 16,
+    "attn_implementation": "eager",
+    "bank_width": null,
+    "batch": 1,
+    "double_buffered_accum_buffer": true,
+    "double_buffered_l2": true,
+    "dram_access_latency_ns": 100.0,
+    "dram_bandwidth_gbs": 64.0,
+    "dram_size_gb": 64.0,
+    "dump_dir": null,
+    "frequency_ghz": 1.0,
+    "input_buffer_size": 512,
+    "kv_bits": 16,
+    "kv_len": 512,
+    "mode": "decode",
+    "model_id": "lmsys/vicuna-7b-v1.3",
+    "num_banks": 16,
+    "num_layers_override": null,
+    "pe": [
+      64,
+      64
+    ],
+    "prompt_len": 512,
+    "runtime_tolerance": 0.01,
+    "scratchpad_size": 2097152,
+    "single_buffer_tail": false,
+    "vector_unit_width": 128,
+    "weight_bits": 16,
+    "weight_buffer_size": 1152
+  },
+  "versions": {
+    "python": "3.13.9",
+    "torch": "2.12.1",
+    "transformers": "5.13.0",
+    "voyager_compiler": "unknown"
+  }
+}

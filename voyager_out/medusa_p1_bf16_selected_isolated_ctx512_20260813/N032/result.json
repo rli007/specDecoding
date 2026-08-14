@@ -1,0 +1,46 @@
+{
+  "heads_p1": {
+    "cycles": 23788240,
+    "dram_activation_bytes": 1287680,
+    "dram_kv_bytes": 0,
+    "dram_read_bytes": 1479057920,
+    "dram_total_bytes": 1479820800,
+    "dram_weight_bytes": 1478533120,
+    "dram_write_bytes": 762880,
+    "latency_ms": 23.78824,
+    "num_parameters": 739266560,
+    "scratchpad_peak_bytes": 1088256
+  },
+  "host_elapsed_seconds": 41.00308224999753,
+  "points": [
+    {
+      "error": "",
+      "heads_cycles": 23788240,
+      "heads_dram_activation_bytes": 1287680,
+      "heads_dram_total_bytes": 1479820800,
+      "heads_dram_weight_bytes": 1478533120,
+      "heads_ms": 23.78824,
+      "heads_p": 1,
+      "heads_scratchpad_peak_bytes": 1088256,
+      "probe_layers": "1,2",
+      "static_total_cycles": 255198255,
+      "static_total_ms": 255.198255,
+      "status": "complete",
+      "target_cycles": 231410015,
+      "target_dram_activation_bytes": 662998672,
+      "target_dram_kv_bytes": 352321536,
+      "target_dram_total_bytes": 14231103648,
+      "target_dram_weight_bytes": 13215783440,
+      "target_method": "extrapolate",
+      "target_ms": 231.410015,
+      "target_scratchpad_peak_bytes": 1720320,
+      "tree_nodes": 32
+    }
+  ],
+  "probe_layers": [
+    1,
+    2
+  ],
+  "status": "complete",
+  "target_method": "extrapolate"
+}
