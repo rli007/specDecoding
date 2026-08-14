@@ -1,0 +1,2 @@
+label,size,cycles,ms,dram_read_bytes,dram_write_bytes,dram_weight_bytes,dram_activation_bytes,dram_kv_bytes
+decode_N6,6,31325533,31.325533,1933696192,4500480,1928421568,9775104,0

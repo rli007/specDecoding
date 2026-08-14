@@ -1,0 +1,1163 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/pg3ex0nu",
+    "id": "pg3ex0nu",
+    "slide": 3,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#F7F3ED",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yxobm58z",
+      "id": "1",
+      "name": "red-spine-2",
+      "bbox": [
+        88,
+        56,
+        8,
+        968
+      ],
+      "geometry": "rect",
+      "fillColor": "#981918"
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5o7qpg3e",
+      "id": "2",
+      "name": "evidence-2",
+      "bbox": [
+        132,
+        58,
+        1702,
+        18
+      ],
+      "geometry": "rect",
+      "text": "EXPERIMENT MATRIX",
+      "textPreview": "EXPERIMENT MATRIX",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "EXPERIMENT MATRIX"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "EXPERIMENT MATRIX",
+          "runs": [
+            {
+              "index": 1,
+              "text": "EXPERIMENT MATRIX",
+              "fontSize": 15,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/g3ex0nux",
+      "id": "3",
+      "name": "slide-title-2",
+      "bbox": [
+        132,
+        88,
+        1702,
+        60
+      ],
+      "geometry": "rect",
+      "text": "Four paths, four evidence levels",
+      "textPreview": "Four paths, four evidence levels",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Four paths, four evidence levels"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Four paths, four evidence levels",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Four paths, four evidence levels",
+              "fontSize": 50,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/r65wjudg",
+      "id": "4",
+      "name": "slide-subtitle-2",
+      "bbox": [
+        132,
+        160,
+        660,
+        56
+      ],
+      "geometry": "rect",
+      "text": "The comparison is only useful if each cell carries its provenance.",
+      "textPreview": "The comparison is only useful if each cell carries its provenance.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "The comparison is only useful if each cell carries its"
+          },
+          {
+            "index": 2,
+            "text": "provenance."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "The comparison is only useful if each cell carries its provenance.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "The comparison is only useful if each cell carries its provenance.",
+              "fontSize": 23,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ylc7u54z",
+      "id": "5",
+      "name": "matrix-corner",
+      "bbox": [
+        132,
+        246,
+        190,
+        64
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/9cvixcze",
+      "id": "6",
+      "name": "matrix-bf16-header",
+      "bbox": [
+        334,
+        246,
+        744,
+        64
+      ],
+      "geometry": "rect",
+      "text": "BF16",
+      "textPreview": "BF16",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "BF16"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "BF16",
+          "runs": [
+            {
+              "index": 1,
+              "text": "BF16",
+              "fontSize": 22,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gr2p8nqx",
+      "id": "7",
+      "name": "matrix-quant-header",
+      "bbox": [
+        1090,
+        246,
+        744,
+        64
+      ],
+      "geometry": "rect",
+      "text": "SPHINX QUANT",
+      "textPreview": "SPHINX QUANT",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "SPHINX QUANT"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "SPHINX QUANT",
+          "runs": [
+            {
+              "index": 1,
+              "text": "SPHINX QUANT",
+              "fontSize": 22,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/rytsvu9k",
+      "id": "8",
+      "name": "matrix-normal-row",
+      "bbox": [
+        132,
+        322,
+        190,
+        316
+      ],
+      "geometry": "rect",
+      "text": "NORMAL",
+      "textPreview": "NORMAL",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "NORMAL"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "NORMAL",
+          "runs": [
+            {
+              "index": 1,
+              "text": "NORMAL",
+              "fontSize": 18,
+              "color": "#6E625E",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yd0z6103",
+      "id": "9",
+      "name": "cell-normal-bf16",
+      "bbox": [
+        334,
+        321.2,
+        744,
+        315
+      ],
+      "geometry": "rect",
+      "fillColor": "#F1DAD2",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 1
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wb2hwfyx",
+      "id": "10",
+      "name": "cell-normal-bf16-title",
+      "bbox": [
+        358,
+        436,
+        696,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Vicuna normal",
+      "textPreview": "Vicuna normal",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Vicuna normal"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Vicuna normal",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Vicuna normal",
+              "fontSize": 25,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lwval87e",
+      "id": "11",
+      "name": "cell-normal-bf16-status",
+      "bbox": [
+        358,
+        476,
+        696,
+        16
+      ],
+      "geometry": "rect",
+      "text": "DIRECTLY COMPILED",
+      "textPreview": "DIRECTLY COMPILED",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "DIRECTLY COMPILED"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "DIRECTLY COMPILED",
+          "runs": [
+            {
+              "index": 1,
+              "text": "DIRECTLY COMPILED",
+              "fontSize": 13,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/e9cvixcz",
+      "id": "12",
+      "name": "cell-normal-bf16-detail",
+      "bbox": [
+        358,
+        500,
+        696,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Complete 32-layer HF decode graph",
+      "textPreview": "Complete 32-layer HF decode graph",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Complete 32-layer HF decode graph"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Complete 32-layer HF decode graph",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Complete 32-layer HF decode graph",
+              "fontSize": 17,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3q5o7qpg",
+      "id": "13",
+      "name": "cell-normal-quant",
+      "bbox": [
+        1090,
+        321.2,
+        744,
+        315
+      ],
+      "geometry": "rect",
+      "fillColor": "#D7E9E5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 1
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/w3m94fu1",
+      "id": "14",
+      "name": "cell-normal-quant-title",
+      "bbox": [
+        1114,
+        436,
+        696,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Vicuna normal",
+      "textPreview": "Vicuna normal",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Vicuna normal"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Vicuna normal",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Vicuna normal",
+              "fontSize": 25,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/loj2t83i",
+      "id": "15",
+      "name": "cell-normal-quant-status",
+      "bbox": [
+        1114,
+        476,
+        696,
+        16
+      ],
+      "geometry": "rect",
+      "text": "AFFINE ESTIMATE",
+      "textPreview": "AFFINE ESTIMATE",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "AFFINE ESTIMATE"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "AFFINE ESTIMATE",
+          "runs": [
+            {
+              "index": 1,
+              "text": "AFFINE ESTIMATE",
+              "fontSize": 13,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ex0nuxc3",
+      "id": "16",
+      "name": "cell-normal-quant-detail",
+      "bbox": [
+        1114,
+        500,
+        696,
+        22
+      ],
+      "geometry": "rect",
+      "text": "1-/2-layer wrapper; scope mismatch vs BF16",
+      "textPreview": "1-/2-layer wrapper; scope mismatch vs BF16",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1-/2-layer wrapper; scope mismatch vs BF16"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1-/2-layer wrapper; scope mismatch vs BF16",
+          "runs": [
+            {
+              "index": 1,
+              "text": "1-/2-layer wrapper; scope mismatch vs BF16",
+              "fontSize": 17,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/3itgfmlk",
+      "id": "17",
+      "name": "matrix-medusa-row",
+      "bbox": [
+        132,
+        648,
+        190,
+        316
+      ],
+      "geometry": "rect",
+      "text": "MEDUSA",
+      "textPreview": "MEDUSA",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MEDUSA"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MEDUSA",
+          "runs": [
+            {
+              "index": 1,
+              "text": "MEDUSA",
+              "fontSize": 18,
+              "color": "#6E625E",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/szqtcj6t",
+      "id": "18",
+      "name": "cell-medusa-bf16",
+      "bbox": [
+        334,
+        648.2,
+        744,
+        315
+      ],
+      "geometry": "rect",
+      "fillColor": "#F6E9E4",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 1
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lkjm1cfa",
+      "id": "19",
+      "name": "cell-medusa-bf16-title",
+      "bbox": [
+        358,
+        764,
+        696,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Vicuna + 5 heads",
+      "textPreview": "Vicuna + 5 heads",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Vicuna + 5 heads"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Vicuna + 5 heads",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Vicuna + 5 heads",
+              "fontSize": 25,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lc7u54zi",
+      "id": "20",
+      "name": "cell-medusa-bf16-status",
+      "bbox": [
+        358,
+        802,
+        696,
+        16
+      ],
+      "geometry": "rect",
+      "text": "PROJECTED THROUGHPUT",
+      "textPreview": "PROJECTED THROUGHPUT",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "PROJECTED THROUGHPUT"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "PROJECTED THROUGHPUT",
+          "runs": [
+            {
+              "index": 1,
+              "text": "PROJECTED THROUGHPUT",
+              "fontSize": 13,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wra5gbq1",
+      "id": "21",
+      "name": "cell-medusa-bf16-detail",
+      "bbox": [
+        358,
+        828,
+        696,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Affine target + direct heads + measured acceptance",
+      "textPreview": "Affine target + direct heads + measured acceptance",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Affine target + direct heads + measured acceptance"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Affine target + direct heads + measured acceptance",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Affine target + direct heads + measured acceptance",
+              "fontSize": 17,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/36hcrmhk",
+      "id": "22",
+      "name": "cell-medusa-quant",
+      "bbox": [
+        1090,
+        648.2,
+        744,
+        315
+      ],
+      "geometry": "rect",
+      "fillColor": "#E6F1EE",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 1
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/eloj2t83",
+      "id": "23",
+      "name": "cell-medusa-quant-title",
+      "bbox": [
+        1114,
+        764,
+        696,
+        30
+      ],
+      "geometry": "rect",
+      "text": "Vicuna + 5 heads",
+      "textPreview": "Vicuna + 5 heads",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Vicuna + 5 heads"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Vicuna + 5 heads",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Vicuna + 5 heads",
+              "fontSize": 25,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/l0rqd4vm",
+      "id": "24",
+      "name": "cell-medusa-quant-status",
+      "bbox": [
+        1114,
+        802,
+        696,
+        16
+      ],
+      "geometry": "rect",
+      "text": "PROJECTED THROUGHPUT",
+      "textPreview": "PROJECTED THROUGHPUT",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "PROJECTED THROUGHPUT"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "PROJECTED THROUGHPUT",
+          "runs": [
+            {
+              "index": 1,
+              "text": "PROJECTED THROUGHPUT",
+              "fontSize": 13,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wfyxobm5",
+      "id": "25",
+      "name": "cell-medusa-quant-detail",
+      "bbox": [
+        1114,
+        828,
+        696,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Affine target + direct heads + FP16 acceptance",
+      "textPreview": "Affine target + direct heads + FP16 acceptance",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Affine target + direct heads + FP16 acceptance"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Affine target + direct heads + FP16 acceptance",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Affine target + direct heads + FP16 acceptance",
+              "fontSize": 17,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/7u54zido",
+      "id": "26",
+      "name": "source-2",
+      "bbox": [
+        132,
+        994,
+        426,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Sources: Voyager artifacts; FP16 greedy MT-Bench acceptance on Modal GPU.",
+      "textPreview": "Sources: Voyager artifacts; FP16 greedy MT-Bench acceptance on Modal GPU.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Sources: Voyager artifacts; FP16 greedy MT-Bench acceptance on Modal GPU."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Sources: Voyager artifacts; FP16 greedy MT-Bench acceptance on Modal GPU.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Sources: Voyager artifacts; FP16 greedy MT-Bench acceptance on Modal GPU.",
+              "fontSize": 12,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ed8bat47",
+      "id": "27",
+      "name": "page-2",
+      "bbox": [
+        1784,
+        1006,
+        50,
+        16
+      ],
+      "geometry": "rect",
+      "text": "02",
+      "textPreview": "02",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "02"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "02",
+          "runs": [
+            {
+              "index": 1,
+              "text": "02",
+              "fontSize": 14,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}

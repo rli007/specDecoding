@@ -1,0 +1,787 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/qh0fepkz",
+    "id": "qh0fepkz",
+    "slide": 10,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#F7F3ED",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vahoza1g",
+      "id": "1",
+      "name": "red-spine-9",
+      "bbox": [
+        88,
+        56,
+        8,
+        968
+      ],
+      "geometry": "rect",
+      "fillColor": "#981918"
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ovahoza1",
+      "id": "2",
+      "name": "evidence-9",
+      "bbox": [
+        132,
+        58,
+        1702,
+        18
+      ],
+      "geometry": "rect",
+      "text": "PENDING SIBLING EXPERIMENT HANDOFF",
+      "textPreview": "PENDING SIBLING EXPERIMENT HANDOFF",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "PENDING SIBLING EXPERIMENT HANDOFF"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "PENDING SIBLING EXPERIMENT HANDOFF",
+          "runs": [
+            {
+              "index": 1,
+              "text": "PENDING SIBLING EXPERIMENT HANDOFF",
+              "fontSize": 15,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dg7adsji",
+      "id": "3",
+      "name": "slide-title-9",
+      "bbox": [
+        132,
+        88,
+        1702,
+        60
+      ],
+      "geometry": "rect",
+      "text": "Standard speculative: Llama target + draft",
+      "textPreview": "Standard speculative: Llama target + draft",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Standard speculative: Llama target + draft"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Standard speculative: Llama target + draft",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Standard speculative: Llama target + draft",
+              "fontSize": 50,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6hcrmhk3",
+      "id": "4",
+      "name": "slide-subtitle-9",
+      "bbox": [
+        132,
+        160,
+        764,
+        28
+      ],
+      "geometry": "rect",
+      "text": "The same four-path analysis is running for the repository’s target/draft pair.",
+      "textPreview": "The same four-path analysis is running for the repository’s target/draft pair.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "The same four-path analysis is running for the repository’s target/draft"
+          },
+          {
+            "index": 2,
+            "text": "pair."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "The same four-path analysis is running for the repository’s target/draft pair.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "The same four-path analysis is running for the repository’s target/draft pair.",
+              "fontSize": 23,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z25kb6xk",
+      "id": "5",
+      "name": "llama-pending-label",
+      "bbox": [
+        132,
+        462,
+        1702,
+        22
+      ],
+      "geometry": "rect",
+      "text": "RESULTS PENDING",
+      "textPreview": "RESULTS PENDING",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "RESULTS PENDING"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "RESULTS PENDING",
+          "runs": [
+            {
+              "index": 1,
+              "text": "RESULTS PENDING",
+              "fontSize": 18,
+              "color": "#D6A53A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/onyd0z61",
+      "id": "6",
+      "name": "llama-pending-title",
+      "bbox": [
+        132,
+        512,
+        1702,
+        58
+      ],
+      "geometry": "rect",
+      "text": "Do not infer a speedup from Medusa.",
+      "textPreview": "Do not infer a speedup from Medusa.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Do not infer a speedup from Medusa."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Do not infer a speedup from Medusa.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Do not infer a speedup from Medusa.",
+              "fontSize": 48,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d8v6psfi",
+      "id": "7",
+      "name": "llama-pending-copy",
+      "bbox": [
+        132,
+        598,
+        1398,
+        66
+      ],
+      "geometry": "rect",
+      "text": "Standard speculative decoding pays for a separate draft model, then verifies K+1 target positions. The final slide will report exact model IDs, draft budget, target + draft step costs, measured acceptance, and break-even tokens.",
+      "textPreview": "Standard speculative decoding pays for a separate draft model, then verifies K+1 target positions. The final slide will report exact mode...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Standard speculative decoding pays for a separate draft model, then verifies K+1 target positions. The final slide"
+          },
+          {
+            "index": 2,
+            "text": "will report exact model IDs, draft budget, target + draft step costs, measured acceptance, and break-even tokens."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Standard speculative decoding pays for a separate draft model, then verifies K+1 target positions. The final slide will report exact model IDs, draft budget, target + draft step costs, measured acceptance, and break-even tokens.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Standard speculative decoding pays for a separate draft model, then verifies K+1 target positions. The final slide will report exact model IDs, draft budget, target + draft step costs, measured acceptance, and break-even tokens.",
+              "fontSize": 27,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6dcbulwv",
+      "id": "8",
+      "name": "llama-flow-draft",
+      "bbox": [
+        132,
+        696,
+        270,
+        28
+      ],
+      "geometry": "rect",
+      "text": "draft model × K",
+      "textPreview": "draft model × K",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "draft model × K"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "draft model × K",
+          "runs": [
+            {
+              "index": 1,
+              "text": "draft model × K",
+              "fontSize": 23,
+              "color": "#6C5AA7",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vy90je9c",
+      "id": "9",
+      "name": "llama-arrow-1",
+      "bbox": [
+        416,
+        690,
+        42,
+        40
+      ],
+      "geometry": "rect",
+      "text": "→",
+      "textPreview": "→",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "→"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "→",
+          "runs": [
+            {
+              "index": 1,
+              "text": "→",
+              "fontSize": 34,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nuxc3ylc",
+      "id": "10",
+      "name": "llama-flow-target",
+      "bbox": [
+        472,
+        696,
+        320,
+        28
+      ],
+      "geometry": "rect",
+      "text": "target verifies K+1",
+      "textPreview": "target verifies K+1",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "target verifies K+1"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "target verifies K+1",
+          "runs": [
+            {
+              "index": 1,
+              "text": "target verifies K+1",
+              "fontSize": 23,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y90je9cv",
+      "id": "11",
+      "name": "llama-arrow-2",
+      "bbox": [
+        806,
+        690,
+        42,
+        40
+      ],
+      "geometry": "rect",
+      "text": "→",
+      "textPreview": "→",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "→"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "→",
+          "runs": [
+            {
+              "index": 1,
+              "text": "→",
+              "fontSize": 34,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5wjudg7a",
+      "id": "12",
+      "name": "llama-flow-accept",
+      "bbox": [
+        862,
+        696,
+        230,
+        28
+      ],
+      "geometry": "rect",
+      "text": "accept/reject",
+      "textPreview": "accept/reject",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "accept/reject"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "accept/reject",
+          "runs": [
+            {
+              "index": 1,
+              "text": "accept/reject",
+              "fontSize": 23,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gbq1oryt",
+      "id": "13",
+      "name": "llama-arrow-3",
+      "bbox": [
+        1106,
+        690,
+        42,
+        40
+      ],
+      "geometry": "rect",
+      "text": "→",
+      "textPreview": "→",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "→"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "→",
+          "runs": [
+            {
+              "index": 1,
+              "text": "→",
+              "fontSize": 34,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n29gr2p8",
+      "id": "14",
+      "name": "llama-flow-output",
+      "bbox": [
+        1162,
+        696,
+        240,
+        28
+      ],
+      "geometry": "rect",
+      "text": "output tokens",
+      "textPreview": "output tokens",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "output tokens"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "output tokens",
+          "runs": [
+            {
+              "index": 1,
+              "text": "output tokens",
+              "fontSize": 23,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yhgn29gr",
+      "id": "15",
+      "name": "source-9",
+      "bbox": [
+        132,
+        1006,
+        394,
+        16
+      ],
+      "geometry": "rect",
+      "text": "Awaiting docs/llama_assisted_sphinx_results.md. No values are invented.",
+      "textPreview": "Awaiting docs/llama_assisted_sphinx_results.md. No values are invented.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Awaiting docs/llama_assisted_sphinx_results.md. No values are"
+          },
+          {
+            "index": 2,
+            "text": "invented."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Awaiting docs/llama_assisted_sphinx_results.md. No values are invented.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Awaiting docs/llama_assisted_sphinx_results.md. No values are invented.",
+              "fontSize": 12,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/58z25kb6",
+      "id": "16",
+      "name": "page-9",
+      "bbox": [
+        1784,
+        1006,
+        50,
+        16
+      ],
+      "geometry": "rect",
+      "text": "09",
+      "textPreview": "09",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "09"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "09",
+          "runs": [
+            {
+              "index": 1,
+              "text": "09",
+              "fontSize": 14,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}

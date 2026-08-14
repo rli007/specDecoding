@@ -1,0 +1,401 @@
+{
+  "acceptance": {
+    "accepted_assistant_tokens": 16213,
+    "accepted_assistant_tokens_per_step": 3.7996250292945866,
+    "appended_tokens": 20480,
+    "appended_tokens_histogram": {
+      "1": 490,
+      "2": 363,
+      "3": 240,
+      "4": 172,
+      "5": 156,
+      "6": 2846
+    },
+    "assistant_budget_histogram": {
+      "0": 8,
+      "1": 10,
+      "2": 6,
+      "3": 5,
+      "4": 8,
+      "5": 4230
+    },
+    "components_source": "/Users/rli7/Desktop/specDecoding/run_logs/modal/gpu_suite_limit20_llama31/assisted_k5_answers.components.csv",
+    "draft_calls": 21197,
+    "draft_calls_histogram": {
+      "0": 8,
+      "1": 14,
+      "2": 7,
+      "3": 6,
+      "4": 9,
+      "5": 4223
+    },
+    "draft_calls_per_step": 4.967658776658074,
+    "run_config_source": "/Users/rli7/Desktop/specDecoding/run_logs/modal/gpu_suite_limit20_llama31/assisted_k5_answers.run_config.json",
+    "source": "/Users/rli7/Desktop/specDecoding/run_logs/modal/gpu_suite_limit20_llama31/assisted_k5_answers.steps.csv",
+    "source_device": "cuda",
+    "source_max_new_tokens_per_turn": 512,
+    "source_mode": "greedy",
+    "source_models": {
+      "draft": "meta-llama/Llama-3.2-1B",
+      "target": "meta-llama/Meta-Llama-3.1-8B"
+    },
+    "source_precision": "float16",
+    "source_questions": 20,
+    "steps": 4267,
+    "target_verify_positions_histogram": {
+      "1": 8,
+      "2": 14,
+      "3": 7,
+      "4": 6,
+      "5": 9,
+      "6": 4223
+    },
+    "tokens_per_step": 4.799625029294586,
+    "validated_invariants": [
+      "appended_tokens = accepted_assistant_tokens + one target token per step",
+      "target_verify_positions = actual draft calls + 1",
+      "run_config model IDs match the compiled pair"
+    ]
+  },
+  "algorithm": {
+    "assistant_schedule": "constant (short final steps may use fewer than 5)",
+    "draft_budget": 5,
+    "draft_cost_formula": "draft_calls * one-token draft decode latency",
+    "mode": "greedy standard speculative decoding",
+    "target_verification_positions": "actual draft calls + 1 (validated against component trace)"
+  },
+  "caveats": [
+    "Voyager results are compiler schedule estimates, not RTL or silicon measurements.",
+    "Both precisions use identical post-embedding graph scope; embedding lookup is omitted.",
+    "Full-model costs are affine extrapolations from independently compiled one- and two-layer graphs.",
+    "The acceptance source was measured with FP16 models on an A10G, not BF16 or Sphinx-quantized models.",
+    "Quantized throughput is projected until quantized greedy acceptance is measured.",
+    "The run log's full-sequence draft_prefill and target_cache_rebuild are implementation artifacts; hardware costing replaces each logical draft call with a warm one-token draft decode and charges only one target verification.",
+    "Voyager currently reports zero dram_kv_bytes for these cached-attention graphs; KV traffic is not correctly classified and modeled latency may omit or misclassify it."
+  ],
+  "context_length": 512,
+  "costs": {
+    "bf16": {
+      "draft_one_token": {
+        "cycles": 42243840,
+        "dram_activation_bytes": 8063488,
+        "dram_kv_bytes": 0,
+        "dram_read_bytes": 2496725248,
+        "dram_total_bytes": 2500696832,
+        "dram_weight_bytes": 2492633344,
+        "dram_write_bytes": 3971584,
+        "full_layers": 16,
+        "ms": 42.24383999999998,
+        "positions": 1,
+        "probe_layers": [
+          1,
+          2
+        ]
+      },
+      "target_by_positions": {
+        "1": {
+          "cycles": 248785288,
+          "dram_activation_bytes": 22768128,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 15105851904,
+          "dram_total_bytes": 15116635136,
+          "dram_weight_bytes": 15093867008,
+          "dram_write_bytes": 10783232,
+          "full_layers": 32,
+          "ms": 248.7852880000001,
+          "positions": 1,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "2": {
+          "cycles": 246919257,
+          "dram_activation_bytes": 43701248,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 15121638400,
+          "dram_total_bytes": 15137699840,
+          "dram_weight_bytes": 15093998592,
+          "dram_write_bytes": 16061440,
+          "full_layers": 32,
+          "ms": 246.91925700000004,
+          "positions": 2,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "3": {
+          "cycles": 247309407,
+          "dram_activation_bytes": 65551872,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 15135589888,
+          "dram_total_bytes": 15159682048,
+          "dram_weight_bytes": 15094130176,
+          "dram_write_bytes": 24092160,
+          "full_layers": 32,
+          "ms": 247.30940699999996,
+          "positions": 3,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "4": {
+          "cycles": 247682661,
+          "dram_activation_bytes": 87402496,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 15149541376,
+          "dram_total_bytes": 15181664256,
+          "dram_weight_bytes": 15094261760,
+          "dram_write_bytes": 32122880,
+          "full_layers": 32,
+          "ms": 247.682661,
+          "positions": 4,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "5": {
+          "cycles": 248087403,
+          "dram_activation_bytes": 109253120,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 15163492864,
+          "dram_total_bytes": 15203646464,
+          "dram_weight_bytes": 15094393344,
+          "dram_write_bytes": 40153600,
+          "full_layers": 32,
+          "ms": 248.087403,
+          "positions": 5,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "6": {
+          "cycles": 248437873,
+          "dram_activation_bytes": 131103744,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 15177444352,
+          "dram_total_bytes": 15225628672,
+          "dram_weight_bytes": 15094524928,
+          "dram_write_bytes": 48184320,
+          "full_layers": 32,
+          "ms": 248.43787300000002,
+          "positions": 6,
+          "probe_layers": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "sphinx_quantized": {
+      "draft_one_token": {
+        "cycles": 12540860,
+        "dram_activation_bytes": 9418944,
+        "dram_kv_bytes": 0,
+        "dram_read_bytes": 653031328,
+        "dram_total_bytes": 658195008,
+        "dram_weight_bytes": 648776064,
+        "dram_write_bytes": 5163680,
+        "full_layers": 16,
+        "ms": 12.540860000000002,
+        "positions": 1,
+        "probe_layers": [
+          1,
+          2
+        ]
+      },
+      "target_by_positions": {
+        "1": {
+          "cycles": 68929874,
+          "dram_activation_bytes": 19235456,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 3917451072,
+          "dram_total_bytes": 3926738560,
+          "dram_weight_bytes": 3907503104,
+          "dram_write_bytes": 9287488,
+          "full_layers": 32,
+          "ms": 68.92987399999998,
+          "positions": 1,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "2": {
+          "cycles": 126530381,
+          "dram_activation_bytes": 32791808,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 3925022848,
+          "dram_total_bytes": 3940386560,
+          "dram_weight_bytes": 3907594752,
+          "dram_write_bytes": 15363712,
+          "full_layers": 32,
+          "ms": 126.53038099999998,
+          "positions": 2,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "3": {
+          "cycles": 126921655,
+          "dram_activation_bytes": 45773696,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 3932019904,
+          "dram_total_bytes": 3953459840,
+          "dram_weight_bytes": 3907686144,
+          "dram_write_bytes": 21439936,
+          "full_layers": 32,
+          "ms": 126.92165500000004,
+          "positions": 3,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "4": {
+          "cycles": 127283937,
+          "dram_activation_bytes": 58620416,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 3938881792,
+          "dram_total_bytes": 3966397952,
+          "dram_weight_bytes": 3907777536,
+          "dram_write_bytes": 27516160,
+          "full_layers": 32,
+          "ms": 127.28393700000002,
+          "positions": 4,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "5": {
+          "cycles": 127624107,
+          "dram_activation_bytes": 71669888,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 3945946432,
+          "dram_total_bytes": 3979538816,
+          "dram_weight_bytes": 3907868928,
+          "dram_write_bytes": 33592384,
+          "full_layers": 32,
+          "ms": 127.62410700000002,
+          "positions": 5,
+          "probe_layers": [
+            1,
+            2
+          ]
+        },
+        "6": {
+          "cycles": 127913890,
+          "dram_activation_bytes": 84719360,
+          "dram_kv_bytes": 0,
+          "dram_read_bytes": 3953011072,
+          "dram_total_bytes": 3992679680,
+          "dram_weight_bytes": 3907960320,
+          "dram_write_bytes": 39668608,
+          "full_layers": 32,
+          "ms": 127.91389000000002,
+          "positions": 6,
+          "probe_layers": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "generated_at": "2026-08-14 01:03:43 PDT",
+  "hardware": {
+    "bank_width_bytes_assumed": 128,
+    "double_buffered_accum": true,
+    "double_buffered_l2": true,
+    "dram_bandwidth_gbs_assumed": 64.0,
+    "dram_latency_ns_assumed": 100.0,
+    "frequency_ghz": 1.0,
+    "local_buffers_elements": {
+      "accum": 512,
+      "input": 512,
+      "weight": 1152
+    },
+    "num_l2_banks_assumed": 16,
+    "pe_array": [
+      64,
+      64
+    ],
+    "scratchpad_bytes": 2097152,
+    "vector_unit_width": 128
+  },
+  "models": {
+    "draft": "meta-llama/Llama-3.2-1B",
+    "target": "meta-llama/Meta-Llama-3.1-8B"
+  },
+  "quantization": {
+    "attention_mask": "int1",
+    "attention_matmuls": "int6 microscaling bs=64 scale=fp8_e5m3",
+    "kv_cache": "bf16",
+    "linear_inputs_and_weights": "nf4_6 microscaling bs=64 ax=-1 scale=fp8_e5m3",
+    "lm_head": "int6 activation + nf4_6 weight, bs=64, fp8_e5m3 scales"
+  },
+  "results": [
+    {
+      "configuration": "normal_bf16",
+      "latency_per_output_token_ms": 248.7852880000001,
+      "method": "normal_decode",
+      "precision": "bf16",
+      "speedup_vs_matching_baseline": 1.0,
+      "step_latency_ms": 248.7852880000001,
+      "tokens_per_second": 4.019530286694443,
+      "tokens_per_step": 1.0
+    },
+    {
+      "acceptance_status": "measured FP16 GPU acceptance applied to modeled BF16 latency",
+      "break_even_tokens_per_step": 1.8420818835748634,
+      "configuration": "standard_speculative_bf16",
+      "draft_one_token_ms": 42.24383999999998,
+      "latency_per_output_token_ms": 95.48305734877586,
+      "method": "standard_speculative_decode_k5",
+      "precision": "bf16",
+      "speedup_vs_matching_baseline": 2.6055437991606127,
+      "step_latency_ms": 458.282871924755,
+      "tokens_per_second": 10.473062214034986,
+      "tokens_per_step": 4.799625029294586,
+      "weighted_sequential_draft_work_ms": 209.8529825357393,
+      "weighted_target_verify_ms": 248.42988938903216
+    },
+    {
+      "configuration": "normal_sphinx_quantized",
+      "latency_per_output_token_ms": 68.92987399999998,
+      "method": "normal_decode",
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_baseline": 1.0,
+      "step_latency_ms": 68.92987399999998,
+      "tokens_per_second": 14.507497866599905,
+      "tokens_per_step": 1.0
+    },
+    {
+      "acceptance_status": "projected using unquantized FP16 GPU acceptance; quantized acceptance not measured",
+      "break_even_tokens_per_step": 2.757793417659048,
+      "configuration": "standard_speculative_sphinx_quantized",
+      "draft_one_token_ms": 12.540860000000002,
+      "latency_per_output_token_ms": 39.60608414970413,
+      "method": "standard_speculative_decode_k5",
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_baseline": 1.740385990684083,
+      "step_latency_ms": 190.09435279726753,
+      "tokens_per_second": 25.2486460469097,
+      "tokens_per_step": 4.799625029294586,
+      "weighted_sequential_draft_work_ms": 62.29871324584018,
+      "weighted_target_verify_ms": 127.7956395514413
+    }
+  ],
+  "scope": {
+    "excluded": "token embedding lookup/gather, prefill, dynamic accept/reject, cache crop/compaction, controller overhead",
+    "included": "decoder layers + final RMSNorm + lm_head + warm BF16 KV-cache attention",
+    "layer_extrapolation": "metric_full = metric_L1 + (full_layers - 1) * (metric_L2 - metric_L1)"
+  },
+  "status": "complete"
+}

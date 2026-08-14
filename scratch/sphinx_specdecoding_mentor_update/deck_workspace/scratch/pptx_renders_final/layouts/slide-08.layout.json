@@ -1,0 +1,716 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/fu18jqh0",
+    "id": "fu18jqh0",
+    "slide": 9,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#F7F3ED",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1032lszq",
+      "id": "1",
+      "name": "red-spine-8",
+      "bbox": [
+        88,
+        56,
+        8,
+        968
+      ],
+      "geometry": "rect",
+      "fillColor": "#981918"
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u9knih4b",
+      "id": "2",
+      "name": "evidence-8",
+      "bbox": [
+        132,
+        58,
+        1702,
+        18
+      ],
+      "geometry": "rect",
+      "text": "AFFINE SPHINX-QUANTIZED TARGET + DIRECT HEADS",
+      "textPreview": "AFFINE SPHINX-QUANTIZED TARGET + DIRECT HEADS",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "AFFINE SPHINX-QUANTIZED TARGET + DIRECT HEADS"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "AFFINE SPHINX-QUANTIZED TARGET + DIRECT HEADS",
+          "runs": [
+            {
+              "index": 1,
+              "text": "AFFINE SPHINX-QUANTIZED TARGET + DIRECT HEADS",
+              "fontSize": 15,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/judg7ads",
+      "id": "3",
+      "name": "slide-title-8",
+      "bbox": [
+        132,
+        88,
+        1702,
+        60
+      ],
+      "geometry": "rect",
+      "text": "The tree-width knee is real",
+      "textPreview": "The tree-width knee is real",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "The tree-width knee is real"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "The tree-width knee is real",
+          "runs": [
+            {
+              "index": 1,
+              "text": "The tree-width knee is real",
+              "fontSize": 50,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/c7u54zid",
+      "id": "4",
+      "name": "slide-subtitle-8",
+      "bbox": [
+        132,
+        160,
+        1172,
+        56
+      ],
+      "geometry": "rect",
+      "text": "N=64 fills one position tile; N=96 requires another partially occupied block and adds attention and activation work.",
+      "textPreview": "N=64 fills one position tile; N=96 requires another partially occupied block and adds attention and activation work.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "N=64 fills one position tile; N=96 requires another partially occupied block and adds attention and activation work."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "N=64 fills one position tile; N=96 requires another partially occupied block and adds attention and activation work.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "N=64 fills one position tile; N=96 requires another partially occupied block and adds attention and activation work.",
+              "fontSize": 23,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "chart",
+      "scope": "slide",
+      "aid": "ch/29gr2p8n",
+      "id": "17",
+      "name": "knee-chart",
+      "bbox": [
+        132,
+        245.2,
+        1223.96,
+        718
+      ],
+      "chartType": "line"
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/u18jqh0f",
+      "id": "6",
+      "name": "knee-jump-value",
+      "bbox": [
+        1404,
+        392,
+        430,
+        60
+      ],
+      "geometry": "rect",
+      "text": "+39%",
+      "textPreview": "+39%",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "+39%"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "+39%",
+          "runs": [
+            {
+              "index": 1,
+              "text": "+39%",
+              "fontSize": 50,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jm1cfa9w",
+      "id": "7",
+      "name": "knee-jump-label",
+      "bbox": [
+        1404,
+        456,
+        430,
+        22
+      ],
+      "geometry": "rect",
+      "text": "N=64 → N=96 step cost",
+      "textPreview": "N=64 → N=96 step cost",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "N=64 → N=96 step cost"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "N=64 → N=96 step cost",
+          "runs": [
+            {
+              "index": 1,
+              "text": "N=64 → N=96 step cost",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cvixczed",
+      "id": "8",
+      "name": "knee-jump-note",
+      "bbox": [
+        1404,
+        482,
+        430,
+        18
+      ],
+      "geometry": "rect",
+      "text": "153.352 → 213.591 ms",
+      "textPreview": "153.352 → 213.591 ms",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "153.352 → 213.591 ms"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "153.352 → 213.591 ms",
+          "runs": [
+            {
+              "index": 1,
+              "text": "153.352 → 213.591 ms",
+              "fontSize": 15,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5gbq1ory",
+      "id": "9",
+      "name": "knee-rule-1",
+      "bbox": [
+        1404,
+        524,
+        430,
+        2
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8CFC5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/18jqh0fe",
+      "id": "10",
+      "name": "knee-gemv",
+      "bbox": [
+        1404,
+        550,
+        430,
+        28
+      ],
+      "geometry": "rect",
+      "text": "N=1 → GEMV / 128 lanes",
+      "textPreview": "N=1 → GEMV / 128 lanes",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "N=1 → GEMV / 128 lanes"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "N=1 → GEMV / 128 lanes",
+          "runs": [
+            {
+              "index": 1,
+              "text": "N=1",
+              "fontSize": 22,
+              "color": "#261C1A",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": " → GEMV / 128 lanes",
+              "fontSize": 22,
+              "color": "#261C1A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8nqxs72x",
+      "id": "11",
+      "name": "knee-gemm",
+      "bbox": [
+        1404,
+        600,
+        430,
+        28
+      ],
+      "geometry": "rect",
+      "text": "N>1 → GEMM / 64×64 array",
+      "textPreview": "N>1 → GEMM / 64×64 array",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "N>1 → GEMM / 64×64 array"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "N>1 → GEMM / 64×64 array",
+          "runs": [
+            {
+              "index": 1,
+              "text": "N>1",
+              "fontSize": 22,
+              "color": "#261C1A",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": " → GEMM / 64×64 array",
+              "fontSize": 22,
+              "color": "#261C1A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/j2t83itg",
+      "id": "12",
+      "name": "knee-classification-note",
+      "bbox": [
+        1404,
+        650,
+        430,
+        44
+      ],
+      "geometry": "rect",
+      "text": "N=4 is only the first non-one sampled point—not a hardware threshold.",
+      "textPreview": "N=4 is only the first non-one sampled point—not a hardware threshold.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "N=4 is only the first non-one sampled point—not a"
+          },
+          {
+            "index": 2,
+            "text": "hardware threshold."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "N=4 is only the first non-one sampled point—not a hardware threshold.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "N=4 is only the first non-one sampled point—not a hardware threshold.",
+              "fontSize": 18,
+              "color": "#6E625E",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/qh0fepkz",
+      "id": "13",
+      "name": "knee-rule-2",
+      "bbox": [
+        1404,
+        718,
+        430,
+        2
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8CFC5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 0
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/1w7mp0bi",
+      "id": "14",
+      "name": "knee-cost-note",
+      "bbox": [
+        1404,
+        744,
+        430,
+        72
+      ],
+      "geometry": "rect",
+      "text": "Physical cost still includes input traffic, array fill/skew, drains, attention, and output movement.",
+      "textPreview": "Physical cost still includes input traffic, array fill/skew, drains, attention, and output movement.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Physical cost still includes input traffic, array"
+          },
+          {
+            "index": 2,
+            "text": "fill/skew, drains, attention, and output"
+          },
+          {
+            "index": 3,
+            "text": "movement."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Physical cost still includes input traffic, array fill/skew, drains, attention, and output movement.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Physical cost still includes input traffic, array fill/skew, drains, attention, and output movement.",
+              "fontSize": 20,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/8bat47y1",
+      "id": "15",
+      "name": "source-8",
+      "bbox": [
+        132,
+        994,
+        536,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Selected N sweep, context 512. Tree attention is a dense shape-equivalent proxy; no sparsity credit.",
+      "textPreview": "Selected N sweep, context 512. Tree attention is a dense shape-equivalent proxy; no sparsity credit.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Selected N sweep, context 512. Tree attention is a dense shape-equivalent proxy; no sparsity"
+          },
+          {
+            "index": 2,
+            "text": "credit."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Selected N sweep, context 512. Tree attention is a dense shape-equivalent proxy; no sparsity credit.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Selected N sweep, context 512. Tree attention is a dense shape-equivalent proxy; no sparsity credit.",
+              "fontSize": 12,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jqh0fepk",
+      "id": "16",
+      "name": "page-8",
+      "bbox": [
+        1784,
+        1006,
+        50,
+        16
+      ],
+      "geometry": "rect",
+      "text": "08",
+      "textPreview": "08",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "08"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "08",
+          "runs": [
+            {
+              "index": 1,
+              "text": "08",
+              "fontSize": 14,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}

@@ -1,0 +1,810 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/s72x4nap",
+    "id": "s72x4nap",
+    "slide": 4,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#F7F3ED",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vmtwra5g",
+      "id": "1",
+      "name": "red-spine-3",
+      "bbox": [
+        88,
+        56,
+        8,
+        968
+      ],
+      "geometry": "rect",
+      "fillColor": "#981918"
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/o7qpg3ex",
+      "id": "2",
+      "name": "evidence-3",
+      "bbox": [
+        132,
+        58,
+        1702,
+        18
+      ],
+      "geometry": "rect",
+      "text": "PRESENTATION-STATED HARDWARE + MAPPED ASSUMPTIONS",
+      "textPreview": "PRESENTATION-STATED HARDWARE + MAPPED ASSUMPTIONS",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "PRESENTATION-STATED HARDWARE + MAPPED ASSUMPTIONS"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "PRESENTATION-STATED HARDWARE + MAPPED ASSUMPTIONS",
+          "runs": [
+            {
+              "index": 1,
+              "text": "PRESENTATION-STATED HARDWARE + MAPPED ASSUMPTIONS",
+              "fontSize": 15,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dsji5sne",
+      "id": "3",
+      "name": "slide-title-3",
+      "bbox": [
+        132,
+        88,
+        1702,
+        60
+      ],
+      "geometry": "rect",
+      "text": "Why width matters on Sphinx",
+      "textPreview": "Why width matters on Sphinx",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Why width matters on Sphinx"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Why width matters on Sphinx",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Why width matters on Sphinx",
+              "fontSize": 50,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6dcbulwv",
+      "id": "4",
+      "name": "slide-subtitle-3",
+      "bbox": [
+        132,
+        160,
+        1090,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Batch-one decode uses the vector path; multi-node verification can reuse weights across the 64×64 array.",
+      "textPreview": "Batch-one decode uses the vector path; multi-node verification can reuse weights across the 64×64 array.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Batch-one decode uses the vector path; multi-node verification can reuse weights across the 64×64 array."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Batch-one decode uses the vector path; multi-node verification can reuse weights across the 64×64 array.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Batch-one decode uses the vector path; multi-node verification can reuse weights across the 64×64 array.",
+              "fontSize": 23,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/hk3q5o7q",
+      "id": "20",
+      "name": "sphinx-architecture",
+      "bbox": [
+        132,
+        296.7,
+        1200.6,
+        587.39
+      ],
+      "contentType": "image/jpeg",
+      "asset": {
+        "assetId": "/ppt/media/image.jpeg",
+        "contentType": "image/jpeg",
+        "byteLength": 196817
+      },
+      "fillImage": {
+        "assetId": "/ppt/media/image.jpeg",
+        "contentType": "image/jpeg",
+        "byteLength": 196817
+      }
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/oj2t83it",
+      "id": "6",
+      "name": "hw-array-value",
+      "bbox": [
+        1378,
+        340,
+        456,
+        60
+      ],
+      "geometry": "rect",
+      "text": "64×64",
+      "textPreview": "64×64",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "64×64"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "64×64",
+          "runs": [
+            {
+              "index": 1,
+              "text": "64×64",
+              "fontSize": 50,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d4vmtwra",
+      "id": "7",
+      "name": "hw-array-label",
+      "bbox": [
+        1378,
+        404,
+        456,
+        22
+      ],
+      "geometry": "rect",
+      "text": "MXINT6 systolic array",
+      "textPreview": "MXINT6 systolic array",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MXINT6 systolic array"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MXINT6 systolic array",
+          "runs": [
+            {
+              "index": 1,
+              "text": "MXINT6 systolic array",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6hcrmhk3",
+      "id": "8",
+      "name": "hw-rule-1",
+      "bbox": [
+        1378,
+        446,
+        456,
+        2
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8CFC5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z25kb6xk",
+      "id": "9",
+      "name": "hw-vector-value",
+      "bbox": [
+        1378,
+        470,
+        456,
+        60
+      ],
+      "geometry": "rect",
+      "text": "128",
+      "textPreview": "128",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "128"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "128",
+          "runs": [
+            {
+              "index": 1,
+              "text": "128",
+              "fontSize": 50,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vy90je9c",
+      "id": "10",
+      "name": "hw-vector-label",
+      "bbox": [
+        1378,
+        534,
+        456,
+        22
+      ],
+      "geometry": "rect",
+      "text": "vector MAC lanes",
+      "textPreview": "vector MAC lanes",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "vector MAC lanes"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "vector MAC lanes",
+          "runs": [
+            {
+              "index": 1,
+              "text": "vector MAC lanes",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6dcbulwv",
+      "id": "11",
+      "name": "hw-rule-2",
+      "bbox": [
+        1378,
+        578,
+        456,
+        2
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8CFC5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 0
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d4vmtwra",
+      "id": "12",
+      "name": "hw-scratch-value",
+      "bbox": [
+        1378,
+        602,
+        456,
+        60
+      ],
+      "geometry": "rect",
+      "text": "2 MiB",
+      "textPreview": "2 MiB",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "2 MiB"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "2 MiB",
+          "runs": [
+            {
+              "index": 1,
+              "text": "2 MiB",
+              "fontSize": 50,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/oj2t83it",
+      "id": "13",
+      "name": "hw-scratch-label",
+      "bbox": [
+        1378,
+        666,
+        456,
+        22
+      ],
+      "geometry": "rect",
+      "text": "general scratchpad",
+      "textPreview": "general scratchpad",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "general scratchpad"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "general scratchpad",
+          "runs": [
+            {
+              "index": 1,
+              "text": "general scratchpad",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vmtwra5g",
+      "id": "14",
+      "name": "hw-rule-3",
+      "bbox": [
+        1378,
+        710,
+        456,
+        2
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8CFC5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/61032lsz",
+      "id": "15",
+      "name": "hw-clock-value",
+      "bbox": [
+        1378,
+        734,
+        456,
+        60
+      ],
+      "geometry": "rect",
+      "text": "1 GHz",
+      "textPreview": "1 GHz",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1 GHz"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1 GHz",
+          "runs": [
+            {
+              "index": 1,
+              "text": "1 GHz",
+              "fontSize": 50,
+              "color": "#D6A53A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dsji5sne",
+      "id": "16",
+      "name": "hw-clock-label",
+      "bbox": [
+        1378,
+        798,
+        456,
+        22
+      ],
+      "geometry": "rect",
+      "text": "modeled clock",
+      "textPreview": "modeled clock",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "modeled clock"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "modeled clock",
+          "runs": [
+            {
+              "index": 1,
+              "text": "modeled clock",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/o7qpg3ex",
+      "id": "17",
+      "name": "hw-clock-note",
+      "bbox": [
+        1378,
+        824,
+        456,
+        18
+      ],
+      "geometry": "rect",
+      "text": "1 cycle = 1 ns",
+      "textPreview": "1 cycle = 1 ns",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1 cycle = 1 ns"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1 cycle = 1 ns",
+          "runs": [
+            {
+              "index": 1,
+              "text": "1 cycle = 1 ns",
+              "fontSize": 15,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vahoza1g",
+      "id": "18",
+      "name": "source-3",
+      "bbox": [
+        132,
+        994,
+        528,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Source figure: Sphinx Presentation, slide 7. DRAM 64 GB/s and 100 ns are modeling assumptions.",
+      "textPreview": "Source figure: Sphinx Presentation, slide 7. DRAM 64 GB/s and 100 ns are modeling assumptions.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Source figure: Sphinx Presentation, slide 7. DRAM 64 GB/s and 100 ns are modeling assumptions."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Source figure: Sphinx Presentation, slide 7. DRAM 64 GB/s and 100 ns are modeling assumptions.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Source figure: Sphinx Presentation, slide 7. DRAM 64 GB/s and 100 ns are modeling assumptions.",
+              "fontSize": 12,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6tovahoz",
+      "id": "19",
+      "name": "page-3",
+      "bbox": [
+        1784,
+        1006,
+        50,
+        16
+      ],
+      "geometry": "rect",
+      "text": "03",
+      "textPreview": "03",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "03"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "03",
+          "runs": [
+            {
+              "index": 1,
+              "text": "03",
+              "fontSize": 14,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}

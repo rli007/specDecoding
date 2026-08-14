@@ -90,6 +90,11 @@ DEFAULT_NODES = "1,2,4,8,16,24,32,40,48,64"
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--model_name_or_path", default="lmsys/vicuna-7b-v1.3")
+    parser.add_argument(
+        "--tokenizer_name_or_path",
+        default=None,
+        help="Calibration tokenizer; defaults to the model path. Assisted pairs may use the target's shared tokenizer.",
+    )
     parser.add_argument("--context_length", type=int, default=512, help="Prompt tokens prefilled into the KV cache.")
     parser.add_argument(
         "--nodes",
@@ -195,7 +200,9 @@ def main() -> None:
         model.model.layers = nn.ModuleList(model.model.layers[: args.num_layers])
         model.config.num_hidden_layers = args.num_layers
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model_name_or_path)
+    tokenizer = AutoTokenizer.from_pretrained(
+        args.tokenizer_name_or_path or args.model_name_or_path
+    )
     # Calibration values affect quantization scales, but Voyager's cycle model
     # depends on tensor shapes. Keep the run self-contained instead of making
     # compilation depend on a writable Hugging Face datasets cache.
@@ -287,11 +294,20 @@ def main() -> None:
         example_args = (inputs_embeds, causal_mask, position_embeddings, cache_position)
 
         class DecodeStepWrapper(torch.nn.Module):
-            """One verify/decode step: decoder layers + lm_head, cache as buffers."""
+            """One verify/decode step after embedding lookup.
+
+            The token embedding gather is supplied as ``hidden_states`` because
+            Voyager's decode flow prices tensor compute rather than indexed
+            embedding lookup.  Keep the model's final RMSNorm in this wrapper,
+            however: it is real accelerator work between the last decoder
+            layer and ``lm_head`` and must be present in both BF16 and
+            Sphinx-quantized comparisons.
+            """
 
             def __init__(self) -> None:
                 super().__init__()
                 self.model = model.model
+                self.final_norm = model.model.norm
                 self.lm_head = model.lm_head
                 self.static_cache = past_key_values
                 for i in range(len(self.static_cache.layers)):
@@ -316,6 +332,7 @@ def main() -> None:
                         if isinstance(layer_outputs, tuple)
                         else layer_outputs
                     )
+                hidden_states = self.final_norm(hidden_states)
                 logits = self.lm_head(hidden_states)
                 return logits
 

@@ -1,0 +1,874 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/qh0fepkz",
+    "id": "qh0fepkz",
+    "slide": 10,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#F7F3ED",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vahoza1g",
+      "id": "1",
+      "name": "red-spine-9",
+      "bbox": [
+        88,
+        56,
+        8,
+        968
+      ],
+      "geometry": "rect",
+      "fillColor": "#981918"
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ovahoza1",
+      "id": "2",
+      "name": "evidence-9",
+      "bbox": [
+        132,
+        58,
+        1702,
+        18
+      ],
+      "geometry": "rect",
+      "text": "FP16 ACCEPTANCE MEASURED · SPHINX LATENCY MODELED",
+      "textPreview": "FP16 ACCEPTANCE MEASURED · SPHINX LATENCY MODELED",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "FP16 ACCEPTANCE MEASURED · SPHINX LATENCY MODELED"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "FP16 ACCEPTANCE MEASURED · SPHINX LATENCY MODELED",
+          "runs": [
+            {
+              "index": 1,
+              "text": "FP16 ACCEPTANCE MEASURED · SPHINX LATENCY MODELED",
+              "fontSize": 15,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dg7adsji",
+      "id": "3",
+      "name": "slide-title-9",
+      "bbox": [
+        132,
+        88,
+        1702,
+        60
+      ],
+      "geometry": "rect",
+      "text": "Standard speculation has the clearest relative win",
+      "textPreview": "Standard speculation has the clearest relative win",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Standard speculation has the clearest relative win"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Standard speculation has the clearest relative win",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Standard speculation has the clearest relative win",
+              "fontSize": 50,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6hcrmhk3",
+      "id": "4",
+      "name": "slide-subtitle-9",
+      "bbox": [
+        132,
+        160,
+        852,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Meta-Llama-3.1-8B target + Llama-3.2-1B draft, K=5, greedy decode, context 512.",
+      "textPreview": "Meta-Llama-3.1-8B target + Llama-3.2-1B draft, K=5, greedy decode, context 512.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Meta-Llama-3.1-8B target + Llama-3.2-1B draft, K=5, greedy decode, context 512."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Meta-Llama-3.1-8B target + Llama-3.2-1B draft, K=5, greedy decode, context 512.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Meta-Llama-3.1-8B target + Llama-3.2-1B draft, K=5, greedy decode, context 512.",
+              "fontSize": 23,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "chart",
+      "scope": "slide",
+      "aid": "ch/b6xkf6dc",
+      "id": "21",
+      "name": "llama-throughput-chart",
+      "bbox": [
+        132,
+        217.6,
+        1225.44,
+        745.6
+      ],
+      "chartType": "bar"
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/onyd0z61",
+      "id": "6",
+      "name": "llama-acceptance-source",
+      "bbox": [
+        1404,
+        360,
+        430,
+        18
+      ],
+      "geometry": "rect",
+      "text": "20 PROMPTS · 4,267 STEPS",
+      "textPreview": "20 PROMPTS · 4,267 STEPS",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "20 PROMPTS · 4,267 STEPS"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "20 PROMPTS · 4,267 STEPS",
+          "runs": [
+            {
+              "index": 1,
+              "text": "20 PROMPTS · 4,267 STEPS",
+              "fontSize": 15,
+              "color": "#D6A53A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d8v6psfi",
+      "id": "7",
+      "name": "llama-tokens-step-value",
+      "bbox": [
+        1404,
+        394,
+        430,
+        60
+      ],
+      "geometry": "rect",
+      "text": "4.80",
+      "textPreview": "4.80",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "4.80"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "4.80",
+          "runs": [
+            {
+              "index": 1,
+              "text": "4.80",
+              "fontSize": 50,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6dcbulwv",
+      "id": "8",
+      "name": "llama-tokens-step-label",
+      "bbox": [
+        1404,
+        458,
+        430,
+        22
+      ],
+      "geometry": "rect",
+      "text": "output tokens / step",
+      "textPreview": "output tokens / step",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "output tokens / step"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "output tokens / step",
+          "runs": [
+            {
+              "index": 1,
+              "text": "output tokens / step",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vy90je9c",
+      "id": "9",
+      "name": "llama-tokens-step-note",
+      "bbox": [
+        1404,
+        484,
+        430,
+        18
+      ],
+      "geometry": "rect",
+      "text": "FP16 GPU measured",
+      "textPreview": "FP16 GPU measured",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "FP16 GPU measured"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "FP16 GPU measured",
+          "runs": [
+            {
+              "index": 1,
+              "text": "FP16 GPU measured",
+              "fontSize": 15,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nuxc3ylc",
+      "id": "10",
+      "name": "llama-rule-1",
+      "bbox": [
+        1404,
+        518,
+        430,
+        2
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8CFC5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y90je9cv",
+      "id": "11",
+      "name": "llama-bf16-speedup-value",
+      "bbox": [
+        1404,
+        536,
+        430,
+        60
+      ],
+      "geometry": "rect",
+      "text": "2.61×",
+      "textPreview": "2.61×",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "2.61×"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "2.61×",
+          "runs": [
+            {
+              "index": 1,
+              "text": "2.61×",
+              "fontSize": 50,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5wjudg7a",
+      "id": "12",
+      "name": "llama-bf16-speedup-label",
+      "bbox": [
+        1404,
+        600,
+        430,
+        22
+      ],
+      "geometry": "rect",
+      "text": "BF16 speedup",
+      "textPreview": "BF16 speedup",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "BF16 speedup"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "BF16 speedup",
+          "runs": [
+            {
+              "index": 1,
+              "text": "BF16 speedup",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gbq1oryt",
+      "id": "13",
+      "name": "llama-bf16-speedup-note",
+      "bbox": [
+        1404,
+        626,
+        430,
+        18
+      ],
+      "geometry": "rect",
+      "text": "248.785 → 95.483 ms/token",
+      "textPreview": "248.785 → 95.483 ms/token",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "248.785 → 95.483 ms/token"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "248.785 → 95.483 ms/token",
+          "runs": [
+            {
+              "index": 1,
+              "text": "248.785 → 95.483 ms/token",
+              "fontSize": 15,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n29gr2p8",
+      "id": "14",
+      "name": "llama-rule-2",
+      "bbox": [
+        1404,
+        660,
+        430,
+        2
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8CFC5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 0
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yhgn29gr",
+      "id": "15",
+      "name": "llama-quant-speedup-value",
+      "bbox": [
+        1404,
+        678,
+        430,
+        60
+      ],
+      "geometry": "rect",
+      "text": "1.74×",
+      "textPreview": "1.74×",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "1.74×"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "1.74×",
+          "runs": [
+            {
+              "index": 1,
+              "text": "1.74×",
+              "fontSize": 50,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/58z25kb6",
+      "id": "16",
+      "name": "llama-quant-speedup-label",
+      "bbox": [
+        1404,
+        742,
+        430,
+        22
+      ],
+      "geometry": "rect",
+      "text": "quantized speedup",
+      "textPreview": "quantized speedup",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "quantized speedup"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "quantized speedup",
+          "runs": [
+            {
+              "index": 1,
+              "text": "quantized speedup",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gn29gr2p",
+      "id": "17",
+      "name": "llama-quant-speedup-note",
+      "bbox": [
+        1404,
+        766,
+        430,
+        18
+      ],
+      "geometry": "rect",
+      "text": "68.930 → 39.606 ms/token",
+      "textPreview": "68.930 → 39.606 ms/token",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "68.930 → 39.606 ms/token"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "68.930 → 39.606 ms/token",
+          "runs": [
+            {
+              "index": 1,
+              "text": "68.930 → 39.606 ms/token",
+              "fontSize": 15,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/neloj2t8",
+      "id": "18",
+      "name": "llama-cost-formula",
+      "bbox": [
+        1404,
+        800,
+        430,
+        22
+      ],
+      "geometry": "rect",
+      "text": "avg step = one target verify + 4.968 × one-token draft",
+      "textPreview": "avg step = one target verify + 4.968 × one-token draft",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "avg step = one target verify + 4.968 × one-token draft"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "avg step = one target verify + 4.968 × one-token draft",
+          "runs": [
+            {
+              "index": 1,
+              "text": "avg step = one target verify + 4.968 × one-token draft",
+              "fontSize": 17,
+              "color": "#6E625E",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ytsvu9kn",
+      "id": "19",
+      "name": "source-9",
+      "bbox": [
+        132,
+        994,
+        694,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Matched post-embedding scope; BF16 KV; 1 GHz, 64 GB/s. Quant acceptance projected; dynamic accept/KV/controller omitted.",
+      "textPreview": "Matched post-embedding scope; BF16 KV; 1 GHz, 64 GB/s. Quant acceptance projected; dynamic accept/KV/controller omitted.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Matched post-embedding scope; BF16 KV; 1 GHz, 64 GB/s. Quant acceptance projected; dynamic accept/KV/controller omitted."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Matched post-embedding scope; BF16 KV; 1 GHz, 64 GB/s. Quant acceptance projected; dynamic accept/KV/controller omitted.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Matched post-embedding scope; BF16 KV; 1 GHz, 64 GB/s. Quant acceptance projected; dynamic accept/KV/controller omitted.",
+              "fontSize": 12,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2x4nap4r",
+      "id": "20",
+      "name": "page-9",
+      "bbox": [
+        1784,
+        1006,
+        50,
+        16
+      ],
+      "geometry": "rect",
+      "text": "09",
+      "textPreview": "09",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "09"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "09",
+          "runs": [
+            {
+              "index": 1,
+              "text": "09",
+              "fontSize": 14,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}

@@ -1,0 +1,303 @@
+{"kind":"deck","id":"pr/wioqa5","name":"Deck"}
+{"kind":"slide","id":"sl/2x4nap4r","slide":2,"title":"SPHINX × SPECULATIVE DECODING","textShapes":8}
+{"kind":"textbox","id":"sh/nap4r65w","slide":2,"name":"cover-eyebrow","text":"SPHINX × SPECULATIVE DECODING","textPreview":"SPHINX × SPECULATIVE DECODING","textChars":29,"textLines":1,"bbox":[100,396,990,22]}
+{"kind":"textbox","id":"sh/cvixczed","slide":2,"name":"cover-title","text":"Where the\nspeedup comes from","textPreview":"Where the | speedup comes from","textChars":28,"textLines":2,"bbox":[100,438,990,174]}
+{"kind":"textbox","id":"sh/5gbq1ory","slide":2,"name":"cover-promise","text":"Vicuna + Medusa now; Llama target + draft next","textPreview":"Vicuna + Medusa now; Llama target + draft next","textChars":46,"textLines":1,"bbox":[100,632,580,34]}
+{"kind":"textbox","id":"sh/udg7adsj","slide":2,"name":"cover-metric","text":"16.1","textPreview":"16.1","textChars":4,"textLines":1,"bbox":[1160,428,660,136]}
+{"kind":"textbox","id":"sh/nyd0z610","slide":2,"name":"cover-metric-label","text":"projected tok/s","textPreview":"projected tok/s","textChars":15,"textLines":1,"bbox":[1160,570,660,30]}
+{"kind":"textbox","id":"sh/cj6tovah","slide":2,"name":"cover-metric-context","text":"quantized Medusa · N=32","textPreview":"quantized Medusa · N=32","textChars":23,"textLines":1,"bbox":[1160,608,660,24]}
+{"kind":"textbox","id":"sh/54zidony","slide":2,"name":"cover-meta-left","text":"Mentor update","textPreview":"Mentor update","textChars":13,"textLines":1,"bbox":[100,978,860,20]}
+{"kind":"textbox","id":"sh/u9knih4b","slide":2,"name":"cover-date","text":"14 AUG 2026","textPreview":"14 AUG 2026","textChars":11,"textLines":1,"bbox":[960,978,860,20]}
+{"kind":"notes","id":"nt/2x4nap4r","slide":2,"text":"Open with the conclusion, but label it carefully. 16.1 tokens/s is a projection for quantized Medusa at N=32: Voyager-modeled static step latency divided by FP16 GPU-measured acceptance. It is not RTL or chip timing. The deck will separate what was directly compiled, what was extrapolated, what was measured on GPU, and what remains projected."}
+{"kind":"slide","id":"sl/pg3ex0nu","slide":3,"title":"EXPERIMENT MATRIX","textShapes":21}
+{"kind":"shape","id":"sh/yxobm58z","slide":3,"name":"red-spine-2","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/5o7qpg3e","slide":3,"name":"evidence-2","text":"EXPERIMENT MATRIX","textPreview":"EXPERIMENT MATRIX","textChars":17,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/g3ex0nux","slide":3,"name":"slide-title-2","text":"Four paths, four evidence levels","textPreview":"Four paths, four evidence levels","textChars":32,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/r65wjudg","slide":3,"name":"slide-subtitle-2","text":"The comparison is only useful if each cell carries its provenance.","textPreview":"The comparison is only useful if each cell carries its provenance.","textChars":66,"textLines":1,"bbox":[132,160,660,56]}
+{"kind":"shape","id":"sh/ylc7u54z","slide":3,"name":"matrix-corner","bbox":[132,246,190,64]}
+{"kind":"textbox","id":"sh/9cvixcze","slide":3,"name":"matrix-bf16-header","text":"BF16","textPreview":"BF16","textChars":4,"textLines":1,"bbox":[334,246,744,64]}
+{"kind":"textbox","id":"sh/gr2p8nqx","slide":3,"name":"matrix-quant-header","text":"SPHINX QUANT","textPreview":"SPHINX QUANT","textChars":12,"textLines":1,"bbox":[1090,246,744,64]}
+{"kind":"textbox","id":"sh/rytsvu9k","slide":3,"name":"matrix-normal-row","text":"NORMAL","textPreview":"NORMAL","textChars":6,"textLines":1,"bbox":[132,322,190,316]}
+{"kind":"shape","id":"sh/yd0z6103","slide":3,"name":"cell-normal-bf16","bbox":[334,321.2,744,315]}
+{"kind":"textbox","id":"sh/wb2hwfyx","slide":3,"name":"cell-normal-bf16-title","text":"Vicuna normal","textPreview":"Vicuna normal","textChars":13,"textLines":1,"bbox":[358,436,696,30]}
+{"kind":"textbox","id":"sh/lwval87e","slide":3,"name":"cell-normal-bf16-status","text":"DIRECTLY COMPILED","textPreview":"DIRECTLY COMPILED","textChars":17,"textLines":1,"bbox":[358,476,696,16]}
+{"kind":"textbox","id":"sh/e9cvixcz","slide":3,"name":"cell-normal-bf16-detail","text":"Complete 32-layer HF decode graph","textPreview":"Complete 32-layer HF decode graph","textChars":33,"textLines":1,"bbox":[358,500,696,22]}
+{"kind":"shape","id":"sh/3q5o7qpg","slide":3,"name":"cell-normal-quant","bbox":[1090,321.2,744,315]}
+{"kind":"textbox","id":"sh/w3m94fu1","slide":3,"name":"cell-normal-quant-title","text":"Vicuna normal","textPreview":"Vicuna normal","textChars":13,"textLines":1,"bbox":[1114,436,696,30]}
+{"kind":"textbox","id":"sh/loj2t83i","slide":3,"name":"cell-normal-quant-status","text":"AFFINE ESTIMATE","textPreview":"AFFINE ESTIMATE","textChars":15,"textLines":1,"bbox":[1114,476,696,16]}
+{"kind":"textbox","id":"sh/ex0nuxc3","slide":3,"name":"cell-normal-quant-detail","text":"1-/2-layer wrapper; scope mismatch vs BF16","textPreview":"1-/2-layer wrapper; scope mismatch vs BF16","textChars":42,"textLines":1,"bbox":[1114,500,696,22]}
+{"kind":"textbox","id":"sh/3itgfmlk","slide":3,"name":"matrix-medusa-row","text":"MEDUSA","textPreview":"MEDUSA","textChars":6,"textLines":1,"bbox":[132,648,190,316]}
+{"kind":"shape","id":"sh/szqtcj6t","slide":3,"name":"cell-medusa-bf16","bbox":[334,648.2,744,315]}
+{"kind":"textbox","id":"sh/lkjm1cfa","slide":3,"name":"cell-medusa-bf16-title","text":"Vicuna + 5 heads","textPreview":"Vicuna + 5 heads","textChars":16,"textLines":1,"bbox":[358,764,696,30]}
+{"kind":"textbox","id":"sh/lc7u54zi","slide":3,"name":"cell-medusa-bf16-status","text":"PROJECTED THROUGHPUT","textPreview":"PROJECTED THROUGHPUT","textChars":20,"textLines":1,"bbox":[358,802,696,16]}
+{"kind":"textbox","id":"sh/wra5gbq1","slide":3,"name":"cell-medusa-bf16-detail","text":"Affine target + direct heads + measured acceptance","textPreview":"Affine target + direct heads + measured acceptance","textChars":50,"textLines":1,"bbox":[358,828,696,22]}
+{"kind":"shape","id":"sh/36hcrmhk","slide":3,"name":"cell-medusa-quant","bbox":[1090,648.2,744,315]}
+{"kind":"textbox","id":"sh/eloj2t83","slide":3,"name":"cell-medusa-quant-title","text":"Vicuna + 5 heads","textPreview":"Vicuna + 5 heads","textChars":16,"textLines":1,"bbox":[1114,764,696,30]}
+{"kind":"textbox","id":"sh/l0rqd4vm","slide":3,"name":"cell-medusa-quant-status","text":"PROJECTED THROUGHPUT","textPreview":"PROJECTED THROUGHPUT","textChars":20,"textLines":1,"bbox":[1114,802,696,16]}
+{"kind":"textbox","id":"sh/wfyxobm5","slide":3,"name":"cell-medusa-quant-detail","text":"Affine target + direct heads + FP16 acceptance","textPreview":"Affine target + direct heads + FP16 acceptance","textChars":46,"textLines":1,"bbox":[1114,828,696,22]}
+{"kind":"textbox","id":"sh/7u54zido","slide":3,"name":"source-2","text":"Sources: Voyager artifacts; FP16 greedy MT-Bench acceptance on Modal GPU.","textPreview":"Sources: Voyager artifacts; FP16 greedy MT-Bench acceptance on Modal GPU.","textChars":73,"textLines":1,"bbox":[132,994,426,28]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":3,"name":"page-2","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"notes","id":"nt/pg3ex0nu","slide":3,"text":"Walk left to right, top to bottom. The BF16 normal baseline is the only complete 32-layer target graph directly compiled as one unit. Medusa target points and all quantized targets use the affine one-/two-layer method. The five-head stack is directly compiled as a component. Throughput always combines a static schedule with measured acceptance; quantized throughput is projected because quantized acceptance has not been measured."}
+{"kind":"slide","id":"sl/s72x4nap","slide":4,"title":"PRESENTATION-STATED HARDWARE + MAPPED ASSUMPTIONS","textShapes":14}
+{"kind":"shape","id":"sh/vmtwra5g","slide":4,"name":"red-spine-3","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/o7qpg3ex","slide":4,"name":"evidence-3","text":"PRESENTATION-STATED HARDWARE + MAPPED ASSUMPTIONS","textPreview":"PRESENTATION-STATED HARDWARE + MAPPED ASSUMPTIONS","textChars":49,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":4,"name":"slide-title-3","text":"Why width matters on Sphinx","textPreview":"Why width matters on Sphinx","textChars":27,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":4,"name":"slide-subtitle-3","text":"Batch-one decode uses the vector path; multi-node verification can reuse weights across the 64×64 array.","textPreview":"Batch-one decode uses the vector path; multi-node verification can reuse weights across the 64×64 array.","textChars":104,"textLines":1,"bbox":[132,160,1090,28]}
+{"kind":"textbox","id":"sh/oj2t83it","slide":4,"name":"hw-array-value","text":"64×64","textPreview":"64×64","textChars":5,"textLines":1,"bbox":[1378,340,456,60]}
+{"kind":"textbox","id":"sh/d4vmtwra","slide":4,"name":"hw-array-label","text":"MXINT6 systolic array","textPreview":"MXINT6 systolic array","textChars":21,"textLines":1,"bbox":[1378,404,456,22]}
+{"kind":"shape","id":"sh/6hcrmhk3","slide":4,"name":"hw-rule-1","bbox":[1378,446,456,2]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":4,"name":"hw-vector-value","text":"128","textPreview":"128","textChars":3,"textLines":1,"bbox":[1378,470,456,60]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":4,"name":"hw-vector-label","text":"vector MAC lanes","textPreview":"vector MAC lanes","textChars":16,"textLines":1,"bbox":[1378,534,456,22]}
+{"kind":"shape","id":"sh/6dcbulwv","slide":4,"name":"hw-rule-2","bbox":[1378,578,456,2]}
+{"kind":"textbox","id":"sh/d4vmtwra","slide":4,"name":"hw-scratch-value","text":"2 MiB","textPreview":"2 MiB","textChars":5,"textLines":1,"bbox":[1378,602,456,60]}
+{"kind":"textbox","id":"sh/oj2t83it","slide":4,"name":"hw-scratch-label","text":"general scratchpad","textPreview":"general scratchpad","textChars":18,"textLines":1,"bbox":[1378,666,456,22]}
+{"kind":"shape","id":"sh/vmtwra5g","slide":4,"name":"hw-rule-3","bbox":[1378,710,456,2]}
+{"kind":"textbox","id":"sh/61032lsz","slide":4,"name":"hw-clock-value","text":"1 GHz","textPreview":"1 GHz","textChars":5,"textLines":1,"bbox":[1378,734,456,60]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":4,"name":"hw-clock-label","text":"modeled clock","textPreview":"modeled clock","textChars":13,"textLines":1,"bbox":[1378,798,456,22]}
+{"kind":"textbox","id":"sh/o7qpg3ex","slide":4,"name":"hw-clock-note","text":"1 cycle = 1 ns","textPreview":"1 cycle = 1 ns","textChars":14,"textLines":1,"bbox":[1378,824,456,18]}
+{"kind":"textbox","id":"sh/vahoza1g","slide":4,"name":"source-3","text":"Source figure: Sphinx Presentation, slide 7. DRAM 64 GB/s and 100 ns are modeling assumptions.","textPreview":"Source figure: Sphinx Presentation, slide 7. DRAM 64 GB/s and 100 ns are modeling assumptions.","textChars":94,"textLines":1,"bbox":[132,994,528,28]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":4,"name":"page-3","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"image","id":"im/hk3q5o7q","slide":4,"name":"sphinx-architecture","bbox":[132,296.7,1200.6,587.39]}
+{"kind":"notes","id":"nt/s72x4nap","slide":4,"text":"Use the architecture image as the physical anchor. N=1 has all leading dimensions equal to one, so Voyager classifies the large linears as GEMV and uses the 128-lane vector path. Any N greater than one is matrix-shaped and can use the 64×64 array; N=4 is simply the first sampled point, not a hardware threshold. At N=64, a position tile can fill 64 rows and reuse streamed weights across candidates."}
+{"kind":"slide","id":"sl/val87ed8","slide":5,"title":"VERIFIED CODE PATH · VOYAGER 2FC1428B","textShapes":38}
+{"kind":"shape","id":"sh/1gvy90je","slide":5,"name":"red-spine-4","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/qtcj6tov","slide":5,"name":"evidence-4","text":"VERIFIED CODE PATH · VOYAGER 2FC1428B","textPreview":"VERIFIED CODE PATH · VOYAGER 2FC1428B","textChars":37,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/je9cvixc","slide":5,"name":"slide-title-4","text":"How Voyager builds a clock","textPreview":"How Voyager builds a clock","textChars":26,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/87ed8bat","slide":5,"name":"slide-subtitle-4","text":"It schedules a fixed-shape graph on modeled matrix, vector, DRAM, and control resources—it does not time PyTorch on the Mac.","textPreview":"It schedules a fixed-shape graph on modeled matrix, vector, DRAM, and control resources—it does not time PyTorch on the Mac.","textChars":124,"textLines":1,"bbox":[132,160,1326,56]}
+{"kind":"textbox","id":"sh/xs72x4na","slide":5,"name":"flow-define-number","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[132,444,218,22]}
+{"kind":"shape","id":"sh/q1orytsv","slide":5,"name":"flow-define-rule","bbox":[132,478,218,3]}
+{"kind":"textbox","id":"sh/fmlkjm1c","slide":5,"name":"flow-define-title","text":"Define","textPreview":"Define","textChars":6,"textLines":1,"bbox":[132,492,218,32]}
+{"kind":"textbox","id":"sh/8jqh0fep","slide":5,"name":"flow-define-detail","text":"HF + PyTorch fixed decode step","textPreview":"HF + PyTorch fixed decode step","textChars":30,"textLines":1,"bbox":[132,536,218,42]}
+{"kind":"textbox","id":"sh/x4nap4r6","slide":5,"name":"arrow-1","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[368,490,42,40]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":5,"name":"flow-export-number","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[428,444,218,22]}
+{"kind":"shape","id":"sh/8bat47y1","slide":5,"name":"flow-export-rule","bbox":[428,478,218,3]}
+{"kind":"textbox","id":"sh/jqh0fepk","slide":5,"name":"flow-export-title","text":"Export","textPreview":"Export","textChars":6,"textLines":1,"bbox":[428,492,218,32]}
+{"kind":"textbox","id":"sh/q5o7qpg3","slide":5,"name":"flow-export-detail","text":"torch.export → ATen FX graph","textPreview":"torch.export → ATen FX graph","textChars":28,"textLines":1,"bbox":[428,536,218,42]}
+{"kind":"textbox","id":"sh/18jqh0fe","slide":5,"name":"arrow-2","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[666,490,42,40]}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":5,"name":"flow-quant-number","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[726,444,218,22]}
+{"kind":"shape","id":"sh/j2t83itg","slide":5,"name":"flow-quant-rule","bbox":[726,478,218,3]}
+{"kind":"textbox","id":"sh/qh0fepkz","slide":5,"name":"flow-quant-title","text":"Quantize","textPreview":"Quantize","textChars":8,"textLines":1,"bbox":[726,492,218,32]}
+{"kind":"textbox","id":"sh/1cfa9w3m","slide":5,"name":"flow-quant-detail","text":"PT2E observers, scales, packed formats","textPreview":"PT2E observers, scales, packed formats","textChars":38,"textLines":1,"bbox":[726,536,218,42]}
+{"kind":"textbox","id":"sh/crmhk3q5","slide":5,"name":"arrow-3","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[962,490,42,40]}
+{"kind":"textbox","id":"sh/sfil0rqd","slide":5,"name":"flow-transform-number","text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1022,444,218,22]}
+{"kind":"shape","id":"sh/h0fepkzu","slide":5,"name":"flow-transform-rule","bbox":[1022,478,218,3]}
+{"kind":"textbox","id":"sh/a9w3m94f","slide":5,"name":"flow-transform-title","text":"Transform","textPreview":"Transform","textChars":9,"textLines":1,"bbox":[1022,492,218,32]}
+{"kind":"textbox","id":"sh/zupwb2hw","slide":5,"name":"flow-transform-detail","text":"pad, layout, fuse, deduplicate","textPreview":"pad, layout, fuse, deduplicate","textChars":30,"textLines":1,"bbox":[1022,536,218,42]}
+{"kind":"textbox","id":"sh/orytsvu9","slide":5,"name":"arrow-4","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[1258,490,42,40]}
+{"kind":"textbox","id":"sh/hcrmhk3q","slide":5,"name":"flow-tile-number","text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1318,454,218,22]}
+{"kind":"shape","id":"sh/al87ed8b","slide":5,"name":"flow-tile-rule","bbox":[1318,488,218,3]}
+{"kind":"textbox","id":"sh/z61032ls","slide":5,"name":"flow-tile-title","text":"Tile","textPreview":"Tile","textChars":4,"textLines":1,"bbox":[1318,502,218,32]}
+{"kind":"textbox","id":"sh/oza1gvy9","slide":5,"name":"flow-tile-detail","text":"Interstellar + GEMV search","textPreview":"Interstellar + GEMV search","textChars":26,"textLines":1,"bbox":[1318,546,218,22]}
+{"kind":"textbox","id":"sh/hk3q5o7q","slide":5,"name":"arrow-5","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[1556,490,42,40]}
+{"kind":"textbox","id":"sh/7mp0bi9s","slide":5,"name":"flow-schedule-number","text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1616,444,218,22]}
+{"kind":"shape","id":"sh/e1w7mp0b","slide":5,"name":"flow-schedule-rule","bbox":[1616,478,218,3]}
+{"kind":"textbox","id":"sh/psfil0rq","slide":5,"name":"flow-schedule-title","text":"Schedule","textPreview":"Schedule","textChars":8,"textLines":1,"bbox":[1616,492,218,32]}
+{"kind":"textbox","id":"sh/w7mp0bi9","slide":5,"name":"flow-schedule-detail","text":"DMA, waits, compute, stores","textPreview":"DMA, waits, compute, stores","textChars":27,"textLines":1,"bbox":[1616,536,218,42]}
+{"kind":"shape","id":"sh/7adsji5s","slide":5,"name":"pipeline-separator","bbox":[132,680,1702,2]}
+{"kind":"textbox","id":"sh/epkzupwb","slide":5,"name":"critical-path-callout","text":"Critical path = latest resource completion — not the sum of every operation and transfer.","textPreview":"Critical path = latest resource completion — not the sum of every operation and transfer.","textChars":89,"textLines":1,"bbox":[132,722,1702,36]}
+{"kind":"textbox","id":"sh/pg3ex0nu","slide":5,"name":"physical-dram","text":"DRAM","textPreview":"DRAM","textChars":4,"textLines":1,"bbox":[132,808,120,24]}
+{"kind":"textbox","id":"sh/wval87ed","slide":5,"name":"physical-arrow-1","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[266,800,42,40]}
+{"kind":"textbox","id":"sh/36hcrmhk","slide":5,"name":"physical-l2","text":"2 MiB scratchpad","textPreview":"2 MiB scratchpad","textChars":16,"textLines":1,"bbox":[322,808,260,24]}
+{"kind":"textbox","id":"sh/eloj2t83","slide":5,"name":"physical-arrow-2","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[596,800,42,40]}
+{"kind":"textbox","id":"sh/yhgn29gr","slide":5,"name":"physical-local","text":"local buffers","textPreview":"local buffers","textChars":13,"textLines":1,"bbox":[652,808,210,24]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":5,"name":"physical-arrow-3","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[876,800,42,40]}
+{"kind":"textbox","id":"sh/gn29gr2p","slide":5,"name":"physical-compute","text":"64×64 MU / 128-lane MVU","textPreview":"64×64 MU / 128-lane MVU","textChars":23,"textLines":1,"bbox":[932,808,400,24]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":5,"name":"physical-arrow-4","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[1346,800,42,40]}
+{"kind":"textbox","id":"sh/y90je9cv","slide":5,"name":"physical-store","text":"store","textPreview":"store","textChars":5,"textLines":1,"bbox":[1402,808,110,24]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":5,"name":"source-4","text":"Code: export_utils.py → transform/tiler.py → bufferize → reporting/scheduler.py.","textPreview":"Code: export_utils.py → transform/tiler.py → bufferize → reporting/scheduler.py.","textChars":80,"textLines":1,"bbox":[132,1006,430,16]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":5,"name":"page-4","text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"notes","id":"nt/val87ed8","slide":5,"text":"Explain the software packages in order. Hugging Face and ordinary PyTorch define one fixed step. torch.export lowers module calls to ATen operations and specializes shapes. PT2E inserts the requested Sphinx formats. Voyager transforms the graph and Interstellar searches legal tilings. Bufferization makes asynchronous loads, waits, compute, and stores explicit. The scheduler tracks four resource timelines, so DMA can overlap compute; the last finishing event is the reported cycle count."}
+{"kind":"slide","id":"sl/mlkjm1cf","slide":6,"title":"WORKED EXAMPLES","textShapes":26}
+{"kind":"shape","id":"sh/vahoza1g","slide":6,"name":"red-spine-5","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":6,"name":"evidence-5","text":"WORKED EXAMPLES","textPreview":"WORKED EXAMPLES","textChars":15,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":6,"name":"slide-title-5","text":"From cycles to latency","textPreview":"From cycles to latency","textChars":22,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":6,"name":"slide-subtitle-5","text":"At 1 GHz, one million scheduled cycles is one millisecond; Medusa adds components, then divides by accepted tokens.","textPreview":"At 1 GHz, one million scheduled cycles is one millisecond; Medusa adds components, then divides by accepted tokens.","textChars":115,"textLines":1,"bbox":[132,160,1232,28]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":6,"name":"arith-quant-label","text":"QUANTIZED MEDUSA · N=64","textPreview":"QUANTIZED MEDUSA · N=64","textChars":23,"textLines":1,"bbox":[132,436,816,22]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":6,"name":"arith-formula","text":"6.652 + 31 × (11.182 − 6.652)","textPreview":"6.652 + 31 × (11.182 − 6.652)","textChars":29,"textLines":1,"bbox":[132,474,816,34]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":6,"name":"arith-target-result","text":"= 147.071 ms target","textPreview":"= 147.071 ms target","textChars":19,"textLines":1,"bbox":[132,526,816,36]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":6,"name":"arith-head-result","text":"+ 6.281 ms five P=1 heads","textPreview":"+ 6.281 ms five P=1 heads","textChars":25,"textLines":1,"bbox":[132,580,816,36]}
+{"kind":"shape","id":"sh/vy90je9c","slide":6,"name":"arith-sum-rule","bbox":[132,634,816,3]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":6,"name":"arith-token","text":"153.352 ms / 2.4039 = 63.792 ms/token","textPreview":"153.352 ms / 2.4039 = 63.792 ms/token","textChars":37,"textLines":1,"bbox":[132,654,816,32]}
+{"kind":"textbox","id":"sh/y90je9cv","slide":6,"name":"arith-throughput","text":"→ 15.676 projected tok/s","textPreview":"→ 15.676 projected tok/s","textChars":24,"textLines":1,"bbox":[132,704,816,42]}
+{"kind":"textbox","id":"sh/5wjudg7a","slide":6,"name":"sol-label","text":"SPEED-OF-LIGHT CHECK","textPreview":"SPEED-OF-LIGHT CHECK","textChars":20,"textLines":1,"bbox":[1018,412,816,22]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":6,"name":"sol-formula","text":"memory floor = bytes / 64 GB/s","textPreview":"memory floor = bytes / 64 GB/s","textChars":30,"textLines":1,"bbox":[1018,454,816,34]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":6,"name":"sol-bf16-floor-value","text":"212.108","textPreview":"212.108","textChars":7,"textLines":1,"bbox":[1018,508,254,60]}
+{"kind":"textbox","id":"sh/yhgn29gr","slide":6,"name":"sol-bf16-floor-label","text":"BF16 floor, ms","textPreview":"BF16 floor, ms","textChars":14,"textLines":1,"bbox":[1018,572,254,22]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":6,"name":"sol-bf16-scheduled-value","text":"219.623","textPreview":"219.623","textChars":7,"textLines":1,"bbox":[1300,508,254,60]}
+{"kind":"textbox","id":"sh/gn29gr2p","slide":6,"name":"sol-bf16-scheduled-label","text":"scheduled, ms","textPreview":"scheduled, ms","textChars":13,"textLines":1,"bbox":[1300,572,254,22]}
+{"kind":"textbox","id":"sh/neloj2t8","slide":6,"name":"sol-bf16-eff-value","text":"96.6%","textPreview":"96.6%","textChars":5,"textLines":1,"bbox":[1580,508,254,60]}
+{"kind":"textbox","id":"sh/ytsvu9kn","slide":6,"name":"sol-bf16-eff-label","text":"whole-step efficiency","textPreview":"whole-step efficiency","textChars":21,"textLines":1,"bbox":[1580,572,254,22]}
+{"kind":"shape","id":"sh/2x4nap4r","slide":6,"name":"sol-rule","bbox":[1018,616,816,2]}
+{"kind":"textbox","id":"sh/vixczed8","slide":6,"name":"sol-q-floor-value","text":"67.087","textPreview":"67.087","textChars":6,"textLines":1,"bbox":[1018,640,254,60]}
+{"kind":"textbox","id":"sh/k3q5o7qp","slide":6,"name":"sol-q-floor-label","text":"quant floor, ms","textPreview":"quant floor, ms","textChars":15,"textLines":1,"bbox":[1018,704,254,22]}
+{"kind":"textbox","id":"sh/donyd0z6","slide":6,"name":"sol-q-scheduled-value","text":"74.003","textPreview":"74.003","textChars":6,"textLines":1,"bbox":[1300,640,254,60]}
+{"kind":"textbox","id":"sh/6psfil0r","slide":6,"name":"sol-q-scheduled-label","text":"scheduled, ms","textPreview":"scheduled, ms","textChars":13,"textLines":1,"bbox":[1300,704,254,22]}
+{"kind":"textbox","id":"sh/val87ed8","slide":6,"name":"sol-q-eff-value","text":"90.7%","textPreview":"90.7%","textChars":5,"textLines":1,"bbox":[1580,640,254,60]}
+{"kind":"textbox","id":"sh/kre1w7mp","slide":6,"name":"sol-q-eff-label","text":"whole-step efficiency","textPreview":"whole-step efficiency","textChars":21,"textLines":1,"bbox":[1580,704,254,22]}
+{"kind":"textbox","id":"sh/dcbulwva","slide":6,"name":"sol-caveat","text":"Efficiency is a schedule-level lower-bound ratio—not literal array occupancy.","textPreview":"Efficiency is a schedule-level lower-bound ratio—not literal array occupancy.","textChars":77,"textLines":1,"bbox":[1018,748,816,22]}
+{"kind":"textbox","id":"sh/2lszqtcj","slide":6,"name":"source-5","text":"Voyager schedule cycles; affine target formula; measured FP16 acceptance for N=64.","textPreview":"Voyager schedule cycles; affine target formula; measured FP16 acceptance for N=64.","textChars":82,"textLines":1,"bbox":[132,994,458,28]}
+{"kind":"textbox","id":"sh/v6psfil0","slide":6,"name":"page-5","text":"05","textPreview":"05","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"notes","id":"nt/mlkjm1cf","slide":6,"text":"For the affine estimate, result_L1 includes fixed work such as lm_head, while L2 minus L1 isolates one incremental decoder layer. Multiply that incremental layer by 31 and add the one-layer result. Then add the full five-head schedule. Finally divide by tokens per step from the GPU run. On the right, explain that speed of light is max of memory and compute lower bounds under ideal overlap; the shown ratios are schedule efficiency, not utilization of one unit."}
+{"kind":"slide","id":"sl/58z25kb6","slide":7,"title":"MODELED + MEASURED → PROJECTED","textShapes":14}
+{"kind":"shape","id":"sh/9cvixcze","slide":7,"name":"red-spine-6","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/ylc7u54z","slide":7,"name":"evidence-6","text":"MODELED + MEASURED → PROJECTED","textPreview":"MODELED + MEASURED → PROJECTED","textChars":30,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/r65wjudg","slide":7,"name":"slide-title-6","text":"Four paths, one throughput comparison","textPreview":"Four paths, one throughput comparison","textChars":37,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/g3ex0nux","slide":7,"name":"slide-subtitle-6","text":"Quantization is the largest modeled lever; Medusa adds a smaller but still meaningful gain on top.","textPreview":"Quantization is the largest modeled lever; Medusa adds a smaller but still meaningful gain on top.","textChars":98,"textLines":1,"bbox":[132,160,998,56]}
+{"kind":"textbox","id":"sh/nih4byhg","slide":7,"name":"four-path-quant-speedup-value","text":"2.97×","textPreview":"2.97×","textChars":5,"textLines":1,"bbox":[1460,518,374,60]}
+{"kind":"textbox","id":"sh/g7adsji5","slide":7,"name":"four-path-quant-speedup-label","text":"normal-step reduction","textPreview":"normal-step reduction","textChars":21,"textLines":1,"bbox":[1460,582,374,22]}
+{"kind":"textbox","id":"sh/9s36hcrm","slide":7,"name":"four-path-quant-speedup-note","text":"219.623 → 74.003 ms","textPreview":"219.623 → 74.003 ms","textChars":19,"textLines":1,"bbox":[1460,608,374,18]}
+{"kind":"shape","id":"sh/d8v6psfi","slide":7,"name":"four-path-rule-1","bbox":[1460,648,374,2]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":7,"name":"four-path-bf16-medusa-value","text":"1.97×","textPreview":"1.97×","textChars":5,"textLines":1,"bbox":[1460,672,374,60]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":7,"name":"four-path-bf16-medusa-label","text":"BF16 Medusa vs BF16 normal","textPreview":"BF16 Medusa vs BF16 normal","textChars":26,"textLines":1,"bbox":[1460,736,374,22]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":7,"name":"four-path-bf16-medusa-note","text":"best sampled: N=64","textPreview":"best sampled: N=64","textChars":18,"textLines":1,"bbox":[1460,762,374,18]}
+{"kind":"shape","id":"sh/dg7adsji","slide":7,"name":"four-path-rule-2","bbox":[1460,802,374,2]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":7,"name":"four-path-quant-medusa-value","text":"1.19×","textPreview":"1.19×","textChars":5,"textLines":1,"bbox":[1460,826,374,60]}
+{"kind":"textbox","id":"sh/vahoza1g","slide":7,"name":"four-path-quant-medusa-label","text":"quant Medusa vs quant normal","textPreview":"quant Medusa vs quant normal","textChars":28,"textLines":1,"bbox":[1460,890,374,22]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":7,"name":"four-path-quant-medusa-note","text":"best projected: N=32","textPreview":"best projected: N=32","textChars":20,"textLines":1,"bbox":[1460,916,374,18]}
+{"kind":"textbox","id":"sh/dsji5sne","slide":7,"name":"source-6","text":"Vicuna-7B, context 512, BF16 KV. Medusa acceptance measured in FP16; quantized acceptance projected.","textPreview":"Vicuna-7B, context 512, BF16 KV. Medusa acceptance measured in FP16; quantized acceptance projected.","textChars":100,"textLines":1,"bbox":[132,1006,578,16]}
+{"kind":"textbox","id":"sh/o7qpg3ex","slide":7,"name":"page-6","text":"06","textPreview":"06","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"chart","id":"ch/8jqh0fep","slide":7,"name":"four-path-chart","chartType":"bar","title":"Projected output throughput (tokens/s)","bbox":[132,245.2,1284.95,730]}
+{"kind":"image","id":"im/eloj2t83","slide":7,"name":"quant-codebook","bbox":[1460.95,320.04,373.05,143.51]}
+{"kind":"notes","id":"nt/58z25kb6","slide":7,"text":"Lead with the ranking, not false precision. BF16 normal is 4.553 tokens/s. BF16 Medusa peaks at 8.953 tokens/s at N=64, about 1.97x. The provisional quantized normal estimate is 13.513 tokens/s, and quantized Medusa peaks at 16.060 projected tokens/s at N=32, about 1.19x above that quantized baseline. Quantization and speculation do not multiply independently because quantization removes weight-streaming slack."}
+{"kind":"slide","id":"sl/0z61032l","slide":8,"title":"ACCEPTANCE MEASURED · THROUGHPUT PROJECTED","textShapes":16}
+{"kind":"shape","id":"sh/qd4vmtwr","slide":8,"name":"red-spine-7","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/x4nap4r6","slide":8,"name":"evidence-7","text":"ACCEPTANCE MEASURED · THROUGHPUT PROJECTED","textPreview":"ACCEPTANCE MEASURED · THROUGHPUT PROJECTED","textChars":42,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/8jqh0fep","slide":8,"name":"slide-title-7","text":"Acceptance must outrun step cost","textPreview":"Acceptance must outrun step cost","textChars":32,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/fa9w3m94","slide":8,"name":"slide-subtitle-7","text":"More candidates raise decoded tokens per step—but the best throughput occurs where that gain still beats verification latency.","textPreview":"More candidates raise decoded tokens per step—but the best throughput occurs where that gain still beats verification latency.","textChars":126,"textLines":1,"bbox":[132,160,1306,56]}
+{"kind":"textbox","id":"sh/xczed8v6","slide":8,"name":"acceptance-source-label","text":"FP16 GREEDY MT-BENCH","textPreview":"FP16 GREEDY MT-BENCH","textChars":20,"textLines":1,"bbox":[1354,358,480,20]}
+{"kind":"textbox","id":"sh/8v6psfil","slide":8,"name":"accept-n4-value","text":"1.7436","textPreview":"1.7436","textChars":6,"textLines":1,"bbox":[1354,396,480,60]}
+{"kind":"textbox","id":"sh/je9cvixc","slide":8,"name":"accept-n4-label","text":"tokens/step · N=4","textPreview":"tokens/step · N=4","textChars":17,"textLines":1,"bbox":[1354,460,480,22]}
+{"kind":"textbox","id":"sh/qtcj6tov","slide":8,"name":"accept-n4-note","text":"9,126 tokens / 5,234 steps","textPreview":"9,126 tokens / 5,234 steps","textChars":26,"textLines":1,"bbox":[1354,484,480,18]}
+{"kind":"shape","id":"sh/svu9knih","slide":8,"name":"accept-rule-1","bbox":[1354,520,480,2]}
+{"kind":"textbox","id":"sh/hgn29gr2","slide":8,"name":"accept-n32-value","text":"2.2817","textPreview":"2.2817","textChars":6,"textLines":1,"bbox":[1354,540,480,60]}
+{"kind":"textbox","id":"sh/ap4r65wj","slide":8,"name":"accept-n32-label","text":"tokens/step · N=32","textPreview":"tokens/step · N=32","textChars":18,"textLines":1,"bbox":[1354,604,480,22]}
+{"kind":"textbox","id":"sh/za1gvy90","slide":8,"name":"accept-n32-note","text":"9,186 / 4,026","textPreview":"9,186 / 4,026","textChars":13,"textLines":1,"bbox":[1354,630,480,18]}
+{"kind":"shape","id":"sh/s36hcrmh","slide":8,"name":"accept-rule-2","bbox":[1354,666,480,2]}
+{"kind":"textbox","id":"sh/hoza1gvy","slide":8,"name":"accept-n64-value","text":"2.4039","textPreview":"2.4039","textChars":6,"textLines":1,"bbox":[1354,686,480,60]}
+{"kind":"textbox","id":"sh/a1gvy90j","slide":8,"name":"accept-n64-label","text":"tokens/step · N=64","textPreview":"tokens/step · N=64","textChars":18,"textLines":1,"bbox":[1354,750,480,22]}
+{"kind":"textbox","id":"sh/zidonyd0","slide":8,"name":"accept-n64-note","text":"9,070 / 3,773","textPreview":"9,070 / 3,773","textChars":13,"textLines":1,"bbox":[1354,776,480,18]}
+{"kind":"textbox","id":"sh/s72x4nap","slide":8,"name":"acceptance-takeaway","text":"N=32 wins after quantization because its lower step cost outweighs N=64’s extra acceptance.","textPreview":"N=32 wins after quantization because its lower step cost outweighs N=64’s extra acceptance.","textChars":91,"textLines":1,"bbox":[1354,812,480,52]}
+{"kind":"textbox","id":"sh/lszqtcj6","slide":8,"name":"source-7","text":"Raw acceptance: run_logs/modal/gpu_suite_limit20/medusa_tree{N}.steps.csv.","textPreview":"Raw acceptance: run_logs/modal/gpu_suite_limit20/medusa_tree{N}.steps.csv.","textChars":74,"textLines":1,"bbox":[132,1006,424,16]}
+{"kind":"textbox","id":"sh/pg3ex0nu","slide":8,"name":"page-7","text":"07","textPreview":"07","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"chart","id":"ch/g7adsji5","slide":8,"name":"acceptance-chart","chartType":"line","title":"Acceptance-adjusted throughput","bbox":[132,245.2,1175.76,730]}
+{"kind":"notes","id":"nt/0z61032l","slide":8,"text":"Define tokens per step as total appended decoded tokens divided by Medusa steps. These values are device-independent for greedy acceptance but were measured with FP16 weights on a GPU. BF16 throughput continues to improve slightly through N=64. In the quantized projection, N=32 wins because step latency rises faster than acceptance after that point. Quantized acceptance could change, so the teal curve is explicitly provisional."}
+{"kind":"slide","id":"sl/fu18jqh0","slide":9,"title":"AFFINE SPHINX-QUANTIZED TARGET + DIRECT HEADS","textShapes":12}
+{"kind":"shape","id":"sh/1032lszq","slide":9,"name":"red-spine-8","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/u9knih4b","slide":9,"name":"evidence-8","text":"AFFINE SPHINX-QUANTIZED TARGET + DIRECT HEADS","textPreview":"AFFINE SPHINX-QUANTIZED TARGET + DIRECT HEADS","textChars":45,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/judg7ads","slide":9,"name":"slide-title-8","text":"The tree-width knee is real","textPreview":"The tree-width knee is real","textChars":27,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/c7u54zid","slide":9,"name":"slide-subtitle-8","text":"N=64 fills one position tile; N=96 requires another partially occupied block and adds attention and activation work.","textPreview":"N=64 fills one position tile; N=96 requires another partially occupied block and adds attention and activation work.","textChars":116,"textLines":1,"bbox":[132,160,1172,56]}
+{"kind":"textbox","id":"sh/u18jqh0f","slide":9,"name":"knee-jump-value","text":"+39%","textPreview":"+39%","textChars":4,"textLines":1,"bbox":[1404,392,430,60]}
+{"kind":"textbox","id":"sh/jm1cfa9w","slide":9,"name":"knee-jump-label","text":"N=64 → N=96 step cost","textPreview":"N=64 → N=96 step cost","textChars":21,"textLines":1,"bbox":[1404,456,430,22]}
+{"kind":"textbox","id":"sh/cvixczed","slide":9,"name":"knee-jump-note","text":"153.352 → 213.591 ms","textPreview":"153.352 → 213.591 ms","textChars":20,"textLines":1,"bbox":[1404,482,430,18]}
+{"kind":"shape","id":"sh/5gbq1ory","slide":9,"name":"knee-rule-1","bbox":[1404,524,430,2]}
+{"kind":"textbox","id":"sh/18jqh0fe","slide":9,"name":"knee-gemv","text":"N=1 → GEMV / 128 lanes","textPreview":"N=1 → GEMV / 128 lanes","textChars":22,"textLines":1,"bbox":[1404,550,430,28]}
+{"kind":"textbox","id":"sh/8nqxs72x","slide":9,"name":"knee-gemm","text":"N>1 → GEMM / 64×64 array","textPreview":"N>1 → GEMM / 64×64 array","textChars":24,"textLines":1,"bbox":[1404,600,430,28]}
+{"kind":"textbox","id":"sh/j2t83itg","slide":9,"name":"knee-classification-note","text":"N=4 is only the first non-one sampled point—not a hardware threshold.","textPreview":"N=4 is only the first non-one sampled point—not a hardware threshold.","textChars":69,"textLines":1,"bbox":[1404,650,430,44]}
+{"kind":"shape","id":"sh/qh0fepkz","slide":9,"name":"knee-rule-2","bbox":[1404,718,430,2]}
+{"kind":"textbox","id":"sh/1w7mp0bi","slide":9,"name":"knee-cost-note","text":"Physical cost still includes input traffic, array fill/skew, drains, attention, and output movement.","textPreview":"Physical cost still includes input traffic, array fill/skew, drains, attention, and output movement.","textChars":100,"textLines":1,"bbox":[1404,744,430,72]}
+{"kind":"textbox","id":"sh/8bat47y1","slide":9,"name":"source-8","text":"Selected N sweep, context 512. Tree attention is a dense shape-equivalent proxy; no sparsity credit.","textPreview":"Selected N sweep, context 512. Tree attention is a dense shape-equivalent proxy; no sparsity credit.","textChars":100,"textLines":1,"bbox":[132,994,536,28]}
+{"kind":"textbox","id":"sh/jqh0fepk","slide":9,"name":"page-8","text":"08","textPreview":"08","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"chart","id":"ch/29gr2p8n","slide":9,"name":"knee-chart","chartType":"line","title":"Static Medusa step latency","bbox":[132,245.2,1223.96,718]}
+{"kind":"notes","id":"nt/fu18jqh0","slide":9,"text":"Clarify what is inferred versus directly observed. The observed latency curve has a clear jump from N=64 to N=96. The physical explanation consistent with Voyager’s mapping is a second 64-row block that is only partially occupied at N=96, plus additional attention and activation traffic. The exact jump is the sum of per-operation tiling choices, not one global rule. N=128 fills two row blocks but still does twice the position work."}
+{"kind":"slide","id":"sl/qh0fepkz","slide":10,"title":"PENDING SIBLING EXPERIMENT HANDOFF","textShapes":15}
+{"kind":"shape","id":"sh/vahoza1g","slide":10,"name":"red-spine-9","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/ovahoza1","slide":10,"name":"evidence-9","text":"PENDING SIBLING EXPERIMENT HANDOFF","textPreview":"PENDING SIBLING EXPERIMENT HANDOFF","textChars":34,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/dg7adsji","slide":10,"name":"slide-title-9","text":"Standard speculative: Llama target + draft","textPreview":"Standard speculative: Llama target + draft","textChars":42,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":10,"name":"slide-subtitle-9","text":"The same four-path analysis is running for the repository’s target/draft pair.","textPreview":"The same four-path analysis is running for the repository’s target/draft pair.","textChars":78,"textLines":1,"bbox":[132,160,764,28]}
+{"kind":"textbox","id":"sh/z25kb6xk","slide":10,"name":"llama-pending-label","text":"RESULTS PENDING","textPreview":"RESULTS PENDING","textChars":15,"textLines":1,"bbox":[132,462,1702,22]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":10,"name":"llama-pending-title","text":"Do not infer a speedup from Medusa.","textPreview":"Do not infer a speedup from Medusa.","textChars":35,"textLines":1,"bbox":[132,512,1702,58]}
+{"kind":"textbox","id":"sh/d8v6psfi","slide":10,"name":"llama-pending-copy","text":"Standard speculative decoding pays for a separate draft model, then verifies K+1 target positions. The final slide will report exact model IDs, draft budget, target + draft step costs, measured acceptance, and break-even tokens.","textPreview":"Standard speculative decoding pays for a separate draft model, then verifies K+1 target positions. The final slide will report exact mode...","textChars":228,"textLines":1,"bbox":[132,598,1398,66]}
+{"kind":"textbox","id":"sh/6dcbulwv","slide":10,"name":"llama-flow-draft","text":"draft model × K","textPreview":"draft model × K","textChars":15,"textLines":1,"bbox":[132,696,270,28]}
+{"kind":"textbox","id":"sh/vy90je9c","slide":10,"name":"llama-arrow-1","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[416,690,42,40]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":10,"name":"llama-flow-target","text":"target verifies K+1","textPreview":"target verifies K+1","textChars":19,"textLines":1,"bbox":[472,696,320,28]}
+{"kind":"textbox","id":"sh/y90je9cv","slide":10,"name":"llama-arrow-2","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[806,690,42,40]}
+{"kind":"textbox","id":"sh/5wjudg7a","slide":10,"name":"llama-flow-accept","text":"accept/reject","textPreview":"accept/reject","textChars":13,"textLines":1,"bbox":[862,696,230,28]}
+{"kind":"textbox","id":"sh/gbq1oryt","slide":10,"name":"llama-arrow-3","text":"→","textPreview":"→","textChars":1,"textLines":1,"bbox":[1106,690,42,40]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":10,"name":"llama-flow-output","text":"output tokens","textPreview":"output tokens","textChars":13,"textLines":1,"bbox":[1162,696,240,28]}
+{"kind":"textbox","id":"sh/yhgn29gr","slide":10,"name":"source-9","text":"Awaiting docs/llama_assisted_sphinx_results.md. No values are invented.","textPreview":"Awaiting docs/llama_assisted_sphinx_results.md. No values are invented.","textChars":71,"textLines":1,"bbox":[132,1006,394,16]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":10,"name":"page-9","text":"09","textPreview":"09","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"notes","id":"nt/qh0fepkz","slide":10,"text":"This is intentionally a blocker slide in the first draft. Standard speculative decoding differs from Medusa because it pays a separate draft model repeatedly. We will not substitute Medusa acceptance or head costs. Replace this slide only from the completed experiment handoff, including exact model IDs and any memory/export blocker."}
+{"kind":"slide","id":"sl/29gr2p8n","slide":11,"title":"CURRENT DECISION READ","textShapes":17}
+{"kind":"shape","id":"sh/2p8nqxs7","slide":11,"name":"red-spine-10","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/9gr2p8nq","slide":11,"name":"evidence-10","text":"CURRENT DECISION READ","textPreview":"CURRENT DECISION READ","textChars":21,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/gvy90je9","slide":11,"name":"slide-title-10","text":"Quantize first; speculate with restraint","textPreview":"Quantize first; speculate with restraint","textChars":40,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/r2p8nqxs","slide":11,"name":"slide-subtitle-10","text":"The current ranking favors the simplest path that preserves measured headroom.","textPreview":"The current ranking favors the simplest path that preserves measured headroom.","textChars":78,"textLines":1,"bbox":[132,160,830,56]}
+{"kind":"textbox","id":"sh/2hwfyxob","slide":11,"name":"rec-1-num","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[132,452,90,64]}
+{"kind":"textbox","id":"sh/94fu18jq","slide":11,"name":"rec-1-title","text":"Lock down the quantized normal path","textPreview":"Lock down the quantized normal path","textChars":35,"textLines":1,"bbox":[254,446,1378,42]}
+{"kind":"textbox","id":"sh/kjm1cfa9","slide":11,"name":"rec-1-copy","text":"Largest modeled lever: 219.623 → 74.003 ms, but rerun with scope-matched full export and correct KV accounting.","textPreview":"Largest modeled lever: 219.623 → 74.003 ms, but rerun with scope-matched full export and correct KV accounting.","textChars":111,"textLines":1,"bbox":[254,492,1378,28]}
+{"kind":"textbox","id":"sh/rqd4vmtw","slide":11,"name":"rec-1-metric","text":"2.97×","textPreview":"2.97×","textChars":5,"textLines":1,"bbox":[1664,456,170,56]}
+{"kind":"shape","id":"sh/25kb6xkf","slide":11,"name":"rec-rule-1","bbox":[132,544,1702,2]}
+{"kind":"textbox","id":"sh/4fu18jqh","slide":11,"name":"rec-2-num","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[132,572,90,64]}
+{"kind":"textbox","id":"sh/x0nuxc3y","slide":11,"name":"rec-2-title","text":"Keep BF16 Medusa N=64 as the strongest validated shape","textPreview":"Keep BF16 Medusa N=64 as the strongest validated shape","textChars":54,"textLines":1,"bbox":[254,566,1378,42]}
+{"kind":"textbox","id":"sh/m94fu18j","slide":11,"name":"rec-2-copy","text":"Measured acceptance plus modeled target/head cost projects 8.953 tok/s versus 4.553 normal.","textPreview":"Measured acceptance plus modeled target/head cost projects 8.953 tok/s versus 4.553 normal.","textChars":91,"textLines":1,"bbox":[254,612,1378,28]}
+{"kind":"textbox","id":"sh/fu18jqh0","slide":11,"name":"rec-2-metric","text":"1.97×","textPreview":"1.97×","textChars":5,"textLines":1,"bbox":[1664,576,170,56]}
+{"kind":"shape","id":"sh/83itgfml","slide":11,"name":"rec-rule-2","bbox":[132,664,1702,2]}
+{"kind":"textbox","id":"sh/xobm58z2","slide":11,"name":"rec-3-num","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[132,692,90,64]}
+{"kind":"textbox","id":"sh/qxs72x4n","slide":11,"name":"rec-3-title","text":"Treat quantized Medusa N=32 as the upside case","textPreview":"Treat quantized Medusa N=32 as the upside case","textChars":46,"textLines":1,"bbox":[254,686,1378,42]}
+{"kind":"textbox","id":"sh/fil0rqd4","slide":11,"name":"rec-3-copy","text":"Best projected result: 16.060 tok/s—but it needs quantized acceptance, P=1 reordering, and dynamic-cost measurements.","textPreview":"Best projected result: 16.060 tok/s—but it needs quantized acceptance, P=1 reordering, and dynamic-cost measurements.","textChars":117,"textLines":1,"bbox":[254,732,1378,28]}
+{"kind":"textbox","id":"sh/4zidonyd","slide":11,"name":"rec-3-metric","text":"1.19×","textPreview":"1.19×","textChars":5,"textLines":1,"bbox":[1664,696,170,56]}
+{"kind":"textbox","id":"sh/xkf6dcbu","slide":11,"name":"source-10","text":"Ranking is provisional; only BF16 normal is a directly compiled full-target graph.","textPreview":"Ranking is provisional; only BF16 normal is a directly compiled full-target graph.","textChars":82,"textLines":1,"bbox":[132,994,428,28]}
+{"kind":"textbox","id":"sh/xczed8v6","slide":11,"name":"page-10","text":"10","textPreview":"10","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"notes","id":"nt/29gr2p8n","slide":11,"text":"The recommendation is sequencing, not a claim that the current ratios are final. First make the quantized normal baseline scope-matched and fix KV accounting because it dominates every comparison. Second retain BF16 N=64 as the strongest current Medusa projection grounded in measured acceptance. Third treat quantized N=32 as upside until quantized acceptance and the P=1 reorder are implemented and measured."}
+{"kind":"slide","id":"sl/re1w7mp0","slide":12,"title":"EVIDENCE LEDGER","textShapes":20}
+{"kind":"shape","id":"sh/dg7adsji","slide":12,"name":"red-spine-11","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/6tovahoz","slide":12,"name":"evidence-11","text":"EVIDENCE LEDGER","textPreview":"EVIDENCE LEDGER","textChars":15,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/vahoza1g","slide":12,"name":"slide-title-11","text":"What the numbers do—and don’t—claim","textPreview":"What the numbers do—and don’t—claim","textChars":35,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/onyd0z61","slide":12,"name":"slide-subtitle-11","text":"The result is useful for prioritization because its uncertainty is visible, not because every layer is already silicon-accurate.","textPreview":"The result is useful for prioritization because its uncertainty is visible, not because every layer is already silicon-accurate.","textChars":128,"textLines":1,"bbox":[132,160,1234,56]}
+{"kind":"shape","id":"sh/d8v6psfi","slide":12,"name":"cav-h1","bbox":[132,245.2,250,56]}
+{"kind":"textbox","id":"sh/6hcrmhk3","slide":12,"name":"cav-h1-text","text":"LAYER","textPreview":"LAYER","textChars":5,"textLines":1,"bbox":[150,258,214,22]}
+{"kind":"shape","id":"sh/z25kb6xk","slide":12,"name":"cav-h2","bbox":[384,245.2,300,56]}
+{"kind":"textbox","id":"sh/oj2t83it","slide":12,"name":"cav-h2-text","text":"STATUS","textPreview":"STATUS","textChars":6,"textLines":1,"bbox":[402,258,264,22]}
+{"kind":"shape","id":"sh/d4vmtwra","slide":12,"name":"cav-h3","bbox":[686,245.2,1148,56]}
+{"kind":"textbox","id":"sh/h4byhgn2","slide":12,"name":"cav-h3-text","text":"WHAT CAN MOVE THE ANSWER","textPreview":"WHAT CAN MOVE THE ANSWER","textChars":24,"textLines":1,"bbox":[704,258,1112,22]}
+{"kind":"shape","id":"sh/sji5snel","slide":12,"name":"cav-r1a","bbox":[132,303.2,250,163.5]}
+{"kind":"textbox","id":"sh/3ylc7u54","slide":12,"name":"cav-r1a-text","text":"Graph scope","textPreview":"Graph scope","textChars":11,"textLines":1,"bbox":[150,322,214,26]}
+{"kind":"shape","id":"sh/adsji5sn","slide":12,"name":"cav-r1b","bbox":[384,303.2,300,163.5]}
+{"kind":"textbox","id":"sh/lszqtcj6","slide":12,"name":"cav-r1b-text","text":"Not matched","textPreview":"Not matched","textChars":11,"textLines":1,"bbox":[402,322,264,22]}
+{"kind":"shape","id":"sh/s72x4nap","slide":12,"name":"cav-r1c","bbox":[686,303.2,1148,163.5]}
+{"kind":"textbox","id":"sh/3m94fu18","slide":12,"name":"cav-r1c-text","text":"Quant wrapper starts from embeddings and omits final norm; BF16 full export includes both.","textPreview":"Quant wrapper starts from embeddings and omits final norm; BF16 full export includes both.","textChars":90,"textLines":1,"bbox":[704,322,1112,24]}
+{"kind":"shape","id":"sh/a5gbq1or","slide":12,"name":"cav-r2a","bbox":[132,468.7,250,163.5]}
+{"kind":"textbox","id":"sh/hoza1gvy","slide":12,"name":"cav-r2a-text","text":"Target timing","textPreview":"Target timing","textChars":13,"textLines":1,"bbox":[150,486,214,26]}
+{"kind":"shape","id":"sh/s36hcrmh","slide":12,"name":"cav-r2b","bbox":[384,468.7,300,163.5]}
+{"kind":"textbox","id":"sh/4zidonyd","slide":12,"name":"cav-r2b-text","text":"Extrapolated","textPreview":"Extrapolated","textChars":12,"textLines":1,"bbox":[402,486,264,22]}
+{"kind":"shape","id":"sh/xkf6dcbu","slide":12,"name":"cav-r2c","bbox":[686,468.7,1148,163.5]}
+{"kind":"textbox","id":"sh/mtwra5gb","slide":12,"name":"cav-r2c-text","text":"Most target points use L1 + 31×(L2−L1); cross-layer overlap and reuse are not scheduled.","textPreview":"Most target points use L1 + 31×(L2−L1); cross-layer overlap and reuse are not scheduled.","textChars":88,"textLines":1,"bbox":[704,486,1112,24]}
+{"kind":"shape","id":"sh/fepkzupw","slide":12,"name":"cav-r3a","bbox":[132,634.2,250,163.5]}
+{"kind":"textbox","id":"sh/4r65wjud","slide":12,"name":"cav-r3a-text","text":"KV + dynamic work","textPreview":"KV + dynamic work","textChars":17,"textLines":1,"bbox":[150,652,214,26]}
+{"kind":"shape","id":"sh/xc3ylc7u","slide":12,"name":"cav-r3b","bbox":[384,634.2,300,163.5]}
+{"kind":"textbox","id":"sh/mlkjm1cf","slide":12,"name":"cav-r3b-text","text":"Missing / unpriced","textPreview":"Missing / unpriced","textChars":18,"textLines":1,"bbox":[402,652,264,22]}
+{"kind":"shape","id":"sh/f6dcbulw","slide":12,"name":"cav-r3c","bbox":[686,634.2,1148,163.5]}
+{"kind":"textbox","id":"sh/4fu18jqh","slide":12,"name":"cav-r3c-text","text":"Quant reports KV bytes=0; selection, gather, KV compaction, controller, and loop control are omitted.","textPreview":"Quant reports KV bytes=0; selection, gather, KV compaction, controller, and loop control are omitted.","textChars":101,"textLines":1,"bbox":[704,652,1112,24]}
+{"kind":"shape","id":"sh/x0nuxc3y","slide":12,"name":"cav-r4a","bbox":[132,799.7,250,163.5]}
+{"kind":"textbox","id":"sh/nuxc3ylc","slide":12,"name":"cav-r4a-text","text":"Throughput","textPreview":"Throughput","textChars":10,"textLines":1,"bbox":[150,818,214,26]}
+{"kind":"shape","id":"sh/y90je9cv","slide":12,"name":"cav-r4b","bbox":[384,799.7,300,163.5]}
+{"kind":"textbox","id":"sh/5wjudg7a","slide":12,"name":"cav-r4b-text","text":"Projected","textPreview":"Projected","textChars":9,"textLines":1,"bbox":[402,818,264,22]}
+{"kind":"shape","id":"sh/gbq1oryt","slide":12,"name":"cav-r4c","bbox":[686,799.7,1148,163.5]}
+{"kind":"textbox","id":"sh/n29gr2p8","slide":12,"name":"cav-r4c-text","text":"Acceptance is FP16 GPU-measured; P=1 reorders heads after selection and the chosen-state gather is not priced.","textPreview":"Acceptance is FP16 GPU-measured; P=1 reorders heads after selection and the chosen-state gather is not priced.","textChars":110,"textLines":1,"bbox":[704,818,1112,24]}
+{"kind":"textbox","id":"sh/yhgn29gr","slide":12,"name":"source-11","text":"No RTL or chip latency has been measured. Context fixed at 512; DRAM/bank parameters are assumptions.","textPreview":"No RTL or chip latency has been measured. Context fixed at 512; DRAM/bank parameters are assumptions.","textChars":101,"textLines":1,"bbox":[132,994,578,28]}
+{"kind":"textbox","id":"sh/58z25kb6","slide":12,"name":"page-11","text":"11","textPreview":"11","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"notes","id":"nt/re1w7mp0","slide":12,"text":"Do not apologize for the caveats; use them to define the validation plan. The biggest comparison risk is graph scope: the quantized wrapper is not yet the same complete model path as the BF16 exporter. Second, affine extrapolation is not integrated 32-layer scheduling. Third, quantized KV traffic is zero in the report and may be absent or misclassified. Finally, the throughput layer uses FP16 acceptance and an optimized P=1 head reorder that the current software decoder does not execute."}
+{"kind":"slide","id":"sl/4fu18jqh","slide":13,"title":"RECOMMENDED NEXT STEPS","textShapes":17}
+{"kind":"shape","id":"sh/3m94fu18","slide":13,"name":"red-spine-12","bbox":[88,56,8,968]}
+{"kind":"textbox","id":"sh/s72x4nap","slide":13,"name":"evidence-12","text":"RECOMMENDED NEXT STEPS","textPreview":"RECOMMENDED NEXT STEPS","textChars":22,"textLines":1,"bbox":[132,58,1702,18]}
+{"kind":"textbox","id":"sh/lszqtcj6","slide":13,"name":"slide-title-12","text":"The shortest path to evidence","textPreview":"The shortest path to evidence","textChars":29,"textLines":1,"bbox":[132,88,1702,60]}
+{"kind":"textbox","id":"sh/adsji5sn","slide":13,"name":"slide-subtitle-12","text":"Four experiments convert the current ranking into a defensible hardware claim.","textPreview":"Four experiments convert the current ranking into a defensible hardware claim.","textChars":78,"textLines":1,"bbox":[132,160,808,28]}
+{"kind":"textbox","id":"sh/3ylc7u54","slide":13,"name":"next-1-n","text":"01","textPreview":"01","textChars":2,"textLines":1,"bbox":[132,430,70,44]}
+{"kind":"textbox","id":"sh/sji5snel","slide":13,"name":"next-1-t","text":"Scope-match the full BF16 and quantized exports","textPreview":"Scope-match the full BF16 and quantized exports","textChars":47,"textLines":1,"bbox":[226,436,936,32]}
+{"kind":"shape","id":"sh/h4byhgn2","slide":13,"name":"next-r1","bbox":[132,492,1030,2]}
+{"kind":"textbox","id":"sh/ap4r65wj","slide":13,"name":"next-2-n","text":"02","textPreview":"02","textChars":2,"textLines":1,"bbox":[132,512,70,44]}
+{"kind":"textbox","id":"sh/za1gvy90","slide":13,"name":"next-2-t","text":"Reconcile KV traffic; sweep context lengths","textPreview":"Reconcile KV traffic; sweep context lengths","textChars":43,"textLines":1,"bbox":[226,518,936,32]}
+{"kind":"shape","id":"sh/z61032ls","slide":13,"name":"next-r2","bbox":[132,572,1030,2]}
+{"kind":"textbox","id":"sh/al87ed8b","slide":13,"name":"next-3-n","text":"03","textPreview":"03","textChars":2,"textLines":1,"bbox":[132,592,70,44]}
+{"kind":"textbox","id":"sh/hcrmhk3q","slide":13,"name":"next-3-t","text":"Measure quantized acceptance + implement P=1 reorder","textPreview":"Measure quantized acceptance + implement P=1 reorder","textChars":52,"textLines":1,"bbox":[226,598,936,32]}
+{"kind":"shape","id":"sh/orytsvu9","slide":13,"name":"next-r3","bbox":[132,654,1030,2]}
+{"kind":"textbox","id":"sh/zupwb2hw","slide":13,"name":"next-4-n","text":"04","textPreview":"04","textChars":2,"textLines":1,"bbox":[132,674,70,44]}
+{"kind":"textbox","id":"sh/a9w3m94f","slide":13,"name":"next-4-t","text":"Validate GEMV, GEMM, attention, DMA against RTL","textPreview":"Validate GEMV, GEMM, attention, DMA against RTL","textChars":47,"textLines":1,"bbox":[226,680,936,32]}
+{"kind":"textbox","id":"sh/h0fepkzu","slide":13,"name":"next-close","text":"Then rerun the four-path table with measured dynamic overhead and confirmed memory parameters.","textPreview":"Then rerun the four-path table with measured dynamic overhead and confirmed memory parameters.","textChars":94,"textLines":1,"bbox":[132,736,1030,28]}
+{"kind":"textbox","id":"sh/zqtcj6to","slide":13,"name":"kv-figure-caption","text":"Sphinx deck example · Llama-2-13B","textPreview":"Sphinx deck example · Llama-2-13B","textChars":33,"textLines":1,"bbox":[1216,702,618,18]}
+{"kind":"textbox","id":"sh/65wjudg7","slide":13,"name":"kv-caption-title","text":"Context is a first-class parameter","textPreview":"Context is a first-class parameter","textChars":34,"textLines":1,"bbox":[1216,736,618,36]}
+{"kind":"textbox","id":"sh/ed8bat47","slide":13,"name":"kv-caption","text":"Report context + output length together. Keep BF16 KV as the control; test KIVI 2-bit separately.","textPreview":"Report context + output length together. Keep BF16 KV as the control; test KIVI 2-bit separately.","textChars":97,"textLines":1,"bbox":[1216,788,618,52]}
+{"kind":"textbox","id":"sh/7u54zido","slide":13,"name":"source-12","text":"Reference docs: docs/voyager_latency_explainer_for_mentor.md; docs/sphinx_hardware_parameters.md.","textPreview":"Reference docs: docs/voyager_latency_explainer_for_mentor.md; docs/sphinx_hardware_parameters.md.","textChars":97,"textLines":1,"bbox":[132,1006,566,16]}
+{"kind":"textbox","id":"sh/wfyxobm5","slide":13,"name":"page-12","text":"12","textPreview":"12","textChars":2,"textLines":1,"bbox":[1784,1006,50,16]}
+{"kind":"image","id":"im/u18jqh0f","slide":13,"name":"kv-cache-figure","bbox":[1222.73,353.4,604.54,330]}
+{"kind":"notes","id":"nt/4fu18jqh","slide":13,"text":"Close with a sequence that can falsify the current conclusion. Scope-match the graphs first. Fix KV accounting and test multiple contexts because the current context is only 512. Then measure quantized acceptance and include the P=1 gather and dynamic control costs. Finally validate representative operation schedules against RTL before promoting modeled latency to a hardware claim. KIVI 2-bit KV should remain a separate experiment from the initial BF16 KV control."}

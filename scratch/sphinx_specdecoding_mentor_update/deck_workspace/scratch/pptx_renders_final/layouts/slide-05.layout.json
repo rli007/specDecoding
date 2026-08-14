@@ -1,0 +1,1348 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/mlkjm1cf",
+    "id": "mlkjm1cf",
+    "slide": 6,
+    "layoutId": "/ppt/slideLayouts/slideLayout2.xml",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#F7F3ED",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout2.xml",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vahoza1g",
+      "id": "1",
+      "name": "red-spine-5",
+      "bbox": [
+        88,
+        56,
+        8,
+        968
+      ],
+      "geometry": "rect",
+      "fillColor": "#981918"
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ovahoza1",
+      "id": "2",
+      "name": "evidence-5",
+      "bbox": [
+        132,
+        58,
+        1702,
+        18
+      ],
+      "geometry": "rect",
+      "text": "WORKED EXAMPLES",
+      "textPreview": "WORKED EXAMPLES",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "WORKED EXAMPLES"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "WORKED EXAMPLES",
+          "runs": [
+            {
+              "index": 1,
+              "text": "WORKED EXAMPLES",
+              "fontSize": 15,
+              "color": "#981918",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dg7adsji",
+      "id": "3",
+      "name": "slide-title-5",
+      "bbox": [
+        132,
+        88,
+        1702,
+        60
+      ],
+      "geometry": "rect",
+      "text": "From cycles to latency",
+      "textPreview": "From cycles to latency",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "From cycles to latency"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "From cycles to latency",
+          "runs": [
+            {
+              "index": 1,
+              "text": "From cycles to latency",
+              "fontSize": 50,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6hcrmhk3",
+      "id": "4",
+      "name": "slide-subtitle-5",
+      "bbox": [
+        132,
+        160,
+        1232,
+        28
+      ],
+      "geometry": "rect",
+      "text": "At 1 GHz, one million scheduled cycles is one millisecond; Medusa adds components, then divides by accepted tokens.",
+      "textPreview": "At 1 GHz, one million scheduled cycles is one millisecond; Medusa adds components, then divides by accepted tokens.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 2,
+        "lines": [
+          {
+            "index": 1,
+            "text": "At 1 GHz, one million scheduled cycles is one millisecond; Medusa adds components, then divides by accepted"
+          },
+          {
+            "index": 2,
+            "text": "tokens."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "At 1 GHz, one million scheduled cycles is one millisecond; Medusa adds components, then divides by accepted tokens.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "At 1 GHz, one million scheduled cycles is one millisecond; Medusa adds components, then divides by accepted tokens.",
+              "fontSize": 23,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/z25kb6xk",
+      "id": "5",
+      "name": "arith-quant-label",
+      "bbox": [
+        132,
+        436,
+        816,
+        22
+      ],
+      "geometry": "rect",
+      "text": "QUANTIZED MEDUSA · N=64",
+      "textPreview": "QUANTIZED MEDUSA · N=64",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "QUANTIZED MEDUSA · N=64"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "QUANTIZED MEDUSA · N=64",
+          "runs": [
+            {
+              "index": 1,
+              "text": "QUANTIZED MEDUSA · N=64",
+              "fontSize": 17,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/onyd0z61",
+      "id": "6",
+      "name": "arith-formula",
+      "bbox": [
+        132,
+        474,
+        816,
+        34
+      ],
+      "geometry": "rect",
+      "text": "6.652 + 31 × (11.182 − 6.652)",
+      "textPreview": "6.652 + 31 × (11.182 − 6.652)",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "6.652 + 31 × (11.182 − 6.652)"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "6.652 + 31 × (11.182 − 6.652)",
+          "runs": [
+            {
+              "index": 1,
+              "text": "6.652 + 31 × (11.182 − 6.652)",
+              "fontSize": 28,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/d8v6psfi",
+      "id": "7",
+      "name": "arith-target-result",
+      "bbox": [
+        132,
+        526,
+        816,
+        36
+      ],
+      "geometry": "rect",
+      "text": "= 147.071 ms target",
+      "textPreview": "= 147.071 ms target",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "= 147.071 ms target"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "= 147.071 ms target",
+          "runs": [
+            {
+              "index": 1,
+              "text": "= 147.071 ms",
+              "fontSize": 30,
+              "color": "#261C1A",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": " target",
+              "fontSize": 30,
+              "color": "#261C1A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6dcbulwv",
+      "id": "8",
+      "name": "arith-head-result",
+      "bbox": [
+        132,
+        580,
+        816,
+        36
+      ],
+      "geometry": "rect",
+      "text": "+ 6.281 ms five P=1 heads",
+      "textPreview": "+ 6.281 ms five P=1 heads",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "+ 6.281 ms five P=1 heads"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "+ 6.281 ms five P=1 heads",
+          "runs": [
+            {
+              "index": 1,
+              "text": "+ 6.281 ms",
+              "fontSize": 30,
+              "color": "#261C1A",
+              "bold": true
+            },
+            {
+              "index": 2,
+              "text": " five P=1 heads",
+              "fontSize": 30,
+              "color": "#261C1A"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vy90je9c",
+      "id": "9",
+      "name": "arith-sum-rule",
+      "bbox": [
+        132,
+        634,
+        816,
+        3
+      ],
+      "geometry": "rect",
+      "fillColor": "#1D7A78",
+      "lineColor": "#1D7A78",
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/nuxc3ylc",
+      "id": "10",
+      "name": "arith-token",
+      "bbox": [
+        132,
+        654,
+        816,
+        32
+      ],
+      "geometry": "rect",
+      "text": "153.352 ms / 2.4039 = 63.792 ms/token",
+      "textPreview": "153.352 ms / 2.4039 = 63.792 ms/token",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "153.352 ms / 2.4039 = 63.792 ms/token"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "153.352 ms / 2.4039 = 63.792 ms/token",
+          "runs": [
+            {
+              "index": 1,
+              "text": "153.352 ms / 2.4039 = 63.792 ms/token",
+              "fontSize": 26,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/y90je9cv",
+      "id": "11",
+      "name": "arith-throughput",
+      "bbox": [
+        132,
+        704,
+        816,
+        42
+      ],
+      "geometry": "rect",
+      "text": "→ 15.676 projected tok/s",
+      "textPreview": "→ 15.676 projected tok/s",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "→ 15.676 projected tok/s"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "→ 15.676 projected tok/s",
+          "runs": [
+            {
+              "index": 1,
+              "text": "→ 15.676 projected tok/s",
+              "fontSize": 35,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5wjudg7a",
+      "id": "12",
+      "name": "sol-label",
+      "bbox": [
+        1018,
+        412,
+        816,
+        22
+      ],
+      "geometry": "rect",
+      "text": "SPEED-OF-LIGHT CHECK",
+      "textPreview": "SPEED-OF-LIGHT CHECK",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "SPEED-OF-LIGHT CHECK"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "SPEED-OF-LIGHT CHECK",
+          "runs": [
+            {
+              "index": 1,
+              "text": "SPEED-OF-LIGHT CHECK",
+              "fontSize": 17,
+              "color": "#D6A53A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gbq1oryt",
+      "id": "13",
+      "name": "sol-formula",
+      "bbox": [
+        1018,
+        454,
+        816,
+        34
+      ],
+      "geometry": "rect",
+      "text": "memory floor = bytes / 64 GB/s",
+      "textPreview": "memory floor = bytes / 64 GB/s",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "memory floor = bytes / 64 GB/s"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "memory floor = bytes / 64 GB/s",
+          "runs": [
+            {
+              "index": 1,
+              "text": "memory floor = bytes / 64 GB/s",
+              "fontSize": 27,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 14,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n29gr2p8",
+      "id": "14",
+      "name": "sol-bf16-floor-value",
+      "bbox": [
+        1018,
+        508,
+        254,
+        60
+      ],
+      "geometry": "rect",
+      "text": "212.108",
+      "textPreview": "212.108",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "212.108"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "212.108",
+          "runs": [
+            {
+              "index": 1,
+              "text": "212.108",
+              "fontSize": 50,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 15,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yhgn29gr",
+      "id": "15",
+      "name": "sol-bf16-floor-label",
+      "bbox": [
+        1018,
+        572,
+        254,
+        22
+      ],
+      "geometry": "rect",
+      "text": "BF16 floor, ms",
+      "textPreview": "BF16 floor, ms",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "BF16 floor, ms"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "BF16 floor, ms",
+          "runs": [
+            {
+              "index": 1,
+              "text": "BF16 floor, ms",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 16,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/58z25kb6",
+      "id": "16",
+      "name": "sol-bf16-scheduled-value",
+      "bbox": [
+        1300,
+        508,
+        254,
+        60
+      ],
+      "geometry": "rect",
+      "text": "219.623",
+      "textPreview": "219.623",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "219.623"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "219.623",
+          "runs": [
+            {
+              "index": 1,
+              "text": "219.623",
+              "fontSize": 50,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 17,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/gn29gr2p",
+      "id": "17",
+      "name": "sol-bf16-scheduled-label",
+      "bbox": [
+        1300,
+        572,
+        254,
+        22
+      ],
+      "geometry": "rect",
+      "text": "scheduled, ms",
+      "textPreview": "scheduled, ms",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "scheduled, ms"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "scheduled, ms",
+          "runs": [
+            {
+              "index": 1,
+              "text": "scheduled, ms",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 18,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/neloj2t8",
+      "id": "18",
+      "name": "sol-bf16-eff-value",
+      "bbox": [
+        1580,
+        508,
+        254,
+        60
+      ],
+      "geometry": "rect",
+      "text": "96.6%",
+      "textPreview": "96.6%",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "96.6%"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "96.6%",
+          "runs": [
+            {
+              "index": 1,
+              "text": "96.6%",
+              "fontSize": 50,
+              "color": "#C75A43",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 19,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ytsvu9kn",
+      "id": "19",
+      "name": "sol-bf16-eff-label",
+      "bbox": [
+        1580,
+        572,
+        254,
+        22
+      ],
+      "geometry": "rect",
+      "text": "whole-step efficiency",
+      "textPreview": "whole-step efficiency",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "whole-step efficiency"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "whole-step efficiency",
+          "runs": [
+            {
+              "index": 1,
+              "text": "whole-step efficiency",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 20,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2x4nap4r",
+      "id": "20",
+      "name": "sol-rule",
+      "bbox": [
+        1018,
+        616,
+        816,
+        2
+      ],
+      "geometry": "rect",
+      "fillColor": "#D8CFC5",
+      "lineColor": "#D8CFC5",
+      "lineWidth": 0
+    },
+    {
+      "order": 21,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/vixczed8",
+      "id": "21",
+      "name": "sol-q-floor-value",
+      "bbox": [
+        1018,
+        640,
+        254,
+        60
+      ],
+      "geometry": "rect",
+      "text": "67.087",
+      "textPreview": "67.087",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "67.087"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "67.087",
+          "runs": [
+            {
+              "index": 1,
+              "text": "67.087",
+              "fontSize": 50,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 22,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/k3q5o7qp",
+      "id": "22",
+      "name": "sol-q-floor-label",
+      "bbox": [
+        1018,
+        704,
+        254,
+        22
+      ],
+      "geometry": "rect",
+      "text": "quant floor, ms",
+      "textPreview": "quant floor, ms",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "quant floor, ms"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "quant floor, ms",
+          "runs": [
+            {
+              "index": 1,
+              "text": "quant floor, ms",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 23,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/donyd0z6",
+      "id": "23",
+      "name": "sol-q-scheduled-value",
+      "bbox": [
+        1300,
+        640,
+        254,
+        60
+      ],
+      "geometry": "rect",
+      "text": "74.003",
+      "textPreview": "74.003",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "74.003"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "74.003",
+          "runs": [
+            {
+              "index": 1,
+              "text": "74.003",
+              "fontSize": 50,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 24,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/6psfil0r",
+      "id": "24",
+      "name": "sol-q-scheduled-label",
+      "bbox": [
+        1300,
+        704,
+        254,
+        22
+      ],
+      "geometry": "rect",
+      "text": "scheduled, ms",
+      "textPreview": "scheduled, ms",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "scheduled, ms"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "scheduled, ms",
+          "runs": [
+            {
+              "index": 1,
+              "text": "scheduled, ms",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 25,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/val87ed8",
+      "id": "25",
+      "name": "sol-q-eff-value",
+      "bbox": [
+        1580,
+        640,
+        254,
+        60
+      ],
+      "geometry": "rect",
+      "text": "90.7%",
+      "textPreview": "90.7%",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "90.7%"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "90.7%",
+          "runs": [
+            {
+              "index": 1,
+              "text": "90.7%",
+              "fontSize": 50,
+              "color": "#1D7A78",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 26,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kre1w7mp",
+      "id": "26",
+      "name": "sol-q-eff-label",
+      "bbox": [
+        1580,
+        704,
+        254,
+        22
+      ],
+      "geometry": "rect",
+      "text": "whole-step efficiency",
+      "textPreview": "whole-step efficiency",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "whole-step efficiency"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "whole-step efficiency",
+          "runs": [
+            {
+              "index": 1,
+              "text": "whole-step efficiency",
+              "fontSize": 18,
+              "color": "#261C1A",
+              "bold": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 27,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dcbulwva",
+      "id": "27",
+      "name": "sol-caveat",
+      "bbox": [
+        1018,
+        748,
+        816,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Efficiency is a schedule-level lower-bound ratio—not literal array occupancy.",
+      "textPreview": "Efficiency is a schedule-level lower-bound ratio—not literal array occupancy.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Efficiency is a schedule-level lower-bound ratio—not literal array occupancy."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Efficiency is a schedule-level lower-bound ratio—not literal array occupancy.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Efficiency is a schedule-level lower-bound ratio—not literal array occupancy.",
+              "fontSize": 18,
+              "color": "#6E625E",
+              "italic": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 28,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/2lszqtcj",
+      "id": "28",
+      "name": "source-5",
+      "bbox": [
+        132,
+        994,
+        458,
+        28
+      ],
+      "geometry": "rect",
+      "text": "Voyager schedule cycles; affine target formula; measured FP16 acceptance for N=64.",
+      "textPreview": "Voyager schedule cycles; affine target formula; measured FP16 acceptance for N=64.",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Voyager schedule cycles; affine target formula; measured FP16 acceptance for N=64."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Voyager schedule cycles; affine target formula; measured FP16 acceptance for N=64.",
+          "runs": [
+            {
+              "index": 1,
+              "text": "Voyager schedule cycles; affine target formula; measured FP16 acceptance for N=64.",
+              "fontSize": 12,
+              "color": "#6E625E"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 29,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/v6psfil0",
+      "id": "29",
+      "name": "page-5",
+      "bbox": [
+        1784,
+        1006,
+        50,
+        16
+      ],
+      "geometry": "rect",
+      "text": "05",
+      "textPreview": "05",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "alignment": "left"
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "05"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "05",
+          "runs": [
+            {
+              "index": 1,
+              "text": "05",
+              "fontSize": 14,
+              "color": "#981918"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "composeRuns": []
+}
