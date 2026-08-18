@@ -1,0 +1,244 @@
+{
+  "acceptance": {
+    "appended_tokens": 31414,
+    "carry_width_histogram": {
+      "1": 2195,
+      "2": 2185,
+      "3": 1656,
+      "4": 1780,
+      "5": 643,
+      "6": 1572
+    },
+    "frontier_widths": [
+      4,
+      8,
+      8,
+      3,
+      2
+    ],
+    "output_tokens_per_step_histogram": {
+      "1": 2206,
+      "2": 2196,
+      "3": 1660,
+      "4": 1785,
+      "5": 648,
+      "6": 1576
+    },
+    "steps": 10071,
+    "tokens_per_step": 3.1192533015589317,
+    "tree_nodes": [
+      26
+    ],
+    "turns": 40
+  },
+  "best_measured_medusa_by_precision": {
+    "bf16": {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 111.69113685523703,
+      "precision": "bf16",
+      "speedup_vs_matching_normal": 1.9663431422016382,
+      "step_ms": 268.496849,
+      "tokens_per_second": 8.953261898445001,
+      "tokens_per_step": 2.403922608004241,
+      "tree_nodes": 64
+    },
+    "sphinx_quantized": {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 62.266964501632934,
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_normal": 1.1884826342877095,
+      "step_ms": 142.07261200000002,
+      "tokens_per_second": 16.059880355557965,
+      "tokens_per_step": 2.2816691505216093,
+      "tree_nodes": 32
+    }
+  },
+  "caveats": [
+    "These are Voyager latency projections plus FP16 GPU-measured acceptance, not measured Sphinx wall-clock throughput.",
+    "The BF16 N=26 target and the quantized N=26 target are 1-/2-layer affine extrapolations to 32 decoder layers.",
+    "The quantized target wrapper omits embedding lookup and is not perfectly scope-matched to the full-HF BF16 target graph.",
+    "Quantized acceptance is assumed equal to the measured FP16 acceptance; quantization quality is deliberately deferred.",
+    "Candidate construction, top-k selection, posterior evaluation, accepted-path KV compaction, and controller overhead remain excluded.",
+    "Voyager reports dram_kv_bytes=0 for the quantized cached-attention graphs, so KV traffic is absent or misclassified.",
+    "The incremental EAGLE carry cost assumes a deployable persistent drafter cache; the current reference decoder rebuilds that cache from the full prefix for inspectability."
+  ],
+  "context_length": 512,
+  "eagle_results": [
+    {
+      "baseline_ms": 219.623101,
+      "break_even_tokens_per_step": 1.373059957064042,
+      "carry_draft_ms_amortized_per_step": 11.992069629331745,
+      "carry_draft_ms_total": 120772.133237,
+      "draft_ms_amortized_per_step": 72.32374262933175,
+      "drafter_cost_ms_by_width": {
+        "1": 12.021654,
+        "2": 12.01626,
+        "3": 12.033151,
+        "4": 12.04977,
+        "5": 12.066869,
+        "6": 12.083072,
+        "8": 12.116246
+      },
+      "ms_per_output_token": 96.67560036840264,
+      "precision": "bf16",
+      "speedup_vs_matching_normal": 2.2717531638084494,
+      "step_ms": 301.5556856293318,
+      "target_verify_ms_per_step": 229.231943,
+      "tokens_per_second": 10.343871630373025,
+      "tokens_per_step": 3.1192533015589317,
+      "tree_frontier_draft_ms_per_step": 60.331673
+    },
+    {
+      "baseline_ms": 74.003206,
+      "break_even_tokens_per_step": 2.309214620216716,
+      "carry_draft_ms_amortized_per_step": 6.144471238109423,
+      "carry_draft_ms_total": 61880.969839,
+      "draft_ms_amortized_per_step": 37.26164623810942,
+      "drafter_cost_ms_by_width": {
+        "1": 6.028735,
+        "2": 6.192832,
+        "3": 6.204234,
+        "4": 6.212969,
+        "5": 6.217298,
+        "6": 6.224898,
+        "8": 6.25357
+      },
+      "ms_per_output_token": 54.78531838139046,
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_normal": 1.350785359771451,
+      "step_ms": 170.8892852381094,
+      "target_verify_ms_per_step": 133.627639,
+      "tokens_per_second": 18.25306541140192,
+      "tokens_per_step": 3.1192533015589317,
+      "tree_frontier_draft_ms_per_step": 31.117175
+    }
+  ],
+  "medusa_points_with_measured_acceptance": [
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 140.29578936182335,
+      "precision": "bf16",
+      "speedup_vs_matching_normal": 1.5654290267656659,
+      "step_ms": 244.619674,
+      "tokens_per_second": 7.127797666264925,
+      "tokens_per_step": 1.7435995414596868,
+      "tree_nodes": 4
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 75.57493958141572,
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_normal": 0.9792029793193218,
+      "step_ms": 131.77242999999999,
+      "tokens_per_second": 13.231899430401997,
+      "tokens_per_step": 1.7435995414596868,
+      "tree_nodes": 4
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 128.82735681417665,
+      "precision": "bf16",
+      "speedup_vs_matching_normal": 1.7047862071468955,
+      "step_ms": 246.165214,
+      "tokens_per_second": 7.7623264555712455,
+      "tokens_per_step": 1.910814753073557,
+      "tree_nodes": 8
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 69.73732214787348,
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_normal": 1.0611707435952442,
+      "step_ms": 133.255104,
+      "tokens_per_second": 14.339523933533965,
+      "tokens_per_step": 1.910814753073557,
+      "tree_nodes": 8
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 120.22929552023571,
+      "precision": "bf16",
+      "speedup_vs_matching_normal": 1.8267020533530065,
+      "step_ms": 249.214631,
+      "tokens_per_second": 8.317440401467634,
+      "tokens_per_step": 2.072827840516248,
+      "tree_nodes": 16
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 65.71095068178788,
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_normal": 1.1261928983247897,
+      "step_ms": 136.20748800000004,
+      "tokens_per_second": 15.218163633678108,
+      "tokens_per_step": 2.072827840516248,
+      "tree_nodes": 16
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 111.84717773024168,
+      "precision": "bf16",
+      "speedup_vs_matching_normal": 1.963599846298289,
+      "step_ms": 255.198255,
+      "tokens_per_second": 8.940770972441051,
+      "tokens_per_step": 2.2816691505216093,
+      "tree_nodes": 32
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 62.266964501632934,
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_normal": 1.1884826342877095,
+      "step_ms": 142.07261200000002,
+      "tokens_per_second": 16.059880355557965,
+      "tokens_per_step": 2.2816691505216093,
+      "tree_nodes": 32
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 111.69113685523703,
+      "precision": "bf16",
+      "speedup_vs_matching_normal": 1.9663431422016382,
+      "step_ms": 268.496849,
+      "tokens_per_second": 8.953261898445001,
+      "tokens_per_step": 2.403922608004241,
+      "tree_nodes": 64
+    },
+    {
+      "method": "medusa_1_p1_projection",
+      "ms_per_output_token": 63.792337777177515,
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_normal": 1.1600641797842304,
+      "step_ms": 153.35184300000003,
+      "tokens_per_second": 15.675863823848797,
+      "tokens_per_step": 2.403922608004241,
+      "tree_nodes": 64
+    }
+  ],
+  "model": "lmsys/vicuna-7b-v1.3",
+  "quantized_target_affine_probes": {
+    "one_layer": {
+      "cycles": 6249166.0,
+      "ms": 6.249166
+    },
+    "two_layers": {
+      "cycles": 10358149.0,
+      "ms": 10.358149
+    }
+  },
+  "sources": {
+    "bf16_drafter_csv": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle_drafter_fp16_ctx512_20260816/drafter_sweep.csv",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle_drafter_fp16_p5p6_ctx512_20260816/drafter_sweep.csv"
+    ],
+    "bf16_target_csv": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle1_target_bf16_ctx512_20260816/latency_sweep.csv",
+    "quant_drafter_csv": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle_drafter/drafter_sweep.csv",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle_drafter_quant_p5p6_ctx512_20260816/drafter_sweep.csv"
+    ],
+    "quant_target_l1_csv": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle1_target_quant_ctx512_20260816/N026/L1/decode_sweep.csv",
+    "quant_target_l2_csv": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle1_target_quant_ctx512_20260816/N026/L2/decode_sweep.csv",
+    "trace_jsonl": "/Users/rli7/Desktop/specDecoding/run_logs/modal/limit20_eagle/eagle1_answers.traces.jsonl"
+  },
+  "status": "complete"
+}

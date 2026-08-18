@@ -58,6 +58,21 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--draft-model", default=DRAFT_MODEL)
     parser.add_argument("--target-layers", type=int, default=32)
     parser.add_argument("--draft-layers", type=int, default=16)
+    parser.add_argument(
+        "--target-num-attention-heads",
+        type=int,
+        default=None,
+        help="Optional projection-shape-preserving attention-head repartition for Voyager export.",
+    )
+    parser.add_argument(
+        "--draft-num-attention-heads",
+        type=int,
+        default=None,
+        help=(
+            "Optional projection-shape-preserving attention-head repartition for Voyager export; "
+            "use 6 for JackFram/llama-160m's 12x64 -> 6x128 workaround."
+        ),
+    )
     parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument(
         "--resume",
@@ -103,6 +118,7 @@ def run_probe(
     layers: int,
     context_length: int,
     tokenizer_model: str | None,
+    num_attention_heads: int | None,
     output_dir: Path,
     resume: bool,
 ) -> dict[str, Any]:
@@ -129,6 +145,8 @@ def run_probe(
     ]
     if tokenizer_model is not None:
         command += ["--tokenizer_name_or_path", tokenizer_model]
+    if num_attention_heads is not None:
+        command += ["--num_attention_heads", str(num_attention_heads)]
     if precision == "bf16":
         command += ["--no-enable_mixed_precision", "--no-quantize_attention_mask"]
 
@@ -265,6 +283,7 @@ def main() -> None:
                     layers=layers,
                     context_length=args.context_length,
                     tokenizer_model=None,
+                    num_attention_heads=args.target_num_attention_heads,
                     output_dir=output_dir,
                     resume=args.resume,
                 )
@@ -286,6 +305,7 @@ def main() -> None:
                 layers=layers,
                 context_length=args.context_length,
                 tokenizer_model=args.target_model,
+                num_attention_heads=args.draft_num_attention_heads,
                 output_dir=output_dir,
                 resume=args.resume,
             )
@@ -353,7 +373,12 @@ def main() -> None:
     payload = {
         "status": "complete",
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S %Z"),
-        "models": {"target": args.target_model, "draft": args.draft_model},
+        "models": {
+            "target": args.target_model,
+            "draft": args.draft_model,
+            "target_num_attention_heads_override": args.target_num_attention_heads,
+            "draft_num_attention_heads_override": args.draft_num_attention_heads,
+        },
         "algorithm": {
             "mode": "greedy standard speculative decoding",
             "draft_budget": 5,
@@ -398,6 +423,14 @@ def main() -> None:
             "Quantized throughput is projected until quantized greedy acceptance is measured.",
             "The run log's full-sequence draft_prefill and target_cache_rebuild are implementation artifacts; hardware costing replaces each logical draft call with a warm one-token draft decode and charges only one target verification.",
             "Voyager currently reports zero dram_kv_bytes for these cached-attention graphs; KV traffic is not correctly classified and modeled latency may omit or misclassify it.",
+            *(
+                [
+                    "The attention-head override preserves projection tensor shapes and total attention arithmetic, but changes per-head attention shapes; it is a Voyager export workaround and should be removed after the native layout compiles."
+                ]
+                if args.target_num_attention_heads is not None
+                or args.draft_num_attention_heads is not None
+                else []
+            ),
         ],
     }
     (output_dir / "comparison.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")

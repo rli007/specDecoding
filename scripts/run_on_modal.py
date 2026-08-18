@@ -276,6 +276,7 @@ def eagle_config(
 def main(
     stage: str = "smoke",
     tree_sizes: str = "64,32,16,8,4",
+    assisted_ks: str = "5",
     limit: int = 0,
     max_new_tokens: int = 1024,  # canonical MT-Bench / Spec-Bench generation length
     parallel: bool = False,
@@ -283,7 +284,7 @@ def main(
     pair: str = "vicuna7b",
     only: str = "",
 ):
-    """Suite = Medusa (greedy) at each tree size, greedy baseline, assisted k=5,
+    """Suite = Medusa (greedy) at each tree size, greedy baseline, assisted K sweep,
     plus Medusa with typical acceptance at each tree size when
     typical_temperature > 0 (default 0.7; pass --typical-temperature 0 to skip).
     Typical runs are lossy and land in separate *_typical_t* files; greedy runs
@@ -293,6 +294,9 @@ def main(
     if pair not in PAIRS:
         raise ValueError(f"--pair must be one of {sorted(PAIRS)}")
     pair_spec = PAIRS[pair]
+    draft_budgets = sorted({int(part) for part in assisted_ks.split(",") if part.strip()})
+    if not draft_budgets or any(k < 1 for k in draft_budgets):
+        raise ValueError("--assisted-ks must contain positive comma-separated integers")
 
     if stage == "smoke":
         question_file, limit, max_new_tokens = MINI_QUESTIONS, 1, 32
@@ -325,7 +329,10 @@ def main(
     if pair_spec.get("eagle_drafter"):
         configs.append(eagle_config(pair_spec, question_file, limit, max_new_tokens, out_dir))
     configs.append(baseline_config(pair_spec, question_file, limit, max_new_tokens, out_dir))
-    configs.append(assisted_config(pair_spec, question_file, limit, max_new_tokens, out_dir))
+    configs.extend(
+        assisted_config(pair_spec, question_file, limit, max_new_tokens, out_dir, k)
+        for k in draft_budgets
+    )
 
     if only:
         wanted = {part.strip() for part in only.split(",") if part.strip()}

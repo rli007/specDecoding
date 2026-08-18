@@ -778,13 +778,12 @@ Medusa heads. Including compiled head costs and the labeled 32-layer target
 extrapolation gives **1.872x at N=32 and 1.824x at N=64 for greedy**; the
 selected-position head reordering changes these only to 1.881x/1.837x.
 Typical-mode combined values must be regenerated from the same table before
-quotation. Assisted lands ~1.9–2.2×
-(draft cost roofline-bounded, see export bug above) — **too close to call
-until the draft model compiles.** Assisted acceptance at real lengths (2.51)
+quotation. The compiled Vicuna-7B + Llama-160M result lands at **2.214x BF16**
+and **1.328x Sphinx NF4/INT6**. Assisted acceptance at real lengths (2.51)
 beats Medusa tree-64 (2.40): the smoke run's short-generation bias had
 hidden this.
 
-### EAGLE-1 implementation (started 2026-08-06, in progress)
+### EAGLE-1 implementation (started 2026-08-06; local acceptance superseded)
 
 Decisions (Ryan): EAGLE-1 static tree only (EAGLE-2's dynamic tree deferred);
 validation bar = greedy losslessness + measured τ near the paper's ~3.5-4 for
@@ -818,19 +817,16 @@ the next draft). `tools/run_eagle_mtbench.py` runner with component CSVs
 (eagle_draft_warmup = artifact/exclude; eagle_draft_step frontiers 4,8,8,3,2;
 tree_target_forward 26; kv_cache_gather). Modal: `eagle_drafter` pair field +
 `eagle_config`; also added a generic `--only <config,...>` filter to the
-harness. Losslessness verified at every level: tiny models (both verifiers ==
-plain greedy), real Vicuna-7B on GPU (char-identical to baseline), cache
-surgery green on transformers 5.13 (local) and 5.6.2 (Modal).
+harness. The local internal tests passed on tiny models and selected Vicuna
+outputs, and cache surgery was green on transformers 5.13 (local) and 5.6.2
+(Modal). However, the later full differential against official EAGLE did not
+match; these checks do not establish correctness of the local acceptance trace.
 
-**Measured (20q x 512 tok, `gpu_suite_limit20/eagle1_*`): 3.119 tokens/step
-(τ=2.119)** — best lossless method (Medusa tree-64: 2.40, assisted 160M:
-2.51). BELOW the EAGLE-1 paper's ~3.9 for Vicuna-7B (~80%). Hypotheses, in
-check order: paper may use a larger tree than the repo's current
-mc_sim_7b_63 (25 paths — the "63" name suggests the original had 63 nodes);
-generation length 512 vs 1024 + 20 vs 80 questions; or a subtle drafting
-convention (fc cat order emb-first taken from upstream, position-id
-convention). A differential run vs official EAGLE code is the way to close
-it if the gap matters.
+**SUPERSEDED local result:** the earlier 20-question run reported 3.119253
+tokens/step. A scope-matched official run produced **3.619495 tokens/step**,
+while only 4/40 local turns and 0/20 complete questions matched the official
+outputs. Use the official trace for current projections; do not quote the
+3.119 result as valid EAGLE-1 acceptance.
 
 **Drafter COMPILED 2026-08-06 (`tools/voyager_eagle_drafter_sweep.py`,
 `voyager_out/eagle_drafter/drafter_sweep.csv`):** one draft forward costs
@@ -841,22 +837,50 @@ again (bug-report issue 3). Simplifications disclosed in the script
 docstring: embeddings precomputed (gather DMA), lm_head random-weights
 (shape-only), single-depth mask shape.
 
-**Historical assembly — MUST BE RECOMPUTED:** EAGLE step = 1.077×B (26-node
-verify) + 6 draft forwards ≈ 37 ms (B = full-model baseline step, absolute
-value blocked by the export bug; range 64–90 ms, B≈70 headline):
-EAGLE was estimated at **~1.9×** vs the old target-only Medusa-64 **2.09×**.
-The Medusa number is now 1.82× after including its five heads, so the claimed
-ranking inversion is no longer supported. Recompute EAGLE with the same
-Voyager revision, target extrapolation, and all component costs before comparing.
-The mechanism under investigation remains meaningful: EAGLE has a τ advantage
-(3.12 vs 2.40), but each sequential drafter pass re-streams ~200 MB and pays
-the ~3 ms schedule floor, while Medusa instead pays a separate ~12 ms head
-schedule. The earlier ~2.3x/~2.45x recovery estimates must also be recomputed;
-the relevant knobs are tighter scheduling and role-specific drafter precision.
+**RECOMPUTED 2026-08-16:**
+[`tools/summarize_voyager_eagle1.py`](tools/summarize_voyager_eagle1.py)
+combines the exact 20-question trace with an N=26 target schedule and every
+steady-state drafter call. The five static-tree frontier widths are
+`4,8,8,3,2`. The reference decoder's full-prefix warmup is excluded, but it is
+replaced by one incremental persistent-cache carry forward whose width is the
+preceding step's measured appended-token count. The final step of each turn
+does not pay a carry forward. This is the precise meaning of the old shorthand
+"six draft forwards."
 
-**Remaining (optional):** differential vs official EAGLE code to close the
-τ gap (3.12 vs paper ~3.9); EAGLE typical-acceptance variant; re-run drafter
-sweep with `--head_weight_spec 'uint2,...'` for the measured 2-bit-head row.
+At the scope-matched 512-token official yield of **3.609177 output tokens/step**:
+
+| precision | target N=26 | tree-frontier drafts | amortized carry | step | ms/output | tok/s | speedup |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| BF16 | 229.232 ms | 60.332 ms | 11.855 ms | 301.419 ms | 83.515 | **11.974** | **2.630x** |
+| Sphinx NF4/INT6 | 133.628 ms | 31.117 ms | 6.093 ms | 170.838 ms | 47.334 | **21.126** | **1.563x** |
+
+This beats the matched Vicuna Medusa-1 P=1 projections and the matched Vicuna
+standard-SD control. The quantized EAGLE speedup remains limited by sequential
+drafter work after target quantization removes most of the baseline's
+weight-streaming slack. Full details and caveats are in
+[`docs/eagle1_sphinx_results.md`](docs/eagle1_sphinx_results.md).
+
+**Vicuna standard-SD control compiled 2026-08-16:** exact `k=5` acceptance is
+2.511392 output tokens/step. The BF16 step is 221.579 ms target verification +
+27.477 ms sequential Llama-160M drafting = 249.056 ms, giving **10.084 tok/s,
+2.214x**. Sphinx NF4/INT6 is 126.213 + 13.773 = 139.986 ms, giving **17.940
+tok/s, 1.328x**. EAGLE-1 therefore leads this matched control by only 2.6%
+BF16 and 1.7% quantized. The draft uses a `12x64 -> 6x128` head repartition to
+work around Voyager's native 64-wide relayout failure; projection shapes and
+total attention arithmetic are preserved, but the per-head attention shapes
+are an approximation. Artifact:
+`voyager_out/vicuna_assisted_sphinx_ctx512_20260816/comparison.json`.
+
+**FOLLOW-UPS COMPLETED 2026-08-16:** official EAGLE-1 differential,
+Medusa-2 Vicuna-7B-v1.5, and EAGLE-3 Llama-3.1-8B. EAGLE-3 is the current
+leader: **15.02 tok/s BF16 (3.74x)** and **28.21 tok/s Sphinx quantized
+(1.94x)**. Medusa-2 reaches 2.8887 tokens/step; official EAGLE-1 reaches
+3.6092 on the shared 512-token workload (3.6195 in the 1024-token
+differential); EAGLE-3 reaches 5.1289. See
+`voyager_out/followups_steps1_3_ctx512_20260816/summary.md`. Next: debug
+first-token output divergences, measure actual quantized acceptance/quality,
+fix the quantized N=1 -> N>1 mapping penalty, and add KV/controller costs
+before final hardware claims.
 
 ### Modal GPU infrastructure (account `ryan10035869`)
 

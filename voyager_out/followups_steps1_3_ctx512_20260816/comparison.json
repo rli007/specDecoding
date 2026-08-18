@@ -1,0 +1,507 @@
+{
+  "status": "complete",
+  "context_length": 512,
+  "official_revisions": {
+    "eagle1": "996026ef8645b1205f51109c654c5d4a4b7922ab",
+    "eagle3": "cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b",
+    "medusa2": "e2a5d20c048a9b0a4092e6933c34313687422518"
+  },
+  "runs": {
+    "official_eagle1_512": {
+      "turns": 40,
+      "steps": 2528,
+      "tokens": 9124,
+      "tokens_per_step": 3.6091772151898733,
+      "width_histogram": {
+        "1": 270,
+        "2": 437,
+        "3": 503,
+        "4": 614,
+        "5": 209,
+        "6": 495
+      },
+      "carry_width_histogram": {
+        "1": 264,
+        "2": 426,
+        "3": 492,
+        "4": 607,
+        "5": 206,
+        "6": 493
+      }
+    },
+    "official_eagle1_1024_differential": {
+      "turns": 40,
+      "steps": 2770,
+      "tokens": 10026,
+      "tokens_per_step": 3.619494584837545,
+      "width_histogram": {
+        "1": 292,
+        "2": 472,
+        "3": 558,
+        "4": 668,
+        "5": 236,
+        "6": 544
+      },
+      "carry_width_histogram": {
+        "1": 286,
+        "2": 463,
+        "3": 547,
+        "4": 660,
+        "5": 232,
+        "6": 542
+      }
+    },
+    "official_medusa2": {
+      "model": "FasterDecoding/medusa-v1.0-vicuna-7b-v1.5",
+      "base_model_revision": "Medusa-2 jointly trained backbone stored in the checkpoint",
+      "tree": {
+        "preset": "vicuna_7b_stage2",
+        "nodes": 64
+      },
+      "limit": 20,
+      "max_new_tokens": 512,
+      "results": [
+        {
+          "method": "medusa2",
+          "tokens": 8591,
+          "steps": 2974,
+          "tokens_per_step": 2.8887020847343643,
+          "answers": "/results/followups_20260816/medusa2_official_limit20/medusa2_answers.jsonl",
+          "traces": "/results/followups_20260816/medusa2_official_limit20/medusa2_traces.jsonl"
+        },
+        {
+          "method": "baseline",
+          "tokens": 8652,
+          "steps": 8652,
+          "tokens_per_step": 1.0,
+          "answers": "/results/followups_20260816/medusa2_official_limit20/baseline_answers.jsonl",
+          "traces": "/results/followups_20260816/medusa2_official_limit20/baseline_traces.jsonl"
+        }
+      ]
+    },
+    "official_eagle3": {
+      "turns": 40,
+      "steps": 2382,
+      "tokens": 12217,
+      "tokens_per_step": 5.128883291351805,
+      "width_histogram": {
+        "1": 138,
+        "2": 180,
+        "3": 276,
+        "4": 299,
+        "5": 248,
+        "6": 232,
+        "7": 1009
+      },
+      "carry_width_histogram": {
+        "1": 131,
+        "2": 175,
+        "3": 270,
+        "4": 293,
+        "5": 242,
+        "6": 227,
+        "7": 1004
+      }
+    }
+  },
+  "results": [
+    {
+      "method": "official_eagle1",
+      "model_family": "Vicuna-7B-v1.3",
+      "precision": "bf16",
+      "verification_nodes": 26,
+      "tokens_per_step": 3.6091772151898733,
+      "normal_baseline_ms": 219.623101,
+      "target_verify_ms": 229.231943,
+      "heads_or_frontier_ms": 60.331673,
+      "carry_or_other_draft_ms": 11.855179433544304,
+      "step_ms": 301.41879543354435,
+      "ms_per_output_token": 83.51454568785621,
+      "tokens_per_second": 11.973962041745374,
+      "speedup_vs_matching_normal": 2.62975867486441,
+      "break_even_tokens_per_step": 1.3724366610848664
+    },
+    {
+      "method": "official_medusa2",
+      "model_family": "Vicuna-7B-v1.5-Medusa2",
+      "precision": "bf16",
+      "verification_nodes": 64,
+      "tokens_per_step": 2.8887020847343643,
+      "normal_baseline_ms": 219.623101,
+      "target_verify_ms": 244.708609,
+      "heads_or_frontier_ms": 23.788240000000002,
+      "carry_or_other_draft_ms": 0.0,
+      "step_ms": 268.496849,
+      "ms_per_output_token": 92.94722720591317,
+      "tokens_per_second": 10.75879324280027,
+      "speedup_vs_matching_normal": 2.362879535001641,
+      "break_even_tokens_per_step": 1.2225346412898523
+    },
+    {
+      "method": "official_eagle3",
+      "model_family": "Llama-3.1-8B-Instruct",
+      "precision": "bf16",
+      "verification_nodes": 60,
+      "tokens_per_step": 5.128883291351805,
+      "normal_baseline_ms": 248.7852880000001,
+      "target_verify_ms": 266.092565,
+      "heads_or_frontier_ms": 61.699425000000005,
+      "carry_or_other_draft_ms": 13.634556314441646,
+      "step_ms": 341.4265463144416,
+      "ms_per_output_token": 66.56937327666367,
+      "tokens_per_second": 15.021923007206027,
+      "speedup_vs_matching_normal": 3.7372334416615787,
+      "break_even_tokens_per_step": 1.3723743435923812
+    },
+    {
+      "method": "official_eagle1",
+      "model_family": "Vicuna-7B-v1.3",
+      "precision": "sphinx_quantized",
+      "verification_nodes": 26,
+      "tokens_per_step": 3.6091772151898733,
+      "normal_baseline_ms": 74.003206,
+      "target_verify_ms": 133.627639,
+      "heads_or_frontier_ms": 31.117175,
+      "carry_or_other_draft_ms": 6.093008657041139,
+      "step_ms": 170.83782265704113,
+      "ms_per_output_token": 47.3342849273345,
+      "tokens_per_second": 21.126335837441207,
+      "speedup_vs_matching_normal": 1.5634165830033442,
+      "break_even_tokens_per_step": 2.308519210060185
+    },
+    {
+      "method": "official_medusa2",
+      "model_family": "Vicuna-7B-v1.5-Medusa2",
+      "precision": "sphinx_quantized",
+      "verification_nodes": 64,
+      "tokens_per_step": 2.8887020847343643,
+      "normal_baseline_ms": 74.003206,
+      "target_verify_ms": 147.07059500000003,
+      "heads_or_frontier_ms": 6.281248000000005,
+      "carry_or_other_draft_ms": 0.0,
+      "step_ms": 153.35184300000003,
+      "ms_per_output_token": 53.08676301734375,
+      "tokens_per_second": 18.83708749906816,
+      "speedup_vs_matching_normal": 1.3940048666335663,
+      "break_even_tokens_per_step": 2.0722324246330626
+    },
+    {
+      "method": "official_eagle3",
+      "model_family": "Llama-3.1-8B-Instruct",
+      "precision": "sphinx_quantized",
+      "verification_nodes": 60,
+      "tokens_per_step": 5.128883291351805,
+      "normal_baseline_ms": 68.92987399999998,
+      "target_verify_ms": 144.48837400000002,
+      "heads_or_frontier_ms": 31.491864999999997,
+      "carry_or_other_draft_ms": 5.838677505037783,
+      "step_ms": 181.8189165050378,
+      "ms_per_output_token": 35.45000074609152,
+      "tokens_per_second": 28.20874411717053,
+      "speedup_vs_matching_normal": 1.9444251776948054,
+      "break_even_tokens_per_step": 2.637737543304342
+    }
+  ],
+  "agreement_checks": {
+    "eagle1_official_vs_own_baseline_512": {
+      "exact_turns": 33,
+      "total_turns": 40,
+      "exact_turn_fraction": 0.825,
+      "exact_questions": 15,
+      "total_questions": 20,
+      "first_mismatches": [
+        {
+          "question_id": "88",
+          "turn_index": 1,
+          "candidate_characters": 641,
+          "baseline_characters": 680
+        },
+        {
+          "question_id": "91",
+          "turn_index": 1,
+          "candidate_characters": 1306,
+          "baseline_characters": 1433
+        },
+        {
+          "question_id": "91",
+          "turn_index": 2,
+          "candidate_characters": 746,
+          "baseline_characters": 1383
+        },
+        {
+          "question_id": "93",
+          "turn_index": 2,
+          "candidate_characters": 1040,
+          "baseline_characters": 1101
+        },
+        {
+          "question_id": "96",
+          "turn_index": 1,
+          "candidate_characters": 1028,
+          "baseline_characters": 772
+        },
+        {
+          "question_id": "96",
+          "turn_index": 2,
+          "candidate_characters": 1243,
+          "baseline_characters": 1207
+        },
+        {
+          "question_id": "97",
+          "turn_index": 2,
+          "candidate_characters": 1807,
+          "baseline_characters": 1663
+        }
+      ]
+    },
+    "medusa2_vs_own_baseline": {
+      "exact_turns": 24,
+      "total_turns": 40,
+      "exact_turn_fraction": 0.6,
+      "exact_questions": 9,
+      "total_questions": 20,
+      "first_mismatches": [
+        {
+          "question_id": "81",
+          "turn_index": 2,
+          "candidate_characters": 2005,
+          "baseline_characters": 1990
+        },
+        {
+          "question_id": "83",
+          "turn_index": 2,
+          "candidate_characters": 347,
+          "baseline_characters": 335
+        },
+        {
+          "question_id": "84",
+          "turn_index": 1,
+          "candidate_characters": 1573,
+          "baseline_characters": 1614
+        },
+        {
+          "question_id": "84",
+          "turn_index": 2,
+          "candidate_characters": 1781,
+          "baseline_characters": 1685
+        },
+        {
+          "question_id": "85",
+          "turn_index": 1,
+          "candidate_characters": 935,
+          "baseline_characters": 977
+        },
+        {
+          "question_id": "85",
+          "turn_index": 2,
+          "candidate_characters": 1262,
+          "baseline_characters": 1496
+        },
+        {
+          "question_id": "86",
+          "turn_index": 2,
+          "candidate_characters": 813,
+          "baseline_characters": 811
+        },
+        {
+          "question_id": "87",
+          "turn_index": 1,
+          "candidate_characters": 2246,
+          "baseline_characters": 2243
+        },
+        {
+          "question_id": "87",
+          "turn_index": 2,
+          "candidate_characters": 476,
+          "baseline_characters": 396
+        },
+        {
+          "question_id": "91",
+          "turn_index": 1,
+          "candidate_characters": 745,
+          "baseline_characters": 745
+        }
+      ]
+    },
+    "eagle3_vs_own_baseline": {
+      "exact_turns": 27,
+      "total_turns": 40,
+      "exact_turn_fraction": 0.675,
+      "exact_questions": 12,
+      "total_questions": 20,
+      "first_mismatches": [
+        {
+          "question_id": "82",
+          "turn_index": 2,
+          "candidate_characters": 1831,
+          "baseline_characters": 1798
+        },
+        {
+          "question_id": "86",
+          "turn_index": 1,
+          "candidate_characters": 1110,
+          "baseline_characters": 1118
+        },
+        {
+          "question_id": "86",
+          "turn_index": 2,
+          "candidate_characters": 1405,
+          "baseline_characters": 1340
+        },
+        {
+          "question_id": "91",
+          "turn_index": 2,
+          "candidate_characters": 1684,
+          "baseline_characters": 1166
+        },
+        {
+          "question_id": "93",
+          "turn_index": 2,
+          "candidate_characters": 2485,
+          "baseline_characters": 2522
+        },
+        {
+          "question_id": "94",
+          "turn_index": 1,
+          "candidate_characters": 2546,
+          "baseline_characters": 2527
+        },
+        {
+          "question_id": "94",
+          "turn_index": 2,
+          "candidate_characters": 31,
+          "baseline_characters": 200
+        },
+        {
+          "question_id": "95",
+          "turn_index": 1,
+          "candidate_characters": 1130,
+          "baseline_characters": 721
+        },
+        {
+          "question_id": "95",
+          "turn_index": 2,
+          "candidate_characters": 685,
+          "baseline_characters": 543
+        },
+        {
+          "question_id": "96",
+          "turn_index": 1,
+          "candidate_characters": 2308,
+          "baseline_characters": 2233
+        }
+      ]
+    },
+    "eagle1_official_vs_local_implementation_1024": {
+      "exact_turns": 4,
+      "total_turns": 40,
+      "exact_turn_fraction": 0.1,
+      "exact_questions": 0,
+      "total_questions": 20,
+      "first_mismatches": [
+        {
+          "question_id": "81",
+          "turn_index": 1,
+          "candidate_characters": 3836,
+          "baseline_characters": 3948
+        },
+        {
+          "question_id": "81",
+          "turn_index": 2,
+          "candidate_characters": 3173,
+          "baseline_characters": 4077
+        },
+        {
+          "question_id": "82",
+          "turn_index": 1,
+          "candidate_characters": 927,
+          "baseline_characters": 3181
+        },
+        {
+          "question_id": "82",
+          "turn_index": 2,
+          "candidate_characters": 1131,
+          "baseline_characters": 1034
+        },
+        {
+          "question_id": "83",
+          "turn_index": 1,
+          "candidate_characters": 1271,
+          "baseline_characters": 4118
+        },
+        {
+          "question_id": "83",
+          "turn_index": 2,
+          "candidate_characters": 176,
+          "baseline_characters": 2951
+        },
+        {
+          "question_id": "84",
+          "turn_index": 1,
+          "candidate_characters": 1534,
+          "baseline_characters": 4271
+        },
+        {
+          "question_id": "84",
+          "turn_index": 2,
+          "candidate_characters": 1665,
+          "baseline_characters": 996
+        },
+        {
+          "question_id": "85",
+          "turn_index": 1,
+          "candidate_characters": 751,
+          "baseline_characters": 2675
+        },
+        {
+          "question_id": "85",
+          "turn_index": 2,
+          "candidate_characters": 801,
+          "baseline_characters": 4012
+        }
+      ]
+    }
+  },
+  "llama_standard_sd_reference": {
+    "bf16": {
+      "acceptance_status": "measured FP16 GPU acceptance applied to modeled BF16 latency",
+      "break_even_tokens_per_step": 1.8420818835748634,
+      "configuration": "standard_speculative_bf16",
+      "draft_one_token_ms": 42.24383999999998,
+      "latency_per_output_token_ms": 95.48305734877586,
+      "method": "standard_speculative_decode_k5",
+      "precision": "bf16",
+      "speedup_vs_matching_baseline": 2.6055437991606127,
+      "step_latency_ms": 458.282871924755,
+      "tokens_per_second": 10.473062214034986,
+      "tokens_per_step": 4.799625029294586,
+      "weighted_sequential_draft_work_ms": 209.8529825357393,
+      "weighted_target_verify_ms": 248.42988938903216
+    },
+    "sphinx_quantized": {
+      "acceptance_status": "projected using unquantized FP16 GPU acceptance; quantized acceptance not measured",
+      "break_even_tokens_per_step": 2.757793417659048,
+      "configuration": "standard_speculative_sphinx_quantized",
+      "draft_one_token_ms": 12.540860000000002,
+      "latency_per_output_token_ms": 39.60608414970413,
+      "method": "standard_speculative_decode_k5",
+      "precision": "sphinx_quantized",
+      "speedup_vs_matching_baseline": 1.740385990684083,
+      "step_latency_ms": 190.09435279726753,
+      "tokens_per_second": 25.2486460469097,
+      "tokens_per_step": 4.799625029294586,
+      "weighted_sequential_draft_work_ms": 62.29871324584018,
+      "weighted_target_verify_ms": 127.7956395514413
+    }
+  },
+  "caveats": [
+    "Throughput is Voyager scheduled-cycle projection, not Sphinx RTL or silicon wall-clock measurement.",
+    "Target costs use one-/two-layer affine extrapolation to 32 layers.",
+    "All schedules use a fixed modeled KV/context length of 512; costs are not recompiled or weighted at each observed generation context.",
+    "EAGLE-3 drafter weights are random with exact checkpoint tensor shapes; cycles depend on shapes, but calibration values can perturb quantization scales.",
+    "Candidate selection, top-k, posterior checks, accepted-path KV compaction, and controller overhead are excluded.",
+    "Voyager reports zero DRAM KV bytes for the EAGLE-3 and quantized target graphs, so KV traffic is missing or misclassified.",
+    "Quantized throughput applies FP16 GPU acceptance; actual quantized acceptance and output quality were not measured.",
+    "FP16 tree verification was not text-identical to sequential greedy decoding on every turn; exact-match counts are reported and require first-divergence debugging before lossless claims."
+  ]
+}
