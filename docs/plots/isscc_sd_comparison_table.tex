@@ -1,0 +1,38 @@
+% Comparison with ISSCC 2026 31.1 (HKUST) and 31.8 (Tsinghua), ISSCC-table style.
+% Compile: latexmk -pdf isscc_sd_comparison_table.tex
+% Sources: ISSCC'26 digest Figs 31.1.6/31.1.7, 31.8.6/31.8.7;
+%          voyager_out/followups_steps1_3_ctx512_20260816/ (this work).
+\documentclass[border=8pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{oursblue}{HTML}{EAF0FA}
+
+\begin{document}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l l >{\columncolor{oursblue}}l@{}}
+\toprule
+ & \textbf{ISSCC'26 31.1} & \textbf{ISSCC'26 31.8} & \textbf{This work} \\
+\midrule
+Technology & 55\,nm + ReRAM stack & 28\,nm & 7\,nm \\
+Die area & 55.98\,mm$^2$ + 4 ReRAM dies & 56.82\,mm$^2$ & 4\,mm$^2$ \\
+Frequency & 63.5--285\,MHz & 180--550\,MHz & 1\,GHz \\
+On-chip memory & 3.43\,MB SRAM + 8\,MB ReRAM & 4\,MB SRAM & 2.5\,MB SRAM \\
+DRAM bandwidth & 25.6\,GB/s ReRAM + ext.\ DRAM & N/R & 64\,GB/s (modeled) \\
+Peak performance & 2.33\,TOPS & 4.5\,TFLOPS & 8.192\,TOPS \\
+Precision (target / draft) & W4A8 / INT4 VQ & FP16+FP8, pruned / FP8 & NF4-INT6 / NF4-INT6 \\
+SD scheme & chain, adaptive parallel & draft tree, parallel & static tree (EAGLE, Medusa) \\
+Target LLM & LLaMA2-7B, LLaMA3-8B & Llama-2-7B, Phi-2, Gemma & Vicuna-7B, LLaMA3.1-8B \\
+Lossless verification & yes & no (pruned target) & yes \\
+Step latency (target + draft) & N/R (overlapped) & N/R (overlapped) & 144.5 + 37.3\,ms$^{*}$ \\
+Decoding throughput & 17.82\,tok/s (7B) & 220\,$\mu$s/tok (7B) & 21.1--28.2\,tok/s$^{*}$ \\
+SD speedup & 4.46--7.17$\times$ vs BF16 SD & 9.97--10.29$\times$ vs AR & 1.56--1.94$\times$ vs quant.\ AR \\
+Result type & silicon measured & silicon measured & compiler projection \\
+\bottomrule
+\multicolumn{4}{@{}l}{\scriptsize $^{*}$Quantized EAGLE-3, ctx 512, Voyager scheduled cycles, FP16-measured acceptance; tapeout Mar 2026.} \\
+\end{tabular}
+\end{document}

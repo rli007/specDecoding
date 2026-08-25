@@ -1,0 +1,66 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{pgfplots}
+\usetikzlibrary{calc}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{targetblue}{HTML}{4472C4}
+\definecolor{draftorange}{HTML}{ED7D31}
+\definecolor{carrygreen}{HTML}{70AD47}
+\definecolor{headpurple}{HTML}{8064A2}
+\definecolor{quantred}{HTML}{C00000}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=3 by 1, horizontal sep=1.25cm},
+  width=6.0cm,
+  height=7.0cm,
+  ymin=0,
+  xtick={1,2,3,4,5},
+  xticklabels={{Std. SD},{Medusa-1},{Medusa-2},{EAGLE-1},{EAGLE-3}},
+  x tick label style={font=\scriptsize, rotate=25, anchor=east},
+  tick label style={font=\small},
+  label style={font=\small},
+  title style={font=\bfseries\small},
+  legend style={font=\scriptsize, draw=none, fill=none},
+  grid=major,
+  grid style={dashed,gray!25},
+  enlarge x limits=0.13,
+]
+\nextgroupplot[
+  title={Accepted output},
+  ylabel={Output tokens/step},
+  ybar,
+  bar width=10pt,
+]
+\addplot+[fill=targetblue, draw=none,
+  nodes near coords, point meta=y, every node near coord/.append style={font=\scriptsize, yshift=2pt},
+] coordinates {(1,4.799625) (2,2.403923) (3,2.888702) (4,3.609177) (5,5.128883)};
+\nextgroupplot[
+  title={Runtime per generation step},
+  ylabel={Step latency (ms)},
+  ybar,
+  bar width=5pt,
+  legend pos=north west,
+]
+\addplot+[fill=targetblue, draw=none] coordinates {(1,458.282872) (2,268.496849) (3,268.496849) (4,301.418795) (5,341.426546)};
+\addlegendentry{BF16}
+\addplot+[fill=quantred, draw=none] coordinates {(1,190.094353) (2,153.351843) (3,153.351843) (4,170.837823) (5,181.818917)};
+\addlegendentry{Sphinx precision}
+\nextgroupplot[
+  title={Effective decoded-token runtime},
+  ylabel={Latency (ms/output token)},
+  ybar,
+  bar width=5pt,
+  legend pos=north east,
+]
+\addplot+[fill=targetblue, draw=none] coordinates {(1,95.483057) (2,111.691137) (3,92.947227) (4,83.514546) (5,66.569373)};
+\addlegendentry{BF16}
+\addplot+[fill=quantred, draw=none] coordinates {(1,39.606084) (2,63.792338) (3,53.086763) (4,47.334285) (5,35.450001)};
+\addlegendentry{Sphinx precision}
+\end{groupplot}
+\node[font=\scriptsize, align=center, text width=17cm]
+  at ($(group c1r1.south)!0.5!(group c3r1.south)+(0,-1.25cm)$)
+  {Configurations: standard SD $k=5$; Medusa-1/2 $N=64$; EAGLE-1 $N=26$; EAGLE-3 $N=60$.
+     SD and EAGLE-3 use Llama-family targets; the other methods use Vicuna-family targets.};
+\end{tikzpicture}
+\end{document}

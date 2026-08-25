@@ -171,11 +171,177 @@ def acceptance_figure(k_sweep: dict, official: dict) -> str:
 """
 
 
+def medusa1_acceptance_figure(medusa1: dict) -> str:
+    rows = sorted(
+        (
+            row
+            for row in medusa1["medusa_points_with_measured_acceptance"]
+            if row["precision"] == "bf16"
+        ),
+        key=lambda row: row["tree_nodes"],
+    )
+    nodes = [int(row["tree_nodes"]) for row in rows]
+    output_tokens = [float(row["tokens_per_step"]) for row in rows]
+    accepted_candidates = [value - 1.0 for value in output_tokens]
+    ticks = ",".join(str(i) for i in range(1, len(nodes) + 1))
+    return rf"""\documentclass[tikz,border=5pt]{{standalone}}
+\usepackage{{pgfplots}}
+\pgfplotsset{{compat=1.18}}
+{COLORS}
+\begin{{document}}
+\begin{{tikzpicture}}
+\begin{{axis}}[
+  width=12.5cm,
+  height=7.2cm,
+  title={{Medusa-1 acceptance versus verification-tree size}},
+  xlabel={{Verification nodes $N$}},
+  ylabel={{Tokens per speculative step}},
+  xtick={{{ticks}}},
+  xticklabels={{{tex_labels([str(node) for node in nodes])}}},
+  ymin=0,
+  ymax=2.65,
+  grid=major,
+  grid style={{dashed,gray!25}},
+  legend style={{font=\small, draw=none, fill=none, at={{(0.02,0.98)}}, anchor=north west}},
+  tick label style={{font=\small}},
+  label style={{font=\small}},
+  title style={{font=\bfseries}},
+]
+\addplot+[very thick, mark=*, mark size=2.8pt, color=targetblue,
+  nodes near coords, point meta=y, every node near coord/.append style={{font=\scriptsize, yshift=2pt}},
+] coordinates {{{coords(output_tokens)}}};
+\addlegendentry{{Output tokens/step}}
+\addplot+[very thick, dashed, mark=square*, mark size=2.5pt, color=draftorange]
+  coordinates {{{coords(accepted_candidates)}}};
+\addlegendentry{{Accepted candidates/step ($=$ output $-1$)}}
+\end{{axis}}
+\end{{tikzpicture}}
+\end{{document}}
+"""
+
+
+def overall_acceptance_runtime_figure(
+    *,
+    medusa1: dict,
+    official: dict,
+    standard_sd: dict,
+) -> str:
+    methods = ["Std. SD", "Medusa-1", "Medusa-2", "EAGLE-1", "EAGLE-3"]
+    standard_rows = {
+        row["precision"]: row
+        for row in standard_sd["results"]
+        if row["method"] == "standard_speculative_decode_k5"
+    }
+    medusa1_rows = {
+        row["precision"]: row
+        for row in medusa1["medusa_points_with_measured_acceptance"]
+        if row["tree_nodes"] == 64
+    }
+    official_rows = {
+        (row["method"], row["precision"]): row for row in official["results"]
+    }
+
+    acceptance = [
+        float(standard_rows["bf16"]["tokens_per_step"]),
+        float(medusa1_rows["bf16"]["tokens_per_step"]),
+        float(official_rows[("official_medusa2", "bf16")]["tokens_per_step"]),
+        float(official_rows[("official_eagle1", "bf16")]["tokens_per_step"]),
+        float(official_rows[("official_eagle3", "bf16")]["tokens_per_step"]),
+    ]
+
+    def metric(precision: str, name: str) -> list[float]:
+        standard_key = (
+            "step_latency_ms" if name == "step_ms" else "latency_per_output_token_ms"
+        )
+        medusa_key = "step_ms" if name == "step_ms" else "ms_per_output_token"
+        official_key = "step_ms" if name == "step_ms" else "ms_per_output_token"
+        return [
+            float(standard_rows[precision][standard_key]),
+            float(medusa1_rows[precision][medusa_key]),
+            float(official_rows[("official_medusa2", precision)][official_key]),
+            float(official_rows[("official_eagle1", precision)][official_key]),
+            float(official_rows[("official_eagle3", precision)][official_key]),
+        ]
+
+    bf_step = metric("bf16", "step_ms")
+    q_step = metric("sphinx_quantized", "step_ms")
+    bf_output = metric("bf16", "ms_per_output_token")
+    q_output = metric("sphinx_quantized", "ms_per_output_token")
+    ticks = ",".join(str(i) for i in range(1, len(methods) + 1))
+    labels = tex_labels(methods)
+
+    return rf"""\documentclass[tikz,border=5pt]{{standalone}}
+\usepackage{{pgfplots}}
+\usetikzlibrary{{calc}}
+\usepgfplotslibrary{{groupplots}}
+\pgfplotsset{{compat=1.18}}
+{COLORS}
+\begin{{document}}
+\begin{{tikzpicture}}
+\begin{{groupplot}}[
+  group style={{group size=3 by 1, horizontal sep=1.25cm}},
+  width=6.0cm,
+  height=7.0cm,
+  ymin=0,
+  xtick={{{ticks}}},
+  xticklabels={{{labels}}},
+  x tick label style={{font=\scriptsize, rotate=25, anchor=east}},
+  tick label style={{font=\small}},
+  label style={{font=\small}},
+  title style={{font=\bfseries\small}},
+  legend style={{font=\scriptsize, draw=none, fill=none}},
+  grid=major,
+  grid style={{dashed,gray!25}},
+  enlarge x limits=0.13,
+]
+\nextgroupplot[
+  title={{Accepted output}},
+  ylabel={{Output tokens/step}},
+  ybar,
+  bar width=10pt,
+]
+\addplot+[fill=targetblue, draw=none,
+  nodes near coords, point meta=y, every node near coord/.append style={{font=\scriptsize, yshift=2pt}},
+] coordinates {{{coords(acceptance)}}};
+\nextgroupplot[
+  title={{Runtime per generation step}},
+  ylabel={{Step latency (ms)}},
+  ybar,
+  bar width=5pt,
+  legend pos=north west,
+]
+\addplot+[fill=targetblue, draw=none] coordinates {{{coords(bf_step)}}};
+\addlegendentry{{BF16}}
+\addplot+[fill=quantred, draw=none] coordinates {{{coords(q_step)}}};
+\addlegendentry{{Sphinx precision}}
+\nextgroupplot[
+  title={{Effective decoded-token runtime}},
+  ylabel={{Latency (ms/output token)}},
+  ybar,
+  bar width=5pt,
+  legend pos=north east,
+]
+\addplot+[fill=targetblue, draw=none] coordinates {{{coords(bf_output)}}};
+\addlegendentry{{BF16}}
+\addplot+[fill=quantred, draw=none] coordinates {{{coords(q_output)}}};
+\addlegendentry{{Sphinx precision}}
+\end{{groupplot}}
+\node[font=\scriptsize, align=center, text width=17cm]
+  at ($(group c1r1.south)!0.5!(group c3r1.south)+(0,-1.25cm)$)
+  {{Configurations: standard SD $k=5$; Medusa-1/2 $N=64$; EAGLE-1 $N=26$; EAGLE-3 $N=60$.
+     SD and EAGLE-3 use Llama-family targets; the other methods use Vicuna-family targets.}};
+\end{{tikzpicture}}
+\end{{document}}
+"""
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     medusa = read_json("voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/comparison.json")
     k_sweep = read_json("voyager_out/llama_assisted_k_sweep_ctx512_20260814/comparison.json")
     official = read_json("voyager_out/followups_steps1_3_ctx512_20260816/comparison.json")
+    medusa1 = read_json("voyager_out/eagle1_comparison_ctx512_20260816/comparison.json")
+    standard_sd = read_json("voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/comparison.json")
 
     # Standard speculative decoding: target verification plus sequential draft calls.
     k_values = [int(k) for k in k_sweep["draft_budgets"]]
@@ -245,6 +411,16 @@ def main() -> None:
         )
 
     (OUT / "accepted_tokens_interpretation.tex").write_text(acceptance_figure(k_sweep, official))
+    (OUT / "medusa1_accepted_tokens_vs_n.tex").write_text(
+        medusa1_acceptance_figure(medusa1)
+    )
+    (OUT / "overall_acceptance_runtime_comparison.tex").write_text(
+        overall_acceptance_runtime_figure(
+            medusa1=medusa1,
+            official=official,
+            standard_sd=standard_sd,
+        )
+    )
 
     readme = """# LaTeX latency-breakdown plots
 
@@ -255,6 +431,8 @@ Each `.tex` file is a standalone PGFPlots document:
 - `eagle1_latency_breakdown.tex`: official EAGLE-1 `N=26` versus normal decode.
 - `eagle3_latency_breakdown.tex`: official EAGLE-3 `N=60` versus normal decode.
 - `accepted_tokens_interpretation.tex`: acceptance, throughput, and break-even context.
+- `medusa1_accepted_tokens_vs_n.tex`: measured Medusa-1 acceptance across `N=4,8,16,32,64`.
+- `overall_acceptance_runtime_comparison.tex`: five-method acceptance, step runtime, and effective decoded-token runtime.
 
 Regenerate with:
 
@@ -275,6 +453,7 @@ latexmk -pdf docs/plots/latency_breakdowns/medusa_latency_breakdown.tex
 - Target costs use the existing one-/two-layer affine extrapolation.
 - Standard-SD acceptance sweep covers five MT-Bench questions; the official EAGLE/Medusa comparison covers 20.
 - Quantized bars reuse FP16 acceptance and do not establish quantized output quality.
+- The overall comparison holds Medusa-1 and Medusa-2 at `N=64`; Medusa-1's quantized throughput is slightly higher at `N=32`.
 - Candidate selection, posterior checking, accepted-path KV compaction, and controller costs are excluded.
 """
     (OUT / "README.md").write_text(readme)
