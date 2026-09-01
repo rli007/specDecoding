@@ -44,7 +44,7 @@ def append_jsonl(path: Path, payload: dict[str, Any]) -> None:
         handle.write(json.dumps(payload, ensure_ascii=False) + "\n")
 
 
-def medusa_generate(model, input_ids: torch.Tensor, max_new_tokens: int):
+def medusa_generate(model, tokenizer, input_ids: torch.Tensor, max_new_tokens: int):
     prompt_length = int(input_ids.shape[-1])
     previous_length = prompt_length
     widths: list[int] = []
@@ -68,6 +68,17 @@ def medusa_generate(model, input_ids: torch.Tensor, max_new_tokens: int):
         previous_length = current_length
         if sum(widths) >= max_new_tokens:
             break
+    # The official generator yields whole accepted blocks. The final block can
+    # cross our token budget even though ``widths`` above is clipped. Truncate
+    # the returned continuation too, otherwise answer text and the next-turn
+    # prompt contain tokens that the trace says were never generated.
+    text_ids = tokenizer(final_text, add_special_tokens=False).input_ids
+    if len(text_ids) > max_new_tokens:
+        final_text = tokenizer.decode(
+            text_ids[:max_new_tokens],
+            skip_special_tokens=True,
+            clean_up_tokenization_spaces=False,
+        )
     return final_text, widths, time.perf_counter() - started
 
 
@@ -122,7 +133,9 @@ def run_method(method, model, tokenizer, questions, args, output_dir):
             input_ids = tokenizer(prompt, return_tensors="pt").input_ids.cuda()
             with torch.inference_mode():
                 if method == "medusa2":
-                    raw_answer, widths, elapsed = medusa_generate(model, input_ids, args.max_new_tokens)
+                    raw_answer, widths, elapsed = medusa_generate(
+                        model, tokenizer, input_ids, args.max_new_tokens
+                    )
                 else:
                     model.base_model.model.medusa_mask = None
                     model.base_model.model.medusa_mode = None

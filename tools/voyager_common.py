@@ -15,9 +15,19 @@ moving upstream revision produced it.
 from __future__ import annotations
 
 import csv
+import atexit
+import importlib.metadata
+import json
+import os
+import platform
+import shlex
+import socket
 import subprocess
 import sys
+from datetime import datetime, timezone
+from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 import torch
 
@@ -25,7 +35,9 @@ from voyager_compiler import OpMatcher
 from voyager_compiler.codegen.node_info import is_fully_connected
 from voyager_compiler.hardware_config import AcceleratorConfig
 
+SPEC_DECODING_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_VOYAGER_ROOT = Path.home() / "Desktop" / "voyager" / "voyager-compiler"
+_REGISTERED_MANIFESTS: set[Path] = set()
 
 SPHINX_PE_ARRAY = (64, 64)  # 64x64 systolic Matrix Unit
 SPHINX_FREQUENCY_GHZ = 1.0
@@ -55,6 +67,193 @@ def voyager_revision(voyager_root: str | Path) -> str:
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
     return completed.stdout.strip() or "unknown"
+
+
+def _git_output(repo: str | Path, *args: str) -> str:
+    try:
+        completed = subprocess.run(
+            ["git", "-C", str(Path(repo).expanduser()), *args],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return ""
+    return completed.stdout.strip()
+
+
+def git_repository_metadata(repo: str | Path) -> dict[str, Any]:
+    """Capture an exact, audit-friendly Git identity for a run."""
+    requested_path = Path(repo).expanduser().resolve()
+    root = _git_output(requested_path, "rev-parse", "--show-toplevel")
+    if not root:
+        return {"path": str(requested_path), "available": False}
+
+    status = _git_output(root, "status", "--porcelain")
+    return {
+        "available": True,
+        "path": root,
+        "commit": _git_output(root, "rev-parse", "HEAD") or "unknown",
+        "short_commit": _git_output(root, "rev-parse", "--short=12", "HEAD")
+        or "unknown",
+        "describe": _git_output(root, "describe", "--always", "--tags", "--dirty")
+        or "unknown",
+        "branch": _git_output(root, "branch", "--show-current") or "detached",
+        "origin": _git_output(root, "remote", "get-url", "origin") or "unknown",
+        "commit_timestamp": _git_output(root, "show", "-s", "--format=%cI", "HEAD")
+        or "unknown",
+        "commit_subject": _git_output(root, "show", "-s", "--format=%s", "HEAD")
+        or "unknown",
+        "dirty": bool(status),
+        "status": status.splitlines(),
+    }
+
+
+def _package_version(distribution: str) -> str:
+    try:
+        return importlib.metadata.version(distribution)
+    except importlib.metadata.PackageNotFoundError:
+        return "not installed"
+
+
+def package_versions() -> dict[str, str]:
+    """Versions that materially affect export, quantization, and scheduling."""
+    versions = {
+        "python": platform.python_version(),
+        "torch": _package_version("torch"),
+        "torchao": _package_version("torchao"),
+        "transformers": _package_version("transformers"),
+        "numpy": _package_version("numpy"),
+        "voyager_compiler": _package_version("voyager-compiler"),
+    }
+    module = sys.modules.get("voyager_compiler")
+    versions["voyager_compiler_location"] = str(
+        Path(module.__file__).resolve()
+        if module is not None and getattr(module, "__file__", None)
+        else "unknown"
+    )
+    return versions
+
+
+@lru_cache(maxsize=1)
+def active_voyager_repository_metadata() -> dict[str, Any]:
+    """Identify the checkout that Python actually imported, not just a CLI path."""
+    module = sys.modules.get("voyager_compiler")
+    module_file = getattr(module, "__file__", None) if module is not None else None
+    if module_file is None:
+        return {"available": False, "path": "unknown"}
+    metadata = git_repository_metadata(Path(module_file).resolve().parent)
+    metadata["module_file"] = str(Path(module_file).resolve())
+    return metadata
+
+
+def _json_safe(value: Any) -> Any:
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple, set)):
+        return [_json_safe(item) for item in value]
+    if isinstance(value, Path):
+        return str(value)
+    if isinstance(value, (str, int, float, bool)) or value is None:
+        return value
+    return repr(value)
+
+
+def _mark_unfinished_manifest(path: Path) -> None:
+    try:
+        payload = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError):
+        return
+    if payload.get("status") != "running":
+        return
+    now = datetime.now(timezone.utc).isoformat()
+    payload["status"] = "failed_or_interrupted"
+    payload["updated_at_utc"] = now
+    payload["finished_at_utc"] = now
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+
+
+def write_run_provenance(
+    output_dir: str | Path,
+    args: Any,
+    *,
+    voyager_root: str | Path,
+    status: str,
+    workload: dict[str, Any] | None = None,
+    filename: str = "run_config.json",
+) -> Path:
+    """Write a self-contained manifest before and after every Voyager run.
+
+    The whitelist intentionally excludes secrets such as Hugging Face tokens.
+    Rewriting an existing manifest preserves the original start time.
+    """
+    output_path = Path(output_dir).expanduser().resolve()
+    output_path.mkdir(parents=True, exist_ok=True)
+    path = output_path / filename
+    now = datetime.now(timezone.utc).isoformat()
+    previous: dict[str, Any] = {}
+    if path.is_file():
+        try:
+            previous = json.loads(path.read_text())
+        except (OSError, json.JSONDecodeError):
+            previous = {}
+
+    voyager_path = Path(voyager_root).expanduser().resolve()
+    repositories = {
+        "spec_decoding": git_repository_metadata(SPEC_DECODING_ROOT),
+        "voyager_compiler": git_repository_metadata(voyager_path),
+        "voyager_compiler_imported": active_voyager_repository_metadata(),
+    }
+    parent = voyager_path.parent
+    parent_metadata = git_repository_metadata(parent)
+    if parent_metadata.get("available") and parent_metadata.get("path") != repositories["voyager_compiler"].get("path"):
+        repositories["voyager_parent"] = parent_metadata
+
+    payload = {
+        "schema_version": 1,
+        "status": status,
+        "started_at_utc": previous.get("started_at_utc", now),
+        "updated_at_utc": now,
+        "finished_at_utc": now if status in {"complete", "failed"} else None,
+        "command": {
+            "argv": list(sys.argv),
+            "shell": shlex.join(sys.argv),
+            "cwd": str(Path.cwd()),
+        },
+        "arguments": _json_safe(vars(args) if hasattr(args, "__dict__") else args),
+        "workload": _json_safe(workload or {}),
+        "versions": package_versions(),
+        "repositories": repositories,
+        "system": {
+            "hostname": socket.gethostname(),
+            "platform": platform.platform(),
+            "machine": platform.machine(),
+            "processor": platform.processor(),
+            "python_executable": sys.executable,
+        },
+        "environment": {
+            name: os.environ[name]
+            for name in (
+                "CUDA_VISIBLE_DEVICES",
+                "HF_HUB_OFFLINE",
+                "TRANSFORMERS_OFFLINE",
+                "PYTORCH_ENABLE_MPS_FALLBACK",
+            )
+            if name in os.environ
+        },
+    }
+    path.write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    if path not in _REGISTERED_MANIFESTS:
+        atexit.register(_mark_unfinished_manifest, path)
+        _REGISTERED_MANIFESTS.add(path)
+    compiler = repositories["voyager_compiler"]
+    print(
+        "voyager compiler: "
+        f"{compiler.get('short_commit', 'unknown')} "
+        f"({compiler.get('branch', 'unknown')}, dirty={compiler.get('dirty', 'unknown')})"
+    )
+    print(f"run provenance: {path}")
+    return path
 
 
 def add_sphinx_defaults(parser) -> None:
@@ -248,9 +447,12 @@ def stamp_unplaced_constants_as_dram(gm) -> int:
 def schedule_row(label: str, size: int, result, config: AcceleratorConfig) -> dict:
     """Flatten a voyager ScheduleResult into one CSV/table row."""
     cycles = int(result.total_latency)
+    voyager = active_voyager_repository_metadata()
     return {
         "label": label,
         "size": size,
+        "voyager_commit": voyager.get("commit", "unknown"),
+        "voyager_dirty": voyager.get("dirty", "unknown"),
         "cycles": cycles,
         "ms": cycles / (config.frequency * 1e6),
         "dram_read_bytes": int(result.dram_read_bytes),

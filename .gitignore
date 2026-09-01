@@ -21,3 +21,6 @@ professor_trace.txt
 data/
 outputs/
 run_logs/
+
+# Local compiler/PDF build caches are machine-specific and very large.
+scratch/pdf_audit/swift-cache/

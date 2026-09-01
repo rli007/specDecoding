@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import csv
 import importlib
+import importlib.metadata
 import json
 import platform
 import subprocess
@@ -229,23 +230,34 @@ def git_metadata(repo: Path) -> dict[str, Any]:
             return ""
         return result.stdout.strip()
 
+    status = run("status", "--porcelain")
     return {
-        "path": str(repo),
+        "path": run("rev-parse", "--show-toplevel") or str(repo),
         "commit": run("rev-parse", "HEAD") or "unknown",
-        "short_commit": run("rev-parse", "--short", "HEAD") or "unknown",
-        "dirty": bool(run("status", "--porcelain", "--untracked-files=no")),
-        "status": run("status", "--porcelain"),
+        "short_commit": run("rev-parse", "--short=12", "HEAD") or "unknown",
+        "describe": run("describe", "--always", "--tags", "--dirty") or "unknown",
+        "branch": run("branch", "--show-current") or "detached",
+        "origin": run("remote", "get-url", "origin") or "unknown",
+        "commit_timestamp": run("show", "-s", "--format=%cI", "HEAD") or "unknown",
+        "commit_subject": run("show", "-s", "--format=%s", "HEAD") or "unknown",
+        "dirty": bool(status),
+        "status": status.splitlines(),
     }
 
 
 def package_versions() -> dict[str, str]:
     versions = {"python": platform.python_version()}
-    for package in ("torch", "transformers", "voyager_compiler"):
+    for package in ("torch", "torchao", "transformers", "numpy", "voyager-compiler"):
         try:
-            module = importlib.import_module(package)
-            versions[package] = getattr(module, "__version__", "unknown")
-        except ImportError:
-            versions[package] = "not installed"
+            versions[package.replace("-", "_")] = importlib.metadata.version(package)
+        except importlib.metadata.PackageNotFoundError:
+            versions[package.replace("-", "_")] = "not installed"
+    try:
+        versions["voyager_compiler_location"] = str(
+            Path(importlib.import_module("voyager_compiler").__file__).resolve()
+        )
+    except ImportError:
+        versions["voyager_compiler_location"] = "not installed"
     return versions
 
 
@@ -424,6 +436,7 @@ def main() -> None:
         "repositories": {
             "specDecoding": git_metadata(REPO_ROOT),
             "voyager_compiler": git_metadata(voyager_root),
+            "voyager_parent": git_metadata(voyager_root.parent),
         },
     }
     write_json(output_dir / "run_config.json", manifest)

@@ -52,7 +52,6 @@ from voyager_compiler import (
     QuantizationConfig,
     QuantizationSpec,
     ShapeProp,
-    TorchExportableModuleWithStaticCache,
     add_compile_args,
     add_quantization_args,
     convert_pt2e,
@@ -80,11 +79,41 @@ from tools.voyager_common import (
     schedule_row,
     sphinx_transform_args,
     stamp_unplaced_constants_as_dram,
-    voyager_revision,
     write_csv,
+    write_run_provenance,
 )
 
 DEFAULT_NODES = "1,2,4,8,16,24,32,40,48,64"
+
+
+def prepare_static_cache_causal_mask(
+    *,
+    sequence_length: int,
+    target_length: int,
+    dtype: torch.dtype,
+    device: torch.device,
+    cache_position: torch.Tensor,
+    batch_size: int,
+) -> torch.Tensor:
+    """Build the explicit dense mask used by the N-token verification sweep.
+
+    Voyager removed its former export-wrapper helper in 4c6579f in favor of
+    Hugging Face's in-graph cache export.  This sweep still needs an explicit
+    N-by-cache mask input, so retain the equivalent mask construction locally.
+    """
+    min_dtype = torch.finfo(dtype).min
+    causal_mask = torch.full(
+        (sequence_length, target_length),
+        fill_value=min_dtype,
+        dtype=dtype,
+        device=device,
+    )
+    if sequence_length != 1:
+        causal_mask = torch.triu(causal_mask, diagonal=1)
+    causal_mask *= (
+        torch.arange(target_length, device=device) > cache_position.reshape(-1, 1)
+    )
+    return causal_mask[None, None, :, :].expand(batch_size, 1, -1, -1)
 
 
 def parse_args() -> argparse.Namespace:
@@ -158,7 +187,18 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = Path(args.csv) if args.csv else output_dir / "decode_sweep.csv"
     config = AcceleratorConfig.from_args(args)
-    compiler_commit = voyager_revision(args.voyager_root)
+    provenance_workload = {
+        "kind": "target_decode_sweep",
+        "nodes": nodes,
+        "output_csv": str(csv_path.resolve()),
+    }
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="running",
+        workload=provenance_workload,
+    )
 
     print(f"nodes: {nodes}")
     print(
@@ -171,7 +211,6 @@ def main() -> None:
         f"mixed precision: {args.enable_mixed_precision}, "
         f"decoder layers compiled: {compiled_layers}"
     )
-    print(f"voyager compiler: {compiler_commit}")
 
     dtype = torch.bfloat16 if args.bf16 else torch.float16
     head_overrides = {}
@@ -281,8 +320,7 @@ def main() -> None:
             args.context_length, args.context_length + n, device=inputs_embeds.device
         )
         position_ids = cache_position.unsqueeze(0)
-        causal_mask = TorchExportableModuleWithStaticCache._prepare_4d_causal_attention_mask_with_cache_position(
-            None,
+        causal_mask = prepare_static_cache_causal_mask(
             sequence_length=n,
             target_length=max_cache_len,
             dtype=inputs_embeds.dtype,
@@ -405,6 +443,13 @@ def main() -> None:
         ratio = rows[-1]["cycles"] / rows[0]["cycles"]
         print(f"N={n}: {rows[-1]['cycles']:,} cycles ({rows[-1]['ms']:.3f} ms), {ratio:.3f}x vs N={nodes[0]}")
         write_csv(csv_path, rows)  # incrementally, so an interrupted sweep keeps its finished rows
+        write_run_provenance(
+            output_dir,
+            args,
+            voyager_root=args.voyager_root,
+            status="running",
+            workload={**provenance_workload, "completed_nodes": [row["size"] for row in rows]},
+        )
 
         del gm
         gc.collect()
@@ -412,6 +457,13 @@ def main() -> None:
     print()
     print_rows(rows)
     write_csv(csv_path, rows)
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="complete",
+        workload={**provenance_workload, "completed_nodes": [row["size"] for row in rows]},
+    )
 
     # Free-token estimate: the largest swept N whose step still costs within 5%
     # of the baseline step. Refine visually from the CSV/perfetto traces.

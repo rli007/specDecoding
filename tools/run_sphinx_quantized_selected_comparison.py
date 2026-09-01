@@ -24,6 +24,15 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.voyager_common import (
+    DEFAULT_VOYAGER_ROOT,
+    git_repository_metadata,
+    write_run_provenance,
+)
+
 DEFAULT_NODES = "1,4,8,16,32,64,96,120,128"
 DEFAULT_BF16_RESULTS = (
     ROOT / "voyager_out" / "medusa_p1_bf16_selected_isolated_ctx512_20260813"
@@ -44,6 +53,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--nodes", default=DEFAULT_NODES)
     parser.add_argument("--context-length", type=int, default=512)
     parser.add_argument("--bf16-results", type=Path, default=DEFAULT_BF16_RESULTS)
+    parser.add_argument("--voyager-root", type=Path, default=DEFAULT_VOYAGER_ROOT)
     parser.add_argument("--output-dir", type=Path, default=None)
     return parser.parse_args()
 
@@ -159,6 +169,18 @@ def main() -> None:
         / f"sphinx_quantized_selected_comparison_ctx{args.context_length}_{timestamp}"
     ).expanduser().resolve()
     output_dir.mkdir(parents=True, exist_ok=False)
+    provenance_workload = {
+        "kind": "sphinx_quantized_selected_comparison",
+        "nodes": nodes,
+        "context_length": args.context_length,
+    }
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="running",
+        workload=provenance_workload,
+    )
 
     target_results: list[dict[str, Any]] = []
     for index, n in enumerate(nodes, start=1):
@@ -180,6 +202,8 @@ def main() -> None:
                 str(args.context_length),
                 "--output_dir",
                 str(probe_dir),
+                "--voyager_root",
+                str(args.voyager_root),
             ]
             run_child(command, probe_dir / "run.log")
             probes[layers] = read_one_csv(probe_dir / "decode_sweep.csv")
@@ -196,6 +220,8 @@ def main() -> None:
         "1",
         "--output_dir",
         str(heads_dir),
+        "--voyager_root",
+        str(args.voyager_root),
     ]
     run_child(heads_command, heads_dir / "run.log")
     quant_heads = read_one_csv(heads_dir / "heads_sweep.csv")
@@ -231,6 +257,7 @@ def main() -> None:
         "status": "complete",
         "context_length": args.context_length,
         "tree_nodes": nodes,
+        "voyager_compiler": git_repository_metadata(args.voyager_root),
         "quantization": {
             "linear_inputs_and_weights": "nf4_6 microscaling bs=64 scale=fp8_e5m3",
             "attention_matmuls": "int6 microscaling bs=64 scale=fp8_e5m3",
@@ -252,6 +279,16 @@ def main() -> None:
     }
     write_json(output_dir / "comparison.json", payload)
     write_summary(output_dir / "summary.md", payload)
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="complete",
+        workload={
+            **provenance_workload,
+            "comparison": str((output_dir / "comparison.json").resolve()),
+        },
+    )
     print(f"Comparison complete: {output_dir / 'summary.md'}")
 
 

@@ -64,8 +64,8 @@ from tools.voyager_common import (
     print_rows,
     schedule_row,
     sphinx_transform_args,
-    voyager_revision,
     write_csv,
+    write_run_provenance,
 )
 
 DEFAULT_HEADS = "FasterDecoding/medusa-vicuna-7b-v1.3"
@@ -141,7 +141,18 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = Path(args.csv) if args.csv else output_dir / "heads_sweep.csv"
     config = AcceleratorConfig.from_args(args)
-    compiler_commit = voyager_revision(args.voyager_root)
+    provenance_workload = {
+        "kind": "medusa_heads_sweep",
+        "positions": positions,
+        "output_csv": str(csv_path.resolve()),
+    }
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="running",
+        workload=provenance_workload,
+    )
 
     param_count = args.num_heads * (
         args.num_layers * (args.hidden_size * args.hidden_size + args.hidden_size)
@@ -149,7 +160,6 @@ def main() -> None:
     )
     print(f"positions: {positions}")
     print(f"head stack: {args.num_heads} heads x {args.num_layers} residual layer(s), {param_count / 1e6:.0f}M params")
-    print(f"voyager compiler: {compiler_commit}")
 
     dtype = torch.bfloat16 if args.bf16 else torch.float16
     heads = load_heads(args, dtype)
@@ -220,6 +230,14 @@ def main() -> None:
         result = report(gm, config, output_dir=str(output_dir), basename=f"medusa_heads_P{p}")
         rows.append(schedule_row(f"medusa_heads_P{p}", p, result, config))
         print(f"P={p}: {rows[-1]['cycles']:,} cycles ({rows[-1]['ms']:.3f} ms)")
+        write_csv(csv_path, rows)
+        write_run_provenance(
+            output_dir,
+            args,
+            voyager_root=args.voyager_root,
+            status="running",
+            workload={**provenance_workload, "completed_positions": [row["size"] for row in rows]},
+        )
 
         del gm
         gc.collect()
@@ -227,6 +245,13 @@ def main() -> None:
     print()
     print_rows(rows)
     write_csv(csv_path, rows)
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="complete",
+        workload={**provenance_workload, "completed_positions": [row["size"] for row in rows]},
+    )
 
     if len(rows) >= 2:
         delta = rows[-1]["cycles"] - rows[0]["cycles"]

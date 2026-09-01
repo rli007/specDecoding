@@ -24,11 +24,13 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from tools.run_llama_assisted_sphinx_comparison import (
+    DEFAULT_VOYAGER_ROOT,
     DRAFT_MODEL,
     TARGET_MODEL,
     affine,
     run_probe,
 )
+from tools.voyager_common import git_repository_metadata, write_run_provenance
 
 
 EXISTING_COMPARISON = (
@@ -75,6 +77,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--context-length", type=int, default=512)
     parser.add_argument("--existing-comparison", type=Path, default=EXISTING_COMPARISON)
+    parser.add_argument("--voyager-root", type=Path, default=DEFAULT_VOYAGER_ROOT)
     parser.add_argument("--output-dir", type=Path, default=None)
     parser.add_argument("--resume", action="store_true")
     return parser.parse_args()
@@ -159,6 +162,18 @@ def main() -> None:
         or ROOT / "voyager_out" / f"llama_assisted_k_sweep_ctx{args.context_length}_{timestamp}"
     ).expanduser().resolve()
     output_dir.mkdir(parents=True, exist_ok=args.resume)
+    provenance_workload = {
+        "kind": "llama_assisted_k_sweep",
+        "draft_budgets": sorted(RUNS),
+        "context_length": args.context_length,
+    }
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="running",
+        workload=provenance_workload,
+    )
 
     with args.existing_comparison.open() as handle:
         existing = json.load(handle)
@@ -185,8 +200,10 @@ def main() -> None:
                     layers=layers,
                     context_length=args.context_length,
                     tokenizer_model=None,
+                    num_attention_heads=None,
                     output_dir=output_dir,
                     resume=args.resume,
+                    voyager_root=args.voyager_root,
                 )
                 for layers in (1, 2)
             }
@@ -254,6 +271,7 @@ def main() -> None:
         "status": "complete",
         "models": {"target": TARGET_MODEL, "draft": DRAFT_MODEL},
         "context_length": args.context_length,
+        "voyager_compiler": git_repository_metadata(args.voyager_root),
         "question_limit": 5,
         "max_new_tokens_per_turn": 512,
         "draft_budgets": sorted(RUNS),
@@ -297,6 +315,13 @@ def main() -> None:
         )
     lines += ["", "See `comparison.json` for histograms, interpolation fractions, and caveats."]
     (output_dir / "summary.md").write_text("\n".join(lines) + "\n")
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="complete",
+        workload={**provenance_workload, "comparison": str(comparison_path.resolve())},
+    )
     print(f"Wrote {comparison_path}")
 
 

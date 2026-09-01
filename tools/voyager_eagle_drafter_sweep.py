@@ -37,9 +37,6 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
-from torchao.quantization.pt2e.quantizer.utils import (
-    annotate_output_qspec as _annotate_output_qspec,
-)
 from transformers import LlamaConfig, StaticCache
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -83,6 +80,7 @@ from tools.voyager_common import (
     sphinx_transform_args,
     stamp_unplaced_constants_as_dram,
     write_csv,
+    write_run_provenance,
 )
 
 DEFAULT_WIDTHS = "1,2,3,4,8"
@@ -151,6 +149,18 @@ def main() -> None:
     output_dir.mkdir(parents=True, exist_ok=True)
     csv_path = Path(args.csv) if args.csv else output_dir / "drafter_sweep.csv"
     config = AcceleratorConfig.from_args(args)
+    provenance_workload = {
+        "kind": "eagle1_drafter_sweep",
+        "widths": widths,
+        "output_csv": str(csv_path.resolve()),
+    }
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="running",
+        workload=provenance_workload,
+    )
 
     drafter, drafter_config = build_drafter(args)
     hidden = drafter_config.hidden_size
@@ -309,6 +319,13 @@ def main() -> None:
         rows.append(schedule_row(f"eagle_draft_P{width}", width, result, config))
         print(f"P={width}: {rows[-1]['cycles']:,} cycles ({rows[-1]['ms']:.3f} ms)")
         write_csv(csv_path, rows)
+        write_run_provenance(
+            output_dir,
+            args,
+            voyager_root=args.voyager_root,
+            status="running",
+            workload={**provenance_workload, "completed_widths": [row["size"] for row in rows]},
+        )
 
         del gm
         gc.collect()
@@ -316,6 +333,13 @@ def main() -> None:
     print()
     print_rows(rows)
     write_csv(csv_path, rows)
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="complete",
+        workload={**provenance_workload, "completed_widths": [row["size"] for row in rows]},
+    )
 
 
 if __name__ == "__main__":

@@ -572,6 +572,7 @@ def main() -> None:
         "repositories": {
             "specDecoding": git_metadata(REPO_ROOT),
             "voyager_compiler": git_metadata(voyager_root),
+            "voyager_parent": git_metadata(voyager_root.parent),
         },
     }
     write_json(output_dir / "run_config.json", manifest)

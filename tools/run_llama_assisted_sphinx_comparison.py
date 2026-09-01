@@ -26,6 +26,15 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.voyager_common import (
+    DEFAULT_VOYAGER_ROOT,
+    git_repository_metadata,
+    write_run_provenance,
+)
+
 DEFAULT_STEPS = (
     ROOT
     / "run_logs"
@@ -58,6 +67,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--draft-model", default=DRAFT_MODEL)
     parser.add_argument("--target-layers", type=int, default=32)
     parser.add_argument("--draft-layers", type=int, default=16)
+    parser.add_argument("--voyager-root", type=Path, default=DEFAULT_VOYAGER_ROOT)
     parser.add_argument(
         "--target-num-attention-heads",
         type=int,
@@ -118,9 +128,10 @@ def run_probe(
     layers: int,
     context_length: int,
     tokenizer_model: str | None,
-    num_attention_heads: int | None,
     output_dir: Path,
     resume: bool,
+    voyager_root: Path = DEFAULT_VOYAGER_ROOT,
+    num_attention_heads: int | None = None,
 ) -> dict[str, Any]:
     probe_dir = output_dir / "probes" / role / precision / f"N{positions}" / f"L{layers}"
     csv_path = probe_dir / "decode_sweep.csv"
@@ -142,6 +153,8 @@ def run_probe(
         str(layers),
         "--output_dir",
         str(probe_dir),
+        "--voyager_root",
+        str(voyager_root),
     ]
     if tokenizer_model is not None:
         command += ["--tokenizer_name_or_path", tokenizer_model]
@@ -265,6 +278,19 @@ def main() -> None:
         or ROOT / "voyager_out" / f"llama_assisted_sphinx_ctx{args.context_length}_{timestamp}"
     ).expanduser().resolve()
     output_dir.mkdir(parents=True, exist_ok=args.resume)
+    provenance_workload = {
+        "kind": "llama_assisted_sphinx_comparison",
+        "target_model": args.target_model,
+        "draft_model": args.draft_model,
+        "context_length": args.context_length,
+    }
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="running",
+        workload=provenance_workload,
+    )
 
     target_positions = sorted(
         int(value) for value in acceptance["target_verify_positions_histogram"]
@@ -286,6 +312,7 @@ def main() -> None:
                     num_attention_heads=args.target_num_attention_heads,
                     output_dir=output_dir,
                     resume=args.resume,
+                    voyager_root=args.voyager_root,
                 )
                 for layers in (1, 2)
             }
@@ -308,6 +335,7 @@ def main() -> None:
                 num_attention_heads=args.draft_num_attention_heads,
                 output_dir=output_dir,
                 resume=args.resume,
+                voyager_root=args.voyager_root,
             )
             for layers in (1, 2)
         }
@@ -392,6 +420,7 @@ def main() -> None:
             "layer_extrapolation": "metric_full = metric_L1 + (full_layers - 1) * (metric_L2 - metric_L1)",
         },
         "context_length": args.context_length,
+        "voyager_compiler": git_repository_metadata(args.voyager_root),
         "hardware": {
             "pe_array": [64, 64],
             "vector_unit_width": 128,
@@ -434,6 +463,13 @@ def main() -> None:
         ],
     }
     (output_dir / "comparison.json").write_text(json.dumps(payload, indent=2, sort_keys=True) + "\n")
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="complete",
+        workload={**provenance_workload, "comparison": str((output_dir / "comparison.json").resolve())},
+    )
     print(f"[complete] {output_dir / 'comparison.json'}")
 
 

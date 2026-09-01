@@ -25,7 +25,6 @@ from pathlib import Path
 
 import torch
 import torch.nn as nn
-from torchao.quantization.pt2e.quantizer.utils import annotate_output_qspec as _annotate_output_qspec
 from transformers import LlamaConfig, StaticCache
 from transformers.models.llama.modeling_llama import (
     LlamaDecoderLayer,
@@ -66,6 +65,7 @@ from tools.voyager_common import (
     sphinx_transform_args,
     stamp_unplaced_constants_as_dram,
     write_csv,
+    write_run_provenance,
 )
 
 
@@ -148,6 +148,19 @@ def main() -> None:
     csv_path = Path(args.csv) if args.csv else output_dir / "drafter_sweep.csv"
     accelerator = AcceleratorConfig.from_args(args)
     carry_widths = sorted({int(value) for value in args.carry_widths.split(",") if value.strip()})
+    jobs = [("carry", width) for width in carry_widths] + [("frontier", args.frontier_width)]
+    provenance_workload = {
+        "kind": "eagle3_drafter_sweep",
+        "jobs": [{"mode": mode, "width": width} for mode, width in jobs],
+        "output_csv": str(csv_path.resolve()),
+    }
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="running",
+        workload=provenance_workload,
+    )
 
     config = LlamaConfig(
         vocab_size=args.target_vocab_size,
@@ -205,7 +218,6 @@ def main() -> None:
             cache_layer.values.copy_(values)
             cache_layer.cumulative_length.copy_(cumulative)
 
-    jobs = [("carry", width) for width in carry_widths] + [("frontier", args.frontier_width)]
     rows: list[dict] = []
     for mode, width in jobs:
         print(f"\n=== {mode} P={width} ===", flush=True)
@@ -306,6 +318,18 @@ def main() -> None:
         row["mode"] = mode
         rows.append(row)
         write_csv(csv_path, rows)
+        write_run_provenance(
+            output_dir,
+            args,
+            voyager_root=args.voyager_root,
+            status="running",
+            workload={
+                **provenance_workload,
+                "completed_jobs": [
+                    {"mode": row["mode"], "width": row["size"]} for row in rows
+                ],
+            },
+        )
         print(f"{label}: {row['cycles']:,} cycles ({row['ms']:.6f} ms)", flush=True)
         del gm
         gc.collect()
@@ -313,6 +337,18 @@ def main() -> None:
     print()
     print_rows(rows)
     write_csv(csv_path, rows)
+    write_run_provenance(
+        output_dir,
+        args,
+        voyager_root=args.voyager_root,
+        status="complete",
+        workload={
+            **provenance_workload,
+            "completed_jobs": [
+                {"mode": row["mode"], "width": row["size"]} for row in rows
+            ],
+        },
+    )
 
 
 if __name__ == "__main__":
