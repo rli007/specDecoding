@@ -1,0 +1,55 @@
+{
+  "status": "complete",
+  "purpose": "Baseline quantized small-N mapping under the current systolic layout",
+  "started_at": "2026-08-31T21:06:00-07:00",
+  "specdecoding_revision": "9d55b74233435ea52bf2c2a4c2cc7c6f557c1f76",
+  "working_tree_note": "Run started from a dirty working tree; unrelated pre-existing user changes were preserved",
+  "voyager_revision": "2fc1428b0348da5397243cc458338642b5c49501",
+  "environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "argv": [
+    "python",
+    "tools/voyager_milestone1_decode_sweep.py",
+    "--model_name_or_path",
+    "meta-llama/Meta-Llama-3.1-8B",
+    "--context_length",
+    "512",
+    "--nodes",
+    "1,2,4,6",
+    "--num_layers",
+    "1",
+    "--enable_mixed_precision",
+    "--layout_policy",
+    "systolic",
+    "--gemv_weight_layout",
+    "kc",
+    "--output_dir",
+    "voyager_out/compiler_campaign_20260831/01_smalln_layout/systolic_kc"
+  ],
+  "hardware": {
+    "pe_array": [64, 64],
+    "vector_unit_width": 128,
+    "frequency_ghz": 1.0,
+    "scratchpad_bytes": 2097152,
+    "input_buffer_elements": 512,
+    "weight_buffer_elements": 1152,
+    "accum_buffer_elements": 512,
+    "double_buffered_l2": true,
+    "double_buffered_accum": true,
+    "dram_bandwidth_gbs_assumed": 64.0,
+    "dram_latency_ns_assumed": 100.0,
+    "num_banks_assumed": 16,
+    "bank_width_bytes_assumed": 128
+  },
+  "quantization": "Sphinx NF4/INT6 mixed precision; INT1 attention mask; BF16 KV cache",
+  "result": {
+    "csv": "decode_sweep.csv",
+    "n1_ms": 6.413166,
+    "n2_ms": 12.165615,
+    "n4_ms": 12.190423,
+    "n6_ms": 12.211288,
+    "dram_kv_bytes_all_points": 0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "purpose": "Isolate the N=1 GEMV weight-layout effect while retaining the systolic N>1 policy",
+  "specdecoding_revision": "9d55b74233435ea52bf2c2a4c2cc7c6f557c1f76",
+  "voyager_revision": "2fc1428b0348da5397243cc458338642b5c49501",
+  "inherits_hardware": "../../../README.md",
+  "model": "meta-llama/Meta-Llama-3.1-8B",
+  "precision": "Sphinx NF4/INT6; INT1 attention mask; BF16 KV",
+  "context_length": 512,
+  "nodes": [1, 2, 4, 6],
+  "num_layers": 1,
+  "layout_policy": "systolic",
+  "gemv_weight_layout": "ck",
+  "argv": "python tools/voyager_milestone1_decode_sweep.py --model_name_or_path meta-llama/Meta-Llama-3.1-8B --context_length 512 --nodes 1,2,4,6 --num_layers 1 --enable_mixed_precision --layout_policy systolic --gemv_weight_layout ck --output_dir voyager_out/compiler_campaign_20260831/01_smalln_layout/systolic_ck",
+  "result": {
+    "csv": "decode_sweep.csv",
+    "identical_to_systolic_kc": true,
+    "n1_ms": 6.413166,
+    "n2_ms": 12.165615,
+    "n4_ms": 12.190423,
+    "n6_ms": 12.211288,
+    "dram_kv_bytes_all_points": 0
+  }
+}

@@ -1,0 +1,15 @@
+[1/18] bf16 context=128 N=1
+[cooldown] 60s
+[2/18] bf16 context=128 N=6
+[cooldown] 60s
+[3/18] bf16 context=128 N=60
+[cooldown] 60s
+[4/18] bf16 context=1024 N=1
+[cooldown] 60s
+[5/18] bf16 context=1024 N=6
+[cooldown] 60s
+[6/18] bf16 context=1024 N=60
+[cooldown] 60s
+[7/18] bf16 context=2048 N=1
+[cooldown] 60s
+[8/18] bf16 context=2048 N=6

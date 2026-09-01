@@ -1,0 +1,329 @@
+% Speculative Decoding on Sphinx — REU poster
+% Template: github.com/RylanSchaeffer/Stanford-LaTeX-Poster-Template (Gemini theme)
+%
+% COMPILE ON OVERLEAF WITH XeLaTeX (Menu > Settings > Compiler > XeLaTeX).
+% The theme uses the Raleway/Lato fonts via fontspec; Overleaf has them,
+% a bare local TeX install usually does not.
+%
+% Size: 36 x 30 in landscape.
+% If a column overflows the bottom edge, lower `scale` below (e.g. 0.85),
+% shrink a figure, or delete the ISSCC comparison table in column 3.
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[size=custom,width=91.44,height=76.2,scale=0.9]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{stanford}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{calc}
+\usepgfplotslibrary{groupplots}
+
+% ====================
+% Lengths
+% ====================
+
+% (N+1)*\sepwidth + N*\colwidth = \paperwidth
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.02\paperwidth}
+\setlength{\colwidth}{0.305\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% Medium-weight Raleway for the first-author name — \textbf jumps to full
+% Bold (700), which looks too heavy at headline size. Swap SemiBold for
+% Medium below if it is still too heavy.
+\newfontfamily\RalewaySemiBold[Ligatures=TeX, UprightFont=*-SemiBold]{Raleway}
+
+\title{Speculative Decoding on Sphinx, a 7\,nm Edge LLM Accelerator}
+
+% TODO: confirm the SUNet email (guessed from the presentation filename).
+\author{{\RalewaySemiBold Ryan Li}\textsuperscript{1} \and Jeffrey Yu\textsuperscript{1} (advisor) \and Priyanka Raina\textsuperscript{1} (PI)}
+
+\institute[Stanford]{\textsuperscript{1}Department of Electrical Engineering, Stanford University \quad \texttt{ryanli18@stanford.edu}}
+
+% ====================
+% Footer (optional)
+% ====================
+
+\footercontent{
+  \href{mailto:ryanli18@stanford.edu}{ryanli18@stanford.edu} \hfill
+  Raina Lab --- Stanford University --- Summer 2026 REU \hfill
+  Sphinx tapeout: March 2026}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+% Stanford logo, top right
+\addtobeamertemplate{headline}{}
+{
+    \begin{tikzpicture}[remember picture,overlay]
+      \node [anchor=north east, inner sep=2.5cm] at ([xshift=0.0cm,yshift=2.0cm]current page.north east)
+      {\includegraphics[height=5.5cm]{stanford_logos/Block_S_2_color.png}};
+    \end{tikzpicture}
+}
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+% =========================================================
+% COLUMN 1 — motivation, background, method
+% =========================================================
+\begin{column}{\colwidth}
+
+  \begin{block}{Motivation: decode starves an edge accelerator}
+
+    \begin{itemize}
+      \item \textbf{Sphinx}: 2\,mm\textsuperscript{2} TSMC 7\,nm LLM
+        accelerator --- $64{\times}64$ systolic GEMM array, 128-wide GEMV
+        unit, 2.5\,MB SRAM, 8.192 TOPS at 1\,GHz.
+      \item \textbf{Mixed precision}: NF4-in-INT6 codebook weights, INT6
+        activations, FP8 microscaling scales.
+    \end{itemize}
+
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.75\linewidth]{figures/sphinx_arch.png}
+    \end{figure}
+
+    \begin{itemize}
+      \item \textbf{Prefill}: one weight load, many tokens $\rightarrow$
+        ${\sim}97\%$ compute utilization.
+      \item \textbf{Decode}: one token per pass $\rightarrow$ streams all
+        ${\sim}3.4$\,GB of weights (${\sim}53$\,ms) for just 13.5\,GOP of
+        math (${\sim}1.6$\,ms) $\rightarrow$ \textbf{${\sim}3\%$ utilization,
+        memory-bound}.
+    \end{itemize}
+
+    \textbf{Goal: make decode look like prefill.} Projected lossless gains:
+    \textbf{2.4--3.7$\times$ (BF16)}, \textbf{1.4--1.9$\times$ (Sphinx
+    precision)}.
+
+  \end{block}
+
+  \begin{block}{Speculative decoding}
+
+    \begin{itemize}
+      \item \textbf{Draft} a few future tokens cheaply.
+      \item \textbf{Verify} them all in \emph{one} target pass; keep the
+        longest matching prefix $+$ 1 free correction token.
+      \item \textbf{Lossless}: greedy verification reproduces plain decoding
+        token-for-token.
+      \item \textbf{Hardware fit}: $k$ sequential GEMVs become one GEMM over
+        $N$ candidates --- work for the idle array.
+    \end{itemize}
+
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.9\linewidth]{figures/spec_decode_draft_verify.png}
+      \caption{Draft autoregressively, verify in parallel, reject at the
+        first divergence.}
+    \end{figure}
+
+  \end{block}
+
+  \begin{block}{Method: measured acceptance $\times$ scheduled latency}
+
+    \[
+      \text{Token throughput (tok/s)} =
+        \frac{\text{output tokens / step}}{\text{step latency}}
+    \]
+
+    \begin{itemize}
+      \item \textbf{One step} = all drafting $+$ one verification pass;
+        plain decode $= 1$ tok/step.
+      \item \textbf{Numerator}: from-scratch implementations of standard SD,
+        Medusa-1/2, EAGLE-1/3, measured on MT-Bench \cite{zheng2023judging}
+        on cloud GPUs.
+      \item \textbf{Denominator}: Voyager compiler \cite{yu2025voyager}
+        schedules every tensor op on the Sphinx configuration $\rightarrow$
+        cycles $+$ DRAM traffic.
+      \item \textbf{Shortcut}: masks are dense to the compiler, so
+        $N$-node tree verify $\equiv$ $N$-token decode --- one sweep over $N$
+        prices every tree.
+    \end{itemize}
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% =========================================================
+% COLUMN 2 — tree drafting and the verification knee
+% =========================================================
+\begin{column}{\colwidth}
+
+  \begin{block}{Tree drafting: Medusa and EAGLE}
+
+    \begin{itemize}
+      \item \textbf{Standard SD} \cite{leviathan2023fast,chen2023accelerating}:
+        draft model decodes $k$ tokens \emph{sequentially} --- every draft
+        step is memory-bound.
+      \item \textbf{Medusa} \cite{cai2024medusa}: five heads propose a
+        candidate \emph{tree} in one parallel matmul; a tree-attention mask
+        verifies many candidate continuations at once.
+      \item \textbf{EAGLE} \cite{li2024eagle}: one-layer drafter predicts the
+        target's hidden features autoregressively $\rightarrow$ higher
+        acceptance with tree verification.
+        \begin{itemize}
+          \item \textbf{EAGLE-3} \cite{li2025eagle3}: multi-layer features,
+            bigger trees.
+        \end{itemize}
+    \end{itemize}
+
+    \begin{figure}
+      \centering
+      \includegraphics[width=0.62\linewidth]{figures/medusa_tree_mask.png}
+      \caption{Tree attention: each candidate attends only to the prefix and
+        its own ancestors \cite{cai2024medusa}.}
+    \end{figure}
+
+  \end{block}
+
+  \begin{block}{Verifying a tree is nearly free --- up to a knee}
+
+    \begin{figure}
+      \centering
+      \resizebox{\linewidth}{!}{\input{figures/medusa_latency_breakdown_fragment.tex}}
+      \caption{Medusa step latency is nearly flat in tree size $N$ until the
+        knee.}
+    \end{figure}
+
+    \begin{figure}
+      \centering
+      \resizebox{\linewidth}{!}{\input{figures/standard_sd_latency_breakdown_fragment.tex}}
+      \caption{Contrast: a sequential draft chain pays per token --- draft
+        cost grows with budget $k$, verification stays nearly flat.}
+    \end{figure}
+
+    \begin{itemize}
+      \item Weights $+$ KV stream \emph{once} per step, reused by all $N$
+        nodes $\rightarrow$ memory time flat in $N$; compute grows with $N$.
+      \item Extra tokens hide under the weight stream until
+        $N^{*} \approx b \cdot \text{TOPS} / (2 \cdot BW)$ ---
+        \textbf{independent of model size}.
+      \item Scheduled knee $N^{*}{\approx}65$: verify 64 tokens for
+        ${+}11\%$ of a 1-token step (BF16) --- Medusa's stock 63-node tree
+        (A100-tuned) lands right at it. \textbf{Optimal tree size is a
+        hardware parameter.}
+      \item At Sphinx precision the free region shrinks: the 1-token GEMV
+        baseline is already fast, so a 64-node step costs ${\sim}1.9\times$.
+    \end{itemize}
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+% =========================================================
+% COLUMN 3 — results and discussion
+% =========================================================
+\begin{column}{\colwidth}
+
+  \begin{block}{Results: projected Sphinx decode throughput}
+
+    \begin{figure}
+      \centering
+      % \makebox keeps the layout at column width while the oversized chart
+      % spills evenly into the separator whitespace on both sides.
+      % 1.12 ~= +1.7cm per side; ~1.13 is the max before touching column 2.
+      \makebox[\linewidth][c]{\resizebox{1.08\linewidth}{!}{\input{figures/overall_acceptance_runtime_comparison_fragment.tex}}}
+    \end{figure}
+
+    \begin{table}
+      \centering
+      \footnotesize
+      \begin{tabular}{l l r r r}
+        \toprule
+        \textbf{Method} & \textbf{Target} & \textbf{Tok/step} &
+          \textbf{BF16 tok/s} & \textbf{NF4/INT6 tok/s} \\
+        \midrule
+        AR baseline & Vicuna-7B & 1.00 & 4.55 & 13.51 \\
+        Medusa-2 ($N{=}64$) & Vicuna-7B & 2.89 & 10.76 (2.36$\times$) & 18.84 (1.39$\times$) \\
+        EAGLE-1 ($N{=}26$) & Vicuna-7B & 3.61 & 11.97 (2.63$\times$) & 21.13 (1.56$\times$) \\
+        \midrule
+        AR baseline & Llama-3.1-8B & 1.00 & 4.02 & 14.51 \\
+        Std.\ SD ($k{=}5$)\textsuperscript{*} & Llama-3.1-8B & 4.80 & 10.17 (2.53$\times$) & 25.98 (1.79$\times$) \\
+        EAGLE-3 ($N{=}60$) & Llama-3.1-8B & 5.13 & 15.02 (3.74$\times$) & 28.21 (1.94$\times$) \\
+        \bottomrule
+      \end{tabular}
+      \caption{Voyager scheduled cycles, context 512, measured greedy
+        MT-Bench acceptance. Speedups vs.\ the same-precision baseline.
+        \textsuperscript{*}Quantized standard SD uses its best draft budget
+        ($k{=}12$).}
+    \end{table}
+
+    \textbf{EAGLE-3 leads at both precisions} (15.0 and 28.2 tok/s), on the
+    strength of its 5.13 output tokens/step.
+
+  \end{block}
+
+  \begin{alertblock}{Quantization and speculation compete for the same slack}
+
+    Both optimizations spend the \emph{same} resource --- the gap between
+    the memory and compute rooflines. Quantization makes the baseline step
+    faster; speculation makes each step do more. So:
+
+    \begin{center}
+      \textbf{The speedups do not multiply} \\[0.6ex]
+      \textbf{EAGLE-1: \; 2.63$\times$ at BF16 \; $\longrightarrow$ \;
+        1.56$\times$ at NF4/INT6}
+    \end{center}
+
+    The interaction curve --- speculative speedup vs.\ weight precision on
+    fixed hardware --- is unpublished; our pipeline measures it.
+
+  \end{alertblock}
+
+  \begin{block}{Discussion and future work}
+
+    \begin{itemize}
+      \item Projections, not silicon: controller, KV-gather, and posterior
+        costs excluded; quantized rows reuse FP16 acceptance.
+      \item Competitive with lossless ISSCC'26 silicon (31.1: 17.8 tok/s on
+        7B) at a fraction of the die area.
+      \item \textbf{Next}: measure quantized acceptance/quality, fix the
+        quantized GEMV$\rightarrow$GEMM mapping penalty, price the KV-gather
+        $+$ KIVI \cite{liu2024kivi} interaction.
+    \end{itemize}
+
+    % Optional: judge-score chart showing typical-acceptance text quality
+    % vs. the lossless baseline (source: docs/plots/latency_breakdowns/
+    % output_fidelity.tex). Uncomment if space allows:
+    % \begin{figure}
+    %   \centering
+    %   \resizebox{0.85\linewidth}{!}{\input{figures/output_fidelity_fragment.tex}}
+    % \end{figure}
+
+  \end{block}
+
+  \begin{block}{References}
+
+    \nocite{*}
+    \tiny{\bibliographystyle{plain}\bibliography{poster}}
+
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+\end{frame}
+
+\end{document}

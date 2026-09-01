@@ -52,7 +52,7 @@ scope used by each paper; they are not necessarily directly comparable.
 
 ### ISSCC'25 23.1 — T-REX
 
-- Models: ViT-B, RNN-T, S2T-M, and BERT-L. **No LLaMA model is evaluated.**
+- Models: ViT-B, RD-NMT, S2T-M, and BERT-L. **No LLaMA model is evaluated.**
 - Prefill/decode split: N/R.
 - Maximum supported input length: 128; this is not an LLM context-length claim.
 - Batch is **dynamic rather than fixed**: one input for lengths 65–128, two
@@ -60,12 +60,12 @@ scope used by each paper; they are not necessarily directly comparable.
   the headline latency is not a clean batch-1 result across every dataset.
 - Reported system-level token latency:
   - ViT-B: 567µs/token = 0.000567s/token
-  - RNN-T: 68µs/token = 0.000068s/token
+  - RD-NMT: 68µs/token = 0.000068s/token
   - S2T-M: 233µs/token = 0.000233s/token
   - BERT-L: 475µs/token = 0.000475s/token
 - Reported system-level energy:
   - ViT-B: 3.662µJ/token = 0.003662mJ/token
-  - RNN-T: 0.407µJ/token = 0.000407mJ/token
+  - RD-NMT: 0.407µJ/token = 0.000407mJ/token
   - S2T-M: 1.645µJ/token = 0.001645mJ/token
   - BERT-L: 3.946µJ/token = 0.003946mJ/token
 - Latency is reported at the highest-voltage/highest-frequency point; energy

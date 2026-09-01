@@ -1,0 +1,21 @@
+{
+  "status": "running",
+  "model": "meta-llama/Meta-Llama-3.1-8B",
+  "contexts": [
+    128,
+    1024,
+    2048
+  ],
+  "nodes": [
+    1,
+    6,
+    60
+  ],
+  "precisions": [
+    "bf16",
+    "sphinx_quantized"
+  ],
+  "num_layers": 1,
+  "cooldown_seconds": 60,
+  "memory_policy": "one point per subprocess; no parallel compiler jobs"
+}

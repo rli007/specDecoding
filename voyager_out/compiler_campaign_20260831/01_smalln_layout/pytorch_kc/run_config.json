@@ -1,0 +1,29 @@
+{
+  "status": "complete_with_safe_interruption",
+  "purpose": "Test whether retaining PyTorch/KC operand layouts removes the quantized N>1 penalty",
+  "specdecoding_revision": "9d55b74233435ea52bf2c2a4c2cc7c6f557c1f76",
+  "voyager_revision": "2fc1428b0348da5397243cc458338642b5c49501",
+  "inherits_hardware": "../../../README.md",
+  "model": "meta-llama/Meta-Llama-3.1-8B",
+  "precision": "Sphinx NF4/INT6; INT1 attention mask; BF16 KV",
+  "context_length": 512,
+  "nodes": [1, 2, 4, 6],
+  "num_layers": 1,
+  "layout_policy": "pytorch",
+  "gemv_weight_layout": "kc",
+  "execution": {
+    "n1": "Root multi-point process; result completed before process was stopped to reduce host-memory risk",
+    "n2": "N002 isolated subprocess",
+    "n4": "N004 isolated subprocess",
+    "n6": "N006 isolated subprocess",
+    "cooldown_seconds_between_isolated_points": 60
+  },
+  "result": {
+    "n1_ms": 6.413166,
+    "n2_ms": 12.165615,
+    "n4_ms": 12.190423,
+    "n6_ms": 12.211288,
+    "identical_to_both_systolic_variants": true,
+    "dram_kv_bytes_all_points": 0
+  }
+}

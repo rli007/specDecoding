@@ -1,0 +1,1593 @@
+W0831 21:25:21.115000 5509 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W0831 21:25:21.131000 5509 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0831 21:25:23.574000 5509 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+nodes: [60]
+config: pe=(64, 64) freq=1.0GHz bw=64.0GB/s scratchpad=2097152B double_buffered_l2=True
+mixed precision: False, decoder layers compiled: 1
+voyager compiler: 2fc1428b0348da5397243cc458338642b5c49501
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 5377.34it/s]
+prefilling 128 tokens (max_cache_len=256) ...
+
+=== N=60 ===
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py:2262: UserWarning: Pred is a Python constant. When used with torch.cond, it specializes on one of the branches. If you want torch.cond to preserve two branches, please make the predicate a boolean tensor or a SymBool.
+  warnings.warn(
+graph {
+  model_layers_0_self_attn_q_proj_weight_t<4096x4096xbf16, DRAM> = get_attr model_layers_0_self_attn_q_proj_weight_T
+  model_layers_0_self_attn_k_proj_weight_t<4096x1024xbf16, DRAM> = get_attr model_layers_0_self_attn_k_proj_weight_T
+  model_layers_0_self_attn_v_proj_weight_t<4096x1024xbf16, DRAM> = get_attr model_layers_0_self_attn_v_proj_weight_T
+  model_layers_0_self_attn_o_proj_weight_t<4096x4096xbf16, DRAM> = get_attr model_layers_0_self_attn_o_proj_weight_T
+  model_layers_0_mlp_gate_proj_weight_t<4096x14336xbf16, DRAM> = get_attr model_layers_0_mlp_gate_proj_weight_T
+  model_layers_0_mlp_up_proj_weight_t<4096x14336xbf16, DRAM> = get_attr model_layers_0_mlp_up_proj_weight_T
+  model_layers_0_mlp_down_proj_weight_t<14336x4096xbf16, DRAM> = get_attr model_layers_0_mlp_down_proj_weight_T
+  model_layers_0_input_layernorm_weight<4096xbf16, DRAM> = get_attr model.layers.0.input_layernorm.weight
+  model_layers_0_post_attention_layernorm_weight<4096xbf16, DRAM> = get_attr model.layers.0.post_attention_layernorm.weight
+  final_norm_weight<4096xbf16, DRAM> = get_attr final_norm.weight
+  lm_head_weight_t<4096x128256xbf16, DRAM> = get_attr lm_head_weight_T
+  model_layers_0_self_attn_lifted_tensor_1<1x8x256x128xbf16, DRAM> = get_attr model.layers.0.self_attn.lifted_tensor_1
+  model_layers_0_self_attn_lifted_tensor_2<1x8x256x128xbf16, DRAM> = get_attr model.layers.0.self_attn.lifted_tensor_2
+  arg hidden_states<1x60x4096xbf16, DRAM>
+  arg attention_mask<1x1x60x256xbf16, DRAM>
+  arg position_embeddings_0<1x60x128xbf16, DRAM>
+  arg position_embeddings_1<1x60x128xbf16, DRAM>
+  arg cache_position<60xi64, DRAM>
+  model_layers_0_input_layernorm_alloc<1x60x4096xbf16, DRAM> = voyager::alloc([1, 60, 4096], torch.bfloat16)
+  alloc_98<2x1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2, 2)
+  alloc_99<1x4096xbf16, Scratchpad> = voyager::alloc([4096], torch.bfloat16, 2, 1)
+  alloc_100<2x1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2, 2)
+  zeros_63<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_64<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_65<2xi64> = voyager::zeros([], torch.int64, 2)
+  alloc_101<1x10x128xbf16, Scratchpad> = voyager::alloc([1, 10, 128], torch.bfloat16, 2)
+  alloc_102<1x10x128xbf16, Scratchpad> = voyager::alloc([1, 10, 128], torch.bfloat16, 2)
+  alloc_103<1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2)
+  subview_116<1x10x4096xbf16, Scratchpad> = voyager::subview(alloc_98<2x1x10x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+  subview_117<i64> = voyager::subview(zeros_63<2xi64>, [0], [1], [1], [0])
+  async_copy_34 = voyager::async_copy(hidden_states<1x60x4096xbf16, DRAM>, subview_116<1x10x4096xbf16, Scratchpad>, [0], [1, 10, 4096], subview_117<i64>, [1])
+  subview_118<4096xbf16, Scratchpad> = voyager::subview(alloc_99<1x4096xbf16, Scratchpad>, [0, 0], [1, 4096], [1, 1], [0])
+  subview_119<i64> = voyager::subview(zeros_64<1xi64>, [0], [1], [1], [0])
+  async_copy_35 = voyager::async_copy(model_layers_0_input_layernorm_weight<4096xbf16, DRAM>, subview_118<4096xbf16, Scratchpad>, [], [4096], subview_119<i64>, [])
+  while_loop_20 = loop trip=[6] carried(arg0 = 0, arg1 = 1, arg2 = 0, arg3 = 0) extra(arg4<2xi64> = zeros_63, arg5<2x1x10x4096xbf16, Scratchpad> = alloc_98, arg6<1xi64> = zeros_64, arg7<1x4096xbf16, Scratchpad> = alloc_99, arg8<1x60x4096xbf16, DRAM> = model_layers_0_input_layernorm_alloc, arg9<2xi64> = zeros_65, arg10<2x1x10x4096xbf16, Scratchpad> = alloc_100, arg11<1x10x128xbf16, Scratchpad> = alloc_101, arg12<1x10x128xbf16, Scratchpad> = alloc_102, arg13<1x10x4096xbf16, Scratchpad> = alloc_103, arg14<1x60x4096xbf16, DRAM> = hidden_states) {
+    delinearize_index = voyager::delinearize_index(arg0, [1, 6, 1])
+    getitem = getitem(delinearize_index, 1)
+    add = add(arg0, 1)
+    delinearize_index_1 = voyager::delinearize_index(add, [1, 6, 1])
+    getitem_8 = getitem(delinearize_index_1, 1)
+    sub_8 = sub(arg0, 1)
+    delinearize_index_2 = voyager::delinearize_index(sub_8, [1, 6, 1])
+    getitem_9 = getitem(delinearize_index_2, 1)
+    ge = ge(add, 6)
+    mod_8 = mod(arg0, 2)
+    lt = lt(add, 6)
+    eq = eq(arg0, 0)
+    mod_9 = mod(add, 2)
+    cond_38 = if lt (arg0_1 = getitem_8, arg1_1<2xi64> = arg4, arg2_1<2x1x10x4096xbf16, Scratchpad> = arg5, arg3_1<1x60x4096xbf16, DRAM> = arg14, arg4_1 = mod_9) {
+      subview_14<1x10x4096xbf16, Scratchpad> = voyager::subview(arg2_1<2x1x10x4096xbf16, Scratchpad>, [arg4_1, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+      subview_18<i64> = voyager::subview(arg1_1<2xi64>, [arg4_1], [1], [1], [0])
+      async_copy_36 = voyager::async_copy(arg3_1<1x60x4096xbf16, DRAM>, subview_14<1x10x4096xbf16, Scratchpad>, [arg0_1], [1, 10, 4096], subview_18<i64>, [1])
+    }
+    subview_120<i64> = voyager::subview(arg4<2xi64>, [mod_8], [1], [1], [0])
+    async_wait_10 = voyager::async_wait(subview_120<i64>)
+    subview_121<1x10x4096xbf16, Scratchpad> = voyager::subview(arg5<2x1x10x4096xbf16, Scratchpad>, [mod_8, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+    subview_122<i64> = voyager::subview(arg6<1xi64>, [0], [1], [1], [0])
+    cond_39 = if eq (arg0_3<i64> = subview_122) {
+      async_wait_11 = voyager::async_wait(arg0_3<i64>)
+    }
+    subview_123<4096xbf16, Scratchpad> = voyager::subview(arg7<1x4096xbf16, Scratchpad>, [0, 0], [1, 4096], [1, 1], [0])
+    ne = ne(getitem_9, getitem)
+    ge_1 = ge(arg3, 2)
+    and_ = and_(ne, ge_1)
+    subview_124<i64> = voyager::subview(arg9<2xi64>, [mod_8], [1], [1], [0])
+    cond_40 = if and_ (arg0_5<i64> = subview_124) {
+      async_wait_12 = voyager::async_wait(arg0_5<i64>)
+    }
+    subview_125<1x10x4096xbf16, Scratchpad> = voyager::subview(arg10<2x1x10x4096xbf16, Scratchpad>, [mod_8, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+    model_layers_0_input_layernorm_layer_norm<1x10x4096xbf16> = quantized_ops::layer_norm(subview_121<1x10x4096xbf16, Scratchpad>, [4096], subview_123<4096xbf16, Scratchpad>, None, 1e-05, True, arg11<1x10x128xbf16, Scratchpad>, arg12<1x10x128xbf16, Scratchpad>, arg13<1x10x4096xbf16, Scratchpad>)
+    insert = voyager::insert(model_layers_0_input_layernorm_layer_norm<1x10x4096xbf16>, subview_125<1x10x4096xbf16, Scratchpad>)
+    async_copy_37 = voyager::async_copy(subview_125<1x10x4096xbf16, Scratchpad>, arg8<1x60x4096xbf16, DRAM>, [getitem], [1, 10, 4096], subview_124<i64>, [1])
+    add_1 = add(arg3, 1)
+    add_2 = add(arg2, 1)
+    sym_ite = sym_ite(ge, add_2, arg2)
+    return [add, arg1, sym_ite, add_1]
+  }
+  getitem_1 = getitem(while_loop_20, 3)
+  subview_126<i64> = voyager::subview(zeros_65<2xi64>, [0], [1], [1], [0])
+  gt_38 = gt(getitem_1, 0)
+  cond_41 = if gt_38 (subview_127<i64> = subview_126) {
+    async_wait_13 = voyager::async_wait(subview_127<i64>)
+  }
+  subview_129<i64> = voyager::subview(zeros_65<2xi64>, [1], [1], [1], [0])
+  gt_39 = gt(getitem_1, 1)
+  cond_42 = if gt_39 (subview_130<i64> = subview_129) {
+    async_wait_14 = voyager::async_wait(subview_130<i64>)
+  }
+  model_layers_0_self_attn_q_proj_alloc_7<1x32x60x128xbf16, DRAM> = voyager::alloc([1, 32, 60, 128], torch.bfloat16)
+  alloc_104<2x1x60x128xbf16, Scratchpad> = voyager::alloc([1, 60, 128], torch.bfloat16, 2, 2)
+  alloc_105<2x128x2048xbf16, Scratchpad> = voyager::alloc([128, 2048], torch.bfloat16, 2, 2)
+  alloc_106<2x1x16x60x128xbf16, Scratchpad> = voyager::alloc([1, 16, 60, 128], torch.bfloat16, 2, 2)
+  zeros_66<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_67<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_10<2xi64> = voyager::fill([], torch.int64, 1, 2)
+  alloc_107<1x60x2048xbf16, Scratchpad> = voyager::alloc([1, 60, 2048], torch.bfloat16, 2)
+  zeros_68<2xi64> = voyager::zeros([], torch.int64, 2)
+  while_loop_21 = loop trip=[64] carried(arg0_7 = 0, arg1_3 = 0) extra(arg2_3<1x32x60x128xbf16, DRAM> = model_layers_0_self_attn_q_proj_alloc_7, arg3_3<1x60x4096xbf16, DRAM> = model_layers_0_input_layernorm_alloc, arg4_3<4096x4096xbf16, DRAM> = model_layers_0_self_attn_q_proj_weight_t, arg5_1<2xi64> = zeros_68, arg6_1<2xi64> = zeros_66, arg7_1<2x1x60x128xbf16, Scratchpad> = alloc_104, arg8_1<2xi64> = zeros_67, arg9_1<2x128x2048xbf16, Scratchpad> = alloc_105, arg10_1<2xi64> = fill_10, arg11_1<2x1x16x60x128xbf16, Scratchpad> = alloc_106, arg12_1<1x60x2048xbf16, Scratchpad> = alloc_107) {
+    delinearize_index_3 = voyager::delinearize_index(arg0_7, [1, 1, 2, 32])
+    getitem_2 = getitem(delinearize_index_3, 2)
+    getitem_3 = getitem(delinearize_index_3, 3)
+    add_3 = add(arg0_7, 1)
+    delinearize_index_4 = voyager::delinearize_index(add_3, [1, 1, 2, 32])
+    getitem_24 = getitem(delinearize_index_4, 2)
+    sub_9 = sub(arg0_7, 1)
+    delinearize_index_5 = voyager::delinearize_index(sub_9, [1, 1, 2, 32])
+    getitem_25 = getitem(delinearize_index_5, 2)
+    ge_2 = ge(add_3, 64)
+    mod_10 = mod(arg0_7, 2)
+    subview_132<1x60x128xbf16, Scratchpad> = voyager::subview(arg7_1<2x1x60x128xbf16, Scratchpad>, [mod_10, 0, 0, 0], [1, 1, 60, 128], [1, 1, 1, 1], [0])
+    subview_133<i64> = voyager::subview(arg6_1<2xi64>, [mod_10], [1], [1], [0])
+    async_copy_38 = voyager::async_copy(arg3_3<1x60x4096xbf16, DRAM>, subview_132<1x60x128xbf16, Scratchpad>, [getitem_3], [1, 60, 128], subview_133<i64>, [2])
+    subview_134<128x2048xbf16, Scratchpad> = voyager::subview(arg9_1<2x128x2048xbf16, Scratchpad>, [mod_10, 0, 0], [1, 128, 2048], [1, 1, 1], [0])
+    subview_135<i64> = voyager::subview(arg8_1<2xi64>, [mod_10], [1], [1], [0])
+    async_copy_39 = voyager::async_copy(arg4_3<4096x4096xbf16, DRAM>, subview_134<128x2048xbf16, Scratchpad>, [getitem_3, getitem_2], [128, 2048], subview_135<i64>)
+    mod_11 = mod(arg1_3, 2)
+    subview_136<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg11_1<2x1x16x60x128xbf16, Scratchpad>, [mod_11, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_137<i64> = voyager::subview(arg10_1<2xi64>, [mod_11], [1], [1], [0])
+    subview_138<i64> = voyager::subview(arg5_1<2xi64>, [mod_10], [1], [1], [0])
+    eq_1 = eq(getitem_3, 31)
+    cond_43 = if eq_1 (arg0_8<1x60x2048xbf16, Scratchpad> = arg12_1, arg1_4<i64> = subview_138, arg2_4<i64> = subview_133, arg3_4<i64> = subview_135, arg4_4<1x60x128xbf16, Scratchpad> = subview_132, arg5_2<128x2048xbf16, Scratchpad> = subview_134, arg6_2<1x16x60x128xbf16, Scratchpad> = subview_136, arg7_2<i64> = subview_137, arg8_2 = getitem_3) {
+      commit = commit deps=[arg2_4<i64>, arg3_4<i64>, arg7_2<i64>] post=arg1_4<i64> (arg0_9<1x60x128xbf16, Scratchpad> = arg4_4, arg1_5<128x2048xbf16, Scratchpad> = arg5_2, arg2_5<1x60x2048xbf16, Scratchpad> = arg0_8, arg3_5<1x16x60x128xbf16, Scratchpad> = arg6_2) {
+        model_layers_0_self_attn_q_proj_fused<1x16x60x128xbf16> = fused {
+          linear<1x60x2048xbf16> = quantized_ops::linear(arg0_9<1x60x128xbf16>, arg1_5<128x2048xbf16>)
+          add_4<1x60x2048xbf16> = aten::add(linear<1x60x2048xbf16>, arg2_5<1x60x2048xbf16>)
+          view<1x60x16x128xbf16> = aten::view(add_4<1x60x2048xbf16>, [1, 60, -1, 128])
+          transpose<1x16x60x128xbf16> = aten::transpose(view<1x60x16x128xbf16>, 1, 2)
+          return transpose<1x16x60x128xbf16>
+        }
+        insert_1 = voyager::insert(model_layers_0_self_attn_q_proj_fused<1x16x60x128xbf16>, arg3_5<1x16x60x128xbf16, Scratchpad>)
+      }
+    } else (arg0_10<1x60x2048xbf16, Scratchpad> = arg12_1, arg1_6<i64> = subview_138, arg2_6<i64> = subview_133, arg3_6<i64> = subview_135, arg4_5<1x60x128xbf16, Scratchpad> = subview_132, arg5_3<128x2048xbf16, Scratchpad> = subview_134, arg6_3<1x16x60x128xbf16, Scratchpad> = subview_136, arg7_3<i64> = subview_137, arg8_3 = getitem_3) {
+      commit_1 = commit deps=[arg2_6<i64>, arg3_6<i64>] post=arg1_6<i64> (arg0_11 = arg8_3, arg1_7<1x60x128xbf16, Scratchpad> = arg4_5, arg2_7<128x2048xbf16, Scratchpad> = arg5_3, arg3_7<1x60x2048xbf16, Scratchpad> = arg0_10) {
+        eq_2 = eq(arg0_11, 0)
+        cond_44 = if eq_2 (arg0_12<1x60x128xbf16, Scratchpad> = arg1_7, arg1_8<128x2048xbf16, Scratchpad> = arg2_7, arg2_8<1x60x2048xbf16, Scratchpad> = arg3_7) {
+          model_layers_0_self_attn_q_proj<1x60x2048xbf16> = quantized_ops::linear(arg0_12<1x60x128xbf16, Scratchpad>, arg1_8<128x2048xbf16, Scratchpad>)
+          yield [model_layers_0_self_attn_q_proj<1x60x2048xbf16>]
+        } else (arg0_13<1x60x128xbf16, Scratchpad> = arg1_7, arg1_9<128x2048xbf16, Scratchpad> = arg2_7, arg2_9<1x60x2048xbf16, Scratchpad> = arg3_7) {
+          model_layers_0_self_attn_q_proj_fused_1<1x60x2048xbf16> = fused {
+            linear_1<1x60x2048xbf16> = quantized_ops::linear(arg0_13<1x60x128xbf16>, arg1_9<128x2048xbf16>)
+            add_5<1x60x2048xbf16> = aten::add(linear_1<1x60x2048xbf16>, arg2_9<1x60x2048xbf16>)
+            return add_5<1x60x2048xbf16>
+          }
+          yield [model_layers_0_self_attn_q_proj_fused_1<1x60x2048xbf16>]
+        }
+        getitem_26<1x60x2048xbf16> = getitem(cond_44, 0)
+        insert_2 = voyager::insert(getitem_26<1x60x2048xbf16>, arg3_7<1x60x2048xbf16, Scratchpad>)
+      }
+    }
+    ge_3 = ge(arg0_7, 1)
+    cond_45 = if ge_3 (arg0_14<2xi64> = arg5_1, arg1_10 = arg0_7) {
+      sub_10 = sub(arg1_10, 1)
+      mod_12 = mod(sub_10, 2)
+      subview_139<i64> = voyager::subview(arg0_14<2xi64>, [mod_12], [1], [1], [0])
+      async_wait_15 = voyager::async_wait(subview_139<i64>)
+    }
+    ne_2 = ne(getitem_25, getitem_2)
+    and__1 = and_(ge_3, ne_2)
+    ne_1 = ne(getitem_2, getitem_24)
+    or_ = or_(ne_1, ge_2)
+    add_6 = add(arg1_3, 1)
+    sym_ite_1 = sym_ite(or_, add_6, arg1_3)
+    cond_46 = if and__1 (arg0_16 = getitem_25, arg1_12<1x32x60x128xbf16, DRAM> = arg2_3, arg2_10<2xi64> = arg10_1, arg3_8<2x1x16x60x128xbf16, Scratchpad> = arg11_1, arg4_6 = arg1_3) {
+      sub_11 = sub(arg4_6, 1)
+      mod_13 = mod(sub_11, 2)
+      subview_140<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg3_8<2x1x16x60x128xbf16, Scratchpad>, [mod_13, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_141<i64> = voyager::subview(arg2_10<2xi64>, [mod_13], [1], [1], [0])
+      async_copy_40 = voyager::async_copy(subview_140<1x16x60x128xbf16, Scratchpad>, arg1_12<1x32x60x128xbf16, DRAM>, [arg0_16], [1, 16, 60, 128], subview_141<i64>, [1])
+    }
+    return [add_3, sym_ite_1]
+  }
+  getitem_27 = getitem(while_loop_21, 1)
+  subview_142<i64> = voyager::subview(zeros_68<2xi64>, [1], [1], [1], [0])
+  async_wait_16 = voyager::async_wait(subview_142<i64>)
+  sub_12 = sub(getitem_27, 1)
+  mod_14 = mod(sub_12, 2)
+  subview_143<1x16x60x128xbf16, Scratchpad> = voyager::subview(alloc_106<2x1x16x60x128xbf16, Scratchpad>, [mod_14, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_144<i64> = voyager::subview(fill_10<2xi64>, [mod_14], [1], [1], [0])
+  async_copy_41 = voyager::async_copy(subview_143<1x16x60x128xbf16, Scratchpad>, model_layers_0_self_attn_q_proj_alloc_7<1x32x60x128xbf16, DRAM>, [1], [1, 16, 60, 128], subview_144<i64>, [1])
+  subview_145<i64> = voyager::subview(fill_10<2xi64>, [0], [1], [1], [0])
+  gt_40 = gt(getitem_27, 0)
+  cond_47 = if gt_40 (subview_146<i64> = subview_145) {
+    async_wait_17 = voyager::async_wait(subview_146<i64>)
+  }
+  subview_148<i64> = voyager::subview(fill_10<2xi64>, [1], [1], [1], [0])
+  gt_41 = gt(getitem_27, 1)
+  cond_48 = if gt_41 (subview_149<i64> = subview_148) {
+    async_wait_18 = voyager::async_wait(subview_149<i64>)
+  }
+  model_layers_0_self_attn_k_proj_alloc_12<1x8x60x128xbf16, DRAM> = voyager::alloc([1, 8, 60, 128], torch.bfloat16)
+  alloc_108<2x1x60x256xbf16, Scratchpad> = voyager::alloc([1, 60, 256], torch.bfloat16, 2, 2)
+  alloc_109<2x256x1024xbf16, Scratchpad> = voyager::alloc([256, 1024], torch.bfloat16, 2, 2)
+  alloc_110<1x1x8x60x128xbf16, Scratchpad> = voyager::alloc([1, 8, 60, 128], torch.bfloat16, 2, 1)
+  zeros_69<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_70<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_11<1xi64> = voyager::fill([], torch.int64, 1, 1)
+  alloc_111<1x60x1024xbf16, Scratchpad> = voyager::alloc([1, 60, 1024], torch.bfloat16, 2)
+  zeros_71<2xi64> = voyager::zeros([], torch.int64, 2)
+  while_loop_22 = loop trip=[16] carried(arg0_18 = 0, arg1_14 = 0) extra(arg2_12<1x8x60x128xbf16, DRAM> = model_layers_0_self_attn_k_proj_alloc_12, arg3_10<1x60x4096xbf16, DRAM> = model_layers_0_input_layernorm_alloc, arg4_8<4096x1024xbf16, DRAM> = model_layers_0_self_attn_k_proj_weight_t, arg5_4<2xi64> = zeros_71, arg6_4<2xi64> = zeros_69, arg7_4<2x1x60x256xbf16, Scratchpad> = alloc_108, arg8_4<2xi64> = zeros_70, arg9_2<2x256x1024xbf16, Scratchpad> = alloc_109, arg10_2<1xi64> = fill_11, arg11_2<1x1x8x60x128xbf16, Scratchpad> = alloc_110, arg12_2<1x60x1024xbf16, Scratchpad> = alloc_111) {
+    delinearize_index_6 = voyager::delinearize_index(arg0_18, [1, 1, 1, 16])
+    getitem_28 = getitem(delinearize_index_6, 3)
+    add_7 = add(arg0_18, 1)
+    ge_4 = ge(add_7, 16)
+    mod_15 = mod(arg0_18, 2)
+    subview_151<1x60x256xbf16, Scratchpad> = voyager::subview(arg7_4<2x1x60x256xbf16, Scratchpad>, [mod_15, 0, 0, 0], [1, 1, 60, 256], [1, 1, 1, 1], [0])
+    subview_152<i64> = voyager::subview(arg6_4<2xi64>, [mod_15], [1], [1], [0])
+    async_copy_42 = voyager::async_copy(arg3_10<1x60x4096xbf16, DRAM>, subview_151<1x60x256xbf16, Scratchpad>, [getitem_28], [1, 60, 256], subview_152<i64>, [2])
+    subview_153<256x1024xbf16, Scratchpad> = voyager::subview(arg9_2<2x256x1024xbf16, Scratchpad>, [mod_15, 0, 0], [1, 256, 1024], [1, 1, 1], [0])
+    subview_154<i64> = voyager::subview(arg8_4<2xi64>, [mod_15], [1], [1], [0])
+    async_copy_43 = voyager::async_copy(arg4_8<4096x1024xbf16, DRAM>, subview_153<256x1024xbf16, Scratchpad>, [getitem_28], [256, 1024], subview_154<i64>, [0])
+    subview_155<1x8x60x128xbf16, Scratchpad> = voyager::subview(arg11_2<1x1x8x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 8, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_156<i64> = voyager::subview(arg10_2<1xi64>, [0], [1], [1], [0])
+    subview_157<i64> = voyager::subview(arg5_4<2xi64>, [mod_15], [1], [1], [0])
+    eq_3 = eq(getitem_28, 15)
+    cond_49 = if eq_3 (arg0_19<1x60x1024xbf16, Scratchpad> = arg12_2, arg1_15<i64> = subview_157, arg2_13<i64> = subview_152, arg3_11<i64> = subview_154, arg4_9<1x60x256xbf16, Scratchpad> = subview_151, arg5_5<256x1024xbf16, Scratchpad> = subview_153, arg6_5<1x8x60x128xbf16, Scratchpad> = subview_155, arg7_5<i64> = subview_156, arg8_5 = getitem_28) {
+      commit_2 = commit deps=[arg2_13<i64>, arg3_11<i64>, arg7_5<i64>] post=arg1_15<i64> (arg0_20<1x60x256xbf16, Scratchpad> = arg4_9, arg1_16<256x1024xbf16, Scratchpad> = arg5_5, arg2_14<1x60x1024xbf16, Scratchpad> = arg0_19, arg3_12<1x8x60x128xbf16, Scratchpad> = arg6_5) {
+        model_layers_0_self_attn_k_proj_fused<1x8x60x128xbf16> = fused {
+          linear_2<1x60x1024xbf16> = quantized_ops::linear(arg0_20<1x60x256xbf16>, arg1_16<256x1024xbf16>)
+          add_8<1x60x1024xbf16> = aten::add(linear_2<1x60x1024xbf16>, arg2_14<1x60x1024xbf16>)
+          view_1<1x60x8x128xbf16> = aten::view(add_8<1x60x1024xbf16>, [1, 60, -1, 128])
+          transpose_1<1x8x60x128xbf16> = aten::transpose(view_1<1x60x8x128xbf16>, 1, 2)
+          return transpose_1<1x8x60x128xbf16>
+        }
+        insert_3 = voyager::insert(model_layers_0_self_attn_k_proj_fused<1x8x60x128xbf16>, arg3_12<1x8x60x128xbf16, Scratchpad>)
+      }
+    } else (arg0_21<1x60x1024xbf16, Scratchpad> = arg12_2, arg1_17<i64> = subview_157, arg2_15<i64> = subview_152, arg3_13<i64> = subview_154, arg4_10<1x60x256xbf16, Scratchpad> = subview_151, arg5_6<256x1024xbf16, Scratchpad> = subview_153, arg6_6<1x8x60x128xbf16, Scratchpad> = subview_155, arg7_6<i64> = subview_156, arg8_6 = getitem_28) {
+      commit_3 = commit deps=[arg2_15<i64>, arg3_13<i64>] post=arg1_17<i64> (arg0_22 = arg8_6, arg1_18<1x60x256xbf16, Scratchpad> = arg4_10, arg2_16<256x1024xbf16, Scratchpad> = arg5_6, arg3_14<1x60x1024xbf16, Scratchpad> = arg0_21) {
+        eq_4 = eq(arg0_22, 0)
+        cond_50 = if eq_4 (arg0_23<1x60x256xbf16, Scratchpad> = arg1_18, arg1_19<256x1024xbf16, Scratchpad> = arg2_16, arg2_17<1x60x1024xbf16, Scratchpad> = arg3_14) {
+          model_layers_0_self_attn_k_proj<1x60x1024xbf16> = quantized_ops::linear(arg0_23<1x60x256xbf16, Scratchpad>, arg1_19<256x1024xbf16, Scratchpad>)
+          yield [model_layers_0_self_attn_k_proj<1x60x1024xbf16>]
+        } else (arg0_24<1x60x256xbf16, Scratchpad> = arg1_18, arg1_20<256x1024xbf16, Scratchpad> = arg2_16, arg2_18<1x60x1024xbf16, Scratchpad> = arg3_14) {
+          model_layers_0_self_attn_k_proj_fused_1<1x60x1024xbf16> = fused {
+            linear_3<1x60x1024xbf16> = quantized_ops::linear(arg0_24<1x60x256xbf16>, arg1_20<256x1024xbf16>)
+            add_9<1x60x1024xbf16> = aten::add(linear_3<1x60x1024xbf16>, arg2_18<1x60x1024xbf16>)
+            return add_9<1x60x1024xbf16>
+          }
+          yield [model_layers_0_self_attn_k_proj_fused_1<1x60x1024xbf16>]
+        }
+        getitem_29<1x60x1024xbf16> = getitem(cond_50, 0)
+        insert_4 = voyager::insert(getitem_29<1x60x1024xbf16>, arg3_14<1x60x1024xbf16, Scratchpad>)
+      }
+    }
+    ge_5 = ge(arg0_18, 1)
+    cond_51 = if ge_5 (arg0_25<2xi64> = arg5_4, arg1_21 = arg0_18) {
+      sub_13 = sub(arg1_21, 1)
+      mod_16 = mod(sub_13, 2)
+      subview_158<i64> = voyager::subview(arg0_25<2xi64>, [mod_16], [1], [1], [0])
+      async_wait_19 = voyager::async_wait(subview_158<i64>)
+    }
+    and__2 = and_(ge_5, False)
+    add_10 = add(arg1_14, 1)
+    sym_ite_2 = sym_ite(ge_4, add_10, arg1_14)
+    cond_52 = if and__2 (arg0_27<1x8x60x128xbf16, DRAM> = arg2_12, arg1_23<1xi64> = arg10_2, arg2_19<1x1x8x60x128xbf16, Scratchpad> = arg11_2, arg3_15 = arg1_14) {
+      subview_159<1x8x60x128xbf16, Scratchpad> = voyager::subview(arg2_19<1x1x8x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 8, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_160<i64> = voyager::subview(arg1_23<1xi64>, [0], [1], [1], [0])
+      async_copy_44 = voyager::async_copy(subview_159<1x8x60x128xbf16, Scratchpad>, arg0_27<1x8x60x128xbf16, DRAM>, [], [1, 8, 60, 128], subview_160<i64>, [])
+    }
+    return [add_7, sym_ite_2]
+  }
+  getitem_30 = getitem(while_loop_22, 1)
+  subview_161<i64> = voyager::subview(zeros_71<2xi64>, [1], [1], [1], [0])
+  async_wait_20 = voyager::async_wait(subview_161<i64>)
+  subview_162<1x8x60x128xbf16, Scratchpad> = voyager::subview(alloc_110<1x1x8x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 8, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_163<i64> = voyager::subview(fill_11<1xi64>, [0], [1], [1], [0])
+  async_copy_45 = voyager::async_copy(subview_162<1x8x60x128xbf16, Scratchpad>, model_layers_0_self_attn_k_proj_alloc_12<1x8x60x128xbf16, DRAM>, [], [1, 8, 60, 128], subview_163<i64>, [])
+  gt_42 = gt(getitem_30, 0)
+  cond_53 = if gt_42 (subview_164<i64> = subview_163) {
+    async_wait_21 = voyager::async_wait(subview_164<i64>)
+  }
+  model_layers_0_self_attn_v_proj_alloc_17<1x8x60x128xbf16, DRAM> = voyager::alloc([1, 8, 60, 128], torch.bfloat16)
+  alloc_112<2x1x60x256xbf16, Scratchpad> = voyager::alloc([1, 60, 256], torch.bfloat16, 2, 2)
+  alloc_113<2x256x1024xbf16, Scratchpad> = voyager::alloc([256, 1024], torch.bfloat16, 2, 2)
+  alloc_114<1x1x8x60x128xbf16, Scratchpad> = voyager::alloc([1, 8, 60, 128], torch.bfloat16, 2, 1)
+  zeros_72<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_73<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_12<1xi64> = voyager::fill([], torch.int64, 1, 1)
+  alloc_115<1x60x1024xbf16, Scratchpad> = voyager::alloc([1, 60, 1024], torch.bfloat16, 2)
+  zeros_74<2xi64> = voyager::zeros([], torch.int64, 2)
+  while_loop_23 = loop trip=[16] carried(arg0_29 = 0, arg1_25 = 0) extra(arg2_21<1x8x60x128xbf16, DRAM> = model_layers_0_self_attn_v_proj_alloc_17, arg3_17<1x60x4096xbf16, DRAM> = model_layers_0_input_layernorm_alloc, arg4_11<4096x1024xbf16, DRAM> = model_layers_0_self_attn_v_proj_weight_t, arg5_7<2xi64> = zeros_74, arg6_7<2xi64> = zeros_72, arg7_7<2x1x60x256xbf16, Scratchpad> = alloc_112, arg8_7<2xi64> = zeros_73, arg9_3<2x256x1024xbf16, Scratchpad> = alloc_113, arg10_3<1xi64> = fill_12, arg11_3<1x1x8x60x128xbf16, Scratchpad> = alloc_114, arg12_3<1x60x1024xbf16, Scratchpad> = alloc_115) {
+    delinearize_index_7 = voyager::delinearize_index(arg0_29, [1, 1, 1, 16])
+    getitem_31 = getitem(delinearize_index_7, 3)
+    add_11 = add(arg0_29, 1)
+    ge_6 = ge(add_11, 16)
+    mod_17 = mod(arg0_29, 2)
+    subview_166<1x60x256xbf16, Scratchpad> = voyager::subview(arg7_7<2x1x60x256xbf16, Scratchpad>, [mod_17, 0, 0, 0], [1, 1, 60, 256], [1, 1, 1, 1], [0])
+    subview_167<i64> = voyager::subview(arg6_7<2xi64>, [mod_17], [1], [1], [0])
+    async_copy_46 = voyager::async_copy(arg3_17<1x60x4096xbf16, DRAM>, subview_166<1x60x256xbf16, Scratchpad>, [getitem_31], [1, 60, 256], subview_167<i64>, [2])
+    subview_168<256x1024xbf16, Scratchpad> = voyager::subview(arg9_3<2x256x1024xbf16, Scratchpad>, [mod_17, 0, 0], [1, 256, 1024], [1, 1, 1], [0])
+    subview_169<i64> = voyager::subview(arg8_7<2xi64>, [mod_17], [1], [1], [0])
+    async_copy_47 = voyager::async_copy(arg4_11<4096x1024xbf16, DRAM>, subview_168<256x1024xbf16, Scratchpad>, [getitem_31], [256, 1024], subview_169<i64>, [0])
+    subview_170<1x8x60x128xbf16, Scratchpad> = voyager::subview(arg11_3<1x1x8x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 8, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_171<i64> = voyager::subview(arg10_3<1xi64>, [0], [1], [1], [0])
+    subview_172<i64> = voyager::subview(arg5_7<2xi64>, [mod_17], [1], [1], [0])
+    eq_5 = eq(getitem_31, 15)
+    cond_54 = if eq_5 (arg0_30<1x60x1024xbf16, Scratchpad> = arg12_3, arg1_26<i64> = subview_172, arg2_22<i64> = subview_167, arg3_18<i64> = subview_169, arg4_12<1x60x256xbf16, Scratchpad> = subview_166, arg5_8<256x1024xbf16, Scratchpad> = subview_168, arg6_8<1x8x60x128xbf16, Scratchpad> = subview_170, arg7_8<i64> = subview_171, arg8_8 = getitem_31) {
+      commit_4 = commit deps=[arg2_22<i64>, arg3_18<i64>, arg7_8<i64>] post=arg1_26<i64> (arg0_31<1x60x256xbf16, Scratchpad> = arg4_12, arg1_27<256x1024xbf16, Scratchpad> = arg5_8, arg2_23<1x60x1024xbf16, Scratchpad> = arg0_30, arg3_19<1x8x60x128xbf16, Scratchpad> = arg6_8) {
+        model_layers_0_self_attn_v_proj_fused<1x8x60x128xbf16> = fused {
+          linear_4<1x60x1024xbf16> = quantized_ops::linear(arg0_31<1x60x256xbf16>, arg1_27<256x1024xbf16>)
+          add_12<1x60x1024xbf16> = aten::add(linear_4<1x60x1024xbf16>, arg2_23<1x60x1024xbf16>)
+          view_2<1x60x8x128xbf16> = aten::view(add_12<1x60x1024xbf16>, [1, 60, -1, 128])
+          transpose_2<1x8x60x128xbf16> = aten::transpose(view_2<1x60x8x128xbf16>, 1, 2)
+          return transpose_2<1x8x60x128xbf16>
+        }
+        insert_5 = voyager::insert(model_layers_0_self_attn_v_proj_fused<1x8x60x128xbf16>, arg3_19<1x8x60x128xbf16, Scratchpad>)
+      }
+    } else (arg0_32<1x60x1024xbf16, Scratchpad> = arg12_3, arg1_28<i64> = subview_172, arg2_24<i64> = subview_167, arg3_20<i64> = subview_169, arg4_13<1x60x256xbf16, Scratchpad> = subview_166, arg5_9<256x1024xbf16, Scratchpad> = subview_168, arg6_9<1x8x60x128xbf16, Scratchpad> = subview_170, arg7_9<i64> = subview_171, arg8_9 = getitem_31) {
+      commit_5 = commit deps=[arg2_24<i64>, arg3_20<i64>] post=arg1_28<i64> (arg0_33 = arg8_9, arg1_29<1x60x256xbf16, Scratchpad> = arg4_13, arg2_25<256x1024xbf16, Scratchpad> = arg5_9, arg3_21<1x60x1024xbf16, Scratchpad> = arg0_32) {
+        eq_6 = eq(arg0_33, 0)
+        cond_55 = if eq_6 (arg0_34<1x60x256xbf16, Scratchpad> = arg1_29, arg1_30<256x1024xbf16, Scratchpad> = arg2_25, arg2_26<1x60x1024xbf16, Scratchpad> = arg3_21) {
+          model_layers_0_self_attn_v_proj<1x60x1024xbf16> = quantized_ops::linear(arg0_34<1x60x256xbf16, Scratchpad>, arg1_30<256x1024xbf16, Scratchpad>)
+          yield [model_layers_0_self_attn_v_proj<1x60x1024xbf16>]
+        } else (arg0_35<1x60x256xbf16, Scratchpad> = arg1_29, arg1_31<256x1024xbf16, Scratchpad> = arg2_25, arg2_27<1x60x1024xbf16, Scratchpad> = arg3_21) {
+          model_layers_0_self_attn_v_proj_fused_1<1x60x1024xbf16> = fused {
+            linear_5<1x60x1024xbf16> = quantized_ops::linear(arg0_35<1x60x256xbf16>, arg1_31<256x1024xbf16>)
+            add_13<1x60x1024xbf16> = aten::add(linear_5<1x60x1024xbf16>, arg2_27<1x60x1024xbf16>)
+            return add_13<1x60x1024xbf16>
+          }
+          yield [model_layers_0_self_attn_v_proj_fused_1<1x60x1024xbf16>]
+        }
+        getitem_32<1x60x1024xbf16> = getitem(cond_55, 0)
+        insert_6 = voyager::insert(getitem_32<1x60x1024xbf16>, arg3_21<1x60x1024xbf16, Scratchpad>)
+      }
+    }
+    ge_7 = ge(arg0_29, 1)
+    cond_56 = if ge_7 (arg0_36<2xi64> = arg5_7, arg1_32 = arg0_29) {
+      sub_14 = sub(arg1_32, 1)
+      mod_18 = mod(sub_14, 2)
+      subview_173<i64> = voyager::subview(arg0_36<2xi64>, [mod_18], [1], [1], [0])
+      async_wait_22 = voyager::async_wait(subview_173<i64>)
+    }
+    and__3 = and_(ge_7, False)
+    add_14 = add(arg1_25, 1)
+    sym_ite_3 = sym_ite(ge_6, add_14, arg1_25)
+    cond_57 = if and__3 (arg0_38<1x8x60x128xbf16, DRAM> = arg2_21, arg1_34<1xi64> = arg10_3, arg2_28<1x1x8x60x128xbf16, Scratchpad> = arg11_3, arg3_22 = arg1_25) {
+      subview_174<1x8x60x128xbf16, Scratchpad> = voyager::subview(arg2_28<1x1x8x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 8, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_175<i64> = voyager::subview(arg1_34<1xi64>, [0], [1], [1], [0])
+      async_copy_48 = voyager::async_copy(subview_174<1x8x60x128xbf16, Scratchpad>, arg0_38<1x8x60x128xbf16, DRAM>, [], [1, 8, 60, 128], subview_175<i64>, [])
+    }
+    return [add_11, sym_ite_3]
+  }
+  getitem_33 = getitem(while_loop_23, 1)
+  subview_176<i64> = voyager::subview(zeros_74<2xi64>, [1], [1], [1], [0])
+  async_wait_23 = voyager::async_wait(subview_176<i64>)
+  subview_177<1x8x60x128xbf16, Scratchpad> = voyager::subview(alloc_114<1x1x8x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 8, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_178<i64> = voyager::subview(fill_12<1xi64>, [0], [1], [1], [0])
+  async_copy_49 = voyager::async_copy(subview_177<1x8x60x128xbf16, Scratchpad>, model_layers_0_self_attn_v_proj_alloc_17<1x8x60x128xbf16, DRAM>, [], [1, 8, 60, 128], subview_178<i64>, [])
+  gt_43 = gt(getitem_33, 0)
+  cond_58 = if gt_43 (subview_179<i64> = subview_178) {
+    async_wait_24 = voyager::async_wait(subview_179<i64>)
+  }
+  unsqueeze<1x1x60x128xbf16, DRAM> = aten::unsqueeze(position_embeddings_0<1x60x128xbf16, DRAM>, 1)
+  unsqueeze_1<1x1x60x128xbf16, DRAM> = aten::unsqueeze(position_embeddings_1<1x60x128xbf16, DRAM>, 1)
+  slice_1<1x32x60x64xbf16, DRAM> = aten::slice(model_layers_0_self_attn_q_proj_alloc_7<1x32x60x128xbf16, DRAM>, 3, 0, 64)
+  slice_2<1x32x60x64xbf16, DRAM> = aten::slice(model_layers_0_self_attn_q_proj_alloc_7<1x32x60x128xbf16, DRAM>, 3, 64, 9223372036854775807)
+  neg_alloc_22<1x32x60x64xbf16, DRAM> = voyager::alloc([1, 32, 60, 64], torch.bfloat16)
+  alloc_116<2x1x16x60x64xbf16, Scratchpad> = voyager::alloc([1, 16, 60, 64], torch.bfloat16, 2, 2)
+  alloc_117<2x1x16x60x64xbf16, Scratchpad> = voyager::alloc([1, 16, 60, 64], torch.bfloat16, 2, 2)
+  zeros_75<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_76<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_181<1x16x60x64xbf16, Scratchpad> = voyager::subview(alloc_116<2x1x16x60x64xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 16, 60, 64], [1, 1, 1, 1, 1], [0])
+  subview_182<i64> = voyager::subview(zeros_75<2xi64>, [0], [1], [1], [0])
+  async_copy_50 = voyager::async_copy(slice_2<1x32x60x64xbf16, DRAM>, subview_181<1x16x60x64xbf16, Scratchpad>, [0], [1, 16, 60, 64], subview_182<i64>, [1])
+  while_loop_24 = loop trip=[2] carried(arg0_40 = 0, arg1_36 = 0) extra(arg2_30<2xi64> = zeros_75, arg3_24<2x1x16x60x64xbf16, Scratchpad> = alloc_116, arg4_14<1x32x60x64xbf16, DRAM> = neg_alloc_22, arg5_10<2xi64> = zeros_76, arg6_10<2x1x16x60x64xbf16, Scratchpad> = alloc_117, arg7_10<1x32x60x64xbf16, DRAM> = slice_2) {
+    delinearize_index_8 = voyager::delinearize_index(arg0_40, [1, 2, 1, 1])
+    getitem_34 = getitem(delinearize_index_8, 1)
+    add_15 = add(arg0_40, 1)
+    delinearize_index_9 = voyager::delinearize_index(add_15, [1, 2, 1, 1])
+    getitem_35 = getitem(delinearize_index_9, 1)
+    sub_15 = sub(arg0_40, 1)
+    delinearize_index_10 = voyager::delinearize_index(sub_15, [1, 2, 1, 1])
+    getitem_36 = getitem(delinearize_index_10, 1)
+    lt_1 = lt(add_15, 2)
+    cond_59 = if lt_1 (arg0_41 = getitem_35, arg1_37<2xi64> = arg2_30, arg2_31<2x1x16x60x64xbf16, Scratchpad> = arg3_24, arg3_25<1x32x60x64xbf16, DRAM> = arg7_10, arg4_15 = getitem_35) {
+      subview_183<1x16x60x64xbf16, Scratchpad> = voyager::subview(arg2_31<2x1x16x60x64xbf16, Scratchpad>, [arg0_41, 0, 0, 0, 0], [1, 1, 16, 60, 64], [1, 1, 1, 1, 1], [0])
+      subview_184<i64> = voyager::subview(arg1_37<2xi64>, [arg0_41], [1], [1], [0])
+      async_copy_51 = voyager::async_copy(arg3_25<1x32x60x64xbf16, DRAM>, subview_183<1x16x60x64xbf16, Scratchpad>, [arg0_41], [1, 16, 60, 64], subview_184<i64>, [1])
+    }
+    subview_185<i64> = voyager::subview(arg2_30<2xi64>, [getitem_34], [1], [1], [0])
+    async_wait_25 = voyager::async_wait(subview_185<i64>)
+    subview_186<1x16x60x64xbf16, Scratchpad> = voyager::subview(arg3_24<2x1x16x60x64xbf16, Scratchpad>, [getitem_34, 0, 0, 0, 0], [1, 1, 16, 60, 64], [1, 1, 1, 1, 1], [0])
+    ne_3 = ne(getitem_36, getitem_34)
+    ge_8 = ge(arg1_36, 2)
+    and__4 = and_(ne_3, ge_8)
+    subview_187<i64> = voyager::subview(arg5_10<2xi64>, [getitem_34], [1], [1], [0])
+    cond_60 = if and__4 (arg0_43<i64> = subview_187) {
+      async_wait_26 = voyager::async_wait(arg0_43<i64>)
+    }
+    subview_188<1x16x60x64xbf16, Scratchpad> = voyager::subview(arg6_10<2x1x16x60x64xbf16, Scratchpad>, [getitem_34, 0, 0, 0, 0], [1, 1, 16, 60, 64], [1, 1, 1, 1, 1], [0])
+    neg<1x16x60x64xbf16> = aten::neg(subview_186<1x16x60x64xbf16, Scratchpad>)
+    insert_7 = voyager::insert(neg<1x16x60x64xbf16>, subview_188<1x16x60x64xbf16, Scratchpad>)
+    async_copy_52 = voyager::async_copy(subview_188<1x16x60x64xbf16, Scratchpad>, arg4_14<1x32x60x64xbf16, DRAM>, [getitem_34], [1, 16, 60, 64], subview_187<i64>, [1])
+    add_16 = add(arg1_36, 1)
+    return [add_15, add_16]
+  }
+  getitem_37 = getitem(while_loop_24, 1)
+  subview_189<i64> = voyager::subview(zeros_76<2xi64>, [0], [1], [1], [0])
+  gt_44 = gt(getitem_37, 0)
+  cond_61 = if gt_44 (subview_190<i64> = subview_189) {
+    async_wait_27 = voyager::async_wait(subview_190<i64>)
+  }
+  subview_192<i64> = voyager::subview(zeros_76<2xi64>, [1], [1], [1], [0])
+  gt_45 = gt(getitem_37, 1)
+  cond_62 = if gt_45 (subview_193<i64> = subview_192) {
+    async_wait_28 = voyager::async_wait(subview_193<i64>)
+  }
+  cat<1x32x60x128xbf16, DRAM> = aten::cat([neg_alloc_22<1x32x60x64xbf16, DRAM>, slice_1<1x32x60x64xbf16, DRAM>], -1)
+  mul_3_alloc_25<1x32x60x128xbf16, DRAM> = voyager::alloc([1, 32, 60, 128], torch.bfloat16)
+  alloc_118<2x1x16x60x128xbf16, Scratchpad> = voyager::alloc([1, 16, 60, 128], torch.bfloat16, 2, 2)
+  alloc_119<1x1x1x60x128xbf16, Scratchpad> = voyager::alloc([1, 1, 60, 128], torch.bfloat16, 2, 1)
+  alloc_120<2x1x16x60x128xbf16, Scratchpad> = voyager::alloc([1, 16, 60, 128], torch.bfloat16, 2, 2)
+  zeros_77<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_78<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_79<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_195<1x16x60x128xbf16, Scratchpad> = voyager::subview(alloc_118<2x1x16x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_196<i64> = voyager::subview(zeros_77<2xi64>, [0], [1], [1], [0])
+  async_copy_53 = voyager::async_copy(cat<1x32x60x128xbf16, DRAM>, subview_195<1x16x60x128xbf16, Scratchpad>, [0], [1, 16, 60, 128], subview_196<i64>, [1])
+  subview_197<1x1x60x128xbf16, Scratchpad> = voyager::subview(alloc_119<1x1x1x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_198<i64> = voyager::subview(zeros_78<1xi64>, [0], [1], [1], [0])
+  async_copy_54 = voyager::async_copy(unsqueeze_1<1x1x60x128xbf16, DRAM>, subview_197<1x1x60x128xbf16, Scratchpad>, [], [1, 1, 60, 128], subview_198<i64>, [])
+  while_loop_25 = loop trip=[2] carried(arg0_45 = 0, arg1_39 = 1, arg2_33 = 0, arg3_27 = 0) extra(arg4_17<2xi64> = zeros_77, arg5_11<2x1x16x60x128xbf16, Scratchpad> = alloc_118, arg6_11<1xi64> = zeros_78, arg7_11<1x1x1x60x128xbf16, Scratchpad> = alloc_119, arg8_10<1x32x60x128xbf16, DRAM> = mul_3_alloc_25, arg9_4<2xi64> = zeros_79, arg10_4<2x1x16x60x128xbf16, Scratchpad> = alloc_120, arg11_4<1x32x60x128xbf16, DRAM> = cat) {
+    delinearize_index_11 = voyager::delinearize_index(arg0_45, [1, 2, 1, 1])
+    getitem_38 = getitem(delinearize_index_11, 1)
+    add_17 = add(arg0_45, 1)
+    delinearize_index_12 = voyager::delinearize_index(add_17, [1, 2, 1, 1])
+    getitem_39 = getitem(delinearize_index_12, 1)
+    sub_16 = sub(arg0_45, 1)
+    delinearize_index_13 = voyager::delinearize_index(sub_16, [1, 2, 1, 1])
+    getitem_40 = getitem(delinearize_index_13, 1)
+    ge_9 = ge(add_17, 2)
+    lt_2 = lt(add_17, 2)
+    eq_7 = eq(arg0_45, 0)
+    cond_63 = if lt_2 (arg0_46 = getitem_39, arg1_40<2xi64> = arg4_17, arg2_34<2x1x16x60x128xbf16, Scratchpad> = arg5_11, arg3_28<1x32x60x128xbf16, DRAM> = arg11_4, arg4_18 = getitem_39) {
+      subview_199<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg2_34<2x1x16x60x128xbf16, Scratchpad>, [arg0_46, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_200<i64> = voyager::subview(arg1_40<2xi64>, [arg0_46], [1], [1], [0])
+      async_copy_55 = voyager::async_copy(arg3_28<1x32x60x128xbf16, DRAM>, subview_199<1x16x60x128xbf16, Scratchpad>, [arg0_46], [1, 16, 60, 128], subview_200<i64>, [1])
+    }
+    subview_201<i64> = voyager::subview(arg4_17<2xi64>, [getitem_38], [1], [1], [0])
+    async_wait_29 = voyager::async_wait(subview_201<i64>)
+    subview_202<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg5_11<2x1x16x60x128xbf16, Scratchpad>, [getitem_38, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_203<i64> = voyager::subview(arg6_11<1xi64>, [0], [1], [1], [0])
+    cond_64 = if eq_7 (arg0_48<i64> = subview_203) {
+      async_wait_30 = voyager::async_wait(arg0_48<i64>)
+    }
+    subview_204<1x1x60x128xbf16, Scratchpad> = voyager::subview(arg7_11<1x1x1x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+    ne_4 = ne(getitem_40, getitem_38)
+    ge_10 = ge(arg3_27, 2)
+    and__5 = and_(ne_4, ge_10)
+    subview_205<i64> = voyager::subview(arg9_4<2xi64>, [getitem_38], [1], [1], [0])
+    cond_65 = if and__5 (arg0_50<i64> = subview_205) {
+      async_wait_31 = voyager::async_wait(arg0_50<i64>)
+    }
+    subview_206<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg10_4<2x1x16x60x128xbf16, Scratchpad>, [getitem_38, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+    mul_3<1x16x60x128xbf16> = aten::mul(subview_202<1x16x60x128xbf16, Scratchpad>, subview_204<1x1x60x128xbf16, Scratchpad>)
+    insert_8 = voyager::insert(mul_3<1x16x60x128xbf16>, subview_206<1x16x60x128xbf16, Scratchpad>)
+    async_copy_56 = voyager::async_copy(subview_206<1x16x60x128xbf16, Scratchpad>, arg8_10<1x32x60x128xbf16, DRAM>, [getitem_38], [1, 16, 60, 128], subview_205<i64>, [1])
+    add_18 = add(arg3_27, 1)
+    add_19 = add(arg2_33, 1)
+    sym_ite_4 = sym_ite(ge_9, add_19, arg2_33)
+    return [add_17, arg1_39, sym_ite_4, add_18]
+  }
+  getitem_41 = getitem(while_loop_25, 3)
+  subview_207<i64> = voyager::subview(zeros_79<2xi64>, [0], [1], [1], [0])
+  gt_46 = gt(getitem_41, 0)
+  cond_66 = if gt_46 (subview_208<i64> = subview_207) {
+    async_wait_32 = voyager::async_wait(subview_208<i64>)
+  }
+  subview_210<i64> = voyager::subview(zeros_79<2xi64>, [1], [1], [1], [0])
+  gt_47 = gt(getitem_41, 1)
+  cond_67 = if gt_47 (subview_211<i64> = subview_210) {
+    async_wait_33 = voyager::async_wait(subview_211<i64>)
+  }
+  mul_2_alloc_29<1x32x60x128xbf16, DRAM> = voyager::alloc([1, 32, 60, 128], torch.bfloat16)
+  alloc_121<2x1x16x60x128xbf16, Scratchpad> = voyager::alloc([1, 16, 60, 128], torch.bfloat16, 2, 2)
+  alloc_122<1x1x1x60x128xbf16, Scratchpad> = voyager::alloc([1, 1, 60, 128], torch.bfloat16, 2, 1)
+  alloc_123<2x1x16x60x128xbf16, Scratchpad> = voyager::alloc([1, 16, 60, 128], torch.bfloat16, 2, 2)
+  alloc_124<2x1x16x60x128xbf16, Scratchpad> = voyager::alloc([1, 16, 60, 128], torch.bfloat16, 2, 2)
+  zeros_80<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_81<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_82<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_83<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_213<1x16x60x128xbf16, Scratchpad> = voyager::subview(alloc_121<2x1x16x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_214<i64> = voyager::subview(zeros_80<2xi64>, [0], [1], [1], [0])
+  async_copy_57 = voyager::async_copy(model_layers_0_self_attn_q_proj_alloc_7<1x32x60x128xbf16, DRAM>, subview_213<1x16x60x128xbf16, Scratchpad>, [0], [1, 16, 60, 128], subview_214<i64>, [1])
+  subview_215<1x1x60x128xbf16, Scratchpad> = voyager::subview(alloc_122<1x1x1x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_216<i64> = voyager::subview(zeros_81<1xi64>, [0], [1], [1], [0])
+  async_copy_58 = voyager::async_copy(unsqueeze<1x1x60x128xbf16, DRAM>, subview_215<1x1x60x128xbf16, Scratchpad>, [], [1, 1, 60, 128], subview_216<i64>, [])
+  subview_217<1x16x60x128xbf16, Scratchpad> = voyager::subview(alloc_123<2x1x16x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_218<i64> = voyager::subview(zeros_82<2xi64>, [0], [1], [1], [0])
+  async_copy_59 = voyager::async_copy(mul_3_alloc_25<1x32x60x128xbf16, DRAM>, subview_217<1x16x60x128xbf16, Scratchpad>, [0], [1, 16, 60, 128], subview_218<i64>, [1])
+  while_loop_26 = loop trip=[2] carried(arg0_52 = 0, arg1_42 = 1, arg2_36 = 0, arg3_30 = 0) extra(arg4_20<2xi64> = zeros_80, arg5_12<2x1x16x60x128xbf16, Scratchpad> = alloc_121, arg6_12<1xi64> = zeros_81, arg7_12<1x1x1x60x128xbf16, Scratchpad> = alloc_122, arg8_11<2xi64> = zeros_82, arg9_5<2x1x16x60x128xbf16, Scratchpad> = alloc_123, arg10_5<1x32x60x128xbf16, DRAM> = mul_2_alloc_29, arg11_5<2xi64> = zeros_83, arg12_4<2x1x16x60x128xbf16, Scratchpad> = alloc_124, arg13_1<1x32x60x128xbf16, DRAM> = model_layers_0_self_attn_q_proj_alloc_7, arg14_1<1x32x60x128xbf16, DRAM> = mul_3_alloc_25) {
+    delinearize_index_14 = voyager::delinearize_index(arg0_52, [1, 2, 1, 1])
+    getitem_42 = getitem(delinearize_index_14, 1)
+    add_20 = add(arg0_52, 1)
+    delinearize_index_15 = voyager::delinearize_index(add_20, [1, 2, 1, 1])
+    getitem_43 = getitem(delinearize_index_15, 1)
+    sub_17 = sub(arg0_52, 1)
+    delinearize_index_16 = voyager::delinearize_index(sub_17, [1, 2, 1, 1])
+    getitem_44 = getitem(delinearize_index_16, 1)
+    ge_11 = ge(add_20, 2)
+    lt_3 = lt(add_20, 2)
+    eq_8 = eq(arg0_52, 0)
+    cond_68 = if lt_3 (arg0_53 = getitem_43, arg1_43<2xi64> = arg4_20, arg2_37<2x1x16x60x128xbf16, Scratchpad> = arg5_12, arg3_31<1x32x60x128xbf16, DRAM> = arg13_1, arg4_21 = getitem_43) {
+      subview_219<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg2_37<2x1x16x60x128xbf16, Scratchpad>, [arg0_53, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_220<i64> = voyager::subview(arg1_43<2xi64>, [arg0_53], [1], [1], [0])
+      async_copy_60 = voyager::async_copy(arg3_31<1x32x60x128xbf16, DRAM>, subview_219<1x16x60x128xbf16, Scratchpad>, [arg0_53], [1, 16, 60, 128], subview_220<i64>, [1])
+    }
+    cond_69 = if lt_3 (arg0_55 = getitem_43, arg1_45<2xi64> = arg8_11, arg2_39<2x1x16x60x128xbf16, Scratchpad> = arg9_5, arg3_33<1x32x60x128xbf16, DRAM> = arg14_1, arg4_23 = getitem_43) {
+      subview_221<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg2_39<2x1x16x60x128xbf16, Scratchpad>, [arg0_55, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_222<i64> = voyager::subview(arg1_45<2xi64>, [arg0_55], [1], [1], [0])
+      async_copy_61 = voyager::async_copy(arg3_33<1x32x60x128xbf16, DRAM>, subview_221<1x16x60x128xbf16, Scratchpad>, [arg0_55], [1, 16, 60, 128], subview_222<i64>, [1])
+    }
+    subview_223<i64> = voyager::subview(arg4_20<2xi64>, [getitem_42], [1], [1], [0])
+    async_wait_34 = voyager::async_wait(subview_223<i64>)
+    subview_224<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg5_12<2x1x16x60x128xbf16, Scratchpad>, [getitem_42, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_225<i64> = voyager::subview(arg6_12<1xi64>, [0], [1], [1], [0])
+    cond_70 = if eq_8 (arg0_57<i64> = subview_225) {
+      async_wait_35 = voyager::async_wait(arg0_57<i64>)
+    }
+    subview_226<1x1x60x128xbf16, Scratchpad> = voyager::subview(arg7_12<1x1x1x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_227<i64> = voyager::subview(arg8_11<2xi64>, [getitem_42], [1], [1], [0])
+    async_wait_36 = voyager::async_wait(subview_227<i64>)
+    subview_228<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg9_5<2x1x16x60x128xbf16, Scratchpad>, [getitem_42, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+    ne_5 = ne(getitem_44, getitem_42)
+    ge_12 = ge(arg3_30, 2)
+    and__6 = and_(ne_5, ge_12)
+    subview_229<i64> = voyager::subview(arg11_5<2xi64>, [getitem_42], [1], [1], [0])
+    cond_71 = if and__6 (arg0_59<i64> = subview_229) {
+      async_wait_37 = voyager::async_wait(arg0_59<i64>)
+    }
+    subview_230<1x16x60x128xbf16, Scratchpad> = voyager::subview(arg12_4<2x1x16x60x128xbf16, Scratchpad>, [getitem_42, 0, 0, 0, 0], [1, 1, 16, 60, 128], [1, 1, 1, 1, 1], [0])
+    mul_2_fused<1x16x60x128xbf16> = fused {
+      mul<1x16x60x128xbf16> = aten::mul(subview_224<1x16x60x128xbf16>, subview_226<1x1x60x128xbf16>)
+      add_21<1x16x60x128xbf16> = aten::add(mul<1x16x60x128xbf16>, subview_228<1x16x60x128xbf16>)
+      return add_21<1x16x60x128xbf16>
+    }
+    insert_9 = voyager::insert(mul_2_fused<1x16x60x128xbf16>, subview_230<1x16x60x128xbf16, Scratchpad>)
+    async_copy_62 = voyager::async_copy(subview_230<1x16x60x128xbf16, Scratchpad>, arg10_5<1x32x60x128xbf16, DRAM>, [getitem_42], [1, 16, 60, 128], subview_229<i64>, [1])
+    add_22 = add(arg3_30, 1)
+    add_23 = add(arg2_36, 1)
+    sym_ite_5 = sym_ite(ge_11, add_23, arg2_36)
+    return [add_20, arg1_42, sym_ite_5, add_22]
+  }
+  getitem_45 = getitem(while_loop_26, 3)
+  subview_231<i64> = voyager::subview(zeros_83<2xi64>, [0], [1], [1], [0])
+  gt_48 = gt(getitem_45, 0)
+  cond_72 = if gt_48 (subview_232<i64> = subview_231) {
+    async_wait_38 = voyager::async_wait(subview_232<i64>)
+  }
+  subview_234<i64> = voyager::subview(zeros_83<2xi64>, [1], [1], [1], [0])
+  gt_49 = gt(getitem_45, 1)
+  cond_73 = if gt_49 (subview_235<i64> = subview_234) {
+    async_wait_39 = voyager::async_wait(subview_235<i64>)
+  }
+  slice_3<1x8x60x64xbf16, DRAM> = aten::slice(model_layers_0_self_attn_k_proj_alloc_12<1x8x60x128xbf16, DRAM>, 3, 0, 64)
+  slice_4<1x8x60x64xbf16, DRAM> = aten::slice(model_layers_0_self_attn_k_proj_alloc_12<1x8x60x128xbf16, DRAM>, 3, 64, 9223372036854775807)
+  neg_1_alloc_34<1x8x60x64xbf16, DRAM> = voyager::alloc([1, 8, 60, 64], torch.bfloat16)
+  alloc_125<2x1x4x60x64xbf16, Scratchpad> = voyager::alloc([1, 4, 60, 64], torch.bfloat16, 2, 2)
+  alloc_126<2x1x4x60x64xbf16, Scratchpad> = voyager::alloc([1, 4, 60, 64], torch.bfloat16, 2, 2)
+  zeros_84<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_85<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_237<1x4x60x64xbf16, Scratchpad> = voyager::subview(alloc_125<2x1x4x60x64xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 4, 60, 64], [1, 1, 1, 1, 1], [0])
+  subview_238<i64> = voyager::subview(zeros_84<2xi64>, [0], [1], [1], [0])
+  async_copy_63 = voyager::async_copy(slice_4<1x8x60x64xbf16, DRAM>, subview_237<1x4x60x64xbf16, Scratchpad>, [0], [1, 4, 60, 64], subview_238<i64>, [1])
+  while_loop_27 = loop trip=[2] carried(arg0_61 = 0, arg1_47 = 0) extra(arg2_41<2xi64> = zeros_84, arg3_35<2x1x4x60x64xbf16, Scratchpad> = alloc_125, arg4_25<1x8x60x64xbf16, DRAM> = neg_1_alloc_34, arg5_13<2xi64> = zeros_85, arg6_13<2x1x4x60x64xbf16, Scratchpad> = alloc_126, arg7_13<1x8x60x64xbf16, DRAM> = slice_4) {
+    delinearize_index_17 = voyager::delinearize_index(arg0_61, [1, 2, 1, 1])
+    getitem_46 = getitem(delinearize_index_17, 1)
+    add_24 = add(arg0_61, 1)
+    delinearize_index_18 = voyager::delinearize_index(add_24, [1, 2, 1, 1])
+    getitem_47 = getitem(delinearize_index_18, 1)
+    sub_18 = sub(arg0_61, 1)
+    delinearize_index_19 = voyager::delinearize_index(sub_18, [1, 2, 1, 1])
+    getitem_48 = getitem(delinearize_index_19, 1)
+    lt_4 = lt(add_24, 2)
+    cond_74 = if lt_4 (arg0_62 = getitem_47, arg1_48<2xi64> = arg2_41, arg2_42<2x1x4x60x64xbf16, Scratchpad> = arg3_35, arg3_36<1x8x60x64xbf16, DRAM> = arg7_13, arg4_26 = getitem_47) {
+      subview_239<1x4x60x64xbf16, Scratchpad> = voyager::subview(arg2_42<2x1x4x60x64xbf16, Scratchpad>, [arg0_62, 0, 0, 0, 0], [1, 1, 4, 60, 64], [1, 1, 1, 1, 1], [0])
+      subview_240<i64> = voyager::subview(arg1_48<2xi64>, [arg0_62], [1], [1], [0])
+      async_copy_64 = voyager::async_copy(arg3_36<1x8x60x64xbf16, DRAM>, subview_239<1x4x60x64xbf16, Scratchpad>, [arg0_62], [1, 4, 60, 64], subview_240<i64>, [1])
+    }
+    subview_241<i64> = voyager::subview(arg2_41<2xi64>, [getitem_46], [1], [1], [0])
+    async_wait_40 = voyager::async_wait(subview_241<i64>)
+    subview_242<1x4x60x64xbf16, Scratchpad> = voyager::subview(arg3_35<2x1x4x60x64xbf16, Scratchpad>, [getitem_46, 0, 0, 0, 0], [1, 1, 4, 60, 64], [1, 1, 1, 1, 1], [0])
+    ne_6 = ne(getitem_48, getitem_46)
+    ge_13 = ge(arg1_47, 2)
+    and__7 = and_(ne_6, ge_13)
+    subview_243<i64> = voyager::subview(arg5_13<2xi64>, [getitem_46], [1], [1], [0])
+    cond_75 = if and__7 (arg0_64<i64> = subview_243) {
+      async_wait_41 = voyager::async_wait(arg0_64<i64>)
+    }
+    subview_244<1x4x60x64xbf16, Scratchpad> = voyager::subview(arg6_13<2x1x4x60x64xbf16, Scratchpad>, [getitem_46, 0, 0, 0, 0], [1, 1, 4, 60, 64], [1, 1, 1, 1, 1], [0])
+    neg_1<1x4x60x64xbf16> = aten::neg(subview_242<1x4x60x64xbf16, Scratchpad>)
+    insert_10 = voyager::insert(neg_1<1x4x60x64xbf16>, subview_244<1x4x60x64xbf16, Scratchpad>)
+    async_copy_65 = voyager::async_copy(subview_244<1x4x60x64xbf16, Scratchpad>, arg4_25<1x8x60x64xbf16, DRAM>, [getitem_46], [1, 4, 60, 64], subview_243<i64>, [1])
+    add_25 = add(arg1_47, 1)
+    return [add_24, add_25]
+  }
+  getitem_49 = getitem(while_loop_27, 1)
+  subview_245<i64> = voyager::subview(zeros_85<2xi64>, [0], [1], [1], [0])
+  gt_50 = gt(getitem_49, 0)
+  cond_76 = if gt_50 (subview_246<i64> = subview_245) {
+    async_wait_42 = voyager::async_wait(subview_246<i64>)
+  }
+  subview_248<i64> = voyager::subview(zeros_85<2xi64>, [1], [1], [1], [0])
+  gt_51 = gt(getitem_49, 1)
+  cond_77 = if gt_51 (subview_249<i64> = subview_248) {
+    async_wait_43 = voyager::async_wait(subview_249<i64>)
+  }
+  cat_1<1x8x60x128xbf16, DRAM> = aten::cat([neg_1_alloc_34<1x8x60x64xbf16, DRAM>, slice_3<1x8x60x64xbf16, DRAM>], -1)
+  mul_5_alloc_37<1x8x60x128xbf16, DRAM> = voyager::alloc([1, 8, 60, 128], torch.bfloat16)
+  alloc_127<2x1x4x60x128xbf16, Scratchpad> = voyager::alloc([1, 4, 60, 128], torch.bfloat16, 2, 2)
+  alloc_128<1x1x1x60x128xbf16, Scratchpad> = voyager::alloc([1, 1, 60, 128], torch.bfloat16, 2, 1)
+  alloc_129<2x1x4x60x128xbf16, Scratchpad> = voyager::alloc([1, 4, 60, 128], torch.bfloat16, 2, 2)
+  zeros_86<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_87<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_88<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_251<1x4x60x128xbf16, Scratchpad> = voyager::subview(alloc_127<2x1x4x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_252<i64> = voyager::subview(zeros_86<2xi64>, [0], [1], [1], [0])
+  async_copy_66 = voyager::async_copy(cat_1<1x8x60x128xbf16, DRAM>, subview_251<1x4x60x128xbf16, Scratchpad>, [0], [1, 4, 60, 128], subview_252<i64>, [1])
+  subview_253<1x1x60x128xbf16, Scratchpad> = voyager::subview(alloc_128<1x1x1x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_254<i64> = voyager::subview(zeros_87<1xi64>, [0], [1], [1], [0])
+  async_copy_67 = voyager::async_copy(unsqueeze_1<1x1x60x128xbf16, DRAM>, subview_253<1x1x60x128xbf16, Scratchpad>, [], [1, 1, 60, 128], subview_254<i64>, [])
+  while_loop_28 = loop trip=[2] carried(arg0_66 = 0, arg1_50 = 1, arg2_44 = 0, arg3_38 = 0) extra(arg4_28<2xi64> = zeros_86, arg5_14<2x1x4x60x128xbf16, Scratchpad> = alloc_127, arg6_14<1xi64> = zeros_87, arg7_14<1x1x1x60x128xbf16, Scratchpad> = alloc_128, arg8_12<1x8x60x128xbf16, DRAM> = mul_5_alloc_37, arg9_6<2xi64> = zeros_88, arg10_6<2x1x4x60x128xbf16, Scratchpad> = alloc_129, arg11_6<1x8x60x128xbf16, DRAM> = cat_1) {
+    delinearize_index_20 = voyager::delinearize_index(arg0_66, [1, 2, 1, 1])
+    getitem_50 = getitem(delinearize_index_20, 1)
+    add_26 = add(arg0_66, 1)
+    delinearize_index_21 = voyager::delinearize_index(add_26, [1, 2, 1, 1])
+    getitem_51 = getitem(delinearize_index_21, 1)
+    sub_19 = sub(arg0_66, 1)
+    delinearize_index_22 = voyager::delinearize_index(sub_19, [1, 2, 1, 1])
+    getitem_52 = getitem(delinearize_index_22, 1)
+    ge_14 = ge(add_26, 2)
+    lt_5 = lt(add_26, 2)
+    eq_9 = eq(arg0_66, 0)
+    cond_78 = if lt_5 (arg0_67 = getitem_51, arg1_51<2xi64> = arg4_28, arg2_45<2x1x4x60x128xbf16, Scratchpad> = arg5_14, arg3_39<1x8x60x128xbf16, DRAM> = arg11_6, arg4_29 = getitem_51) {
+      subview_255<1x4x60x128xbf16, Scratchpad> = voyager::subview(arg2_45<2x1x4x60x128xbf16, Scratchpad>, [arg0_67, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_256<i64> = voyager::subview(arg1_51<2xi64>, [arg0_67], [1], [1], [0])
+      async_copy_68 = voyager::async_copy(arg3_39<1x8x60x128xbf16, DRAM>, subview_255<1x4x60x128xbf16, Scratchpad>, [arg0_67], [1, 4, 60, 128], subview_256<i64>, [1])
+    }
+    subview_257<i64> = voyager::subview(arg4_28<2xi64>, [getitem_50], [1], [1], [0])
+    async_wait_44 = voyager::async_wait(subview_257<i64>)
+    subview_258<1x4x60x128xbf16, Scratchpad> = voyager::subview(arg5_14<2x1x4x60x128xbf16, Scratchpad>, [getitem_50, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_259<i64> = voyager::subview(arg6_14<1xi64>, [0], [1], [1], [0])
+    cond_79 = if eq_9 (arg0_69<i64> = subview_259) {
+      async_wait_45 = voyager::async_wait(arg0_69<i64>)
+    }
+    subview_260<1x1x60x128xbf16, Scratchpad> = voyager::subview(arg7_14<1x1x1x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+    ne_7 = ne(getitem_52, getitem_50)
+    ge_15 = ge(arg3_38, 2)
+    and__8 = and_(ne_7, ge_15)
+    subview_261<i64> = voyager::subview(arg9_6<2xi64>, [getitem_50], [1], [1], [0])
+    cond_80 = if and__8 (arg0_71<i64> = subview_261) {
+      async_wait_46 = voyager::async_wait(arg0_71<i64>)
+    }
+    subview_262<1x4x60x128xbf16, Scratchpad> = voyager::subview(arg10_6<2x1x4x60x128xbf16, Scratchpad>, [getitem_50, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+    mul_5<1x4x60x128xbf16> = aten::mul(subview_258<1x4x60x128xbf16, Scratchpad>, subview_260<1x1x60x128xbf16, Scratchpad>)
+    insert_11 = voyager::insert(mul_5<1x4x60x128xbf16>, subview_262<1x4x60x128xbf16, Scratchpad>)
+    async_copy_69 = voyager::async_copy(subview_262<1x4x60x128xbf16, Scratchpad>, arg8_12<1x8x60x128xbf16, DRAM>, [getitem_50], [1, 4, 60, 128], subview_261<i64>, [1])
+    add_27 = add(arg3_38, 1)
+    add_28 = add(arg2_44, 1)
+    sym_ite_6 = sym_ite(ge_14, add_28, arg2_44)
+    return [add_26, arg1_50, sym_ite_6, add_27]
+  }
+  getitem_53 = getitem(while_loop_28, 3)
+  subview_263<i64> = voyager::subview(zeros_88<2xi64>, [0], [1], [1], [0])
+  gt_52 = gt(getitem_53, 0)
+  cond_81 = if gt_52 (subview_264<i64> = subview_263) {
+    async_wait_47 = voyager::async_wait(subview_264<i64>)
+  }
+  subview_266<i64> = voyager::subview(zeros_88<2xi64>, [1], [1], [1], [0])
+  gt_53 = gt(getitem_53, 1)
+  cond_82 = if gt_53 (subview_267<i64> = subview_266) {
+    async_wait_48 = voyager::async_wait(subview_267<i64>)
+  }
+  mul_4_alloc_41<1x8x60x128xbf16, DRAM> = voyager::alloc([1, 8, 60, 128], torch.bfloat16)
+  alloc_130<2x1x4x60x128xbf16, Scratchpad> = voyager::alloc([1, 4, 60, 128], torch.bfloat16, 2, 2)
+  alloc_131<1x1x1x60x128xbf16, Scratchpad> = voyager::alloc([1, 1, 60, 128], torch.bfloat16, 2, 1)
+  alloc_132<2x1x4x60x128xbf16, Scratchpad> = voyager::alloc([1, 4, 60, 128], torch.bfloat16, 2, 2)
+  alloc_133<2x1x4x60x128xbf16, Scratchpad> = voyager::alloc([1, 4, 60, 128], torch.bfloat16, 2, 2)
+  zeros_89<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_90<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_91<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_92<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_269<1x4x60x128xbf16, Scratchpad> = voyager::subview(alloc_130<2x1x4x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_270<i64> = voyager::subview(zeros_89<2xi64>, [0], [1], [1], [0])
+  async_copy_70 = voyager::async_copy(model_layers_0_self_attn_k_proj_alloc_12<1x8x60x128xbf16, DRAM>, subview_269<1x4x60x128xbf16, Scratchpad>, [0], [1, 4, 60, 128], subview_270<i64>, [1])
+  subview_271<1x1x60x128xbf16, Scratchpad> = voyager::subview(alloc_131<1x1x1x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_272<i64> = voyager::subview(zeros_90<1xi64>, [0], [1], [1], [0])
+  async_copy_71 = voyager::async_copy(unsqueeze<1x1x60x128xbf16, DRAM>, subview_271<1x1x60x128xbf16, Scratchpad>, [], [1, 1, 60, 128], subview_272<i64>, [])
+  subview_273<1x4x60x128xbf16, Scratchpad> = voyager::subview(alloc_132<2x1x4x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+  subview_274<i64> = voyager::subview(zeros_91<2xi64>, [0], [1], [1], [0])
+  async_copy_72 = voyager::async_copy(mul_5_alloc_37<1x8x60x128xbf16, DRAM>, subview_273<1x4x60x128xbf16, Scratchpad>, [0], [1, 4, 60, 128], subview_274<i64>, [1])
+  while_loop_29 = loop trip=[2] carried(arg0_73 = 0, arg1_53 = 1, arg2_47 = 0, arg3_41 = 0) extra(arg4_31<2xi64> = zeros_89, arg5_15<2x1x4x60x128xbf16, Scratchpad> = alloc_130, arg6_15<1xi64> = zeros_90, arg7_15<1x1x1x60x128xbf16, Scratchpad> = alloc_131, arg8_13<2xi64> = zeros_91, arg9_7<2x1x4x60x128xbf16, Scratchpad> = alloc_132, arg10_7<1x8x60x128xbf16, DRAM> = mul_4_alloc_41, arg11_7<2xi64> = zeros_92, arg12_5<2x1x4x60x128xbf16, Scratchpad> = alloc_133, arg13_2<1x8x60x128xbf16, DRAM> = model_layers_0_self_attn_k_proj_alloc_12, arg14_2<1x8x60x128xbf16, DRAM> = mul_5_alloc_37) {
+    delinearize_index_23 = voyager::delinearize_index(arg0_73, [1, 2, 1, 1])
+    getitem_54 = getitem(delinearize_index_23, 1)
+    add_29 = add(arg0_73, 1)
+    delinearize_index_24 = voyager::delinearize_index(add_29, [1, 2, 1, 1])
+    getitem_55 = getitem(delinearize_index_24, 1)
+    sub_20 = sub(arg0_73, 1)
+    delinearize_index_25 = voyager::delinearize_index(sub_20, [1, 2, 1, 1])
+    getitem_56 = getitem(delinearize_index_25, 1)
+    ge_16 = ge(add_29, 2)
+    lt_6 = lt(add_29, 2)
+    eq_10 = eq(arg0_73, 0)
+    cond_83 = if lt_6 (arg0_74 = getitem_55, arg1_54<2xi64> = arg4_31, arg2_48<2x1x4x60x128xbf16, Scratchpad> = arg5_15, arg3_42<1x8x60x128xbf16, DRAM> = arg13_2, arg4_32 = getitem_55) {
+      subview_275<1x4x60x128xbf16, Scratchpad> = voyager::subview(arg2_48<2x1x4x60x128xbf16, Scratchpad>, [arg0_74, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_276<i64> = voyager::subview(arg1_54<2xi64>, [arg0_74], [1], [1], [0])
+      async_copy_73 = voyager::async_copy(arg3_42<1x8x60x128xbf16, DRAM>, subview_275<1x4x60x128xbf16, Scratchpad>, [arg0_74], [1, 4, 60, 128], subview_276<i64>, [1])
+    }
+    cond_84 = if lt_6 (arg0_76 = getitem_55, arg1_56<2xi64> = arg8_13, arg2_50<2x1x4x60x128xbf16, Scratchpad> = arg9_7, arg3_44<1x8x60x128xbf16, DRAM> = arg14_2, arg4_34 = getitem_55) {
+      subview_277<1x4x60x128xbf16, Scratchpad> = voyager::subview(arg2_50<2x1x4x60x128xbf16, Scratchpad>, [arg0_76, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+      subview_278<i64> = voyager::subview(arg1_56<2xi64>, [arg0_76], [1], [1], [0])
+      async_copy_74 = voyager::async_copy(arg3_44<1x8x60x128xbf16, DRAM>, subview_277<1x4x60x128xbf16, Scratchpad>, [arg0_76], [1, 4, 60, 128], subview_278<i64>, [1])
+    }
+    subview_279<i64> = voyager::subview(arg4_31<2xi64>, [getitem_54], [1], [1], [0])
+    async_wait_49 = voyager::async_wait(subview_279<i64>)
+    subview_280<1x4x60x128xbf16, Scratchpad> = voyager::subview(arg5_15<2x1x4x60x128xbf16, Scratchpad>, [getitem_54, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_281<i64> = voyager::subview(arg6_15<1xi64>, [0], [1], [1], [0])
+    cond_85 = if eq_10 (arg0_78<i64> = subview_281) {
+      async_wait_50 = voyager::async_wait(arg0_78<i64>)
+    }
+    subview_282<1x1x60x128xbf16, Scratchpad> = voyager::subview(arg7_15<1x1x1x60x128xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_283<i64> = voyager::subview(arg8_13<2xi64>, [getitem_54], [1], [1], [0])
+    async_wait_51 = voyager::async_wait(subview_283<i64>)
+    subview_284<1x4x60x128xbf16, Scratchpad> = voyager::subview(arg9_7<2x1x4x60x128xbf16, Scratchpad>, [getitem_54, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+    ne_8 = ne(getitem_56, getitem_54)
+    ge_17 = ge(arg3_41, 2)
+    and__9 = and_(ne_8, ge_17)
+    subview_285<i64> = voyager::subview(arg11_7<2xi64>, [getitem_54], [1], [1], [0])
+    cond_86 = if and__9 (arg0_80<i64> = subview_285) {
+      async_wait_52 = voyager::async_wait(arg0_80<i64>)
+    }
+    subview_286<1x4x60x128xbf16, Scratchpad> = voyager::subview(arg12_5<2x1x4x60x128xbf16, Scratchpad>, [getitem_54, 0, 0, 0, 0], [1, 1, 4, 60, 128], [1, 1, 1, 1, 1], [0])
+    mul_4_fused<1x4x60x128xbf16> = fused {
+      mul_1<1x4x60x128xbf16> = aten::mul(subview_280<1x4x60x128xbf16>, subview_282<1x1x60x128xbf16>)
+      add_30<1x4x60x128xbf16> = aten::add(mul_1<1x4x60x128xbf16>, subview_284<1x4x60x128xbf16>)
+      return add_30<1x4x60x128xbf16>
+    }
+    insert_12 = voyager::insert(mul_4_fused<1x4x60x128xbf16>, subview_286<1x4x60x128xbf16, Scratchpad>)
+    async_copy_75 = voyager::async_copy(subview_286<1x4x60x128xbf16, Scratchpad>, arg10_7<1x8x60x128xbf16, DRAM>, [getitem_54], [1, 4, 60, 128], subview_285<i64>, [1])
+    add_31 = add(arg3_41, 1)
+    add_32 = add(arg2_47, 1)
+    sym_ite_7 = sym_ite(ge_16, add_32, arg2_47)
+    return [add_29, arg1_53, sym_ite_7, add_31]
+  }
+  getitem_57 = getitem(while_loop_29, 3)
+  subview_287<i64> = voyager::subview(zeros_92<2xi64>, [0], [1], [1], [0])
+  gt_54 = gt(getitem_57, 0)
+  cond_87 = if gt_54 (subview_288<i64> = subview_287) {
+    async_wait_53 = voyager::async_wait(subview_288<i64>)
+  }
+  subview_290<i64> = voyager::subview(zeros_92<2xi64>, [1], [1], [1], [0])
+  gt_55 = gt(getitem_57, 1)
+  cond_88 = if gt_55 (subview_291<i64> = subview_290) {
+    async_wait_54 = voyager::async_wait(subview_291<i64>)
+  }
+  const_folded_1<60xi64, DRAM> = get_attr const_folded_1
+  index_copy_<1x8x256x128xbf16, DRAM> = aten::index_copy_(model_layers_0_self_attn_lifted_tensor_1<1x8x256x128xbf16, DRAM>, 2, const_folded_1<60xi64, DRAM>, mul_4_alloc_41<1x8x60x128xbf16, DRAM>)
+  index_copy__1<1x8x256x128xbf16, DRAM> = aten::index_copy_(model_layers_0_self_attn_lifted_tensor_2<1x8x256x128xbf16, DRAM>, 2, const_folded_1<60xi64, DRAM>, model_layers_0_self_attn_v_proj_alloc_17<1x8x60x128xbf16, DRAM>)
+  _tensor_constant_0<bf16> = get_attr _tensor_constant_0
+  matmul_alloc_46<1x32x60x256xbf16, DRAM> = voyager::alloc([1, 32, 60, 256], torch.bfloat16)
+  alloc_134<2x1x1x128x256xbf16, Scratchpad> = voyager::alloc([1, 1, 128, 256], torch.bfloat16, 2, 2)
+  alloc_135<2x1x1x60x128xbf16, Scratchpad> = voyager::alloc([1, 1, 60, 128], torch.bfloat16, 2, 2)
+  alloc_136<1x1x1x60x256xbf16, Scratchpad> = voyager::alloc([1, 1, 60, 256], torch.bfloat16, 2, 1)
+  alloc_137<2x1x1x60x256xbf16, Scratchpad> = voyager::alloc([1, 1, 60, 256], torch.bfloat16, 2, 2)
+  zeros_93<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_94<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_95<1xi64> = voyager::zeros([], torch.int64, 1)
+  fill_13<2xi64> = voyager::fill([], torch.int64, 1, 2)
+  zeros_96<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_293<1x1x60x256xbf16, Scratchpad> = voyager::subview(alloc_136<1x1x1x60x256xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 256], [1, 1, 1, 1, 1], [0])
+  subview_294<i64> = voyager::subview(zeros_95<1xi64>, [0], [1], [1], [0])
+  async_copy_76 = voyager::async_copy(attention_mask<1x1x60x256xbf16, DRAM>, subview_293<1x1x60x256xbf16, Scratchpad>, [], [1, 1, 60, 256], subview_294<i64>, [], None, False, None, None, 32)
+  while_loop_30 = loop trip=[32] carried(arg0_82 = 0, arg1_58 = 0, arg2_52 = 1, arg3_46 = 0, arg4_36 = 0, arg5_16 = 0) extra(arg6_16<1x32x60x256xbf16, DRAM> = matmul_alloc_46, arg7_16<1x8x256x128xbf16, DRAM> = index_copy_, arg8_14<1x32x60x128xbf16, DRAM> = mul_2_alloc_29, arg9_8<2xi64> = zeros_96, arg10_8<2xi64> = zeros_93, arg11_8<2x1x1x128x256xbf16, Scratchpad> = alloc_134, arg12_6<2xi64> = zeros_94, arg13_3<2x1x1x60x128xbf16, Scratchpad> = alloc_135, arg14_3<1xi64> = zeros_95, arg15<1x1x1x60x256xbf16, Scratchpad> = alloc_136, arg16<bf16> = _tensor_constant_0, arg17<2xi64> = fill_13, arg18<2x1x1x60x256xbf16, Scratchpad> = alloc_137) {
+    delinearize_index_26 = voyager::delinearize_index(arg0_82, [1, 32, 1, 1, 1])
+    getitem_58 = getitem(delinearize_index_26, 1)
+    add_33 = add(arg0_82, 1)
+    delinearize_index_27 = voyager::delinearize_index(add_33, [1, 32, 1, 1, 1])
+    getitem_59 = getitem(delinearize_index_27, 1)
+    sub_21 = sub(arg0_82, 1)
+    delinearize_index_28 = voyager::delinearize_index(sub_21, [1, 32, 1, 1, 1])
+    getitem_60 = getitem(delinearize_index_28, 1)
+    ge_18 = ge(add_33, 32)
+    mod_19 = mod(arg0_82, 2)
+    eq_11 = eq(arg0_82, 0)
+    mod_20 = mod(arg1_58, 2)
+    floordiv = floordiv(getitem_60, 4)
+    floordiv_1 = floordiv(getitem_58, 4)
+    ne_9 = ne(floordiv, floordiv_1)
+    or__2 = or_(eq_11, ne_9)
+    add_34 = add(arg1_58, 1)
+    sym_ite_8 = sym_ite(or__2, add_34, arg1_58)
+    cond_89 = if or__2 (arg0_83 = getitem_58, arg1_59<1x8x256x128xbf16, DRAM> = arg7_16, arg2_53<2xi64> = arg10_8, arg3_47<2x1x1x128x256xbf16, Scratchpad> = arg11_8, arg4_37 = mod_20) {
+      subview_295<1x1x128x256xbf16, Scratchpad> = voyager::subview(arg3_47<2x1x1x128x256xbf16, Scratchpad>, [arg4_37, 0, 0, 0, 0], [1, 1, 1, 128, 256], [1, 1, 1, 1, 1], [0])
+      subview_296<i64> = voyager::subview(arg2_53<2xi64>, [arg4_37], [1], [1], [0])
+      floordiv_2 = floordiv(arg0_83, 4)
+      async_copy_77 = voyager::async_copy(arg1_59<1x8x256x128xbf16, DRAM>, subview_295<1x1x128x256xbf16, Scratchpad>, [floordiv_2], [1, 1, 256, 128], subview_296<i64>, [1], None, True, None, None, 4)
+    }
+    subview_297<1x1x60x128xbf16, Scratchpad> = voyager::subview(arg13_3<2x1x1x60x128xbf16, Scratchpad>, [mod_19, 0, 0, 0, 0], [1, 1, 1, 60, 128], [1, 1, 1, 1, 1], [0])
+    subview_298<i64> = voyager::subview(arg12_6<2xi64>, [mod_19], [1], [1], [0])
+    async_copy_78 = voyager::async_copy(arg8_14<1x32x60x128xbf16, DRAM>, subview_297<1x1x60x128xbf16, Scratchpad>, [getitem_58], [1, 1, 60, 128], subview_298<i64>, [1])
+    mod_21 = mod(arg3_46, 2)
+    subview_299<1x1x128x256xbf16, Scratchpad> = voyager::subview(arg11_8<2x1x1x128x256xbf16, Scratchpad>, [mod_21, 0, 0, 0, 0], [1, 1, 1, 128, 256], [1, 1, 1, 1, 1], [0])
+    subview_300<i64> = voyager::subview(arg10_8<2xi64>, [mod_21], [1], [1], [0])
+    subview_301<1x1x60x256xbf16, Scratchpad> = voyager::subview(arg15<1x1x1x60x256xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 1, 60, 256], [1, 1, 1, 1, 1], [0])
+    subview_302<i64> = voyager::subview(arg14_3<1xi64>, [0], [1], [1], [0])
+    mod_22 = mod(arg5_16, 2)
+    subview_303<1x1x60x256xbf16, Scratchpad> = voyager::subview(arg18<2x1x1x60x256xbf16, Scratchpad>, [mod_22, 0, 0, 0, 0], [1, 1, 1, 60, 256], [1, 1, 1, 1, 1], [0])
+    subview_304<i64> = voyager::subview(arg17<2xi64>, [mod_22], [1], [1], [0])
+    subview_305<i64> = voyager::subview(arg9_8<2xi64>, [mod_19], [1], [1], [0])
+    commit_6 = commit deps=[subview_300<i64>, subview_298<i64>, subview_302<i64>, subview_304<i64>] post=subview_305<i64> (arg0_85<1x1x60x128xbf16, Scratchpad> = subview_297, arg1_61<1x1x128x256xbf16, Scratchpad> = subview_299, arg2_55<bf16> = arg16, arg3_49<1x1x60x256xbf16, Scratchpad> = subview_301, arg4_39<1x1x60x256xbf16, Scratchpad> = subview_303) {
+      matmul_fused<1x1x60x256xbf16> = fused {
+        matmul<1x1x60x256xbf16> = aten::matmul(arg0_85<1x1x60x128xbf16>, arg1_61<1x1x128x256xbf16>)
+        mul_2<1x1x60x256xbf16> = aten::mul(matmul<1x1x60x256xbf16>, arg2_55<bf16>)
+        add_35<1x1x60x256xbf16> = aten::add(mul_2<1x1x60x256xbf16>, arg3_49<1x1x60x256xbf16>)
+        return add_35<1x1x60x256xbf16>
+      }
+      insert_13 = voyager::insert(matmul_fused<1x1x60x256xbf16>, arg4_39<1x1x60x256xbf16, Scratchpad>)
+    }
+    ge_19 = ge(arg0_82, 1)
+    cond_90 = if ge_19 (arg0_86<2xi64> = arg9_8, arg1_62 = arg0_82) {
+      sub_22 = sub(arg1_62, 1)
+      mod_23 = mod(sub_22, 2)
+      subview_306<i64> = voyager::subview(arg0_86<2xi64>, [mod_23], [1], [1], [0])
+      async_wait_55 = voyager::async_wait(subview_306<i64>)
+    }
+    add_36 = add(arg5_16, 1)
+    cond_91 = if ge_19 (arg0_88 = getitem_60, arg1_64<1x32x60x256xbf16, DRAM> = arg6_16, arg2_56<2xi64> = arg17, arg3_50<2x1x1x60x256xbf16, Scratchpad> = arg18, arg4_40 = arg5_16) {
+      sub_23 = sub(arg4_40, 1)
+      mod_24 = mod(sub_23, 2)
+      subview_307<1x1x60x256xbf16, Scratchpad> = voyager::subview(arg3_50<2x1x1x60x256xbf16, Scratchpad>, [mod_24, 0, 0, 0, 0], [1, 1, 1, 60, 256], [1, 1, 1, 1, 1], [0])
+      subview_308<i64> = voyager::subview(arg2_56<2xi64>, [mod_24], [1], [1], [0])
+      async_copy_79 = voyager::async_copy(subview_307<1x1x60x256xbf16, Scratchpad>, arg1_64<1x32x60x256xbf16, DRAM>, [arg0_88], [1, 1, 60, 256], subview_308<i64>, [1])
+    }
+    floordiv_3 = floordiv(getitem_59, 4)
+    ne_10 = ne(floordiv_1, floordiv_3)
+    or__1 = or_(ge_18, ne_10)
+    add_37 = add(arg3_46, 1)
+    sym_ite_9 = sym_ite(or__1, add_37, arg3_46)
+    add_38 = add(arg4_36, 1)
+    sym_ite_10 = sym_ite(ge_18, add_38, arg4_36)
+    return [add_33, sym_ite_8, arg2_52, sym_ite_9, sym_ite_10, add_36]
+  }
+  getitem_61 = getitem(while_loop_30, 5)
+  subview_309<i64> = voyager::subview(zeros_96<2xi64>, [1], [1], [1], [0])
+  async_wait_56 = voyager::async_wait(subview_309<i64>)
+  sub_24 = sub(getitem_61, 1)
+  mod_25 = mod(sub_24, 2)
+  subview_310<1x1x60x256xbf16, Scratchpad> = voyager::subview(alloc_137<2x1x1x60x256xbf16, Scratchpad>, [mod_25, 0, 0, 0, 0], [1, 1, 1, 60, 256], [1, 1, 1, 1, 1], [0])
+  subview_311<i64> = voyager::subview(fill_13<2xi64>, [mod_25], [1], [1], [0])
+  async_copy_80 = voyager::async_copy(subview_310<1x1x60x256xbf16, Scratchpad>, matmul_alloc_46<1x32x60x256xbf16, DRAM>, [31], [1, 1, 60, 256], subview_311<i64>, [1])
+  subview_312<i64> = voyager::subview(fill_13<2xi64>, [0], [1], [1], [0])
+  gt_56 = gt(getitem_61, 0)
+  cond_92 = if gt_56 (subview_313<i64> = subview_312) {
+    async_wait_57 = voyager::async_wait(subview_313<i64>)
+  }
+  subview_315<i64> = voyager::subview(fill_13<2xi64>, [1], [1], [1], [0])
+  gt_57 = gt(getitem_61, 1)
+  cond_93 = if gt_57 (subview_316<i64> = subview_315) {
+    async_wait_58 = voyager::async_wait(subview_316<i64>)
+  }
+  softmax_alloc_51<1x32x60x256xbf16, DRAM> = voyager::alloc([1, 32, 60, 256], torch.bfloat16)
+  alloc_138<2x1x2x60x256xbf16, Scratchpad> = voyager::alloc([1, 2, 60, 256], torch.bfloat16, 2, 2)
+  alloc_139<2x1x2x60x256xbf16, Scratchpad> = voyager::alloc([1, 2, 60, 256], torch.bfloat16, 2, 2)
+  zeros_97<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_98<2xi64> = voyager::zeros([], torch.int64, 2)
+  alloc_140<1x2x60x128xbf16, Scratchpad> = voyager::alloc([1, 2, 60, 128], torch.bfloat16, 2)
+  alloc_141<1x2x60x128xbf16, Scratchpad> = voyager::alloc([1, 2, 60, 128], torch.bfloat16, 2)
+  subview_318<1x2x60x256xbf16, Scratchpad> = voyager::subview(alloc_138<2x1x2x60x256xbf16, Scratchpad>, [0, 0, 0, 0, 0], [1, 1, 2, 60, 256], [1, 1, 1, 1, 1], [0])
+  subview_319<i64> = voyager::subview(zeros_97<2xi64>, [0], [1], [1], [0])
+  async_copy_81 = voyager::async_copy(matmul_alloc_46<1x32x60x256xbf16, DRAM>, subview_318<1x2x60x256xbf16, Scratchpad>, [0], [1, 2, 60, 256], subview_319<i64>, [1])
+  while_loop_31 = loop trip=[16] carried(arg0_90 = 0, arg1_66 = 0) extra(arg2_58<2xi64> = zeros_97, arg3_52<2x1x2x60x256xbf16, Scratchpad> = alloc_138, arg4_42<1x32x60x256xbf16, DRAM> = softmax_alloc_51, arg5_17<2xi64> = zeros_98, arg6_17<2x1x2x60x256xbf16, Scratchpad> = alloc_139, arg7_17<1x2x60x128xbf16, Scratchpad> = alloc_140, arg8_15<1x2x60x128xbf16, Scratchpad> = alloc_141, arg9_9<1x32x60x256xbf16, DRAM> = matmul_alloc_46) {
+    delinearize_index_29 = voyager::delinearize_index(arg0_90, [1, 16, 1, 1])
+    getitem_62 = getitem(delinearize_index_29, 1)
+    add_39 = add(arg0_90, 1)
+    delinearize_index_30 = voyager::delinearize_index(add_39, [1, 16, 1, 1])
+    getitem_63 = getitem(delinearize_index_30, 1)
+    sub_25 = sub(arg0_90, 1)
+    delinearize_index_31 = voyager::delinearize_index(sub_25, [1, 16, 1, 1])
+    getitem_64 = getitem(delinearize_index_31, 1)
+    mod_26 = mod(arg0_90, 2)
+    lt_7 = lt(add_39, 16)
+    mod_27 = mod(add_39, 2)
+    cond_94 = if lt_7 (arg0_91 = getitem_63, arg1_67<2xi64> = arg2_58, arg2_59<2x1x2x60x256xbf16, Scratchpad> = arg3_52, arg3_53<1x32x60x256xbf16, DRAM> = arg9_9, arg4_43 = mod_27) {
+      subview_320<1x2x60x256xbf16, Scratchpad> = voyager::subview(arg2_59<2x1x2x60x256xbf16, Scratchpad>, [arg4_43, 0, 0, 0, 0], [1, 1, 2, 60, 256], [1, 1, 1, 1, 1], [0])
+      subview_321<i64> = voyager::subview(arg1_67<2xi64>, [arg4_43], [1], [1], [0])
+      async_copy_82 = voyager::async_copy(arg3_53<1x32x60x256xbf16, DRAM>, subview_320<1x2x60x256xbf16, Scratchpad>, [arg0_91], [1, 2, 60, 256], subview_321<i64>, [1])
+    }
+    subview_322<i64> = voyager::subview(arg2_58<2xi64>, [mod_26], [1], [1], [0])
+    async_wait_59 = voyager::async_wait(subview_322<i64>)
+    subview_323<1x2x60x256xbf16, Scratchpad> = voyager::subview(arg3_52<2x1x2x60x256xbf16, Scratchpad>, [mod_26, 0, 0, 0, 0], [1, 1, 2, 60, 256], [1, 1, 1, 1, 1], [0])
+    ne_11 = ne(getitem_64, getitem_62)
+    ge_20 = ge(arg1_66, 2)
+    and__10 = and_(ne_11, ge_20)
+    subview_324<i64> = voyager::subview(arg5_17<2xi64>, [mod_26], [1], [1], [0])
+    cond_95 = if and__10 (arg0_93<i64> = subview_324) {
+      async_wait_60 = voyager::async_wait(arg0_93<i64>)
+    }
+    subview_325<1x2x60x256xbf16, Scratchpad> = voyager::subview(arg6_17<2x1x2x60x256xbf16, Scratchpad>, [mod_26, 0, 0, 0, 0], [1, 1, 2, 60, 256], [1, 1, 1, 1, 1], [0])
+    softmax_softmax<1x2x60x256xbf16> = quantized_ops::softmax(subview_323<1x2x60x256xbf16, Scratchpad>, -1, None, arg7_17<1x2x60x128xbf16, Scratchpad>, arg8_15<1x2x60x128xbf16, Scratchpad>)
+    insert_14 = voyager::insert(softmax_softmax<1x2x60x256xbf16>, subview_325<1x2x60x256xbf16, Scratchpad>)
+    async_copy_83 = voyager::async_copy(subview_325<1x2x60x256xbf16, Scratchpad>, arg4_42<1x32x60x256xbf16, DRAM>, [getitem_62], [1, 2, 60, 256], subview_324<i64>, [1])
+    add_40 = add(arg1_66, 1)
+    return [add_39, add_40]
+  }
+  getitem_65 = getitem(while_loop_31, 1)
+  subview_326<i64> = voyager::subview(zeros_98<2xi64>, [0], [1], [1], [0])
+  gt_58 = gt(getitem_65, 0)
+  cond_96 = if gt_58 (subview_327<i64> = subview_326) {
+    async_wait_61 = voyager::async_wait(subview_327<i64>)
+  }
+  subview_329<i64> = voyager::subview(zeros_98<2xi64>, [1], [1], [1], [0])
+  gt_59 = gt(getitem_65, 1)
+  cond_97 = if gt_59 (subview_330<i64> = subview_329) {
+    async_wait_62 = voyager::async_wait(subview_330<i64>)
+  }
+  matmul_1_alloc_56<1x60x32x128xbf16, DRAM> = voyager::alloc([1, 60, 32, 128], torch.bfloat16)
+  alloc_142<2x1x1x256x128xbf16, Scratchpad> = voyager::alloc([1, 1, 256, 128], torch.bfloat16, 2, 2)
+  alloc_143<2x1x1x60x256xbf16, Scratchpad> = voyager::alloc([1, 1, 60, 256], torch.bfloat16, 2, 2)
+  alloc_144<2x1x60x1x128xbf16, Scratchpad> = voyager::alloc([1, 60, 1, 128], torch.bfloat16, 2, 2)
+  zeros_99<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_100<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_14<2xi64> = voyager::fill([], torch.int64, 1, 2)
+  zeros_101<2xi64> = voyager::zeros([], torch.int64, 2)
+  while_loop_32 = loop trip=[32] carried(arg0_95 = 0, arg1_69 = 0, arg2_61 = 0, arg3_55 = 0) extra(arg4_45<1x60x32x128xbf16, DRAM> = matmul_1_alloc_56, arg5_18<1x8x256x128xbf16, DRAM> = index_copy__1, arg6_18<1x32x60x256xbf16, DRAM> = softmax_alloc_51, arg7_18<2xi64> = zeros_101, arg8_16<2xi64> = zeros_99, arg9_10<2x1x1x256x128xbf16, Scratchpad> = alloc_142, arg10_9<2xi64> = zeros_100, arg11_9<2x1x1x60x256xbf16, Scratchpad> = alloc_143, arg12_7<2xi64> = fill_14, arg13_4<2x1x60x1x128xbf16, Scratchpad> = alloc_144) {
+    delinearize_index_32 = voyager::delinearize_index(arg0_95, [1, 32, 1, 1, 1])
+    getitem_66 = getitem(delinearize_index_32, 1)
+    add_41 = add(arg0_95, 1)
+    delinearize_index_33 = voyager::delinearize_index(add_41, [1, 32, 1, 1, 1])
+    getitem_67 = getitem(delinearize_index_33, 1)
+    sub_26 = sub(arg0_95, 1)
+    delinearize_index_34 = voyager::delinearize_index(sub_26, [1, 32, 1, 1, 1])
+    getitem_68 = getitem(delinearize_index_34, 1)
+    ge_21 = ge(add_41, 32)
+    mod_28 = mod(arg0_95, 2)
+    eq_12 = eq(arg0_95, 0)
+    mod_29 = mod(arg1_69, 2)
+    floordiv_4 = floordiv(getitem_68, 4)
+    floordiv_5 = floordiv(getitem_66, 4)
+    ne_12 = ne(floordiv_4, floordiv_5)
+    or__3 = or_(eq_12, ne_12)
+    add_42 = add(arg1_69, 1)
+    sym_ite_11 = sym_ite(or__3, add_42, arg1_69)
+    cond_98 = if or__3 (arg0_96 = getitem_66, arg1_70<1x8x256x128xbf16, DRAM> = arg5_18, arg2_62<2xi64> = arg8_16, arg3_56<2x1x1x256x128xbf16, Scratchpad> = arg9_10, arg4_46 = mod_29) {
+      subview_332<1x1x256x128xbf16, Scratchpad> = voyager::subview(arg3_56<2x1x1x256x128xbf16, Scratchpad>, [arg4_46, 0, 0, 0, 0], [1, 1, 1, 256, 128], [1, 1, 1, 1, 1], [0])
+      subview_333<i64> = voyager::subview(arg2_62<2xi64>, [arg4_46], [1], [1], [0])
+      floordiv_6 = floordiv(arg0_96, 4)
+      async_copy_84 = voyager::async_copy(arg1_70<1x8x256x128xbf16, DRAM>, subview_332<1x1x256x128xbf16, Scratchpad>, [floordiv_6], [1, 1, 256, 128], subview_333<i64>, [1], None, False, None, None, 4)
+    }
+    subview_334<1x1x60x256xbf16, Scratchpad> = voyager::subview(arg11_9<2x1x1x60x256xbf16, Scratchpad>, [mod_28, 0, 0, 0, 0], [1, 1, 1, 60, 256], [1, 1, 1, 1, 1], [0])
+    subview_335<i64> = voyager::subview(arg10_9<2xi64>, [mod_28], [1], [1], [0])
+    async_copy_85 = voyager::async_copy(arg6_18<1x32x60x256xbf16, DRAM>, subview_334<1x1x60x256xbf16, Scratchpad>, [getitem_66], [1, 1, 60, 256], subview_335<i64>, [1])
+    mod_30 = mod(arg2_61, 2)
+    subview_336<1x1x256x128xbf16, Scratchpad> = voyager::subview(arg9_10<2x1x1x256x128xbf16, Scratchpad>, [mod_30, 0, 0, 0, 0], [1, 1, 1, 256, 128], [1, 1, 1, 1, 1], [0])
+    subview_337<i64> = voyager::subview(arg8_16<2xi64>, [mod_30], [1], [1], [0])
+    mod_31 = mod(arg3_55, 2)
+    subview_338<1x60x1x128xbf16, Scratchpad> = voyager::subview(arg13_4<2x1x60x1x128xbf16, Scratchpad>, [mod_31, 0, 0, 0, 0], [1, 1, 60, 1, 128], [1, 1, 1, 1, 1], [0])
+    subview_339<i64> = voyager::subview(arg12_7<2xi64>, [mod_31], [1], [1], [0])
+    subview_340<i64> = voyager::subview(arg7_18<2xi64>, [mod_28], [1], [1], [0])
+    commit_7 = commit deps=[subview_337<i64>, subview_335<i64>, subview_339<i64>] post=subview_340<i64> (arg0_98<1x1x60x256xbf16, Scratchpad> = subview_334, arg1_72<1x1x256x128xbf16, Scratchpad> = subview_336, arg2_64<1x60x1x128xbf16, Scratchpad> = subview_338) {
+      matmul_1_fused<1x60x1x128xbf16> = fused {
+        matmul_1<1x1x60x128xbf16> = aten::matmul(arg0_98<1x1x60x256xbf16>, arg1_72<1x1x256x128xbf16>)
+        transpose_3<1x60x1x128xbf16> = aten::transpose(matmul_1<1x1x60x128xbf16>, 1, 2)
+        return transpose_3<1x60x1x128xbf16>
+      }
+      insert_15 = voyager::insert(matmul_1_fused<1x60x1x128xbf16>, arg2_64<1x60x1x128xbf16, Scratchpad>)
+    }
+    ge_22 = ge(arg0_95, 1)
+    cond_99 = if ge_22 (arg0_99<2xi64> = arg7_18, arg1_73 = arg0_95) {
+      sub_27 = sub(arg1_73, 1)
+      mod_32 = mod(sub_27, 2)
+      subview_341<i64> = voyager::subview(arg0_99<2xi64>, [mod_32], [1], [1], [0])
+      async_wait_63 = voyager::async_wait(subview_341<i64>)
+    }
+    add_43 = add(arg3_55, 1)
+    cond_100 = if ge_22 (arg0_101 = getitem_68, arg1_75<1x60x32x128xbf16, DRAM> = arg4_45, arg2_65<2xi64> = arg12_7, arg3_58<2x1x60x1x128xbf16, Scratchpad> = arg13_4, arg4_48 = arg3_55) {
+      sub_28 = sub(arg4_48, 1)
+      mod_33 = mod(sub_28, 2)
+      subview_342<1x60x1x128xbf16, Scratchpad> = voyager::subview(arg3_58<2x1x60x1x128xbf16, Scratchpad>, [mod_33, 0, 0, 0, 0], [1, 1, 60, 1, 128], [1, 1, 1, 1, 1], [0])
+      subview_343<i64> = voyager::subview(arg2_65<2xi64>, [mod_33], [1], [1], [0])
+      async_copy_86 = voyager::async_copy(subview_342<1x60x1x128xbf16, Scratchpad>, arg1_75<1x60x32x128xbf16, DRAM>, [arg0_101], [1, 60, 1, 128], subview_343<i64>, [2])
+    }
+    floordiv_7 = floordiv(getitem_67, 4)
+    ne_13 = ne(floordiv_5, floordiv_7)
+    or__4 = or_(ge_21, ne_13)
+    add_44 = add(arg2_61, 1)
+    sym_ite_12 = sym_ite(or__4, add_44, arg2_61)
+    return [add_41, sym_ite_11, sym_ite_12, add_43]
+  }
+  getitem_69 = getitem(while_loop_32, 3)
+  subview_344<i64> = voyager::subview(zeros_101<2xi64>, [1], [1], [1], [0])
+  async_wait_64 = voyager::async_wait(subview_344<i64>)
+  sub_29 = sub(getitem_69, 1)
+  mod_34 = mod(sub_29, 2)
+  subview_345<1x60x1x128xbf16, Scratchpad> = voyager::subview(alloc_144<2x1x60x1x128xbf16, Scratchpad>, [mod_34, 0, 0, 0, 0], [1, 1, 60, 1, 128], [1, 1, 1, 1, 1], [0])
+  subview_346<i64> = voyager::subview(fill_14<2xi64>, [mod_34], [1], [1], [0])
+  async_copy_87 = voyager::async_copy(subview_345<1x60x1x128xbf16, Scratchpad>, matmul_1_alloc_56<1x60x32x128xbf16, DRAM>, [31], [1, 60, 1, 128], subview_346<i64>, [2])
+  subview_347<i64> = voyager::subview(fill_14<2xi64>, [0], [1], [1], [0])
+  gt_60 = gt(getitem_69, 0)
+  cond_101 = if gt_60 (subview_348<i64> = subview_347) {
+    async_wait_65 = voyager::async_wait(subview_348<i64>)
+  }
+  subview_350<i64> = voyager::subview(fill_14<2xi64>, [1], [1], [1], [0])
+  gt_61 = gt(getitem_69, 1)
+  cond_102 = if gt_61 (subview_351<i64> = subview_350) {
+    async_wait_66 = voyager::async_wait(subview_351<i64>)
+  }
+  reshape_2<1x60x4096xbf16, DRAM> = aten::reshape(matmul_1_alloc_56<1x60x32x128xbf16, DRAM>, [1, 60, -1])
+  model_layers_0_self_attn_o_proj_alloc_60<1x60x4096xbf16, DRAM> = voyager::alloc([1, 60, 4096], torch.bfloat16)
+  alloc_145<1x1x60x4096xbf16, Scratchpad> = voyager::alloc([1, 60, 4096], torch.bfloat16, 2, 1)
+  alloc_146<2x4096x64xbf16, Scratchpad> = voyager::alloc([4096, 64], torch.bfloat16, 2, 2)
+  alloc_147<2x1x60x64xbf16, Scratchpad> = voyager::alloc([1, 60, 64], torch.bfloat16, 2, 2)
+  alloc_148<2x1x60x64xbf16, Scratchpad> = voyager::alloc([1, 60, 64], torch.bfloat16, 2, 2)
+  zeros_102<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_103<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_104<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_15<2xi64> = voyager::fill([], torch.int64, 1, 2)
+  zeros_105<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_353<1x60x4096xbf16, Scratchpad> = voyager::subview(alloc_145<1x1x60x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 60, 4096], [1, 1, 1, 1], [0])
+  subview_354<i64> = voyager::subview(zeros_102<1xi64>, [0], [1], [1], [0])
+  async_copy_88 = voyager::async_copy(reshape_2<1x60x4096xbf16, DRAM>, subview_353<1x60x4096xbf16, Scratchpad>, [], [1, 60, 4096], subview_354<i64>, [], None, False, None, None, 64)
+  while_loop_33 = loop trip=[64] carried(arg0_103 = 0, arg1_77 = 1, arg2_67 = 0, arg3_60 = 0) extra(arg4_50<1x60x4096xbf16, DRAM> = model_layers_0_self_attn_o_proj_alloc_60, arg5_19<4096x4096xbf16, DRAM> = model_layers_0_self_attn_o_proj_weight_t, arg6_19<1x60x4096xbf16, DRAM> = hidden_states, arg7_19<2xi64> = zeros_105, arg8_17<1xi64> = zeros_102, arg9_11<1x1x60x4096xbf16, Scratchpad> = alloc_145, arg10_10<2xi64> = zeros_103, arg11_10<2x4096x64xbf16, Scratchpad> = alloc_146, arg12_8<2xi64> = zeros_104, arg13_5<2x1x60x64xbf16, Scratchpad> = alloc_147, arg14_4<2xi64> = fill_15, arg15_1<2x1x60x64xbf16, Scratchpad> = alloc_148) {
+    delinearize_index_35 = voyager::delinearize_index(arg0_103, [1, 1, 64, 1])
+    getitem_70 = getitem(delinearize_index_35, 2)
+    add_45 = add(arg0_103, 1)
+    sub_30 = sub(arg0_103, 1)
+    delinearize_index_36 = voyager::delinearize_index(sub_30, [1, 1, 64, 1])
+    getitem_71 = getitem(delinearize_index_36, 2)
+    ge_23 = ge(add_45, 64)
+    mod_35 = mod(arg0_103, 2)
+    subview_355<4096x64xbf16, Scratchpad> = voyager::subview(arg11_10<2x4096x64xbf16, Scratchpad>, [mod_35, 0, 0], [1, 4096, 64], [1, 1, 1], [0])
+    subview_356<i64> = voyager::subview(arg10_10<2xi64>, [mod_35], [1], [1], [0])
+    async_copy_89 = voyager::async_copy(arg5_19<4096x4096xbf16, DRAM>, subview_355<4096x64xbf16, Scratchpad>, [getitem_70], [4096, 64], subview_356<i64>, [1])
+    subview_357<1x60x64xbf16, Scratchpad> = voyager::subview(arg13_5<2x1x60x64xbf16, Scratchpad>, [mod_35, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+    subview_358<i64> = voyager::subview(arg12_8<2xi64>, [mod_35], [1], [1], [0])
+    async_copy_90 = voyager::async_copy(arg6_19<1x60x4096xbf16, DRAM>, subview_357<1x60x64xbf16, Scratchpad>, [getitem_70], [1, 60, 64], subview_358<i64>, [2])
+    subview_359<1x60x4096xbf16, Scratchpad> = voyager::subview(arg9_11<1x1x60x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 60, 4096], [1, 1, 1, 1], [0])
+    subview_360<i64> = voyager::subview(arg8_17<1xi64>, [0], [1], [1], [0])
+    mod_36 = mod(arg3_60, 2)
+    subview_361<1x60x64xbf16, Scratchpad> = voyager::subview(arg15_1<2x1x60x64xbf16, Scratchpad>, [mod_36, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+    subview_362<i64> = voyager::subview(arg14_4<2xi64>, [mod_36], [1], [1], [0])
+    subview_363<i64> = voyager::subview(arg7_19<2xi64>, [mod_35], [1], [1], [0])
+    commit_8 = commit deps=[subview_360<i64>, subview_356<i64>, subview_358<i64>, subview_362<i64>] post=subview_363<i64> (arg0_104<1x60x4096xbf16, Scratchpad> = subview_359, arg1_78<4096x64xbf16, Scratchpad> = subview_355, arg2_68<1x60x64xbf16, Scratchpad> = subview_357, arg3_61<1x60x64xbf16, Scratchpad> = subview_361) {
+      model_layers_0_self_attn_o_proj_fused<1x60x64xbf16> = fused {
+        linear_6<1x60x64xbf16> = quantized_ops::linear(arg0_104<1x60x4096xbf16>, arg1_78<4096x64xbf16>)
+        add_46<1x60x64xbf16> = aten::add(arg2_68<1x60x64xbf16>, linear_6<1x60x64xbf16>)
+        return add_46<1x60x64xbf16>
+      }
+      insert_16 = voyager::insert(model_layers_0_self_attn_o_proj_fused<1x60x64xbf16>, arg3_61<1x60x64xbf16, Scratchpad>)
+    }
+    ge_24 = ge(arg0_103, 1)
+    cond_103 = if ge_24 (arg0_105<2xi64> = arg7_19, arg1_79 = arg0_103) {
+      sub_31 = sub(arg1_79, 1)
+      mod_37 = mod(sub_31, 2)
+      subview_364<i64> = voyager::subview(arg0_105<2xi64>, [mod_37], [1], [1], [0])
+      async_wait_67 = voyager::async_wait(subview_364<i64>)
+    }
+    add_47 = add(arg3_60, 1)
+    cond_104 = if ge_24 (arg0_107 = getitem_71, arg1_81<1x60x4096xbf16, DRAM> = arg4_50, arg2_69<2xi64> = arg14_4, arg3_62<2x1x60x64xbf16, Scratchpad> = arg15_1, arg4_51 = arg3_60) {
+      sub_32 = sub(arg4_51, 1)
+      mod_38 = mod(sub_32, 2)
+      subview_365<1x60x64xbf16, Scratchpad> = voyager::subview(arg3_62<2x1x60x64xbf16, Scratchpad>, [mod_38, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+      subview_366<i64> = voyager::subview(arg2_69<2xi64>, [mod_38], [1], [1], [0])
+      async_copy_91 = voyager::async_copy(subview_365<1x60x64xbf16, Scratchpad>, arg1_81<1x60x4096xbf16, DRAM>, [arg0_107], [1, 60, 64], subview_366<i64>, [2])
+    }
+    add_48 = add(arg2_67, 1)
+    sym_ite_13 = sym_ite(ge_23, add_48, arg2_67)
+    return [add_45, arg1_77, sym_ite_13, add_47]
+  }
+  getitem_72 = getitem(while_loop_33, 3)
+  subview_367<i64> = voyager::subview(zeros_105<2xi64>, [1], [1], [1], [0])
+  async_wait_68 = voyager::async_wait(subview_367<i64>)
+  sub_33 = sub(getitem_72, 1)
+  mod_39 = mod(sub_33, 2)
+  subview_368<1x60x64xbf16, Scratchpad> = voyager::subview(alloc_148<2x1x60x64xbf16, Scratchpad>, [mod_39, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+  subview_369<i64> = voyager::subview(fill_15<2xi64>, [mod_39], [1], [1], [0])
+  async_copy_92 = voyager::async_copy(subview_368<1x60x64xbf16, Scratchpad>, model_layers_0_self_attn_o_proj_alloc_60<1x60x4096xbf16, DRAM>, [63], [1, 60, 64], subview_369<i64>, [2])
+  subview_370<i64> = voyager::subview(fill_15<2xi64>, [0], [1], [1], [0])
+  gt_62 = gt(getitem_72, 0)
+  cond_105 = if gt_62 (subview_371<i64> = subview_370) {
+    async_wait_69 = voyager::async_wait(subview_371<i64>)
+  }
+  subview_373<i64> = voyager::subview(fill_15<2xi64>, [1], [1], [1], [0])
+  gt_63 = gt(getitem_72, 1)
+  cond_106 = if gt_63 (subview_374<i64> = subview_373) {
+    async_wait_70 = voyager::async_wait(subview_374<i64>)
+  }
+  model_layers_0_post_attention_layernorm_alloc_65<1x60x4096xbf16, DRAM> = voyager::alloc([1, 60, 4096], torch.bfloat16)
+  alloc_149<2x1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2, 2)
+  alloc_150<1x4096xbf16, Scratchpad> = voyager::alloc([4096], torch.bfloat16, 2, 1)
+  alloc_151<2x1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2, 2)
+  zeros_106<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_107<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_108<2xi64> = voyager::zeros([], torch.int64, 2)
+  alloc_152<1x10x128xbf16, Scratchpad> = voyager::alloc([1, 10, 128], torch.bfloat16, 2)
+  alloc_153<1x10x128xbf16, Scratchpad> = voyager::alloc([1, 10, 128], torch.bfloat16, 2)
+  alloc_154<1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2)
+  subview_376<1x10x4096xbf16, Scratchpad> = voyager::subview(alloc_149<2x1x10x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+  subview_377<i64> = voyager::subview(zeros_106<2xi64>, [0], [1], [1], [0])
+  async_copy_93 = voyager::async_copy(model_layers_0_self_attn_o_proj_alloc_60<1x60x4096xbf16, DRAM>, subview_376<1x10x4096xbf16, Scratchpad>, [0], [1, 10, 4096], subview_377<i64>, [1])
+  subview_378<4096xbf16, Scratchpad> = voyager::subview(alloc_150<1x4096xbf16, Scratchpad>, [0, 0], [1, 4096], [1, 1], [0])
+  subview_379<i64> = voyager::subview(zeros_107<1xi64>, [0], [1], [1], [0])
+  async_copy_94 = voyager::async_copy(model_layers_0_post_attention_layernorm_weight<4096xbf16, DRAM>, subview_378<4096xbf16, Scratchpad>, [], [4096], subview_379<i64>, [])
+  while_loop_34 = loop trip=[6] carried(arg0_109 = 0, arg1_83 = 1, arg2_71 = 0, arg3_64 = 0) extra(arg4_53<2xi64> = zeros_106, arg5_20<2x1x10x4096xbf16, Scratchpad> = alloc_149, arg6_20<1xi64> = zeros_107, arg7_20<1x4096xbf16, Scratchpad> = alloc_150, arg8_18<1x60x4096xbf16, DRAM> = model_layers_0_post_attention_layernorm_alloc_65, arg9_12<2xi64> = zeros_108, arg10_11<2x1x10x4096xbf16, Scratchpad> = alloc_151, arg11_11<1x10x128xbf16, Scratchpad> = alloc_152, arg12_9<1x10x128xbf16, Scratchpad> = alloc_153, arg13_6<1x10x4096xbf16, Scratchpad> = alloc_154, arg14_5<1x60x4096xbf16, DRAM> = model_layers_0_self_attn_o_proj_alloc_60) {
+    delinearize_index_37 = voyager::delinearize_index(arg0_109, [1, 6, 1])
+    getitem_73 = getitem(delinearize_index_37, 1)
+    add_49 = add(arg0_109, 1)
+    delinearize_index_38 = voyager::delinearize_index(add_49, [1, 6, 1])
+    getitem_74 = getitem(delinearize_index_38, 1)
+    sub_34 = sub(arg0_109, 1)
+    delinearize_index_39 = voyager::delinearize_index(sub_34, [1, 6, 1])
+    getitem_75 = getitem(delinearize_index_39, 1)
+    ge_25 = ge(add_49, 6)
+    mod_40 = mod(arg0_109, 2)
+    lt_8 = lt(add_49, 6)
+    eq_13 = eq(arg0_109, 0)
+    mod_41 = mod(add_49, 2)
+    cond_107 = if lt_8 (arg0_110 = getitem_74, arg1_84<2xi64> = arg4_53, arg2_72<2x1x10x4096xbf16, Scratchpad> = arg5_20, arg3_65<1x60x4096xbf16, DRAM> = arg14_5, arg4_54 = mod_41) {
+      subview_380<1x10x4096xbf16, Scratchpad> = voyager::subview(arg2_72<2x1x10x4096xbf16, Scratchpad>, [arg4_54, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+      subview_381<i64> = voyager::subview(arg1_84<2xi64>, [arg4_54], [1], [1], [0])
+      async_copy_95 = voyager::async_copy(arg3_65<1x60x4096xbf16, DRAM>, subview_380<1x10x4096xbf16, Scratchpad>, [arg0_110], [1, 10, 4096], subview_381<i64>, [1])
+    }
+    subview_382<i64> = voyager::subview(arg4_53<2xi64>, [mod_40], [1], [1], [0])
+    async_wait_71 = voyager::async_wait(subview_382<i64>)
+    subview_383<1x10x4096xbf16, Scratchpad> = voyager::subview(arg5_20<2x1x10x4096xbf16, Scratchpad>, [mod_40, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+    subview_384<i64> = voyager::subview(arg6_20<1xi64>, [0], [1], [1], [0])
+    cond_108 = if eq_13 (arg0_112<i64> = subview_384) {
+      async_wait_72 = voyager::async_wait(arg0_112<i64>)
+    }
+    subview_385<4096xbf16, Scratchpad> = voyager::subview(arg7_20<1x4096xbf16, Scratchpad>, [0, 0], [1, 4096], [1, 1], [0])
+    ne_14 = ne(getitem_75, getitem_73)
+    ge_26 = ge(arg3_64, 2)
+    and__11 = and_(ne_14, ge_26)
+    subview_386<i64> = voyager::subview(arg9_12<2xi64>, [mod_40], [1], [1], [0])
+    cond_109 = if and__11 (arg0_114<i64> = subview_386) {
+      async_wait_73 = voyager::async_wait(arg0_114<i64>)
+    }
+    subview_387<1x10x4096xbf16, Scratchpad> = voyager::subview(arg10_11<2x1x10x4096xbf16, Scratchpad>, [mod_40, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+    model_layers_0_post_attention_layernorm_layer_norm<1x10x4096xbf16> = quantized_ops::layer_norm(subview_383<1x10x4096xbf16, Scratchpad>, [4096], subview_385<4096xbf16, Scratchpad>, None, 1e-05, True, arg11_11<1x10x128xbf16, Scratchpad>, arg12_9<1x10x128xbf16, Scratchpad>, arg13_6<1x10x4096xbf16, Scratchpad>)
+    insert_17 = voyager::insert(model_layers_0_post_attention_layernorm_layer_norm<1x10x4096xbf16>, subview_387<1x10x4096xbf16, Scratchpad>)
+    async_copy_96 = voyager::async_copy(subview_387<1x10x4096xbf16, Scratchpad>, arg8_18<1x60x4096xbf16, DRAM>, [getitem_73], [1, 10, 4096], subview_386<i64>, [1])
+    add_50 = add(arg3_64, 1)
+    add_51 = add(arg2_71, 1)
+    sym_ite_14 = sym_ite(ge_25, add_51, arg2_71)
+    return [add_49, arg1_83, sym_ite_14, add_50]
+  }
+  getitem_76 = getitem(while_loop_34, 3)
+  subview_388<i64> = voyager::subview(zeros_108<2xi64>, [0], [1], [1], [0])
+  gt_64 = gt(getitem_76, 0)
+  cond_110 = if gt_64 (subview_389<i64> = subview_388) {
+    async_wait_74 = voyager::async_wait(subview_389<i64>)
+  }
+  subview_391<i64> = voyager::subview(zeros_108<2xi64>, [1], [1], [1], [0])
+  gt_65 = gt(getitem_76, 1)
+  cond_111 = if gt_65 (subview_392<i64> = subview_391) {
+    async_wait_75 = voyager::async_wait(subview_392<i64>)
+  }
+  model_layers_0_mlp_gate_proj_alloc_72<1x60x14336xbf16, DRAM> = voyager::alloc([1, 60, 14336], torch.bfloat16)
+  alloc_155<1x1x60x4096xbf16, Scratchpad> = voyager::alloc([1, 60, 4096], torch.bfloat16, 2, 1)
+  alloc_156<2x4096x64xbf16, Scratchpad> = voyager::alloc([4096, 64], torch.bfloat16, 2, 2)
+  alloc_157<2x1x60x64xbf16, Scratchpad> = voyager::alloc([1, 60, 64], torch.bfloat16, 2, 2)
+  zeros_109<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_110<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_16<2xi64> = voyager::fill([], torch.int64, 1, 2)
+  zeros_111<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_394<1x60x4096xbf16, Scratchpad> = voyager::subview(alloc_155<1x1x60x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 60, 4096], [1, 1, 1, 1], [0])
+  subview_395<i64> = voyager::subview(zeros_109<1xi64>, [0], [1], [1], [0])
+  async_copy_97 = voyager::async_copy(model_layers_0_post_attention_layernorm_alloc_65<1x60x4096xbf16, DRAM>, subview_394<1x60x4096xbf16, Scratchpad>, [], [1, 60, 4096], subview_395<i64>, [], None, False, None, None, 224)
+  while_loop_35 = loop trip=[224] carried(arg0_116 = 0, arg1_86 = 1, arg2_74 = 0, arg3_67 = 0) extra(arg4_56<1x60x14336xbf16, DRAM> = model_layers_0_mlp_gate_proj_alloc_72, arg5_21<4096x14336xbf16, DRAM> = model_layers_0_mlp_gate_proj_weight_t, arg6_21<2xi64> = zeros_111, arg7_21<1xi64> = zeros_109, arg8_19<1x1x60x4096xbf16, Scratchpad> = alloc_155, arg9_13<2xi64> = zeros_110, arg10_12<2x4096x64xbf16, Scratchpad> = alloc_156, arg11_12<2xi64> = fill_16, arg12_10<2x1x60x64xbf16, Scratchpad> = alloc_157) {
+    delinearize_index_40 = voyager::delinearize_index(arg0_116, [1, 1, 224, 1])
+    getitem_77 = getitem(delinearize_index_40, 2)
+    add_52 = add(arg0_116, 1)
+    sub_35 = sub(arg0_116, 1)
+    delinearize_index_41 = voyager::delinearize_index(sub_35, [1, 1, 224, 1])
+    getitem_78 = getitem(delinearize_index_41, 2)
+    ge_27 = ge(add_52, 224)
+    mod_42 = mod(arg0_116, 2)
+    subview_396<4096x64xbf16, Scratchpad> = voyager::subview(arg10_12<2x4096x64xbf16, Scratchpad>, [mod_42, 0, 0], [1, 4096, 64], [1, 1, 1], [0])
+    subview_397<i64> = voyager::subview(arg9_13<2xi64>, [mod_42], [1], [1], [0])
+    async_copy_98 = voyager::async_copy(arg5_21<4096x14336xbf16, DRAM>, subview_396<4096x64xbf16, Scratchpad>, [getitem_77], [4096, 64], subview_397<i64>, [1])
+    subview_398<1x60x4096xbf16, Scratchpad> = voyager::subview(arg8_19<1x1x60x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 60, 4096], [1, 1, 1, 1], [0])
+    subview_399<i64> = voyager::subview(arg7_21<1xi64>, [0], [1], [1], [0])
+    mod_43 = mod(arg3_67, 2)
+    subview_400<1x60x64xbf16, Scratchpad> = voyager::subview(arg12_10<2x1x60x64xbf16, Scratchpad>, [mod_43, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+    subview_401<i64> = voyager::subview(arg11_12<2xi64>, [mod_43], [1], [1], [0])
+    subview_402<i64> = voyager::subview(arg6_21<2xi64>, [mod_42], [1], [1], [0])
+    commit_9 = commit deps=[subview_399<i64>, subview_397<i64>, subview_401<i64>] post=subview_402<i64> (arg0_117<1x60x4096xbf16, Scratchpad> = subview_398, arg1_87<4096x64xbf16, Scratchpad> = subview_396, arg2_75<1x60x64xbf16, Scratchpad> = subview_400) {
+      model_layers_0_mlp_gate_proj_fused<1x60x64xbf16> = fused {
+        linear_7<1x60x64xbf16> = quantized_ops::linear(arg0_117<1x60x4096xbf16>, arg1_87<4096x64xbf16>)
+        silu<1x60x64xbf16> = aten::silu(linear_7<1x60x64xbf16>)
+        return silu<1x60x64xbf16>
+      }
+      insert_18 = voyager::insert(model_layers_0_mlp_gate_proj_fused<1x60x64xbf16>, arg2_75<1x60x64xbf16, Scratchpad>)
+    }
+    ge_28 = ge(arg0_116, 1)
+    cond_112 = if ge_28 (arg0_118<2xi64> = arg6_21, arg1_88 = arg0_116) {
+      sub_36 = sub(arg1_88, 1)
+      mod_44 = mod(sub_36, 2)
+      subview_403<i64> = voyager::subview(arg0_118<2xi64>, [mod_44], [1], [1], [0])
+      async_wait_76 = voyager::async_wait(subview_403<i64>)
+    }
+    add_53 = add(arg3_67, 1)
+    cond_113 = if ge_28 (arg0_120 = getitem_78, arg1_90<1x60x14336xbf16, DRAM> = arg4_56, arg2_76<2xi64> = arg11_12, arg3_68<2x1x60x64xbf16, Scratchpad> = arg12_10, arg4_57 = arg3_67) {
+      sub_37 = sub(arg4_57, 1)
+      mod_45 = mod(sub_37, 2)
+      subview_404<1x60x64xbf16, Scratchpad> = voyager::subview(arg3_68<2x1x60x64xbf16, Scratchpad>, [mod_45, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+      subview_405<i64> = voyager::subview(arg2_76<2xi64>, [mod_45], [1], [1], [0])
+      async_copy_99 = voyager::async_copy(subview_404<1x60x64xbf16, Scratchpad>, arg1_90<1x60x14336xbf16, DRAM>, [arg0_120], [1, 60, 64], subview_405<i64>, [2])
+    }
+    add_54 = add(arg2_74, 1)
+    sym_ite_15 = sym_ite(ge_27, add_54, arg2_74)
+    return [add_52, arg1_86, sym_ite_15, add_53]
+  }
+  getitem_79 = getitem(while_loop_35, 3)
+  subview_406<i64> = voyager::subview(zeros_111<2xi64>, [1], [1], [1], [0])
+  async_wait_77 = voyager::async_wait(subview_406<i64>)
+  sub_38 = sub(getitem_79, 1)
+  mod_46 = mod(sub_38, 2)
+  subview_407<1x60x64xbf16, Scratchpad> = voyager::subview(alloc_157<2x1x60x64xbf16, Scratchpad>, [mod_46, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+  subview_408<i64> = voyager::subview(fill_16<2xi64>, [mod_46], [1], [1], [0])
+  async_copy_100 = voyager::async_copy(subview_407<1x60x64xbf16, Scratchpad>, model_layers_0_mlp_gate_proj_alloc_72<1x60x14336xbf16, DRAM>, [223], [1, 60, 64], subview_408<i64>, [2])
+  subview_409<i64> = voyager::subview(fill_16<2xi64>, [0], [1], [1], [0])
+  gt_66 = gt(getitem_79, 0)
+  cond_114 = if gt_66 (subview_410<i64> = subview_409) {
+    async_wait_78 = voyager::async_wait(subview_410<i64>)
+  }
+  subview_412<i64> = voyager::subview(fill_16<2xi64>, [1], [1], [1], [0])
+  gt_67 = gt(getitem_79, 1)
+  cond_115 = if gt_67 (subview_413<i64> = subview_412) {
+    async_wait_79 = voyager::async_wait(subview_413<i64>)
+  }
+  model_layers_0_mlp_up_proj_alloc_76<1x60x14336xbf16, DRAM> = voyager::alloc([1, 60, 14336], torch.bfloat16)
+  alloc_158<1x1x60x4096xbf16, Scratchpad> = voyager::alloc([1, 60, 4096], torch.bfloat16, 2, 1)
+  alloc_159<2x4096x64xbf16, Scratchpad> = voyager::alloc([4096, 64], torch.bfloat16, 2, 2)
+  alloc_160<2x1x60x64xbf16, Scratchpad> = voyager::alloc([1, 60, 64], torch.bfloat16, 2, 2)
+  alloc_161<2x1x60x64xbf16, Scratchpad> = voyager::alloc([1, 60, 64], torch.bfloat16, 2, 2)
+  zeros_112<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_113<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_114<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_17<2xi64> = voyager::fill([], torch.int64, 1, 2)
+  zeros_115<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_415<1x60x4096xbf16, Scratchpad> = voyager::subview(alloc_158<1x1x60x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 60, 4096], [1, 1, 1, 1], [0])
+  subview_416<i64> = voyager::subview(zeros_112<1xi64>, [0], [1], [1], [0])
+  async_copy_101 = voyager::async_copy(model_layers_0_post_attention_layernorm_alloc_65<1x60x4096xbf16, DRAM>, subview_415<1x60x4096xbf16, Scratchpad>, [], [1, 60, 4096], subview_416<i64>, [], None, False, None, None, 224)
+  while_loop_36 = loop trip=[224] carried(arg0_122 = 0, arg1_92 = 1, arg2_78 = 0, arg3_70 = 0) extra(arg4_59<1x60x14336xbf16, DRAM> = model_layers_0_mlp_up_proj_alloc_76, arg5_22<4096x14336xbf16, DRAM> = model_layers_0_mlp_up_proj_weight_t, arg6_22<1x60x14336xbf16, DRAM> = model_layers_0_mlp_gate_proj_alloc_72, arg7_22<2xi64> = zeros_115, arg8_20<1xi64> = zeros_112, arg9_14<1x1x60x4096xbf16, Scratchpad> = alloc_158, arg10_13<2xi64> = zeros_113, arg11_13<2x4096x64xbf16, Scratchpad> = alloc_159, arg12_11<2xi64> = zeros_114, arg13_7<2x1x60x64xbf16, Scratchpad> = alloc_160, arg14_6<2xi64> = fill_17, arg15_2<2x1x60x64xbf16, Scratchpad> = alloc_161) {
+    delinearize_index_42 = voyager::delinearize_index(arg0_122, [1, 1, 224, 1])
+    getitem_80 = getitem(delinearize_index_42, 2)
+    add_55 = add(arg0_122, 1)
+    sub_39 = sub(arg0_122, 1)
+    delinearize_index_43 = voyager::delinearize_index(sub_39, [1, 1, 224, 1])
+    getitem_81 = getitem(delinearize_index_43, 2)
+    ge_29 = ge(add_55, 224)
+    mod_47 = mod(arg0_122, 2)
+    subview_417<4096x64xbf16, Scratchpad> = voyager::subview(arg11_13<2x4096x64xbf16, Scratchpad>, [mod_47, 0, 0], [1, 4096, 64], [1, 1, 1], [0])
+    subview_418<i64> = voyager::subview(arg10_13<2xi64>, [mod_47], [1], [1], [0])
+    async_copy_102 = voyager::async_copy(arg5_22<4096x14336xbf16, DRAM>, subview_417<4096x64xbf16, Scratchpad>, [getitem_80], [4096, 64], subview_418<i64>, [1])
+    subview_419<1x60x64xbf16, Scratchpad> = voyager::subview(arg13_7<2x1x60x64xbf16, Scratchpad>, [mod_47, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+    subview_420<i64> = voyager::subview(arg12_11<2xi64>, [mod_47], [1], [1], [0])
+    async_copy_103 = voyager::async_copy(arg6_22<1x60x14336xbf16, DRAM>, subview_419<1x60x64xbf16, Scratchpad>, [getitem_80], [1, 60, 64], subview_420<i64>, [2])
+    subview_421<1x60x4096xbf16, Scratchpad> = voyager::subview(arg9_14<1x1x60x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 60, 4096], [1, 1, 1, 1], [0])
+    subview_422<i64> = voyager::subview(arg8_20<1xi64>, [0], [1], [1], [0])
+    mod_48 = mod(arg3_70, 2)
+    subview_423<1x60x64xbf16, Scratchpad> = voyager::subview(arg15_2<2x1x60x64xbf16, Scratchpad>, [mod_48, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+    subview_424<i64> = voyager::subview(arg14_6<2xi64>, [mod_48], [1], [1], [0])
+    subview_425<i64> = voyager::subview(arg7_22<2xi64>, [mod_47], [1], [1], [0])
+    commit_10 = commit deps=[subview_422<i64>, subview_418<i64>, subview_420<i64>, subview_424<i64>] post=subview_425<i64> (arg0_123<1x60x4096xbf16, Scratchpad> = subview_421, arg1_93<4096x64xbf16, Scratchpad> = subview_417, arg2_79<1x60x64xbf16, Scratchpad> = subview_419, arg3_71<1x60x64xbf16, Scratchpad> = subview_423) {
+      model_layers_0_mlp_up_proj_fused<1x60x64xbf16> = fused {
+        linear_8<1x60x64xbf16> = quantized_ops::linear(arg0_123<1x60x4096xbf16>, arg1_93<4096x64xbf16>)
+        mul_4<1x60x64xbf16> = aten::mul(arg2_79<1x60x64xbf16>, linear_8<1x60x64xbf16>)
+        return mul_4<1x60x64xbf16>
+      }
+      insert_19 = voyager::insert(model_layers_0_mlp_up_proj_fused<1x60x64xbf16>, arg3_71<1x60x64xbf16, Scratchpad>)
+    }
+    ge_30 = ge(arg0_122, 1)
+    cond_116 = if ge_30 (arg0_124<2xi64> = arg7_22, arg1_94 = arg0_122) {
+      sub_40 = sub(arg1_94, 1)
+      mod_49 = mod(sub_40, 2)
+      subview_426<i64> = voyager::subview(arg0_124<2xi64>, [mod_49], [1], [1], [0])
+      async_wait_80 = voyager::async_wait(subview_426<i64>)
+    }
+    add_56 = add(arg3_70, 1)
+    cond_117 = if ge_30 (arg0_126 = getitem_81, arg1_96<1x60x14336xbf16, DRAM> = arg4_59, arg2_80<2xi64> = arg14_6, arg3_72<2x1x60x64xbf16, Scratchpad> = arg15_2, arg4_60 = arg3_70) {
+      sub_41 = sub(arg4_60, 1)
+      mod_50 = mod(sub_41, 2)
+      subview_427<1x60x64xbf16, Scratchpad> = voyager::subview(arg3_72<2x1x60x64xbf16, Scratchpad>, [mod_50, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+      subview_428<i64> = voyager::subview(arg2_80<2xi64>, [mod_50], [1], [1], [0])
+      async_copy_104 = voyager::async_copy(subview_427<1x60x64xbf16, Scratchpad>, arg1_96<1x60x14336xbf16, DRAM>, [arg0_126], [1, 60, 64], subview_428<i64>, [2])
+    }
+    add_57 = add(arg2_78, 1)
+    sym_ite_16 = sym_ite(ge_29, add_57, arg2_78)
+    return [add_55, arg1_92, sym_ite_16, add_56]
+  }
+  getitem_82 = getitem(while_loop_36, 3)
+  subview_429<i64> = voyager::subview(zeros_115<2xi64>, [1], [1], [1], [0])
+  async_wait_81 = voyager::async_wait(subview_429<i64>)
+  sub_42 = sub(getitem_82, 1)
+  mod_51 = mod(sub_42, 2)
+  subview_430<1x60x64xbf16, Scratchpad> = voyager::subview(alloc_161<2x1x60x64xbf16, Scratchpad>, [mod_51, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+  subview_431<i64> = voyager::subview(fill_17<2xi64>, [mod_51], [1], [1], [0])
+  async_copy_105 = voyager::async_copy(subview_430<1x60x64xbf16, Scratchpad>, model_layers_0_mlp_up_proj_alloc_76<1x60x14336xbf16, DRAM>, [223], [1, 60, 64], subview_431<i64>, [2])
+  subview_432<i64> = voyager::subview(fill_17<2xi64>, [0], [1], [1], [0])
+  gt_68 = gt(getitem_82, 0)
+  cond_118 = if gt_68 (subview_433<i64> = subview_432) {
+    async_wait_82 = voyager::async_wait(subview_433<i64>)
+  }
+  subview_435<i64> = voyager::subview(fill_17<2xi64>, [1], [1], [1], [0])
+  gt_69 = gt(getitem_82, 1)
+  cond_119 = if gt_69 (subview_436<i64> = subview_435) {
+    async_wait_83 = voyager::async_wait(subview_436<i64>)
+  }
+  model_layers_0_mlp_down_proj_alloc_81<1x60x4096xbf16, DRAM> = voyager::alloc([1, 60, 4096], torch.bfloat16)
+  alloc_162<2x1x60x256xbf16, Scratchpad> = voyager::alloc([1, 60, 256], torch.bfloat16, 2, 2)
+  alloc_163<2x256x1024xbf16, Scratchpad> = voyager::alloc([256, 1024], torch.bfloat16, 2, 2)
+  alloc_164<2x1x60x1024xbf16, Scratchpad> = voyager::alloc([1, 60, 1024], torch.bfloat16, 2, 2)
+  alloc_165<2x1x60x1024xbf16, Scratchpad> = voyager::alloc([1, 60, 1024], torch.bfloat16, 2, 2)
+  zeros_116<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_117<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_118<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_18<2xi64> = voyager::fill([], torch.int64, 1, 2)
+  alloc_166<1x60x1024xbf16, Scratchpad> = voyager::alloc([1, 60, 1024], torch.bfloat16, 2)
+  zeros_119<2xi64> = voyager::zeros([], torch.int64, 2)
+  while_loop_37 = loop trip=[224] carried(arg0_128 = 0, arg1_98 = 0, arg2_82 = 0, arg3_74 = 0) extra(arg4_62<1x60x4096xbf16, DRAM> = model_layers_0_mlp_down_proj_alloc_81, arg5_23<1x60x14336xbf16, DRAM> = model_layers_0_mlp_up_proj_alloc_76, arg6_23<14336x4096xbf16, DRAM> = model_layers_0_mlp_down_proj_weight_t, arg7_23<1x60x4096xbf16, DRAM> = model_layers_0_self_attn_o_proj_alloc_60, arg8_21<2xi64> = zeros_119, arg9_15<2xi64> = zeros_116, arg10_14<2x1x60x256xbf16, Scratchpad> = alloc_162, arg11_14<2xi64> = zeros_117, arg12_12<2x256x1024xbf16, Scratchpad> = alloc_163, arg13_8<2xi64> = zeros_118, arg14_7<2x1x60x1024xbf16, Scratchpad> = alloc_164, arg15_3<2xi64> = fill_18, arg16_1<2x1x60x1024xbf16, Scratchpad> = alloc_165, arg17_1<1x60x1024xbf16, Scratchpad> = alloc_166) {
+    delinearize_index_44 = voyager::delinearize_index(arg0_128, [1, 1, 4, 56])
+    getitem_83 = getitem(delinearize_index_44, 2)
+    getitem_84 = getitem(delinearize_index_44, 3)
+    add_58 = add(arg0_128, 1)
+    delinearize_index_45 = voyager::delinearize_index(add_58, [1, 1, 4, 56])
+    getitem_85 = getitem(delinearize_index_45, 2)
+    sub_43 = sub(arg0_128, 1)
+    delinearize_index_46 = voyager::delinearize_index(sub_43, [1, 1, 4, 56])
+    getitem_86 = getitem(delinearize_index_46, 2)
+    ge_31 = ge(add_58, 224)
+    mod_52 = mod(arg0_128, 2)
+    eq_14 = eq(arg0_128, 0)
+    subview_438<1x60x256xbf16, Scratchpad> = voyager::subview(arg10_14<2x1x60x256xbf16, Scratchpad>, [mod_52, 0, 0, 0], [1, 1, 60, 256], [1, 1, 1, 1], [0])
+    subview_439<i64> = voyager::subview(arg9_15<2xi64>, [mod_52], [1], [1], [0])
+    async_copy_106 = voyager::async_copy(arg5_23<1x60x14336xbf16, DRAM>, subview_438<1x60x256xbf16, Scratchpad>, [getitem_84], [1, 60, 256], subview_439<i64>, [2])
+    subview_440<256x1024xbf16, Scratchpad> = voyager::subview(arg12_12<2x256x1024xbf16, Scratchpad>, [mod_52, 0, 0], [1, 256, 1024], [1, 1, 1], [0])
+    subview_441<i64> = voyager::subview(arg11_14<2xi64>, [mod_52], [1], [1], [0])
+    async_copy_107 = voyager::async_copy(arg6_23<14336x4096xbf16, DRAM>, subview_440<256x1024xbf16, Scratchpad>, [getitem_84, getitem_83], [256, 1024], subview_441<i64>)
+    mod_53 = mod(arg1_98, 2)
+    ne_15 = ne(getitem_86, getitem_83)
+    or__5 = or_(eq_14, ne_15)
+    add_59 = add(arg1_98, 1)
+    sym_ite_17 = sym_ite(or__5, add_59, arg1_98)
+    cond_120 = if or__5 (arg0_129 = getitem_83, arg1_99<1x60x4096xbf16, DRAM> = arg7_23, arg2_83<2xi64> = arg13_8, arg3_75<2x1x60x1024xbf16, Scratchpad> = arg14_7, arg4_63 = mod_53) {
+      subview_442<1x60x1024xbf16, Scratchpad> = voyager::subview(arg3_75<2x1x60x1024xbf16, Scratchpad>, [arg4_63, 0, 0, 0], [1, 1, 60, 1024], [1, 1, 1, 1], [0])
+      subview_443<i64> = voyager::subview(arg2_83<2xi64>, [arg4_63], [1], [1], [0])
+      async_copy_108 = voyager::async_copy(arg1_99<1x60x4096xbf16, DRAM>, subview_442<1x60x1024xbf16, Scratchpad>, [arg0_129], [1, 60, 1024], subview_443<i64>, [2], None, False, None, None, 56)
+    }
+    mod_54 = mod(arg2_82, 2)
+    subview_444<1x60x1024xbf16, Scratchpad> = voyager::subview(arg14_7<2x1x60x1024xbf16, Scratchpad>, [mod_54, 0, 0, 0], [1, 1, 60, 1024], [1, 1, 1, 1], [0])
+    subview_445<i64> = voyager::subview(arg13_8<2xi64>, [mod_54], [1], [1], [0])
+    mod_55 = mod(arg3_74, 2)
+    subview_446<1x60x1024xbf16, Scratchpad> = voyager::subview(arg16_1<2x1x60x1024xbf16, Scratchpad>, [mod_55, 0, 0, 0], [1, 1, 60, 1024], [1, 1, 1, 1], [0])
+    subview_447<i64> = voyager::subview(arg15_3<2xi64>, [mod_55], [1], [1], [0])
+    subview_448<i64> = voyager::subview(arg8_21<2xi64>, [mod_52], [1], [1], [0])
+    eq_15 = eq(getitem_84, 55)
+    cond_121 = if eq_15 (arg0_131<1x60x1024xbf16, Scratchpad> = arg17_1, arg1_101<i64> = subview_448, arg2_85<i64> = subview_439, arg3_77<i64> = subview_441, arg4_65<i64> = subview_445, arg5_24<1x60x256xbf16, Scratchpad> = subview_438, arg6_24<256x1024xbf16, Scratchpad> = subview_440, arg7_24<1x60x1024xbf16, Scratchpad> = subview_446, arg8_22<i64> = subview_447, arg9_16<1x60x1024xbf16, Scratchpad> = subview_444, arg10_15 = getitem_84) {
+      commit_11 = commit deps=[arg2_85<i64>, arg3_77<i64>, arg4_65<i64>, arg8_22<i64>] post=arg1_101<i64> (arg0_132<1x60x256xbf16, Scratchpad> = arg5_24, arg1_102<256x1024xbf16, Scratchpad> = arg6_24, arg2_86<1x60x1024xbf16, Scratchpad> = arg0_131, arg3_78<1x60x1024xbf16, Scratchpad> = arg9_16, arg4_66<1x60x1024xbf16, Scratchpad> = arg7_24) {
+        model_layers_0_mlp_down_proj_fused<1x60x1024xbf16> = fused {
+          linear_9<1x60x1024xbf16> = quantized_ops::linear(arg0_132<1x60x256xbf16>, arg1_102<256x1024xbf16>)
+          add_60<1x60x1024xbf16> = aten::add(linear_9<1x60x1024xbf16>, arg2_86<1x60x1024xbf16>)
+          add_61<1x60x1024xbf16> = aten::add(arg3_78<1x60x1024xbf16>, add_60<1x60x1024xbf16>)
+          return add_61<1x60x1024xbf16>
+        }
+        insert_20 = voyager::insert(model_layers_0_mlp_down_proj_fused<1x60x1024xbf16>, arg4_66<1x60x1024xbf16, Scratchpad>)
+      }
+    } else (arg0_133<1x60x1024xbf16, Scratchpad> = arg17_1, arg1_103<i64> = subview_448, arg2_87<i64> = subview_439, arg3_79<i64> = subview_441, arg4_67<i64> = subview_445, arg5_25<1x60x256xbf16, Scratchpad> = subview_438, arg6_25<256x1024xbf16, Scratchpad> = subview_440, arg7_25<1x60x1024xbf16, Scratchpad> = subview_446, arg8_23<i64> = subview_447, arg9_17<1x60x1024xbf16, Scratchpad> = subview_444, arg10_16 = getitem_84) {
+      commit_12 = commit deps=[arg2_87<i64>, arg3_79<i64>, arg4_67<i64>] post=arg1_103<i64> (arg0_134 = arg10_16, arg1_104<1x60x256xbf16, Scratchpad> = arg5_25, arg2_88<256x1024xbf16, Scratchpad> = arg6_25, arg3_80<1x60x1024xbf16, Scratchpad> = arg0_133) {
+        eq_16 = eq(arg0_134, 0)
+        cond_122 = if eq_16 (arg0_135<1x60x256xbf16, Scratchpad> = arg1_104, arg1_105<256x1024xbf16, Scratchpad> = arg2_88, arg2_89<1x60x1024xbf16, Scratchpad> = arg3_80) {
+          model_layers_0_mlp_down_proj<1x60x1024xbf16> = quantized_ops::linear(arg0_135<1x60x256xbf16, Scratchpad>, arg1_105<256x1024xbf16, Scratchpad>)
+          yield [model_layers_0_mlp_down_proj<1x60x1024xbf16>]
+        } else (arg0_136<1x60x256xbf16, Scratchpad> = arg1_104, arg1_106<256x1024xbf16, Scratchpad> = arg2_88, arg2_90<1x60x1024xbf16, Scratchpad> = arg3_80) {
+          model_layers_0_mlp_down_proj_fused_1<1x60x1024xbf16> = fused {
+            linear_10<1x60x1024xbf16> = quantized_ops::linear(arg0_136<1x60x256xbf16>, arg1_106<256x1024xbf16>)
+            add_62<1x60x1024xbf16> = aten::add(linear_10<1x60x1024xbf16>, arg2_90<1x60x1024xbf16>)
+            return add_62<1x60x1024xbf16>
+          }
+          yield [model_layers_0_mlp_down_proj_fused_1<1x60x1024xbf16>]
+        }
+        getitem_87<1x60x1024xbf16> = getitem(cond_122, 0)
+        insert_21 = voyager::insert(getitem_87<1x60x1024xbf16>, arg3_80<1x60x1024xbf16, Scratchpad>)
+      }
+    }
+    ge_32 = ge(arg0_128, 1)
+    cond_123 = if ge_32 (arg0_137<2xi64> = arg8_21, arg1_107 = arg0_128) {
+      sub_44 = sub(arg1_107, 1)
+      mod_56 = mod(sub_44, 2)
+      subview_449<i64> = voyager::subview(arg0_137<2xi64>, [mod_56], [1], [1], [0])
+      async_wait_84 = voyager::async_wait(subview_449<i64>)
+    }
+    and__12 = and_(ge_32, ne_15)
+    ne_16 = ne(getitem_83, getitem_85)
+    or__6 = or_(ne_16, ge_31)
+    add_63 = add(arg3_74, 1)
+    sym_ite_18 = sym_ite(or__6, add_63, arg3_74)
+    cond_124 = if and__12 (arg0_139 = getitem_86, arg1_109<1x60x4096xbf16, DRAM> = arg4_62, arg2_91<2xi64> = arg15_3, arg3_81<2x1x60x1024xbf16, Scratchpad> = arg16_1, arg4_68 = arg3_74) {
+      sub_45 = sub(arg4_68, 1)
+      mod_57 = mod(sub_45, 2)
+      subview_450<1x60x1024xbf16, Scratchpad> = voyager::subview(arg3_81<2x1x60x1024xbf16, Scratchpad>, [mod_57, 0, 0, 0], [1, 1, 60, 1024], [1, 1, 1, 1], [0])
+      subview_451<i64> = voyager::subview(arg2_91<2xi64>, [mod_57], [1], [1], [0])
+      async_copy_109 = voyager::async_copy(subview_450<1x60x1024xbf16, Scratchpad>, arg1_109<1x60x4096xbf16, DRAM>, [arg0_139], [1, 60, 1024], subview_451<i64>, [2])
+    }
+    add_64 = add(arg2_82, 1)
+    sym_ite_19 = sym_ite(or__6, add_64, arg2_82)
+    return [add_58, sym_ite_17, sym_ite_19, sym_ite_18]
+  }
+  getitem_88 = getitem(while_loop_37, 3)
+  subview_452<i64> = voyager::subview(zeros_119<2xi64>, [1], [1], [1], [0])
+  async_wait_85 = voyager::async_wait(subview_452<i64>)
+  sub_46 = sub(getitem_88, 1)
+  mod_58 = mod(sub_46, 2)
+  subview_453<1x60x1024xbf16, Scratchpad> = voyager::subview(alloc_165<2x1x60x1024xbf16, Scratchpad>, [mod_58, 0, 0, 0], [1, 1, 60, 1024], [1, 1, 1, 1], [0])
+  subview_454<i64> = voyager::subview(fill_18<2xi64>, [mod_58], [1], [1], [0])
+  async_copy_110 = voyager::async_copy(subview_453<1x60x1024xbf16, Scratchpad>, model_layers_0_mlp_down_proj_alloc_81<1x60x4096xbf16, DRAM>, [3], [1, 60, 1024], subview_454<i64>, [2])
+  subview_455<i64> = voyager::subview(fill_18<2xi64>, [0], [1], [1], [0])
+  gt_70 = gt(getitem_88, 0)
+  cond_125 = if gt_70 (subview_456<i64> = subview_455) {
+    async_wait_86 = voyager::async_wait(subview_456<i64>)
+  }
+  subview_458<i64> = voyager::subview(fill_18<2xi64>, [1], [1], [1], [0])
+  gt_71 = gt(getitem_88, 1)
+  cond_126 = if gt_71 (subview_459<i64> = subview_458) {
+    async_wait_87 = voyager::async_wait(subview_459<i64>)
+  }
+  final_norm_1_alloc_87<1x60x4096xbf16, DRAM> = voyager::alloc([1, 60, 4096], torch.bfloat16)
+  alloc_167<2x1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2, 2)
+  alloc_168<1x4096xbf16, Scratchpad> = voyager::alloc([4096], torch.bfloat16, 2, 1)
+  alloc_169<2x1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2, 2)
+  zeros_120<2xi64> = voyager::zeros([], torch.int64, 2)
+  zeros_121<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_122<2xi64> = voyager::zeros([], torch.int64, 2)
+  alloc_170<1x10x128xbf16, Scratchpad> = voyager::alloc([1, 10, 128], torch.bfloat16, 2)
+  alloc_171<1x10x128xbf16, Scratchpad> = voyager::alloc([1, 10, 128], torch.bfloat16, 2)
+  alloc_172<1x10x4096xbf16, Scratchpad> = voyager::alloc([1, 10, 4096], torch.bfloat16, 2)
+  subview_461<1x10x4096xbf16, Scratchpad> = voyager::subview(alloc_167<2x1x10x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+  subview_462<i64> = voyager::subview(zeros_120<2xi64>, [0], [1], [1], [0])
+  async_copy_111 = voyager::async_copy(model_layers_0_mlp_down_proj_alloc_81<1x60x4096xbf16, DRAM>, subview_461<1x10x4096xbf16, Scratchpad>, [0], [1, 10, 4096], subview_462<i64>, [1])
+  subview_463<4096xbf16, Scratchpad> = voyager::subview(alloc_168<1x4096xbf16, Scratchpad>, [0, 0], [1, 4096], [1, 1], [0])
+  subview_464<i64> = voyager::subview(zeros_121<1xi64>, [0], [1], [1], [0])
+  async_copy_112 = voyager::async_copy(final_norm_weight<4096xbf16, DRAM>, subview_463<4096xbf16, Scratchpad>, [], [4096], subview_464<i64>, [])
+  while_loop_38 = loop trip=[6] carried(arg0_141 = 0, arg1_111 = 1, arg2_93 = 0, arg3_83 = 0) extra(arg4_70<2xi64> = zeros_120, arg5_26<2x1x10x4096xbf16, Scratchpad> = alloc_167, arg6_26<1xi64> = zeros_121, arg7_26<1x4096xbf16, Scratchpad> = alloc_168, arg8_24<1x60x4096xbf16, DRAM> = final_norm_1_alloc_87, arg9_18<2xi64> = zeros_122, arg10_17<2x1x10x4096xbf16, Scratchpad> = alloc_169, arg11_15<1x10x128xbf16, Scratchpad> = alloc_170, arg12_13<1x10x128xbf16, Scratchpad> = alloc_171, arg13_9<1x10x4096xbf16, Scratchpad> = alloc_172, arg14_8<1x60x4096xbf16, DRAM> = model_layers_0_mlp_down_proj_alloc_81) {
+    delinearize_index_47 = voyager::delinearize_index(arg0_141, [1, 6, 1])
+    getitem_89 = getitem(delinearize_index_47, 1)
+    add_65 = add(arg0_141, 1)
+    delinearize_index_48 = voyager::delinearize_index(add_65, [1, 6, 1])
+    getitem_90 = getitem(delinearize_index_48, 1)
+    sub_47 = sub(arg0_141, 1)
+    delinearize_index_49 = voyager::delinearize_index(sub_47, [1, 6, 1])
+    getitem_91 = getitem(delinearize_index_49, 1)
+    ge_33 = ge(add_65, 6)
+    mod_59 = mod(arg0_141, 2)
+    lt_9 = lt(add_65, 6)
+    eq_17 = eq(arg0_141, 0)
+    mod_60 = mod(add_65, 2)
+    cond_127 = if lt_9 (arg0_142 = getitem_90, arg1_112<2xi64> = arg4_70, arg2_94<2x1x10x4096xbf16, Scratchpad> = arg5_26, arg3_84<1x60x4096xbf16, DRAM> = arg14_8, arg4_71 = mod_60) {
+      subview_465<1x10x4096xbf16, Scratchpad> = voyager::subview(arg2_94<2x1x10x4096xbf16, Scratchpad>, [arg4_71, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+      subview_466<i64> = voyager::subview(arg1_112<2xi64>, [arg4_71], [1], [1], [0])
+      async_copy_113 = voyager::async_copy(arg3_84<1x60x4096xbf16, DRAM>, subview_465<1x10x4096xbf16, Scratchpad>, [arg0_142], [1, 10, 4096], subview_466<i64>, [1])
+    }
+    subview_467<i64> = voyager::subview(arg4_70<2xi64>, [mod_59], [1], [1], [0])
+    async_wait_88 = voyager::async_wait(subview_467<i64>)
+    subview_468<1x10x4096xbf16, Scratchpad> = voyager::subview(arg5_26<2x1x10x4096xbf16, Scratchpad>, [mod_59, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+    subview_469<i64> = voyager::subview(arg6_26<1xi64>, [0], [1], [1], [0])
+    cond_128 = if eq_17 (arg0_144<i64> = subview_469) {
+      async_wait_89 = voyager::async_wait(arg0_144<i64>)
+    }
+    subview_470<4096xbf16, Scratchpad> = voyager::subview(arg7_26<1x4096xbf16, Scratchpad>, [0, 0], [1, 4096], [1, 1], [0])
+    ne_17 = ne(getitem_91, getitem_89)
+    ge_34 = ge(arg3_83, 2)
+    and__13 = and_(ne_17, ge_34)
+    subview_471<i64> = voyager::subview(arg9_18<2xi64>, [mod_59], [1], [1], [0])
+    cond_129 = if and__13 (arg0_146<i64> = subview_471) {
+      async_wait_90 = voyager::async_wait(arg0_146<i64>)
+    }
+    subview_472<1x10x4096xbf16, Scratchpad> = voyager::subview(arg10_17<2x1x10x4096xbf16, Scratchpad>, [mod_59, 0, 0, 0], [1, 1, 10, 4096], [1, 1, 1, 1], [0])
+    final_norm_1_layer_norm<1x10x4096xbf16> = quantized_ops::layer_norm(subview_468<1x10x4096xbf16, Scratchpad>, [4096], subview_470<4096xbf16, Scratchpad>, None, 1e-05, True, arg11_15<1x10x128xbf16, Scratchpad>, arg12_13<1x10x128xbf16, Scratchpad>, arg13_9<1x10x4096xbf16, Scratchpad>)
+    insert_22 = voyager::insert(final_norm_1_layer_norm<1x10x4096xbf16>, subview_472<1x10x4096xbf16, Scratchpad>)
+    async_copy_114 = voyager::async_copy(subview_472<1x10x4096xbf16, Scratchpad>, arg8_24<1x60x4096xbf16, DRAM>, [getitem_89], [1, 10, 4096], subview_471<i64>, [1])
+    add_66 = add(arg3_83, 1)
+    add_67 = add(arg2_93, 1)
+    sym_ite_20 = sym_ite(ge_33, add_67, arg2_93)
+    return [add_65, arg1_111, sym_ite_20, add_66]
+  }
+  getitem_92 = getitem(while_loop_38, 3)
+  subview_473<i64> = voyager::subview(zeros_122<2xi64>, [0], [1], [1], [0])
+  gt_72 = gt(getitem_92, 0)
+  cond_130 = if gt_72 (subview_474<i64> = subview_473) {
+    async_wait_91 = voyager::async_wait(subview_474<i64>)
+  }
+  subview_476<i64> = voyager::subview(zeros_122<2xi64>, [1], [1], [1], [0])
+  gt_73 = gt(getitem_92, 1)
+  cond_131 = if gt_73 (subview_477<i64> = subview_476) {
+    async_wait_92 = voyager::async_wait(subview_477<i64>)
+  }
+  lm_head_1_alloc_94<1x60x128256xbf16, DRAM> = voyager::alloc([1, 60, 128256], torch.bfloat16)
+  alloc_173<1x1x60x4096xbf16, Scratchpad> = voyager::alloc([1, 60, 4096], torch.bfloat16, 2, 1)
+  alloc_174<2x4096x64xbf16, Scratchpad> = voyager::alloc([4096, 64], torch.bfloat16, 2, 2)
+  alloc_175<2x1x60x64xbf16, Scratchpad> = voyager::alloc([1, 60, 64], torch.bfloat16, 2, 2)
+  zeros_123<1xi64> = voyager::zeros([], torch.int64, 1)
+  zeros_124<2xi64> = voyager::zeros([], torch.int64, 2)
+  fill_19<2xi64> = voyager::fill([], torch.int64, 1, 2)
+  zeros_125<2xi64> = voyager::zeros([], torch.int64, 2)
+  subview_479<1x60x4096xbf16, Scratchpad> = voyager::subview(alloc_173<1x1x60x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 60, 4096], [1, 1, 1, 1], [0])
+  subview_480<i64> = voyager::subview(zeros_123<1xi64>, [0], [1], [1], [0])
+  async_copy_115 = voyager::async_copy(final_norm_1_alloc_87<1x60x4096xbf16, DRAM>, subview_479<1x60x4096xbf16, Scratchpad>, [], [1, 60, 4096], subview_480<i64>, [], None, False, None, None, 2004)
+  while_loop_39 = loop trip=[2004] carried(arg0_148 = 0, arg1_114 = 1, arg2_96 = 0, arg3_86 = 0) extra(arg4_73<1x60x128256xbf16, DRAM> = lm_head_1_alloc_94, arg5_27<4096x128256xbf16, DRAM> = lm_head_weight_t, arg6_27<2xi64> = zeros_125, arg7_27<1xi64> = zeros_123, arg8_25<1x1x60x4096xbf16, Scratchpad> = alloc_173, arg9_19<2xi64> = zeros_124, arg10_18<2x4096x64xbf16, Scratchpad> = alloc_174, arg11_16<2xi64> = fill_19, arg12_14<2x1x60x64xbf16, Scratchpad> = alloc_175) {
+    delinearize_index_50 = voyager::delinearize_index(arg0_148, [1, 1, 2004, 1])
+    getitem_93 = getitem(delinearize_index_50, 2)
+    add_68 = add(arg0_148, 1)
+    sub_48 = sub(arg0_148, 1)
+    delinearize_index_51 = voyager::delinearize_index(sub_48, [1, 1, 2004, 1])
+    getitem_94 = getitem(delinearize_index_51, 2)
+    ge_35 = ge(add_68, 2004)
+    mod_61 = mod(arg0_148, 2)
+    subview_481<4096x64xbf16, Scratchpad> = voyager::subview(arg10_18<2x4096x64xbf16, Scratchpad>, [mod_61, 0, 0], [1, 4096, 64], [1, 1, 1], [0])
+    subview_482<i64> = voyager::subview(arg9_19<2xi64>, [mod_61], [1], [1], [0])
+    async_copy_116 = voyager::async_copy(arg5_27<4096x128256xbf16, DRAM>, subview_481<4096x64xbf16, Scratchpad>, [getitem_93], [4096, 64], subview_482<i64>, [1])
+    subview_483<1x60x4096xbf16, Scratchpad> = voyager::subview(arg8_25<1x1x60x4096xbf16, Scratchpad>, [0, 0, 0, 0], [1, 1, 60, 4096], [1, 1, 1, 1], [0])
+    subview_484<i64> = voyager::subview(arg7_27<1xi64>, [0], [1], [1], [0])
+    mod_62 = mod(arg3_86, 2)
+    subview_485<1x60x64xbf16, Scratchpad> = voyager::subview(arg12_14<2x1x60x64xbf16, Scratchpad>, [mod_62, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+    subview_486<i64> = voyager::subview(arg11_16<2xi64>, [mod_62], [1], [1], [0])
+    subview_487<i64> = voyager::subview(arg6_27<2xi64>, [mod_61], [1], [1], [0])
+    commit_13 = commit deps=[subview_484<i64>, subview_482<i64>, subview_486<i64>] post=subview_487<i64> (arg0_149<1x60x4096xbf16, Scratchpad> = subview_483, arg1_115<4096x64xbf16, Scratchpad> = subview_481, arg2_97<1x60x64xbf16, Scratchpad> = subview_485) {
+      lm_head_1<1x60x64xbf16> = quantized_ops::linear(arg0_149<1x60x4096xbf16, Scratchpad>, arg1_115<4096x64xbf16, Scratchpad>)
+      insert_23 = voyager::insert(lm_head_1<1x60x64xbf16>, arg2_97<1x60x64xbf16, Scratchpad>)
+    }
+    ge_36 = ge(arg0_148, 1)
+    cond_132 = if ge_36 (arg0_150<2xi64> = arg6_27, arg1_116 = arg0_148) {
+      sub_49 = sub(arg1_116, 1)
+      mod_63 = mod(sub_49, 2)
+      subview_488<i64> = voyager::subview(arg0_150<2xi64>, [mod_63], [1], [1], [0])
+      async_wait_93 = voyager::async_wait(subview_488<i64>)
+    }
+    add_69 = add(arg3_86, 1)
+    cond_133 = if ge_36 (arg0_152 = getitem_94, arg1_118<1x60x128256xbf16, DRAM> = arg4_73, arg2_98<2xi64> = arg11_16, arg3_87<2x1x60x64xbf16, Scratchpad> = arg12_14, arg4_74 = arg3_86) {
+      sub_50 = sub(arg4_74, 1)
+      mod_64 = mod(sub_50, 2)
+      subview_489<1x60x64xbf16, Scratchpad> = voyager::subview(arg3_87<2x1x60x64xbf16, Scratchpad>, [mod_64, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+      subview_490<i64> = voyager::subview(arg2_98<2xi64>, [mod_64], [1], [1], [0])
+      async_copy_117 = voyager::async_copy(subview_489<1x60x64xbf16, Scratchpad>, arg1_118<1x60x128256xbf16, DRAM>, [arg0_152], [1, 60, 64], subview_490<i64>, [2])
+    }
+    add_70 = add(arg2_96, 1)
+    sym_ite_21 = sym_ite(ge_35, add_70, arg2_96)
+    return [add_68, arg1_114, sym_ite_21, add_69]
+  }
+  getitem_95 = getitem(while_loop_39, 3)
+  subview_491<i64> = voyager::subview(zeros_125<2xi64>, [1], [1], [1], [0])
+  async_wait_94 = voyager::async_wait(subview_491<i64>)
+  sub_51 = sub(getitem_95, 1)
+  mod_65 = mod(sub_51, 2)
+  subview_492<1x60x64xbf16, Scratchpad> = voyager::subview(alloc_175<2x1x60x64xbf16, Scratchpad>, [mod_65, 0, 0, 0], [1, 1, 60, 64], [1, 1, 1, 1], [0])
+  subview_493<i64> = voyager::subview(fill_19<2xi64>, [mod_65], [1], [1], [0])
+  async_copy_118 = voyager::async_copy(subview_492<1x60x64xbf16, Scratchpad>, lm_head_1_alloc_94<1x60x128256xbf16, DRAM>, [2003], [1, 60, 64], subview_493<i64>, [2])
+  subview_494<i64> = voyager::subview(fill_19<2xi64>, [0], [1], [1], [0])
+  gt_74 = gt(getitem_95, 0)
+  cond_134 = if gt_74 (subview_495<i64> = subview_494) {
+    async_wait_95 = voyager::async_wait(subview_495<i64>)
+  }
+  subview_497<i64> = voyager::subview(fill_19<2xi64>, [1], [1], [1], [0])
+  gt_75 = gt(getitem_95, 1)
+  cond_135 = if gt_75 (subview_498<i64> = subview_497) {
+    async_wait_96 = voyager::async_wait(subview_498<i64>)
+  }
+  return [lm_head_1_alloc_94<1x60x128256xbf16, DRAM>]
+}
+stamped 117 folded constant(s) as DRAM for reporting
+N=60: 24,740,716 cycles (24.741 ms), 1.000x vs N=60
+wrote voyager_out/compiler_campaign_20260831/02_kv_context/bf16/ctx0128/N060/decode_sweep.csv
+
+ size         cycles        ms vs size[0]  weightMB    kvMB   actMB
+-------------------------------------------------------------------
+   60     24,740,716    24.741      1.000    1488.2     0.0    48.4
+wrote voyager_out/compiler_campaign_20260831/02_kv_context/bf16/ctx0128/N060/decode_sweep.csv
+
+largest ~free tree size in this sweep (cycles within 5% of N=60): N=60

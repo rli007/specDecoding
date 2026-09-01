@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "model": "meta-llama/Meta-Llama-3.1-8B",
+  "precision": "bf16",
+  "context_length": 1024,
+  "nodes": 6,
+  "num_layers": 1,
+  "argv": [
+    "/opt/anaconda3/bin/python",
+    "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone1_decode_sweep.py",
+    "--model_name_or_path",
+    "meta-llama/Meta-Llama-3.1-8B",
+    "--context_length",
+    "1024",
+    "--nodes",
+    "6",
+    "--num_layers",
+    "1",
+    "--output_dir",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/bf16/ctx1024/N006",
+    "--no-enable_mixed_precision",
+    "--no-quantize_attention_mask"
+  ],
+  "started_at": "2026-08-31T21:28:19-0700",
+  "completed_at": "2026-08-31T21:28:49-0700",
+  "result": {
+    "label": "decode_N6",
+    "size": "6",
+    "cycles": "24185639",
+    "ms": "24.185639",
+    "dram_read_bytes": "1494734432",
+    "dram_write_bytes": "3437568",
+    "dram_weight_bytes": "1491648608",
+    "dram_activation_bytes": "6523392",
+    "dram_kv_bytes": "0"
+  }
+}

@@ -1,0 +1,40 @@
+% Auto-generated from docs/plots/latency_breakdowns/medusa_latency_breakdown.tex — do not edit by hand;
+% regenerate the source with tools/generate_latency_breakdown_plots.py,
+% then re-run the doubling conversion (all cm/pt dimensions x2 for poster fonts).
+\definecolor{targetblue}{HTML}{4472C4}
+\definecolor{draftorange}{HTML}{ED7D31}
+\definecolor{carrygreen}{HTML}{70AD47}
+\definecolor{headpurple}{HTML}{8064A2}
+\definecolor{quantred}{HTML}{C00000}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=1.4cm, ylabels at=edge left},
+  width=16.6cm,
+  height=11.5cm,
+  ybar stacked,
+  bar width=32pt,
+  ymin=0,
+  ylabel={Latency per generation step (ms)},
+  xlabel={Verification nodes $N$},
+  xtick={1,2,3,4,5,6,7,8,9},
+  xticklabels={{1},{4},{8},{16},{32},{64},{96},{120},{128}},
+  x tick label style={font=\small, rotate=0},
+  tick label style={font=\small},
+  label style={font=\small},
+  title style={font=\bfseries},
+  grid=major,
+  grid style={dashed,gray!25},
+  legend style={font=\small, draw=none, fill=none, at={(0.02,0.98)}, anchor=north west},
+  enlarge x limits=0.08,
+]
+\nextgroupplot[title={BF16}]
+    \addplot+[fill=targetblue, draw=none] coordinates {(1,219.623101) (2,220.831434) (3,222.376974) (4,225.426391) (5,231.410015) (6,244.708609) (7,278.221101) (8,327.407146) (9,334.612609)};
+    \addlegendentry{Target verification}
+    \addplot+[fill=headpurple, draw=none] coordinates {(1,23.788240) (2,23.788240) (3,23.788240) (4,23.788240) (5,23.788240) (6,23.788240) (7,23.788240) (8,23.788240) (9,23.788240)};
+    \addlegendentry{Five Medusa heads}
+\nextgroupplot[title={Sphinx precision}]
+    \addplot+[fill=targetblue, draw=none] coordinates {(1,74.003206) (2,125.491182) (3,126.973856) (4,129.926240) (5,135.791364) (6,147.070595) (7,207.309889) (8,254.557160) (9,270.352606)};
+    \addplot+[fill=headpurple, draw=none] coordinates {(1,6.281248) (2,6.281248) (3,6.281248) (4,6.281248) (5,6.281248) (6,6.281248) (7,6.281248) (8,6.281248) (9,6.281248)};
+\end{groupplot}
+\node[font=\bfseries] at ($(group c1r1.north)!0.5!(group c2r1.north)+(0,1.44cm)$) {Medusa latency breakdown};
+\end{tikzpicture}
