@@ -1,0 +1,2 @@
+label,size,voyager_commit,voyager_dirty,cycles,ms,dram_read_bytes,dram_write_bytes,dram_weight_bytes,dram_activation_bytes,dram_kv_bytes
+decode_N97,97,4c6579f57b460d8e0a957482861ce87aaf2ab861,False,14159312,14.159312,812152416,34317824,678995472,167474768,0

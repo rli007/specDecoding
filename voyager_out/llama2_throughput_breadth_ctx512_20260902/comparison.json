@@ -1,0 +1,1746 @@
+{
+  "generated_at": "2026-09-02T00:37:27-07:00",
+  "target_model": "meta-llama/Llama-2-7b-hf",
+  "workload": {
+    "question_ids": [
+      81,
+      82,
+      83,
+      84,
+      85
+    ],
+    "turns": 10,
+    "output_tokens_per_configuration": 5120,
+    "mode": "greedy",
+    "acceptance_precision": "float16",
+    "acceptance_device": "NVIDIA A10G",
+    "cost_model_context": 512
+  },
+  "screened_modal_generation_gpu_hours": 0.7668228860508334,
+  "tinyllama_gate": {
+    "model": "TinyLlama/TinyLlama_v1.1",
+    "questions": 1,
+    "max_new_tokens_per_turn": 128,
+    "output_tokens": 256,
+    "steps": 63,
+    "tokens_per_step": 4.063492063492063,
+    "accepted_tokens_per_step": 3.0634920634920637,
+    "reference_runner_elapsed_seconds": 12.801291474000003,
+    "decision": "did not graduate: acceptance was too low to offset a 1.1B neural draft"
+  },
+  "draft_one_token_ms": {
+    "amd135": {
+      "sphinx_quantized": 2.3567899999999997,
+      "bf16": 4.525004
+    },
+    "jack160": {
+      "sphinx_quantized": 2.6193259999999996,
+      "bf16": 5.49998
+    },
+    "jack68": {
+      "sphinx_quantized": 0.615806,
+      "bf16": 1.58412
+    }
+  },
+  "target_verify_ms_by_positions": {
+    "sphinx_quantized": {
+      "1": 72.37723400000002,
+      "4": 123.78672800000002,
+      "6": 124.468173,
+      "9": 125.50412599999999,
+      "15": 127.48787800000004,
+      "33": 133.44238199999998,
+      "65": 144.522779,
+      "97": 208.393384
+    },
+    "bf16": {
+      "1": 219.60389600000005,
+      "3": 220.42539299999999,
+      "4": 220.8070329999999,
+      "6": 221.58080900000002,
+      "9": 222.74365099999994,
+      "15": 225.02718800000008,
+      "33": 232.56721899999997,
+      "65": 260.6785709999999,
+      "97": 308.362735
+    }
+  },
+  "runs": [
+    {
+      "method": "k3",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k3",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1621,
+      "output_tokens": 5120,
+      "accepted_tokens": 3499,
+      "tokens_per_step": 3.158544108574954,
+      "accepted_tokens_per_step": 2.158544108574954,
+      "neural_draft_calls": 4852,
+      "neural_draft_calls_per_step": 2.9932140653917334,
+      "draft_source_histogram": {
+        "assistant": 1621
+      },
+      "target_width_histogram": {
+        "2": 3,
+        "3": 5,
+        "4": 1613
+      },
+      "reference_runner_elapsed_seconds": 261.269424378,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k3_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k3_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k3_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 200469.78461000003,
+          "neural_draft_total_ms": 11435.145079999998,
+          "assisted_total_ms": 211904.92969000002,
+          "speedup": 1.7487627051532804,
+          "tokens_per_second": 24.161778621621266,
+          "interpolated_target_steps": 8,
+          "interpolated_target_step_fraction": 0.004935225169648365
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 357923.91512749984,
+          "neural_draft_total_ms": 21955.319408,
+          "assisted_total_ms": 379879.2345354998,
+          "speedup": 2.95981418646069,
+          "tokens_per_second": 13.477967560560446,
+          "interpolated_target_steps": 3,
+          "interpolated_target_step_fraction": 0.001850709438618137
+        }
+      }
+    },
+    {
+      "method": "k5",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k5",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1251,
+      "output_tokens": 5120,
+      "accepted_tokens": 3869,
+      "tokens_per_step": 4.092725819344524,
+      "accepted_tokens_per_step": 3.0927258193445244,
+      "neural_draft_calls": 6225,
+      "neural_draft_calls_per_step": 4.976019184652278,
+      "draft_source_histogram": {
+        "assistant": 1251
+      },
+      "target_width_histogram": {
+        "1": 3,
+        "2": 1,
+        "3": 1,
+        "4": 3,
+        "5": 2,
+        "6": 1241
+      },
+      "reference_runner_elapsed_seconds": 208.77541302100002,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k5_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k5_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k5_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 155497.913442,
+          "neural_draft_total_ms": 14671.017749999999,
+          "assisted_total_ms": 170168.931192,
+          "speedup": 2.1776680119233274,
+          "tokens_per_second": 30.08774847520875,
+          "interpolated_target_steps": 4,
+          "interpolated_target_step_fraction": 0.0031974420463629096
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 277185.84463550005,
+          "neural_draft_total_ms": 28168.1499,
+          "assisted_total_ms": 305353.99453550007,
+          "speedup": 3.682191710740113,
+          "tokens_per_second": 16.767424339047757,
+          "interpolated_target_steps": 3,
+          "interpolated_target_step_fraction": 0.002398081534772182
+        }
+      }
+    },
+    {
+      "method": "k8",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k8",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1014,
+      "output_tokens": 5120,
+      "accepted_tokens": 4106,
+      "tokens_per_step": 5.04930966469428,
+      "accepted_tokens_per_step": 4.04930966469428,
+      "neural_draft_calls": 8078,
+      "neural_draft_calls_per_step": 7.96646942800789,
+      "draft_source_histogram": {
+        "assistant": 1014
+      },
+      "target_width_histogram": {
+        "1": 1,
+        "3": 1,
+        "4": 1,
+        "5": 2,
+        "6": 1,
+        "7": 1,
+        "8": 2,
+        "9": 1005
+      },
+      "reference_runner_elapsed_seconds": 192.49582198700003,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k8_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k8_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k8_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 127182.31500333332,
+          "neural_draft_total_ms": 19038.149619999997,
+          "assisted_total_ms": 146220.4646233333,
+          "speedup": 2.534333610788334,
+          "tokens_per_second": 35.01561845798546,
+          "interpolated_target_steps": 6,
+          "interpolated_target_step_fraction": 0.005917159763313609
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 225848.85472499995,
+          "neural_draft_total_ms": 36552.982312,
+          "assisted_total_ms": 262401.83703699993,
+          "speedup": 4.284924069954046,
+          "tokens_per_second": 19.51205851991827,
+          "interpolated_target_steps": 5,
+          "interpolated_target_step_fraction": 0.004930966469428008
+        }
+      }
+    },
+    {
+      "method": "k10",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k10",
+      "questions": 5,
+      "turns": 10,
+      "steps": 937,
+      "output_tokens": 5120,
+      "accepted_tokens": 4183,
+      "tokens_per_step": 5.464247598719317,
+      "accepted_tokens_per_step": 4.464247598719317,
+      "neural_draft_calls": 9314,
+      "neural_draft_calls_per_step": 9.940234791889008,
+      "draft_source_histogram": {
+        "assistant": 937
+      },
+      "target_width_histogram": {
+        "1": 2,
+        "3": 1,
+        "5": 1,
+        "6": 2,
+        "7": 1,
+        "8": 2,
+        "9": 1,
+        "11": 927
+      },
+      "reference_runner_elapsed_seconds": 189.99808063099997,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k10_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k10_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k10_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 118080.40789783334,
+          "neural_draft_total_ms": 21951.14206,
+          "assisted_total_ms": 140031.54995783334,
+          "speedup": 2.6463424720471034,
+          "tokens_per_second": 36.563188806677836,
+          "interpolated_target_steps": 932,
+          "interpolated_target_step_fraction": 0.9946638207043756
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 209402.39028199998,
+          "neural_draft_total_ms": 42145.887256,
+          "assisted_total_ms": 251548.27753799997,
+          "speedup": 4.469805790461625,
+          "tokens_per_second": 20.353945771807364,
+          "interpolated_target_steps": 931,
+          "interpolated_target_step_fraction": 0.9935965848452508
+        }
+      }
+    },
+    {
+      "method": "k12",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k12",
+      "questions": 5,
+      "turns": 10,
+      "steps": 860,
+      "output_tokens": 5120,
+      "accepted_tokens": 4260,
+      "tokens_per_step": 5.953488372093023,
+      "accepted_tokens_per_step": 4.953488372093023,
+      "neural_draft_calls": 10262,
+      "neural_draft_calls_per_step": 11.932558139534883,
+      "draft_source_histogram": {
+        "assistant": 860
+      },
+      "target_width_histogram": {
+        "3": 1,
+        "6": 1,
+        "7": 2,
+        "8": 3,
+        "9": 2,
+        "10": 2,
+        "13": 849
+      },
+      "reference_runner_elapsed_seconds": 193.387611472,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k12_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k12_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k12_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 109034.70617000002,
+          "neural_draft_total_ms": 24185.378979999998,
+          "assisted_total_ms": 133220.08515000003,
+          "speedup": 2.781648410318555,
+          "tokens_per_second": 38.4326432026755,
+          "interpolated_target_steps": 857,
+          "interpolated_target_step_fraction": 0.9965116279069768
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 192846.58858300003,
+          "neural_draft_total_ms": 46435.591048,
+          "assisted_total_ms": 239282.17963100004,
+          "speedup": 4.698937251632812,
+          "tokens_per_second": 21.397331000142234,
+          "interpolated_target_steps": 856,
+          "interpolated_target_step_fraction": 0.9953488372093023
+        }
+      }
+    },
+    {
+      "method": "k14",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k14",
+      "questions": 5,
+      "turns": 10,
+      "steps": 816,
+      "output_tokens": 5120,
+      "accepted_tokens": 4304,
+      "tokens_per_step": 6.2745098039215685,
+      "accepted_tokens_per_step": 5.2745098039215685,
+      "neural_draft_calls": 11350,
+      "neural_draft_calls_per_step": 13.909313725490197,
+      "draft_source_histogram": {
+        "assistant": 816
+      },
+      "target_width_histogram": {
+        "1": 1,
+        "7": 1,
+        "8": 4,
+        "9": 2,
+        "10": 1,
+        "12": 1,
+        "13": 2,
+        "15": 804
+      },
+      "reference_runner_elapsed_seconds": 192.66872713500004,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 103955.07213000003,
+          "neural_draft_total_ms": 26749.566499999997,
+          "assisted_total_ms": 130704.63863000003,
+          "speedup": 2.835181994795283,
+          "tokens_per_second": 39.172289932982,
+          "interpolated_target_steps": 9,
+          "interpolated_target_step_fraction": 0.011029411764705883
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 183593.88459900007,
+          "neural_draft_total_ms": 51358.7954,
+          "assisted_total_ms": 234952.67999900007,
+          "speedup": 4.7855251003086465,
+          "tokens_per_second": 21.791622040752163,
+          "interpolated_target_steps": 9,
+          "interpolated_target_step_fraction": 0.011029411764705883
+        }
+      }
+    },
+    {
+      "method": "k16",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k16",
+      "questions": 5,
+      "turns": 10,
+      "steps": 816,
+      "output_tokens": 5120,
+      "accepted_tokens": 4304,
+      "tokens_per_step": 6.2745098039215685,
+      "accepted_tokens_per_step": 5.2745098039215685,
+      "neural_draft_calls": 12938,
+      "neural_draft_calls_per_step": 15.855392156862745,
+      "draft_source_histogram": {
+        "assistant": 816
+      },
+      "target_width_histogram": {
+        "4": 1,
+        "5": 1,
+        "6": 3,
+        "7": 2,
+        "8": 2,
+        "9": 1,
+        "10": 1,
+        "13": 1,
+        "14": 1,
+        "17": 803
+      },
+      "reference_runner_elapsed_seconds": 202.91974327100004,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k16_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k16_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k16_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 104530.62616594447,
+          "neural_draft_total_ms": 30492.149019999997,
+          "assisted_total_ms": 135022.77518594445,
+          "speedup": 2.744510602523712,
+          "tokens_per_second": 37.91952870876098,
+          "interpolated_target_steps": 811,
+          "interpolated_target_step_fraction": 0.9938725490196079
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 184259.7430854445,
+          "neural_draft_total_ms": 58544.501752000004,
+          "assisted_total_ms": 242804.2448374445,
+          "speedup": 4.630775496831854,
+          "tokens_per_second": 21.08694600223237,
+          "interpolated_target_steps": 811,
+          "interpolated_target_step_fraction": 0.9938725490196079
+        }
+      }
+    },
+    {
+      "method": "k20",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k20",
+      "questions": 5,
+      "turns": 10,
+      "steps": 781,
+      "output_tokens": 5120,
+      "accepted_tokens": 4339,
+      "tokens_per_step": 6.555697823303457,
+      "accepted_tokens_per_step": 5.555697823303457,
+      "neural_draft_calls": 15471,
+      "neural_draft_calls_per_step": 19.80921895006402,
+      "draft_source_histogram": {
+        "assistant": 781
+      },
+      "target_width_histogram": {
+        "2": 2,
+        "7": 1,
+        "8": 2,
+        "9": 1,
+        "10": 2,
+        "13": 2,
+        "14": 1,
+        "16": 1,
+        "17": 1,
+        "18": 1,
+        "19": 1,
+        "21": 766
+      },
+      "reference_runner_elapsed_seconds": 214.82983050399997,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k20_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k20_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k20_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 101001.5001797778,
+          "neural_draft_total_ms": 36461.898089999995,
+          "assisted_total_ms": 137463.3982697778,
+          "speedup": 2.695782606455995,
+          "tokens_per_second": 37.24627838715133,
+          "interpolated_target_steps": 780,
+          "interpolated_target_step_fraction": 0.998719590268886
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 177649.22544927782,
+          "neural_draft_total_ms": 70006.336884,
+          "assisted_total_ms": 247655.56233327783,
+          "speedup": 4.540063372398225,
+          "tokens_per_second": 20.673874439815147,
+          "interpolated_target_steps": 780,
+          "interpolated_target_step_fraction": 0.998719590268886
+        }
+      }
+    },
+    {
+      "method": "k8 adaptive[4,16]",
+      "kind": "adaptive",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k8_heuristic_4_16",
+      "questions": 5,
+      "turns": 10,
+      "steps": 929,
+      "output_tokens": 5120,
+      "accepted_tokens": 4191,
+      "tokens_per_step": 5.511302475780409,
+      "accepted_tokens_per_step": 4.511302475780409,
+      "neural_draft_calls": 7295,
+      "neural_draft_calls_per_step": 7.852529601722282,
+      "draft_source_histogram": {
+        "assistant": 929
+      },
+      "target_width_histogram": {
+        "4": 1,
+        "5": 322,
+        "6": 75,
+        "7": 92,
+        "8": 53,
+        "9": 50,
+        "10": 42,
+        "11": 37,
+        "12": 39,
+        "13": 35,
+        "14": 36,
+        "15": 38,
+        "16": 35,
+        "17": 74
+      },
+      "reference_runner_elapsed_seconds": 168.69140580399997,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k8_heuristic_4_16_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k8_heuristic_4_16_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k8_heuristic_4_16_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 116523.77419366667,
+          "neural_draft_total_ms": 17192.78305,
+          "assisted_total_ms": 133716.55724366667,
+          "speedup": 2.771320513470308,
+          "tokens_per_second": 38.2899478235146,
+          "interpolated_target_steps": 765,
+          "interpolated_target_step_fraction": 0.8234660925726588
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 206871.6273473334,
+          "neural_draft_total_ms": 33009.90418,
+          "assisted_total_ms": 239881.53152733337,
+          "speedup": 4.6871968023594315,
+          "tokens_per_second": 21.343869064870464,
+          "interpolated_target_steps": 765,
+          "interpolated_target_step_fraction": 0.8234660925726588
+        }
+      }
+    },
+    {
+      "method": "hybrid n32/g4/m3 + AMD k14",
+      "kind": "hybrid",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k14_hybrid_n32_g4_m3",
+      "questions": 5,
+      "turns": 10,
+      "steps": 675,
+      "output_tokens": 5120,
+      "accepted_tokens": 4455,
+      "tokens_per_step": 7.5851851851851855,
+      "accepted_tokens_per_step": 6.6,
+      "neural_draft_calls": 6160,
+      "neural_draft_calls_per_step": 9.125925925925927,
+      "draft_source_histogram": {
+        "assistant": 440,
+        "ngram": 235
+      },
+      "target_width_histogram": {
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "14": 3,
+        "15": 440,
+        "17": 2,
+        "18": 2,
+        "19": 1,
+        "20": 1,
+        "22": 1,
+        "23": 1,
+        "24": 3,
+        "26": 2,
+        "27": 1,
+        "28": 2,
+        "31": 1,
+        "32": 2,
+        "33": 206
+      },
+      "reference_runner_elapsed_seconds": 128.231601782,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n32_g4_m3_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n32_g4_m3_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n32_g4_m3_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 87320.82497483333,
+          "neural_draft_total_ms": 14517.826399999998,
+          "assisted_total_ms": 101838.65137483334,
+          "speedup": 3.6388093624301154,
+          "tokens_per_second": 50.2756068632039,
+          "interpolated_target_steps": 28,
+          "interpolated_target_step_fraction": 0.04148148148148148
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 153499.12256200003,
+          "neural_draft_total_ms": 27874.02464,
+          "assisted_total_ms": 181373.14720200002,
+          "speedup": 6.199219481303689,
+          "tokens_per_second": 28.22909608718275,
+          "interpolated_target_steps": 28,
+          "interpolated_target_step_fraction": 0.04148148148148148
+        }
+      }
+    },
+    {
+      "method": "hybrid n32/g4/m4 + AMD k14",
+      "kind": "hybrid",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k14_hybrid_n32_g4_m4",
+      "questions": 5,
+      "turns": 10,
+      "steps": 674,
+      "output_tokens": 5120,
+      "accepted_tokens": 4456,
+      "tokens_per_step": 7.596439169139466,
+      "accepted_tokens_per_step": 6.611275964391691,
+      "neural_draft_calls": 6454,
+      "neural_draft_calls_per_step": 9.57566765578635,
+      "draft_source_histogram": {
+        "assistant": 461,
+        "ngram": 213
+      },
+      "target_width_histogram": {
+        "5": 1,
+        "6": 1,
+        "7": 2,
+        "10": 1,
+        "11": 1,
+        "12": 1,
+        "14": 2,
+        "15": 461,
+        "19": 1,
+        "22": 1,
+        "23": 1,
+        "24": 3,
+        "26": 1,
+        "27": 1,
+        "28": 2,
+        "29": 1,
+        "30": 1,
+        "31": 1,
+        "32": 2,
+        "33": 189
+      },
+      "reference_runner_elapsed_seconds": 130.691169415,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n32_g4_m4_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n32_g4_m4_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n32_g4_m4_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 87093.4335715,
+          "neural_draft_total_ms": 15210.722659999998,
+          "assisted_total_ms": 102304.1562315,
+          "speedup": 3.6222520348190814,
+          "tokens_per_second": 50.04684255851889,
+          "interpolated_target_steps": 23,
+          "interpolated_target_step_fraction": 0.03412462908011869
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 153147.55210833333,
+          "neural_draft_total_ms": 29204.375816,
+          "assisted_total_ms": 182351.92792433331,
+          "speedup": 6.165944941292624,
+          "tokens_per_second": 28.07757536912106,
+          "interpolated_target_steps": 23,
+          "interpolated_target_step_fraction": 0.03412462908011869
+        }
+      }
+    },
+    {
+      "method": "hybrid n64/g4/m3 + AMD k14",
+      "kind": "hybrid",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k14_hybrid_n64_g4_m3",
+      "questions": 5,
+      "turns": 10,
+      "steps": 621,
+      "output_tokens": 5120,
+      "accepted_tokens": 4509,
+      "tokens_per_step": 8.24476650563607,
+      "accepted_tokens_per_step": 7.260869565217392,
+      "neural_draft_calls": 6160,
+      "neural_draft_calls_per_step": 9.919484702093397,
+      "draft_source_histogram": {
+        "assistant": 440,
+        "ngram": 181
+      },
+      "target_width_histogram": {
+        "5": 1,
+        "7": 1,
+        "10": 1,
+        "14": 3,
+        "15": 440,
+        "17": 2,
+        "18": 2,
+        "20": 1,
+        "22": 1,
+        "23": 1,
+        "24": 2,
+        "26": 1,
+        "27": 1,
+        "28": 2,
+        "31": 1,
+        "32": 2,
+        "33": 1,
+        "34": 2,
+        "35": 4,
+        "36": 3,
+        "37": 1,
+        "38": 2,
+        "40": 1,
+        "42": 2,
+        "43": 3,
+        "44": 1,
+        "45": 3,
+        "46": 1,
+        "47": 1,
+        "48": 1,
+        "50": 1,
+        "52": 3,
+        "54": 1,
+        "55": 2,
+        "56": 3,
+        "57": 2,
+        "59": 1,
+        "64": 1,
+        "65": 119
+      },
+      "reference_runner_elapsed_seconds": 122.62535304900001,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n64_g4_m3_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n64_g4_m3_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n64_g4_m3_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 81644.92282789585,
+          "neural_draft_total_ms": 14517.826399999998,
+          "assisted_total_ms": 96162.74922789584,
+          "speedup": 3.8535861448988307,
+          "tokens_per_second": 53.243070119242596,
+          "interpolated_target_steps": 61,
+          "interpolated_target_step_fraction": 0.09822866344605476
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 144768.09481433337,
+          "neural_draft_total_ms": 27874.02464,
+          "assisted_total_ms": 172642.11945433335,
+          "speedup": 6.512732530588602,
+          "tokens_per_second": 29.656725810495644,
+          "interpolated_target_steps": 61,
+          "interpolated_target_step_fraction": 0.09822866344605476
+        }
+      }
+    },
+    {
+      "method": "hybrid n96/g4/m3 + AMD k14",
+      "kind": "hybrid",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "amd135",
+      "draft": "AMD-135M",
+      "draft_model": "amd/AMD-Llama-135m",
+      "tag": "assisted_k14_hybrid_n96_g4_m3",
+      "questions": 5,
+      "turns": 10,
+      "steps": 601,
+      "output_tokens": 5120,
+      "accepted_tokens": 4528,
+      "tokens_per_step": 8.519134775374376,
+      "accepted_tokens_per_step": 7.534109816971714,
+      "neural_draft_calls": 6160,
+      "neural_draft_calls_per_step": 10.249584026622296,
+      "draft_source_histogram": {
+        "assistant": 440,
+        "ngram": 161
+      },
+      "target_width_histogram": {
+        "5": 1,
+        "7": 1,
+        "9": 1,
+        "10": 1,
+        "14": 3,
+        "15": 440,
+        "17": 2,
+        "18": 2,
+        "20": 1,
+        "21": 1,
+        "22": 1,
+        "23": 1,
+        "24": 3,
+        "26": 2,
+        "27": 1,
+        "28": 2,
+        "31": 1,
+        "34": 2,
+        "35": 4,
+        "36": 3,
+        "37": 1,
+        "38": 2,
+        "40": 1,
+        "42": 2,
+        "43": 3,
+        "44": 1,
+        "45": 3,
+        "47": 1,
+        "48": 1,
+        "50": 1,
+        "52": 3,
+        "54": 1,
+        "55": 2,
+        "56": 2,
+        "57": 1,
+        "59": 1,
+        "64": 1,
+        "65": 1,
+        "67": 2,
+        "68": 1,
+        "69": 2,
+        "70": 1,
+        "71": 1,
+        "72": 1,
+        "74": 2,
+        "75": 1,
+        "76": 2,
+        "78": 2,
+        "79": 1,
+        "81": 1,
+        "86": 1,
+        "88": 1,
+        "90": 1,
+        "91": 1,
+        "93": 2,
+        "97": 77
+      },
+      "reference_runner_elapsed_seconds": 117.945421102,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n96_g4_m3_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n96_g4_m3_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/assisted_k14_hybrid_n96_g4_m3_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 84236.17703411113,
+          "neural_draft_total_ms": 14517.826399999998,
+          "assisted_total_ms": 98754.00343411113,
+          "speedup": 3.752470028491008,
+          "tokens_per_second": 51.84599937172243,
+          "interpolated_target_steps": 82,
+          "interpolated_target_step_fraction": 0.13643926788685523
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 143641.14095369453,
+          "neural_draft_total_ms": 27874.02464,
+          "assisted_total_ms": 171515.16559369452,
+          "speedup": 6.555524950974574,
+          "tokens_per_second": 29.851587655687915,
+          "interpolated_target_steps": 82,
+          "interpolated_target_step_fraction": 0.13643926788685523
+        }
+      }
+    },
+    {
+      "method": "k3",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "jack160",
+      "draft": "JackFram-160M",
+      "draft_model": "JackFram/llama-160m",
+      "tag": "assisted_k3",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1618,
+      "output_tokens": 5120,
+      "accepted_tokens": 3502,
+      "tokens_per_step": 3.164400494437577,
+      "accepted_tokens_per_step": 2.164400494437577,
+      "neural_draft_calls": 4843,
+      "neural_draft_calls_per_step": 2.9932014833127316,
+      "draft_source_histogram": {
+        "assistant": 1618
+      },
+      "target_width_histogram": {
+        "1": 1,
+        "2": 3,
+        "3": 2,
+        "4": 1612
+      },
+      "reference_runner_elapsed_seconds": 260.82672997199995,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k3_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k3_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k3_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 200098.42442600004,
+          "neural_draft_total_ms": 12685.395817999997,
+          "assisted_total_ms": 212783.82024400003,
+          "speedup": 1.7415395477676094,
+          "tokens_per_second": 24.061979872947465,
+          "interpolated_target_steps": 5,
+          "interpolated_target_step_fraction": 0.0030902348578491965
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 357261.43581149983,
+          "neural_draft_total_ms": 26636.40314,
+          "assisted_total_ms": 383897.83895149984,
+          "speedup": 2.9288311457831595,
+          "tokens_per_second": 13.336881535941234,
+          "interpolated_target_steps": 3,
+          "interpolated_target_step_fraction": 0.001854140914709518
+        }
+      }
+    },
+    {
+      "method": "k5",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "jack160",
+      "draft": "JackFram-160M",
+      "draft_model": "JackFram/llama-160m",
+      "tag": "assisted_k5",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1270,
+      "output_tokens": 5120,
+      "accepted_tokens": 3850,
+      "tokens_per_step": 4.031496062992126,
+      "accepted_tokens_per_step": 3.031496062992126,
+      "neural_draft_calls": 6325,
+      "neural_draft_calls_per_step": 4.980314960629921,
+      "draft_source_histogram": {
+        "assistant": 1270
+      },
+      "target_width_histogram": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 5,
+        "5": 3,
+        "6": 1259
+      },
+      "reference_runner_elapsed_seconds": 228.443734394,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k5_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k5_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k5_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 157965.28699449997,
+          "neural_draft_total_ms": 16567.23695,
+          "assisted_total_ms": 174532.52394449996,
+          "speedup": 2.123222822342494,
+          "tokens_per_second": 29.335506553655993,
+          "interpolated_target_steps": 5,
+          "interpolated_target_step_fraction": 0.003937007874015748
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 281397.89939250005,
+          "neural_draft_total_ms": 34787.3735,
+          "assisted_total_ms": 316185.27289250004,
+          "speedup": 3.556054136342637,
+          "tokens_per_second": 16.193037560420315,
+          "interpolated_target_steps": 4,
+          "interpolated_target_step_fraction": 0.0031496062992125984
+        }
+      }
+    },
+    {
+      "method": "k8",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "jack160",
+      "draft": "JackFram-160M",
+      "draft_model": "JackFram/llama-160m",
+      "tag": "assisted_k8",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1006,
+      "output_tokens": 5120,
+      "accepted_tokens": 4114,
+      "tokens_per_step": 5.0894632206759445,
+      "accepted_tokens_per_step": 4.0894632206759445,
+      "neural_draft_calls": 7980,
+      "neural_draft_calls_per_step": 7.932405566600398,
+      "draft_source_histogram": {
+        "assistant": 1006
+      },
+      "target_width_histogram": {
+        "1": 2,
+        "2": 1,
+        "3": 2,
+        "4": 3,
+        "5": 3,
+        "6": 1,
+        "8": 3,
+        "9": 991
+      },
+      "reference_runner_elapsed_seconds": 197.27985660000002,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k8_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k8_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k8_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 126065.84465949998,
+          "neural_draft_total_ms": 20902.221479999997,
+          "assisted_total_ms": 146968.06613949998,
+          "speedup": 2.5214418874387245,
+          "tokens_per_second": 34.83749997186579,
+          "interpolated_target_steps": 9,
+          "interpolated_target_step_fraction": 0.008946322067594433
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 224053.68314549996,
+          "neural_draft_total_ms": 43889.8404,
+          "assisted_total_ms": 267943.52354549995,
+          "speedup": 4.196302014103613,
+          "tokens_per_second": 19.108504405147766,
+          "interpolated_target_steps": 7,
+          "interpolated_target_step_fraction": 0.006958250497017893
+        }
+      }
+    },
+    {
+      "method": "k12",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "jack160",
+      "draft": "JackFram-160M",
+      "draft_model": "JackFram/llama-160m",
+      "tag": "assisted_k12",
+      "questions": 5,
+      "turns": 10,
+      "steps": 864,
+      "output_tokens": 5120,
+      "accepted_tokens": 4256,
+      "tokens_per_step": 5.925925925925926,
+      "accepted_tokens_per_step": 4.925925925925926,
+      "neural_draft_calls": 10284,
+      "neural_draft_calls_per_step": 11.902777777777779,
+      "draft_source_histogram": {
+        "assistant": 864
+      },
+      "target_width_histogram": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 1,
+        "5": 1,
+        "6": 2,
+        "8": 2,
+        "9": 1,
+        "10": 2,
+        "13": 852
+      },
+      "reference_runner_elapsed_seconds": 199.18929780599998,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k12_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k12_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k12_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 109449.16945383334,
+          "neural_draft_total_ms": 26937.148583999995,
+          "assisted_total_ms": 136386.31803783332,
+          "speedup": 2.71707194248916,
+          "tokens_per_second": 37.540422482698894,
+          "interpolated_target_steps": 859,
+          "interpolated_target_step_fraction": 0.9942129629629629
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 193733.55037950003,
+          "neural_draft_total_ms": 56561.79432,
+          "assisted_total_ms": 250295.3446995,
+          "speedup": 4.492180822899045,
+          "tokens_per_second": 20.45583391152152,
+          "interpolated_target_steps": 858,
+          "interpolated_target_step_fraction": 0.9930555555555556
+        }
+      }
+    },
+    {
+      "method": "k16",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "jack160",
+      "draft": "JackFram-160M",
+      "draft_model": "JackFram/llama-160m",
+      "tag": "assisted_k16",
+      "questions": 5,
+      "turns": 10,
+      "steps": 825,
+      "output_tokens": 5120,
+      "accepted_tokens": 4295,
+      "tokens_per_step": 6.206060606060606,
+      "accepted_tokens_per_step": 5.206060606060606,
+      "neural_draft_calls": 13064,
+      "neural_draft_calls_per_step": 15.835151515151516,
+      "draft_source_histogram": {
+        "assistant": 825
+      },
+      "target_width_histogram": {
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 1,
+        "7": 1,
+        "10": 3,
+        "12": 1,
+        "13": 1,
+        "14": 2,
+        "16": 1,
+        "17": 809
+      },
+      "reference_runner_elapsed_seconds": 207.877172759,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k16_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k16_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack160/gpu_suite_limit5_llama2_jack160/assisted_k16_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 105644.30760355557,
+          "neural_draft_total_ms": 34218.874864,
+          "assisted_total_ms": 139863.18246755557,
+          "speedup": 2.649528142733078,
+          "tokens_per_second": 36.60720362335313,
+          "interpolated_target_steps": 822,
+          "interpolated_target_step_fraction": 0.9963636363636363
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 186285.42545238894,
+          "neural_draft_total_ms": 71851.73872,
+          "assisted_total_ms": 258137.16417238893,
+          "speedup": 4.355715114190699,
+          "tokens_per_second": 19.834416390275234,
+          "interpolated_target_steps": 820,
+          "interpolated_target_step_fraction": 0.9939393939393939
+        }
+      }
+    },
+    {
+      "method": "k3",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "jack68",
+      "draft": "JackFram-68M",
+      "draft_model": "JackFram/llama-68m",
+      "tag": "assisted_k3",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1735,
+      "output_tokens": 5120,
+      "accepted_tokens": 3385,
+      "tokens_per_step": 2.951008645533141,
+      "accepted_tokens_per_step": 1.9510086455331412,
+      "neural_draft_calls": 5188,
+      "neural_draft_calls_per_step": 2.9902017291066283,
+      "draft_source_histogram": {
+        "assistant": 1735
+      },
+      "target_width_histogram": {
+        "1": 4,
+        "3": 5,
+        "4": 1726
+      },
+      "reference_runner_elapsed_seconds": 248.03996022000007,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k3_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k3_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k3_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 214478.65261400005,
+          "neural_draft_total_ms": 3194.801528,
+          "assisted_total_ms": 217673.45414200006,
+          "speedup": 1.7024190641007446,
+          "tokens_per_second": 23.521471739314386,
+          "interpolated_target_steps": 5,
+          "interpolated_target_step_fraction": 0.002881844380403458
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 383093.4815069998,
+          "neural_draft_total_ms": 8218.41456,
+          "assisted_total_ms": 391311.8960669998,
+          "speedup": 2.87333955042217,
+          "tokens_per_second": 13.08419205104708,
+          "interpolated_target_steps": 0,
+          "interpolated_target_step_fraction": 0.0
+        }
+      }
+    },
+    {
+      "method": "k5",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "jack68",
+      "draft": "JackFram-68M",
+      "draft_model": "JackFram/llama-68m",
+      "tag": "assisted_k5",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1411,
+      "output_tokens": 5120,
+      "accepted_tokens": 3709,
+      "tokens_per_step": 3.628632175761871,
+      "accepted_tokens_per_step": 2.628632175761871,
+      "neural_draft_calls": 7012,
+      "neural_draft_calls_per_step": 4.969525159461375,
+      "draft_source_histogram": {
+        "assistant": 1411
+      },
+      "target_width_histogram": {
+        "1": 6,
+        "3": 2,
+        "4": 2,
+        "5": 3,
+        "6": 1398
+      },
+      "reference_runner_elapsed_seconds": 210.23357823900005,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k5_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k5_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k5_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 175274.02552549998,
+          "neural_draft_total_ms": 4318.031672,
+          "assisted_total_ms": 179592.0571975,
+          "speedup": 2.0634066108640723,
+          "tokens_per_second": 28.509055912029904,
+          "interpolated_target_steps": 5,
+          "interpolated_target_step_fraction": 0.003543586109142452
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 312633.640973,
+          "neural_draft_total_ms": 11107.84944,
+          "assisted_total_ms": 323741.490413,
+          "speedup": 3.4730548317598355,
+          "tokens_per_second": 15.815087505368462,
+          "interpolated_target_steps": 3,
+          "interpolated_target_step_fraction": 0.002126151665485471
+        }
+      }
+    },
+    {
+      "method": "k8",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": false,
+      "draft_key": "jack68",
+      "draft": "JackFram-68M",
+      "draft_model": "JackFram/llama-68m",
+      "tag": "assisted_k8",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1208,
+      "output_tokens": 5120,
+      "accepted_tokens": 3912,
+      "tokens_per_step": 4.23841059602649,
+      "accepted_tokens_per_step": 3.23841059602649,
+      "neural_draft_calls": 9613,
+      "neural_draft_calls_per_step": 7.957781456953643,
+      "draft_source_histogram": {
+        "assistant": 1208
+      },
+      "target_width_histogram": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 2,
+        "5": 2,
+        "7": 5,
+        "8": 2,
+        "9": 1194
+      },
+      "reference_runner_elapsed_seconds": 189.50200945,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k8_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k8_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k8_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 151490.68106699997,
+          "neural_draft_total_ms": 5919.7430779999995,
+          "assisted_total_ms": 157410.42414499997,
+          "speedup": 2.354173429700215,
+          "tokens_per_second": 32.5264354493046,
+          "interpolated_target_steps": 11,
+          "interpolated_target_step_fraction": 0.009105960264900662
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 269054.5193244999,
+          "neural_draft_total_ms": 15228.145559999999,
+          "assisted_total_ms": 284282.66488449986,
+          "speedup": 3.9551196270684215,
+          "tokens_per_second": 18.01024343879774,
+          "interpolated_target_steps": 10,
+          "interpolated_target_step_fraction": 0.008278145695364239
+        }
+      }
+    },
+    {
+      "method": "k12",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "jack68",
+      "draft": "JackFram-68M",
+      "draft_model": "JackFram/llama-68m",
+      "tag": "assisted_k12",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1069,
+      "output_tokens": 5120,
+      "accepted_tokens": 4051,
+      "tokens_per_step": 4.789522918615528,
+      "accepted_tokens_per_step": 3.7895229186155284,
+      "neural_draft_calls": 12723,
+      "neural_draft_calls_per_step": 11.90177736202058,
+      "draft_source_histogram": {
+        "assistant": 1069
+      },
+      "target_width_histogram": {
+        "1": 1,
+        "2": 1,
+        "3": 1,
+        "4": 3,
+        "6": 1,
+        "7": 3,
+        "8": 1,
+        "9": 2,
+        "10": 2,
+        "12": 1,
+        "13": 1053
+      },
+      "reference_runner_elapsed_seconds": 162.20157518300002,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k12_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k12_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k12_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 135441.581172,
+          "neural_draft_total_ms": 7834.899737999999,
+          "assisted_total_ms": 143276.48091,
+          "speedup": 2.58640801146405,
+          "tokens_per_second": 35.73510437638512,
+          "interpolated_target_steps": 1062,
+          "interpolated_target_step_fraction": 0.9934518241347053
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 239700.035827,
+          "neural_draft_total_ms": 20154.75876,
+          "assisted_total_ms": 259854.794587,
+          "speedup": 4.326924001179273,
+          "tokens_per_second": 19.70331164424912,
+          "interpolated_target_steps": 1061,
+          "interpolated_target_step_fraction": 0.9925163704396632
+        }
+      }
+    },
+    {
+      "method": "k16",
+      "kind": "neural_draft",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": "jack68",
+      "draft": "JackFram-68M",
+      "draft_model": "JackFram/llama-68m",
+      "tag": "assisted_k16",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1035,
+      "output_tokens": 5120,
+      "accepted_tokens": 4085,
+      "tokens_per_step": 4.946859903381642,
+      "accepted_tokens_per_step": 3.9468599033816427,
+      "neural_draft_calls": 16355,
+      "neural_draft_calls_per_step": 15.801932367149758,
+      "draft_source_histogram": {
+        "assistant": 1035
+      },
+      "target_width_histogram": {
+        "1": 2,
+        "3": 2,
+        "4": 2,
+        "5": 1,
+        "7": 3,
+        "8": 2,
+        "9": 3,
+        "10": 3,
+        "13": 1,
+        "14": 3,
+        "16": 1,
+        "17": 1012
+      },
+      "reference_runner_elapsed_seconds": 165.561656787,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k16_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k16_answers.steps.csv",
+        "components": "run_logs/modal/gpu_suite_limit5_llama2_jack68/gpu_suite_limit5_llama2_jack68/assisted_k16_answers.components.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 132431.93105450005,
+          "neural_draft_total_ms": 10071.50713,
+          "assisted_total_ms": 142503.43818450006,
+          "speedup": 2.6004385774904533,
+          "tokens_per_second": 35.928957681505935,
+          "interpolated_target_steps": 1028,
+          "interpolated_target_step_fraction": 0.9932367149758454
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 233690.0883185001,
+          "neural_draft_total_ms": 25908.2826,
+          "assisted_total_ms": 259598.3709185001,
+          "speedup": 4.331198009994417,
+          "tokens_per_second": 19.722773998483234,
+          "interpolated_target_steps": 1026,
+          "interpolated_target_step_fraction": 0.991304347826087
+        }
+      }
+    },
+    {
+      "method": "ngram_n8_g4",
+      "kind": "ngram_lookup",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": null,
+      "draft": "none",
+      "draft_model": null,
+      "tag": "ngram_n8_g4",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1486,
+      "output_tokens": 5120,
+      "accepted_tokens": 3642,
+      "tokens_per_step": 3.445491251682369,
+      "accepted_tokens_per_step": 2.4508748317631226,
+      "neural_draft_calls": 0,
+      "neural_draft_calls_per_step": 0.0,
+      "draft_source_histogram": {
+        "ngram_or_none": 1486
+      },
+      "target_width_histogram": {
+        "1": 418,
+        "2": 1,
+        "3": 2,
+        "5": 3,
+        "6": 5,
+        "7": 5,
+        "8": 6,
+        "9": 1046
+      },
+      "reference_runner_elapsed_seconds": 139.754630776,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/ngram_n8_g4_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/ngram_n8_g4_answers.steps.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 164203.55731983331,
+          "neural_draft_total_ms": 0.0,
+          "assisted_total_ms": 164203.55731983331,
+          "speedup": 2.2567808160100116,
+          "tokens_per_second": 31.180810474326922,
+          "interpolated_target_steps": 17,
+          "interpolated_target_step_fraction": 0.011440107671601614
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 329660.61704949994,
+          "neural_draft_total_ms": 0.0,
+          "assisted_total_ms": 329660.61704949994,
+          "speedup": 3.410695392077031,
+          "tokens_per_second": 15.531124238693062,
+          "interpolated_target_steps": 15,
+          "interpolated_target_step_fraction": 0.010094212651413189
+        }
+      }
+    },
+    {
+      "method": "ngram_n16_g4",
+      "kind": "ngram_lookup",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": null,
+      "draft": "none",
+      "draft_model": null,
+      "tag": "ngram_n16_g4",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1258,
+      "output_tokens": 5120,
+      "accepted_tokens": 3872,
+      "tokens_per_step": 4.069952305246423,
+      "accepted_tokens_per_step": 3.077901430842607,
+      "neural_draft_calls": 0,
+      "neural_draft_calls_per_step": 0.0,
+      "draft_source_histogram": {
+        "ngram_or_none": 1258
+      },
+      "target_width_histogram": {
+        "1": 414,
+        "3": 1,
+        "5": 2,
+        "6": 4,
+        "7": 5,
+        "8": 6,
+        "9": 6,
+        "10": 5,
+        "11": 2,
+        "12": 7,
+        "13": 4,
+        "14": 5,
+        "15": 2,
+        "16": 3,
+        "17": 792
+      },
+      "reference_runner_elapsed_seconds": 111.192760079,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/ngram_n16_g4_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/ngram_n16_g4_answers.steps.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 137987.8945903334,
+          "neural_draft_total_ms": 0.0,
+          "assisted_total_ms": 137987.8945903334,
+          "speedup": 2.6855358521135093,
+          "tokens_per_second": 37.10470411336124,
+          "interpolated_target_steps": 832,
+          "interpolated_target_step_fraction": 0.6613672496025437
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 281407.1637213334,
+          "neural_draft_total_ms": 0.0,
+          "assisted_total_ms": 281407.1637213334,
+          "speedup": 3.9955342026524323,
+          "tokens_per_second": 18.194277403222536,
+          "interpolated_target_steps": 831,
+          "interpolated_target_step_fraction": 0.6605723370429253
+        }
+      }
+    },
+    {
+      "method": "ngram_n32_g4",
+      "kind": "ngram_lookup",
+      "run_in_current_breadth_campaign": true,
+      "draft_key": null,
+      "draft": "none",
+      "draft_model": null,
+      "tag": "ngram_n32_g4",
+      "questions": 5,
+      "turns": 10,
+      "steps": 1156,
+      "output_tokens": 5120,
+      "accepted_tokens": 3974,
+      "tokens_per_step": 4.429065743944637,
+      "accepted_tokens_per_step": 3.4377162629757785,
+      "neural_draft_calls": 0,
+      "neural_draft_calls_per_step": 0.0,
+      "draft_source_histogram": {
+        "ngram_or_none": 1156
+      },
+      "target_width_histogram": {
+        "1": 414,
+        "3": 1,
+        "5": 2,
+        "6": 4,
+        "7": 5,
+        "8": 5,
+        "9": 6,
+        "10": 4,
+        "11": 3,
+        "12": 7,
+        "13": 2,
+        "14": 5,
+        "15": 1,
+        "16": 3,
+        "17": 6,
+        "18": 3,
+        "19": 2,
+        "20": 2,
+        "21": 6,
+        "22": 2,
+        "24": 8,
+        "25": 3,
+        "26": 3,
+        "27": 2,
+        "28": 3,
+        "29": 4,
+        "30": 1,
+        "31": 4,
+        "32": 6,
+        "33": 639
+      },
+      "reference_runner_elapsed_seconds": 99.995060754,
+      "sources": {
+        "answers": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/ngram_n32_g4_answers.jsonl",
+        "steps": "run_logs/modal/gpu_suite_limit5_llama2_amd135/gpu_suite_limit5_llama2_amd135/ngram_n32_g4_answers.steps.csv"
+      },
+      "projection": {
+        "sphinx_quantized": {
+          "baseline_total_ms": 370571.4380800001,
+          "target_verify_total_ms": 128442.3871622222,
+          "neural_draft_total_ms": 0.0,
+          "assisted_total_ms": 128442.3871622222,
+          "speedup": 2.885117960412632,
+          "tokens_per_second": 39.862230164980204,
+          "interpolated_target_steps": 92,
+          "interpolated_target_step_fraction": 0.07958477508650519
+        },
+        "bf16": {
+          "baseline_total_ms": 1124371.9475200002,
+          "target_verify_total_ms": 262833.0204050555,
+          "neural_draft_total_ms": 0.0,
+          "assisted_total_ms": 262833.0204050555,
+          "speedup": 4.277894557492112,
+          "tokens_per_second": 19.480048557481474,
+          "interpolated_target_steps": 91,
+          "interpolated_target_step_fraction": 0.078719723183391
+        }
+      }
+    }
+  ],
+  "formula": "sum(target_verify_cost[actual width]) + neural_draft_calls * one_token_draft_cost",
+  "notes": [
+    "Target widths between direct anchors are linearly interpolated.",
+    "Reference runner wall time is not ranked because it rebuilds KV caches every step.",
+    "Quantized projections apply FP16 acceptance to Sphinx-quantized schedules."
+  ]
+}

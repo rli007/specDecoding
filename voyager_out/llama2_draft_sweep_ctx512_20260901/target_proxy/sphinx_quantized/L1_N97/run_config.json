@@ -1,0 +1,184 @@
+{
+  "arguments": {
+    "accum_buffer_size": 512,
+    "activation": null,
+    "bank_width": 128,
+    "bf16": true,
+    "bias": null,
+    "calibration_runs": 2,
+    "calibration_steps": 0,
+    "context_length": 512,
+    "convert_model": false,
+    "csv": null,
+    "disable_reshape_fusion": false,
+    "double_buffered_accum_buffer": true,
+    "double_buffered_l2": true,
+    "dram_access_latency": 100.0,
+    "dram_bandwidth": 64.0,
+    "dram_size": 64.0,
+    "dump_tensors": false,
+    "enable_mixed_precision": true,
+    "error": null,
+    "force_scale_power_of_two": false,
+    "frequency": 1.0,
+    "full_model": false,
+    "gemv_weight_layout": "kc",
+    "input_buffer_size": 512,
+    "layout_policy": "systolic",
+    "model_name_or_path": "lmsys/vicuna-7b-v1.3",
+    "nodes": "97",
+    "num_attention_heads": null,
+    "num_banks": 16,
+    "num_layers": 1,
+    "op_fusion": null,
+    "outlier_pct": null,
+    "output_activation": null,
+    "output_dir": "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N97",
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "posit_exp": false,
+    "posit_exp_shifted": false,
+    "posit_reciprocal": false,
+    "pt2e": false,
+    "quantize_attention_mask": true,
+    "quantize_backprop": "gemm",
+    "quantize_forward": "gemm",
+    "record_histogram": false,
+    "report": false,
+    "report_basename": "schedule",
+    "report_output_dir": ".",
+    "residual": null,
+    "runtime_tolerance": null,
+    "scratchpad_offset": 0,
+    "scratchpad_size": 2097152,
+    "tokenizer_name_or_path": null,
+    "vector_unit_width": 128,
+    "voyager_root": "/Users/rli7/Desktop/voyager/voyager-compiler",
+    "weight": null,
+    "weight_buffer_size": 1152
+  },
+  "command": {
+    "argv": [
+      "tools/voyager_milestone1_decode_sweep.py",
+      "--model_name_or_path",
+      "lmsys/vicuna-7b-v1.3",
+      "--context_length",
+      "512",
+      "--nodes",
+      "97",
+      "--num_layers",
+      "1",
+      "--output_dir",
+      "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N97"
+    ],
+    "cwd": "/Users/rli7/Desktop/specDecoding",
+    "shell": "tools/voyager_milestone1_decode_sweep.py --model_name_or_path lmsys/vicuna-7b-v1.3 --context_length 512 --nodes 97 --num_layers 1 --output_dir voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N97"
+  },
+  "environment": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1"
+  },
+  "finished_at_utc": "2026-09-02T07:31:17.801916+00:00",
+  "repositories": {
+    "spec_decoding": {
+      "available": true,
+      "branch": "main",
+      "commit": "96ae22a653f937d4a3f52bfc8d3a5ccba25316f5",
+      "commit_subject": "REU artifacts and small changes",
+      "commit_timestamp": "2026-08-31T23:31:31-07:00",
+      "describe": "96ae22a-dirty",
+      "dirty": true,
+      "origin": "https://github.com/rli007/specDecoding.git",
+      "path": "/Users/rli7/Desktop/specDecoding",
+      "short_commit": "96ae22a653f9",
+      "status": [
+        "M decoders/stripped_down_llama_assisted_decoder.py",
+        " M scripts/run_on_modal.py",
+        " M tools/run_assisted_mtbench.py",
+        "?? docs/llama2_draft_sweep_results_2026-09-01.md",
+        "?? docs/llama2_throughput_breadth_results_2026-09-02.md",
+        "?? tools/run_ngram_mtbench.py",
+        "?? tools/summarize_llama2_draft_sweep.py",
+        "?? tools/summarize_llama2_throughput_breadth.py",
+        "?? voyager_out/llama2_draft_sweep_ctx512_20260901/",
+        "?? voyager_out/llama2_throughput_breadth_ctx512_20260902/",
+        "?? voyager_out/recompile_best_4c6579f/"
+      ]
+    },
+    "voyager_compiler": {
+      "available": true,
+      "branch": "main",
+      "commit": "4c6579f57b460d8e0a957482861ce87aaf2ab861",
+      "commit_subject": "fix: give a K-split GEMM with a lone-dequantize tail the in-place kernel",
+      "commit_timestamp": "2026-08-31T20:16:43Z",
+      "describe": "4c6579f",
+      "dirty": false,
+      "origin": "https://github.com/jeffreyyu0602/voyager-compiler.git",
+      "path": "/Users/rli7/Desktop/voyager/voyager-compiler",
+      "short_commit": "4c6579f57b46",
+      "status": []
+    },
+    "voyager_compiler_imported": {
+      "available": true,
+      "branch": "main",
+      "commit": "4c6579f57b460d8e0a957482861ce87aaf2ab861",
+      "commit_subject": "fix: give a K-split GEMM with a lone-dequantize tail the in-place kernel",
+      "commit_timestamp": "2026-08-31T20:16:43Z",
+      "describe": "4c6579f",
+      "dirty": false,
+      "module_file": "/Users/rli7/Desktop/voyager/voyager-compiler/src/voyager_compiler/__init__.py",
+      "origin": "https://github.com/jeffreyyu0602/voyager-compiler.git",
+      "path": "/Users/rli7/Desktop/voyager/voyager-compiler",
+      "short_commit": "4c6579f57b46",
+      "status": []
+    },
+    "voyager_parent": {
+      "available": true,
+      "branch": "main",
+      "commit": "23e956f05fd587cd9df5b0f6a0e53a81303de601",
+      "commit_subject": "Add MIT License to the project",
+      "commit_timestamp": "2026-01-29T11:49:47-08:00",
+      "describe": "23e956f-dirty",
+      "dirty": true,
+      "origin": "https://github.com/StanfordAccelerate/voyager.git",
+      "path": "/Users/rli7/Desktop/voyager",
+      "short_commit": "23e956f05fd5",
+      "status": [
+        "M interstellar",
+        " M voyager-compiler"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "started_at_utc": "2026-09-02T07:30:23.699897+00:00",
+  "status": "complete",
+  "system": {
+    "hostname": "Ryans-MacBook-Pro-3.local",
+    "machine": "arm64",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "processor": "arm",
+    "python_executable": "/opt/anaconda3/bin/python"
+  },
+  "updated_at_utc": "2026-09-02T07:31:17.801916+00:00",
+  "versions": {
+    "numpy": "2.3.5",
+    "python": "3.13.9",
+    "torch": "2.12.1",
+    "torchao": "0.17.0",
+    "transformers": "5.13.0",
+    "voyager_compiler": "0.2.0",
+    "voyager_compiler_location": "/Users/rli7/Desktop/voyager/voyager-compiler/src/voyager_compiler/__init__.py"
+  },
+  "workload": {
+    "completed_nodes": [
+      97
+    ],
+    "kind": "target_decode_sweep",
+    "nodes": [
+      97
+    ],
+    "output_csv": "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N97/decode_sweep.csv"
+  }
+}

@@ -113,7 +113,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--slow-fallback", action="store_true", dest="fallback_to_slow")
     parser.add_argument(
         "--prompt-style",
-        choices=("vicuna", "plain"),
+        choices=("vicuna", "plain", "llama3"),
         default="vicuna",
         help="Conversation prompt formatter. Use vicuna for lmsys/vicuna-* models.",
     )
@@ -171,7 +171,19 @@ def read_questions(path: Path, limit: int, offset: int) -> list[Question]:
     return selected
 
 
-def build_prompt(history: list[tuple[str, str]], prompt_style: str) -> str:
+def build_prompt(
+    history: list[tuple[str, str]],
+    prompt_style: str,
+    tokenizer: Any | None = None,
+) -> str:
+    if prompt_style == "llama3":
+        if tokenizer is None:
+            raise ValueError("The llama3 prompt style requires a tokenizer.")
+        return tokenizer.apply_chat_template(
+            [{"role": role.lower(), "content": message} for role, message in history],
+            tokenize=False,
+            add_generation_prompt=bool(history and history[-1][0].lower() == "user"),
+        )
     if prompt_style == "plain":
         lines: list[str] = []
         for role, message in history:
@@ -336,6 +348,11 @@ def main() -> None:
 
     if args.dry_run:
         print("\nDry run: printing formatted prompts only.")
+        dry_tokenizer = (
+            AutoTokenizer.from_pretrained(tokenizer_name)
+            if args.prompt_style == "llama3"
+            else None
+        )
         for question_index, question in enumerate(questions, start=1):
             print(
                 f"\nQUESTION {question_index}/{len(questions)} "
@@ -345,7 +362,7 @@ def main() -> None:
             for turn_index, user_turn in enumerate(question.turns, start=1):
                 history.append(("user", user_turn))
                 print(f"\nPROMPT question={question.question_id!r} turn={turn_index}")
-                print(build_prompt(history, args.prompt_style))
+                print(build_prompt(history, args.prompt_style, dry_tokenizer))
                 history.append(("assistant", "<generated answer would be inserted here>"))
         return
 
@@ -404,7 +421,7 @@ def main() -> None:
 
         for turn_index, user_turn in enumerate(question.turns, start=1):
             history.append(("user", user_turn))
-            prompt = build_prompt(history, args.prompt_style)
+            prompt = build_prompt(history, args.prompt_style, tokenizer)
             inputs = tokenizer(prompt, return_tensors="pt").to(device)
             prompt_length = inputs.input_ids.shape[-1]
             print(
@@ -437,7 +454,10 @@ def main() -> None:
                     medusa_heads,
                     inputs.input_ids,
                     max_new_tokens=args.max_new_tokens,
-                    eos_token_id=tokenizer.eos_token_id,
+                    eos_token_id=(
+                        getattr(target.generation_config, "eos_token_id", None)
+                        or tokenizer.eos_token_id
+                    ),
                     medusa_choices=choices,
                     top_k=args.top_k,
                     top_k_logits=args.top_k_logits,

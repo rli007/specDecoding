@@ -68,6 +68,7 @@ class AssistedStepTrace:
     step: int
     mode: str
     prefix_length: int
+    draft_source: str
     assistant_budget: int
     draft_tokens: list[int]
     target_selected_tokens: list[int]
@@ -370,12 +371,21 @@ def speculative_sampling_acceptance(
     return valid_tokens, n_matches, decisions
 
 
-def update_candidate_strategy(state: CandidateState, candidate_length: int, n_matches: int) -> None:
-    """HF heuristic schedule: increase on full match, decrease on mismatch."""
+def update_candidate_strategy(
+    state: CandidateState,
+    candidate_length: int,
+    n_matches: int,
+    minimum: int = 1,
+    maximum: int | None = None,
+) -> None:
+    """HF heuristic schedule, optionally clamped to a deployment-friendly range."""
     if n_matches == candidate_length:
         state.num_assistant_tokens += 2
     else:
-        state.num_assistant_tokens = max(1, state.num_assistant_tokens - 1)
+        state.num_assistant_tokens -= 1
+    state.num_assistant_tokens = max(minimum, state.num_assistant_tokens)
+    if maximum is not None:
+        state.num_assistant_tokens = min(maximum, state.num_assistant_tokens)
 
 
 ASSISTANT_SCHEDULES = ("heuristic", "constant")
@@ -390,6 +400,11 @@ def assisted_generate(
     eos_token_id: int | Iterable[int] | torch.Tensor | None = None,
     num_assistant_tokens: int = DEFAULT_NUM_ASSISTANT_TOKENS,
     assistant_schedule: str = "heuristic",
+    assistant_min_tokens: int = 1,
+    assistant_max_tokens: int | None = None,
+    ngram_first_tokens: int = 0,
+    ngram_max_matching_size: int = 4,
+    ngram_min_matching_size: int = 1,
     mode: str = "greedy",
     top_k_probs: int = 0,
     verbose: bool = True,
@@ -405,6 +420,14 @@ def assisted_generate(
         raise ValueError("mode must be 'greedy' or 'sampling'.")
     if assistant_schedule not in ASSISTANT_SCHEDULES:
         raise ValueError(f"assistant_schedule must be one of {ASSISTANT_SCHEDULES}.")
+    if assistant_min_tokens < 1:
+        raise ValueError("assistant_min_tokens must be positive.")
+    if assistant_max_tokens is not None and assistant_max_tokens < assistant_min_tokens:
+        raise ValueError("assistant_max_tokens must be >= assistant_min_tokens.")
+    if ngram_first_tokens < 0:
+        raise ValueError("ngram_first_tokens must be non-negative.")
+    if ngram_first_tokens and mode != "greedy":
+        raise ValueError("n-gram-first drafting currently supports greedy mode only.")
     if max_new_tokens == 0:
         return prompt_token_ids
 
@@ -428,16 +451,35 @@ def assisted_generate(
                 current_length,
                 max_new_tokens,
             )
+            draft_source = "assistant"
+            draft: CandidateDraft | None = None
+            if ngram_first_tokens:
+                # Import lazily to keep this decoder usable as a standalone file.
+                from decoders.ngram_speculative_decoder import propose_ngram_draft
 
-            # Candidate generation: assistant drafts up to N tokens.
-            draft = assistant_draft_candidates(
-                assistant_model,
-                generated,
-                candidate_count,
-                eos_token_ids,
-                min_length,
-                do_sample=do_sample,
-            )
+                lookup = propose_ngram_draft(
+                    generated,
+                    num_output_tokens=min(ngram_first_tokens, max_new_tokens - (current_length - prompt_length)),
+                    max_matching_ngram_size=ngram_max_matching_size,
+                    min_matching_ngram_size=ngram_min_matching_size,
+                    eos_token_ids=eos_token_ids,
+                )
+                if lookup.tokens.shape[-1]:
+                    draft_source = "ngram"
+                    draft = CandidateDraft(tokens=lookup.tokens, logits=None, ended_on_eos=False)
+                    candidate_count = int(lookup.tokens.shape[-1])
+
+            # If lookup found no sufficiently strong suffix match, use the
+            # neural assistant for this step.
+            if draft is None:
+                draft = assistant_draft_candidates(
+                    assistant_model,
+                    generated,
+                    candidate_count,
+                    eos_token_ids,
+                    min_length,
+                    do_sample=do_sample,
+                )
 
             # Assisted decoding: target verifies the candidate block plus one
             # extra position. With zero candidates, this is normal greedy.
@@ -471,12 +513,19 @@ def assisted_generate(
             valid_tokens = valid_tokens[:, :remaining]
             generated = torch.cat([generated, valid_tokens.to(generated.device)], dim=-1)
 
-            if assistant_schedule == "heuristic":
-                update_candidate_strategy(candidate_state, candidate_length, n_matches)
+            if assistant_schedule == "heuristic" and draft_source == "assistant":
+                update_candidate_strategy(
+                    candidate_state,
+                    candidate_length,
+                    n_matches,
+                    minimum=assistant_min_tokens,
+                    maximum=assistant_max_tokens,
+                )
             step_trace = AssistedStepTrace(
                 step=step,
                 mode=mode,
                 prefix_length=current_length,
+                draft_source=draft_source,
                 assistant_budget=candidate_count,
                 draft_tokens=draft.tokens[0].tolist(),
                 target_selected_tokens=selected_tokens[0].tolist(),
@@ -522,6 +571,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--prompt", default=DEFAULT_PROMPT)
     parser.add_argument("--max-new-tokens", type=int, default=DEFAULT_MAX_NEW_TOKENS)
     parser.add_argument("--num-assistant-tokens", type=int, default=DEFAULT_NUM_ASSISTANT_TOKENS)
+    parser.add_argument("--assistant-min-tokens", type=int, default=1)
+    parser.add_argument("--assistant-max-tokens", type=int, default=None)
+    parser.add_argument("--ngram-first-tokens", type=int, default=0)
+    parser.add_argument("--ngram-max-matching-size", type=int, default=4)
+    parser.add_argument("--ngram-min-matching-size", type=int, default=1)
     parser.add_argument(
         "--assistant-schedule",
         choices=ASSISTANT_SCHEDULES,
@@ -574,6 +628,11 @@ def main() -> None:
         eos_token_id=tokenizer.eos_token_id,
         num_assistant_tokens=args.num_assistant_tokens,
         assistant_schedule=args.assistant_schedule,
+        assistant_min_tokens=args.assistant_min_tokens,
+        assistant_max_tokens=args.assistant_max_tokens,
+        ngram_first_tokens=args.ngram_first_tokens,
+        ngram_max_matching_size=args.ngram_max_matching_size,
+        ngram_min_matching_size=args.ngram_min_matching_size,
         mode=args.mode,
         top_k_probs=args.top_k_probs,
         verbose=not args.quiet,

@@ -92,6 +92,7 @@ STEP_FIELDS = (
     "category",
     "turn_index",
     "step",
+    "draft_source",
     "component_sequence",
     "draft_calls",
     "target_calls",
@@ -229,6 +230,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--tokenizer-model", default=None, help="Defaults to --target-model.")
     parser.add_argument("--max-new-tokens", type=int, default=32)
     parser.add_argument("--num-assistant-tokens", type=int, default=5, help="Draft length k.")
+    parser.add_argument("--assistant-min-tokens", type=int, default=1)
+    parser.add_argument("--assistant-max-tokens", type=int, default=None)
+    parser.add_argument("--ngram-first-tokens", type=int, default=0)
+    parser.add_argument("--ngram-max-matching-size", type=int, default=4)
+    parser.add_argument("--ngram-min-matching-size", type=int, default=1)
     parser.add_argument(
         "--assistant-schedule",
         choices=ASSISTANT_SCHEDULES,
@@ -242,7 +248,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-low-cpu-mem-usage", action="store_false", dest="low_cpu_mem_usage")
     parser.add_argument(
         "--prompt-style",
-        choices=("vicuna", "plain"),
+        choices=("vicuna", "plain", "llama3"),
         default="vicuna",
         help="Conversation prompt formatter. Use vicuna for lmsys/vicuna-* models.",
     )
@@ -281,6 +287,13 @@ def main() -> None:
     print(f"tokenizer: {tokenizer_name}")
     print(f"max_new_tokens per turn: {args.max_new_tokens}")
     print(f"draft length k: {args.num_assistant_tokens} ({args.assistant_schedule} schedule)")
+    if args.assistant_schedule == "heuristic":
+        print(f"assistant budget bounds: {args.assistant_min_tokens}..{args.assistant_max_tokens or 'unbounded'}")
+    if args.ngram_first_tokens:
+        print(
+            f"n-gram-first draft: {args.ngram_first_tokens} tokens, "
+            f"match size {args.ngram_min_matching_size}..{args.ngram_max_matching_size}"
+        )
     print(f"mode: {args.mode}")
     print_hardware_status(device)
 
@@ -292,6 +305,11 @@ def main() -> None:
 
     if args.dry_run:
         print("\nDry run: printing formatted prompts only.")
+        dry_tokenizer = (
+            AutoTokenizer.from_pretrained(tokenizer_name)
+            if args.prompt_style == "llama3"
+            else None
+        )
         for question_index, question in enumerate(questions, start=1):
             print(
                 f"\nQUESTION {question_index}/{len(questions)} "
@@ -301,7 +319,7 @@ def main() -> None:
             for turn_index, user_turn in enumerate(question.turns, start=1):
                 history.append(("user", user_turn))
                 print(f"\nPROMPT question={question.question_id!r} turn={turn_index}")
-                print(build_prompt(history, args.prompt_style))
+                print(build_prompt(history, args.prompt_style, dry_tokenizer))
                 history.append(("assistant", "<generated answer would be inserted here>"))
         return
 
@@ -360,7 +378,7 @@ def main() -> None:
 
         for turn_index, user_turn in enumerate(question.turns, start=1):
             history.append(("user", user_turn))
-            prompt = build_prompt(history, args.prompt_style)
+            prompt = build_prompt(history, args.prompt_style, tokenizer)
             inputs = tokenizer(prompt, return_tensors="pt").to(device)
             prompt_length = inputs.input_ids.shape[-1]
             print(
@@ -386,6 +404,7 @@ def main() -> None:
                         "category": question.category,
                         "turn_index": turn_index,
                         "step": step_trace.step,
+                        "draft_source": step_trace.draft_source,
                         "component_sequence": summarize_components(step_events),
                         "draft_calls": draft_calls,
                         "target_calls": target_calls,
@@ -411,9 +430,17 @@ def main() -> None:
                     logged_assistant,
                     inputs.input_ids,
                     max_new_tokens=args.max_new_tokens,
-                    eos_token_id=tokenizer.eos_token_id,
+                    eos_token_id=(
+                        getattr(target.generation_config, "eos_token_id", None)
+                        or tokenizer.eos_token_id
+                    ),
                     num_assistant_tokens=args.num_assistant_tokens,
                     assistant_schedule=args.assistant_schedule,
+                    assistant_min_tokens=args.assistant_min_tokens,
+                    assistant_max_tokens=args.assistant_max_tokens,
+                    ngram_first_tokens=args.ngram_first_tokens,
+                    ngram_max_matching_size=args.ngram_max_matching_size,
+                    ngram_min_matching_size=args.ngram_min_matching_size,
                     mode=args.mode,
                     verbose=False,
                     trace_steps=trace_steps,

@@ -80,6 +80,174 @@ PAIRS = {
         "eagle_drafter": None,  # published EAGLE weights target the Instruct variant
         "eagle_id": None,
     },
+    "llama31_draft340": {
+        "target": "meta-llama/Meta-Llama-3.1-8B",
+        "draft": "Axcel7766/Llama3.1-8b-drafter-340m",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-3.1-8b-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-drafter-340m",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b",
+        "medusa_method_prefix": "medusa-llama-3.1-8b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama31_draft500": {
+        "target": "meta-llama/Meta-Llama-3.1-8B",
+        "draft": "Axcel7766/Llama3.1-8b-drafter-500m",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-3.1-8b-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-drafter-500m",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b",
+        "medusa_method_prefix": "medusa-llama-3.1-8b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama31_draft500_from1b": {
+        "target": "meta-llama/Meta-Llama-3.1-8B",
+        "draft": "Axcel7766/Llama3.1-8b-drafter-500m-from-Llama3.2-1b",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-3.1-8b-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-drafter-500m-from-1b",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b",
+        "medusa_method_prefix": "medusa-llama-3.1-8b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama31_draft1b_instruct": {
+        "target": "meta-llama/Meta-Llama-3.1-8B",
+        "draft": "meta-llama/Llama-3.2-1B-Instruct",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-3.1-8b-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-llama-3.2-1b-instruct",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b",
+        "medusa_method_prefix": "medusa-llama-3.1-8b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama31_draft3b": {
+        "target": "meta-llama/Meta-Llama-3.1-8B",
+        "draft": "meta-llama/Llama-3.2-3B",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-3.1-8b-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-llama-3.2-3b",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b",
+        "medusa_method_prefix": "medusa-llama-3.1-8b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama31_instruct_draft1b_instruct": {
+        "target": "meta-llama/Llama-3.1-8B-Instruct",
+        "draft": "meta-llama/Llama-3.2-1B-Instruct",
+        "heads": None,
+        "prompt_style": "llama3",
+        "stop": [],
+        "baseline_id": "llama-3.1-8b-instruct-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-instruct-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-instruct-llama-3.2-1b-instruct",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b-instruct",
+        "medusa_method_prefix": "medusa-llama-3.1-8b-instruct",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama31_instruct_draft1b": {
+        "target": "meta-llama/Llama-3.1-8B-Instruct",
+        "draft": "meta-llama/Llama-3.2-1B",
+        "heads": None,
+        "prompt_style": "llama3",
+        "stop": [],
+        "baseline_id": "llama-3.1-8b-instruct-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-instruct-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-instruct-llama-3.2-1b",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b-instruct",
+        "medusa_method_prefix": "medusa-llama-3.1-8b-instruct",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama31_instruct_draft3b_instruct": {
+        "target": "meta-llama/Llama-3.1-8B-Instruct",
+        "draft": "meta-llama/Llama-3.2-3B-Instruct",
+        "heads": None,
+        "prompt_style": "llama3",
+        "stop": [],
+        "baseline_id": "llama-3.1-8b-instruct-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-instruct-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-instruct-llama-3.2-3b-instruct",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b-instruct",
+        "medusa_method_prefix": "medusa-llama-3.1-8b-instruct",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama2_amd135": {
+        "target": "meta-llama/Llama-2-7b-hf",
+        "draft": "amd/AMD-Llama-135m",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-2-7b-greedy-baseline",
+        "baseline_method": "llama-2-7b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-2-7b-amd-llama-135m",
+        "medusa_id_prefix": "first-principles-medusa-llama-2-7b",
+        "medusa_method_prefix": "medusa-llama-2-7b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama2_jack160": {
+        "target": "meta-llama/Llama-2-7b-hf",
+        "draft": "JackFram/llama-160m",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-2-7b-greedy-baseline",
+        "baseline_method": "llama-2-7b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-2-7b-jackfram-llama-160m",
+        "medusa_id_prefix": "first-principles-medusa-llama-2-7b",
+        "medusa_method_prefix": "medusa-llama-2-7b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama2_jack68": {
+        "target": "meta-llama/Llama-2-7b-hf",
+        "draft": "JackFram/llama-68m",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-2-7b-greedy-baseline",
+        "baseline_method": "llama-2-7b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-2-7b-jackfram-llama-68m",
+        "medusa_id_prefix": "first-principles-medusa-llama-2-7b",
+        "medusa_method_prefix": "medusa-llama-2-7b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama2_tinyllama11": {
+        "target": "meta-llama/Llama-2-7b-hf",
+        "draft": "TinyLlama/TinyLlama_v1.1",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-2-7b-greedy-baseline",
+        "baseline_method": "llama-2-7b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-2-7b-tinyllama-1.1b",
+        "medusa_id_prefix": "first-principles-medusa-llama-2-7b",
+        "medusa_method_prefix": "medusa-llama-2-7b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
 }
 
 
@@ -221,22 +389,48 @@ def baseline_config(
 
 
 def assisted_config(
-    pair: dict, question_file: str, limit: int, max_new_tokens: int, out_dir: str, k: int = 5
+    pair: dict,
+    question_file: str,
+    limit: int,
+    max_new_tokens: int,
+    out_dir: str,
+    k: int = 5,
+    schedule: str = "constant",
+    minimum: int = 1,
+    maximum: int | None = None,
+    ngram_first_tokens: int = 0,
+    ngram_max_matching_size: int = 4,
+    ngram_min_matching_size: int = 1,
 ) -> tuple[str, list[list[str]]]:
     # The assisted runner writes its component/step CSVs itself.
+    tag = f"assisted_k{k}" if schedule == "constant" else f"assisted_k{k}_{schedule}_{minimum}_{maximum or 'unbounded'}"
+    ngram_flags: list[str] = []
+    if ngram_first_tokens:
+        tag += f"_hybrid_n{ngram_first_tokens}_g{ngram_max_matching_size}_m{ngram_min_matching_size}"
+        ngram_flags = [
+            "--ngram-first-tokens", str(ngram_first_tokens),
+            "--ngram-max-matching-size", str(ngram_max_matching_size),
+            "--ngram-min-matching-size", str(ngram_min_matching_size),
+        ]
+    schedule_flags = ["--assistant-schedule", schedule]
+    if schedule == "heuristic":
+        schedule_flags += ["--assistant-min-tokens", str(minimum)]
+        if maximum is not None:
+            schedule_flags += ["--assistant-max-tokens", str(maximum)]
     return (
-        f"assisted_k{k}",
+        tag,
         [
             [
                 "python", "tools/run_assisted_mtbench.py",
                 "--question-file", question_file,
-                "--answers-jsonl", f"{out_dir}/assisted_k{k}_answers.jsonl",
-                "--model-id", f"{pair['assisted_id_prefix']}-k{k}",
+                "--answers-jsonl", f"{out_dir}/{tag}_answers.jsonl",
+                "--model-id", f"{pair['assisted_id_prefix']}-{tag}",
                 "--target-model", pair["target"],
                 "--assistant-model", pair["draft"],
                 *pair_flags(pair),
                 "--num-assistant-tokens", str(k),
-                "--assistant-schedule", "constant",
+                *schedule_flags,
+                *ngram_flags,
                 "--limit", str(limit),
                 "--max-new-tokens", str(max_new_tokens),
                 "--device", "cuda",
@@ -272,11 +466,47 @@ def eagle_config(
     )
 
 
+def ngram_config(
+    pair: dict,
+    question_file: str,
+    limit: int,
+    max_new_tokens: int,
+    out_dir: str,
+    speculative_tokens: int,
+    max_ngram: int,
+) -> tuple[str, list[list[str]]]:
+    tag = f"ngram_n{speculative_tokens}_g{max_ngram}"
+    return (
+        tag,
+        [[
+            "python", "tools/run_ngram_mtbench.py",
+            "--question-file", question_file,
+            "--answers-jsonl", f"{out_dir}/{tag}_answers.jsonl",
+            "--model-id", f"llama-2-7b-{tag}",
+            "--target-model", pair["target"],
+            *pair_flags(pair),
+            "--num-speculative-tokens", str(speculative_tokens),
+            "--max-matching-ngram-size", str(max_ngram),
+            "--limit", str(limit),
+            "--max-new-tokens", str(max_new_tokens),
+            "--device", "cuda",
+            "--dtype", "float16",
+        ]],
+    )
+
+
 @app.local_entrypoint()
 def main(
     stage: str = "smoke",
     tree_sizes: str = "64,32,16,8,4",
     assisted_ks: str = "5",
+    ngram_tokens: str = "",
+    max_matching_ngram_size: int = 4,
+    assistant_schedule: str = "constant",
+    assistant_min_tokens: int = 1,
+    assistant_max_tokens: int = 0,
+    ngram_first_tokens: int = 0,
+    hybrid_min_matching_ngram_size: int = 1,
     limit: int = 0,
     max_new_tokens: int = 1024,  # canonical MT-Bench / Spec-Bench generation length
     parallel: bool = False,
@@ -294,9 +524,16 @@ def main(
     if pair not in PAIRS:
         raise ValueError(f"--pair must be one of {sorted(PAIRS)}")
     pair_spec = PAIRS[pair]
+    if assistant_schedule not in {"constant", "heuristic"}:
+        raise ValueError("--assistant-schedule must be constant or heuristic")
+    if assistant_min_tokens < 1 or (assistant_max_tokens and assistant_max_tokens < assistant_min_tokens):
+        raise ValueError("invalid assistant budget bounds")
     draft_budgets = sorted({int(part) for part in assisted_ks.split(",") if part.strip()})
     if not draft_budgets or any(k < 1 for k in draft_budgets):
         raise ValueError("--assisted-ks must contain positive comma-separated integers")
+    ngram_budgets = sorted({int(part) for part in ngram_tokens.split(",") if part.strip()})
+    if any(value < 1 for value in ngram_budgets) or max_matching_ngram_size < 1:
+        raise ValueError("n-gram token counts and matching size must be positive")
 
     if stage == "smoke":
         question_file, limit, max_new_tokens = MINI_QUESTIONS, 1, 32
@@ -330,8 +567,33 @@ def main(
         configs.append(eagle_config(pair_spec, question_file, limit, max_new_tokens, out_dir))
     configs.append(baseline_config(pair_spec, question_file, limit, max_new_tokens, out_dir))
     configs.extend(
-        assisted_config(pair_spec, question_file, limit, max_new_tokens, out_dir, k)
+        assisted_config(
+            pair_spec,
+            question_file,
+            limit,
+            max_new_tokens,
+            out_dir,
+            k,
+            schedule=assistant_schedule,
+            minimum=assistant_min_tokens,
+            maximum=assistant_max_tokens or None,
+            ngram_first_tokens=ngram_first_tokens,
+            ngram_max_matching_size=max_matching_ngram_size,
+            ngram_min_matching_size=hybrid_min_matching_ngram_size,
+        )
         for k in draft_budgets
+    )
+    configs.extend(
+        ngram_config(
+            pair_spec,
+            question_file,
+            limit,
+            max_new_tokens,
+            out_dir,
+            value,
+            max_matching_ngram_size,
+        )
+        for value in ngram_budgets
     )
 
     if only:
