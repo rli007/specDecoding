@@ -1,0 +1,93 @@
+[
+  {
+    "name": "llama2_N17_full",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--random-weights",
+      "--model",
+      "meta-llama/Llama-2-7b-hf",
+      "--tokens",
+      "17",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/llama2_N17_full"
+    ],
+    "log": "scratch/repo_efficiency_20260907/llama2_N17_full.log"
+  },
+  {
+    "name": "llama2_N17_cache1152",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--random-weights",
+      "--model",
+      "meta-llama/Llama-2-7b-hf",
+      "--tokens",
+      "17",
+      "--audit-cache-slots",
+      "1152",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/llama2_N17_cache1152"
+    ],
+    "log": "scratch/repo_efficiency_20260907/llama2_N17_cache1152.log"
+  },
+  {
+    "name": "native_N1_cache1152",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--random-weights",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "1",
+      "--audit-cache-slots",
+      "1152",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/native_N1_cache1152"
+    ],
+    "log": "scratch/repo_efficiency_20260907/native_N1_cache1152.log"
+  },
+  {
+    "name": "native_N33_cache1152",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--random-weights",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "33",
+      "--audit-cache-slots",
+      "1152",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/native_N33_cache1152"
+    ],
+    "log": "scratch/repo_efficiency_20260907/native_N33_cache1152.log"
+  },
+  {
+    "name": "eagle_N24_cache1152",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--random-weights",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "24",
+      "--audit-mode",
+      "floating_tree",
+      "--no-kivi",
+      "--audit-cache-slots",
+      "1152",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/eagle_N24_cache1152"
+    ],
+    "log": "scratch/repo_efficiency_20260907/eagle_N24_cache1152.log"
+  }
+]

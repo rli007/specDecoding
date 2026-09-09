@@ -1,0 +1,39 @@
+{
+  "target_ms": {
+    "1": 137.756737,
+    "13": 159.753213,
+    "15": 163.005169,
+    "17": 166.465214,
+    "2": 141.30165,
+    "25": 179.681959,
+    "33": 193.356983,
+    "5": 146.284126,
+    "7": 149.653002,
+    "9": 152.957399
+  },
+  "draft_ms": {
+    "1": 4.849807,
+    "2": 5.195897
+  },
+  "target_sources": [
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N1/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N13/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N15/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N17/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N2/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N25/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N33/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N5/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N7/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N9/summary.json"
+  ],
+  "draft_sources": [
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/jack160/N1/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/jack160/N2/summary.json"
+  ],
+  "hardware": "32 GB/s, 1.75 MiB, 16 banks x 32 B, 64x64, inherited vector width 64, 1 GHz",
+  "numerics": "NF4 target with INT6 attention/head input, BF16 norm/softmax, KIVI uint2 signed FP8 parameters",
+  "context": 1024,
+  "cache_slots": 2048,
+  "extrapolation": "One-layer decoder span extrapolated to full model; direct shape anchors, linear interpolation between anchors"
+}

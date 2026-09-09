@@ -1,0 +1,323 @@
+{
+  "stage": "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_tree_validation",
+  "candidates": [
+    {
+      "config": {
+        "name": "N24_D5_K6",
+        "nodes": 24,
+        "depth": 5,
+        "width": 6
+      },
+      "precision": "sphinx_mixed",
+      "oracle_replay": false,
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_tree_validation/N24_D5_K6.json",
+      "all": {
+        "target_ms": 7479.1763999999985,
+        "draft_frontier_ms": 1610.4786749999996,
+        "extra_transfer_ms": 14.676463999999996,
+        "controller_ms": 94.50000000000003,
+        "tokens": 223,
+        "steps": 45,
+        "draft_carry_ms": 342.19378325,
+        "total_ms": 9541.025322249998,
+        "tokens_per_second": 23.372750041859376,
+        "tokens_per_step": 4.955555555555556,
+        "speedup": 3.5366532820439613,
+        "controller_us_per_pool_item": 10,
+        "turns": [
+          {
+            "question_id": 82,
+            "category": "writing",
+            "target_ms": 4321.301919999999,
+            "draft_frontier_ms": 930.4987899999998,
+            "extra_transfer_ms": 8.471775999999998,
+            "controller_ms": 54.60000000000002,
+            "tokens": 128,
+            "steps": 26,
+            "draft_carry_ms": 198.86787375,
+            "total_ms": 5513.740359749999,
+            "tokens_per_second": 23.21473113503729
+          },
+          {
+            "question_id": 112,
+            "category": "math",
+            "target_ms": 3157.8744799999995,
+            "draft_frontier_ms": 679.9798849999999,
+            "extra_transfer_ms": 6.204687999999998,
+            "controller_ms": 39.90000000000001,
+            "tokens": 95,
+            "steps": 19,
+            "draft_carry_ms": 143.32590950000005,
+            "total_ms": 4027.2849624999994,
+            "tokens_per_second": 23.589093119704962
+          }
+        ]
+      },
+      "training": null,
+      "heldout": {
+        "target_ms": 7479.1763999999985,
+        "draft_frontier_ms": 1610.4786749999996,
+        "extra_transfer_ms": 14.676463999999996,
+        "controller_ms": 94.50000000000003,
+        "tokens": 223,
+        "steps": 45,
+        "draft_carry_ms": 342.19378325,
+        "total_ms": 9541.025322249998,
+        "tokens_per_second": 23.372750041859376,
+        "tokens_per_step": 4.955555555555556,
+        "speedup": 3.5366532820439613,
+        "controller_us_per_pool_item": 10,
+        "turns": [
+          {
+            "question_id": 82,
+            "category": "writing",
+            "target_ms": 4321.301919999999,
+            "draft_frontier_ms": 930.4987899999998,
+            "extra_transfer_ms": 8.471775999999998,
+            "controller_ms": 54.60000000000002,
+            "tokens": 128,
+            "steps": 26,
+            "draft_carry_ms": 198.86787375,
+            "total_ms": 5513.740359749999,
+            "tokens_per_second": 23.21473113503729
+          },
+          {
+            "question_id": 112,
+            "category": "math",
+            "target_ms": 3157.8744799999995,
+            "draft_frontier_ms": 679.9798849999999,
+            "extra_transfer_ms": 6.204687999999998,
+            "controller_ms": 39.90000000000001,
+            "tokens": 95,
+            "steps": 19,
+            "draft_carry_ms": 143.32590950000005,
+            "total_ms": 4027.2849624999994,
+            "tokens_per_second": 23.589093119704962
+          }
+        ]
+      },
+      "greedy_equal_turns": 0,
+      "turns": 2,
+      "sensitivity": {
+        "0": 23.606563513332677,
+        "10": 23.372750041859376,
+        "50": 22.48204765641383,
+        "100": 21.45979469659951
+      }
+    },
+    {
+      "config": {
+        "name": "N28_D5_K6",
+        "nodes": 28,
+        "depth": 5,
+        "width": 6
+      },
+      "precision": "sphinx_mixed",
+      "oracle_replay": false,
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_tree_validation/N28_D5_K6.json",
+      "all": {
+        "target_ms": 7278.204596000001,
+        "draft_frontier_ms": 1538.9018449999996,
+        "extra_transfer_ms": 15.698256,
+        "controller_ms": 92.02000000000001,
+        "tokens": 231,
+        "steps": 43,
+        "draft_carry_ms": 326.449941,
+        "total_ms": 9251.274638,
+        "tokens_per_second": 24.96953220382819,
+        "tokens_per_step": 5.372093023255814,
+        "speedup": 3.7782707581099912,
+        "controller_us_per_pool_item": 10,
+        "turns": [
+          {
+            "question_id": 82,
+            "category": "writing",
+            "target_ms": 3892.993156000001,
+            "draft_frontier_ms": 823.1335449999998,
+            "extra_transfer_ms": 8.37288,
+            "controller_ms": 49.220000000000006,
+            "tokens": 121,
+            "steps": 23,
+            "draft_carry_ms": 175.052766,
+            "total_ms": 4948.772347000001,
+            "tokens_per_second": 24.45050843232898
+          },
+          {
+            "question_id": 112,
+            "category": "math",
+            "target_ms": 3385.2114400000005,
+            "draft_frontier_ms": 715.7682999999998,
+            "extra_transfer_ms": 7.325375999999999,
+            "controller_ms": 42.800000000000004,
+            "tokens": 110,
+            "steps": 20,
+            "draft_carry_ms": 151.39717500000003,
+            "total_ms": 4302.502291000001,
+            "tokens_per_second": 25.56651747288982
+          }
+        ]
+      },
+      "training": null,
+      "heldout": {
+        "target_ms": 7278.204596000001,
+        "draft_frontier_ms": 1538.9018449999996,
+        "extra_transfer_ms": 15.698256,
+        "controller_ms": 92.02000000000001,
+        "tokens": 231,
+        "steps": 43,
+        "draft_carry_ms": 326.449941,
+        "total_ms": 9251.274638,
+        "tokens_per_second": 24.96953220382819,
+        "tokens_per_step": 5.372093023255814,
+        "speedup": 3.7782707581099912,
+        "controller_us_per_pool_item": 10,
+        "turns": [
+          {
+            "question_id": 82,
+            "category": "writing",
+            "target_ms": 3892.993156000001,
+            "draft_frontier_ms": 823.1335449999998,
+            "extra_transfer_ms": 8.37288,
+            "controller_ms": 49.220000000000006,
+            "tokens": 121,
+            "steps": 23,
+            "draft_carry_ms": 175.052766,
+            "total_ms": 4948.772347000001,
+            "tokens_per_second": 24.45050843232898
+          },
+          {
+            "question_id": 112,
+            "category": "math",
+            "target_ms": 3385.2114400000005,
+            "draft_frontier_ms": 715.7682999999998,
+            "extra_transfer_ms": 7.325375999999999,
+            "controller_ms": 42.800000000000004,
+            "tokens": 110,
+            "steps": 20,
+            "draft_carry_ms": 151.39717500000003,
+            "total_ms": 4302.502291000001,
+            "tokens_per_second": 25.56651747288982
+          }
+        ]
+      },
+      "greedy_equal_turns": 0,
+      "turns": 2,
+      "sensitivity": {
+        "0": 25.220392829960755,
+        "10": 24.96953220382819,
+        "50": 24.014085008100725,
+        "100": 22.917906602716332
+      }
+    },
+    {
+      "config": {
+        "name": "N60_D5_K10",
+        "nodes": 60,
+        "depth": 5,
+        "width": 10
+      },
+      "precision": "sphinx_mixed",
+      "oracle_replay": false,
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_tree_validation/N60_D5_K10.json",
+      "all": {
+        "target_ms": 7838.273800000001,
+        "draft_frontier_ms": 1458.9686666666664,
+        "extra_transfer_ms": 27.772544000000007,
+        "controller_ms": 228.00000000000009,
+        "tokens": 228,
+        "steps": 40,
+        "draft_carry_ms": 303.17494075,
+        "total_ms": 9856.189951416667,
+        "tokens_per_second": 23.132671054825675,
+        "tokens_per_step": 5.7,
+        "speedup": 3.500325672502,
+        "controller_us_per_pool_item": 10,
+        "turns": [
+          {
+            "question_id": 82,
+            "category": "writing",
+            "target_ms": 4311.050590000001,
+            "draft_frontier_ms": 802.4327666666665,
+            "extra_transfer_ms": 15.234080000000004,
+            "controller_ms": 125.40000000000005,
+            "tokens": 121,
+            "steps": 22,
+            "draft_carry_ms": 167.362661,
+            "total_ms": 5421.4800976666675,
+            "tokens_per_second": 22.318628459426936
+          },
+          {
+            "question_id": 112,
+            "category": "math",
+            "target_ms": 3527.2232100000006,
+            "draft_frontier_ms": 656.5359,
+            "extra_transfer_ms": 12.538464000000003,
+            "controller_ms": 102.60000000000004,
+            "tokens": 107,
+            "steps": 18,
+            "draft_carry_ms": 135.81227975000004,
+            "total_ms": 4434.709853750001,
+            "tokens_per_second": 24.127846810433507
+          }
+        ]
+      },
+      "training": null,
+      "heldout": {
+        "target_ms": 7838.273800000001,
+        "draft_frontier_ms": 1458.9686666666664,
+        "extra_transfer_ms": 27.772544000000007,
+        "controller_ms": 228.00000000000009,
+        "tokens": 228,
+        "steps": 40,
+        "draft_carry_ms": 303.17494075,
+        "total_ms": 9856.189951416667,
+        "tokens_per_second": 23.132671054825675,
+        "tokens_per_step": 5.7,
+        "speedup": 3.500325672502,
+        "controller_us_per_pool_item": 10,
+        "turns": [
+          {
+            "question_id": 82,
+            "category": "writing",
+            "target_ms": 4311.050590000001,
+            "draft_frontier_ms": 802.4327666666665,
+            "extra_transfer_ms": 15.234080000000004,
+            "controller_ms": 125.40000000000005,
+            "tokens": 121,
+            "steps": 22,
+            "draft_carry_ms": 167.362661,
+            "total_ms": 5421.4800976666675,
+            "tokens_per_second": 22.318628459426936
+          },
+          {
+            "question_id": 112,
+            "category": "math",
+            "target_ms": 3527.2232100000006,
+            "draft_frontier_ms": 656.5359,
+            "extra_transfer_ms": 12.538464000000003,
+            "controller_ms": 102.60000000000004,
+            "tokens": 107,
+            "steps": 18,
+            "draft_carry_ms": 135.81227975000004,
+            "total_ms": 4434.709853750001,
+            "tokens_per_second": 24.127846810433507
+          }
+        ]
+      },
+      "greedy_equal_turns": 0,
+      "turns": 2,
+      "sensitivity": {
+        "0": 23.680463425677708,
+        "10": 23.132671054825675,
+        "50": 21.173474932061747,
+        "100": 19.146486655839396
+      }
+    }
+  ],
+  "training_selected": {
+    "name": "N24_D5_K6",
+    "nodes": 24,
+    "depth": 5,
+    "width": 6
+  }
+}

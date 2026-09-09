@@ -1,0 +1,16 @@
+native_N33_cache1152 174.05 ms 28.54 GB/s payload
+llama2_N17_cache1152 148.41 ms 28.54 GB/s payload
+fold_context1152_N1 149.525 ms 26.59 GB/s payload
+slide_buffers 172.774 ms 27.5 GB/s payload
+vector128 172.65 ms 27.52 GB/s payload
+native_N17 172.649 ms 27.52 GB/s payload
+native_N1_cache1152 141.335 ms 27.89 GB/s payload
+cache1152 157.406 ms 28.33 GB/s payload
+double_accum 172.774 ms 27.5 GB/s payload
+eagle_N24_cache1152 152.656 ms 28.8 GB/s payload
+floating17 161.192 ms 27.96 GB/s payload
+split_bf16 174.166 ms 27.64 GB/s payload
+llama2_N17_full 166.465 ms 27.91 GB/s payload
+fold_context1151_N1 149.525 ms 26.59 GB/s payload
+jack160 {"source": "voyager_out/standard_sd_search_20260907/policy_search/jack160_mxnf4_int6/summary.json", "policy": {"name": "heuristic_4_32", "kind": "heuristic", "initial": 8, "low": 4, "high": 32}, "baseline_tok_s": 35.31905068844047, "tokens_per_step": 7.252124645892351, "target_fraction": 0.7611385094261408, "draft_fraction": 0.2388614905738593, "half_draft_cost_tok_s_fixed_acceptance": 40.109338929791534, "half_target_cost_tok_s_fixed_acceptance": 57.01856253854522, "fixed_step_hindsight_truncation_tok_s": 39.99929039869497, "remove_target_boundary_guard_fixed_numerics_tok_s": 36.897567809240364, "first128_tok_s": 22.534480843701473, "counts": {"selected_guesses": 7086, "accepted_guesses": 4414, "unneeded_after_first_mismatch": 2244, "capped_steps": 107, "zero_k_steps": 46}, "confidence_buckets": {"<0.5": {"positions": 673, "matches": 369}, "0.5-0.8": {"positions": 710, "matches": 607}, ">=0.8": {"positions": 3737, "matches": 3700}}, "caveat": "Hindsight sees rejection before drafting; it is not executable and is not a global optimum bound. Boundary-guard removal assumes a new transactional cache implementation and unchanged agreement."}
+llama1b {"source": "voyager_out/standard_sd_search_20260907/policy_search/llama1b_mxnf4_int6/summary.json", "policy": {"name": "recent_4_12_0.8", "kind": "recent", "low": 4, "high": 12, "threshold": 0.8}, "baseline_tok_s": 16.559577045155855, "tokens_per_step": 5.333333333333333, "target_fraction": 0.4862260941499658, "draft_fraction": 0.5137739058500341, "half_draft_cost_tok_s_fixed_acceptance": 22.28406177275062, "half_target_cost_tok_s_fixed_acceptance": 21.878534147220762, "fixed_step_hindsight_truncation_tok_s": 18.93581290978139, "remove_target_boundary_guard_fixed_numerics_tok_s": 16.751595512949805, "first128_tok_s": 13.799382992675207, "counts": {"selected_guesses": 5656, "accepted_guesses": 4160, "unneeded_after_first_mismatch": 1054, "capped_steps": 97, "zero_k_steps": 51}, "confidence_buckets": {"<0.5": {"positions": 800, "matches": 415}, "0.5-0.8": {"positions": 995, "matches": 908}, ">=0.8": {"positions": 3325, "matches": 3310}}, "caveat": "Hindsight sees rejection before drafting; it is not executable and is not a global optimum bound. Boundary-guard removal assumes a new transactional cache implementation and unchanged agreement."}

@@ -1,0 +1,12 @@
+{
+  "committed_only_attention_output": 0.96875,
+  "output_with_a_fully_masked_speculative_value": 0.0,
+  "masked_value": 1000,
+  "mask_weights": [
+    1,
+    0
+  ],
+  "format": "INT6, block64 on token axis, E5M3 scales, BF16 intermediates",
+  "mask_isolation": false,
+  "implication": "Keep speculative/residual values out of committed-cache scale groups; masking alone is insufficient."
+}

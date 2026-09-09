@@ -1,0 +1,96 @@
+Note that running a local entrypoint in detached mode only keeps the last triggered Modal function alive after the parent process has been killed or disconnected.
+✓ Initialized. View run at 
+https://modal.com/apps/ryan10035869/main/ap-evSfApZQIK8ixlFANghlUy
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/scripts/run_standard_sd_stopping_on_modal.p
+│   y
+├── 🔨 Created mount /Users/rli7/Desktop/specDecoding/decoders
+├── 🔨 Created mount /Users/rli7/Desktop/specDecoding/tools
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager
+│   -compiler
+└── 🔨 Created function collect.
+W0908 05:11:26.864000 4 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0908 05:11:26.927000 4 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+
+Loading weights:   0%|          | 0/111 [00:00<?, ?it/s]
+Loading weights:   2%|▏         | 2/111 [00:00<00:05, 18.82it/s]
+Loading weights: 100%|██████████| 111/111 [00:00<00:00, 544.07it/s]
+/usr/local/lib/python3.12/site-packages/torch/_dynamo/output_graph.py:2242: UserWarning: While compiling, we found certain side effects happened in the model.forward. Here are the list of potential sources you can double check: ["G['__import_transformers_dot_utils_dot_output_capturing']._active_collector"]
+  warnings.warn(
+JackFram/llama-160m ready: 1.02 GiB allocated, 1.26 GiB reserved
+COLLECT 81 1 512 1304
+COLLECT 81 2 1024 2972
+COLLECT 82 1 1536 3968
+COLLECT 82 2 2048 5296
+COLLECT 83 1 2560 9210
+COLLECT 83 2 3072 11510
+COLLECT 84 1 3584 13331
+COLLECT 84 2 4096 14370
+COLLECT 85 1 4608 15942
+COLLECT 85 2 5120 16918
+{
+  "exit_code": 0,
+  "elapsed_seconds": 171.629309354,
+  "command": [
+    "python",
+    "/repo/tools/standard_sd_stopping.py",
+    "collect",
+    "--agreement",
+    "/results/standard_sd_search_20260907/jack160_mxnf4_int6_kivi_turns10/agreement.json",
+    "--output",
+    "/results/standard_sd_stopping_20260907/jack160/branches.json",
+    "--draft-model",
+    "JackFram/llama-160m",
+    "--voyager-root",
+    "/opt/voyager-compiler"
+  ],
+  "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+  "estimated_resource_usd": 0.14029666263833374,
+  "estimate_excludes": "startup, build, storage; uses campaign resource rates"
+}
+W0908 05:14:15.727000 27 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0908 05:14:15.772000 27 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]
+Loading weights:  12%|█▏        | 18/146 [00:00<00:02, 57.99it/s]
+Loading weights:  25%|██▌       | 37/146 [00:00<00:01, 98.22it/s]
+Loading weights:  40%|████      | 59/146 [00:00<00:00, 127.44it/s]
+Loading weights:  59%|█████▉    | 86/146 [00:00<00:00, 167.67it/s]
+Loading weights: 100%|██████████| 146/146 [00:00<00:00, 199.85it/s]
+/usr/local/lib/python3.12/site-packages/torch/_dynamo/output_graph.py:2242: UserWarning: While compiling, we found certain side effects happened in the model.forward. Here are the list of potential sources you can double check: ["G['__import_transformers_dot_utils_dot_output_capturing']._active_collector"]
+  warnings.warn(
+meta-llama/Llama-3.2-1B ready: 5.58 GiB allocated, 8.27 GiB reserved
+COLLECT 81 1 512 4623
+COLLECT 81 2 1024 7361
+COLLECT 82 1 1536 11197
+COLLECT 82 2 2048 12647
+COLLECT 83 1 2560 14276
+COLLECT 83 2 3072 15412
+COLLECT 84 1 3584 16210
+COLLECT 84 2 4096 16752
+COLLECT 85 1 4608 17294
+COLLECT 85 2 5120 17898
+{
+  "exit_code": 0,
+  "elapsed_seconds": 356.9969017310001,
+  "command": [
+    "python",
+    "/repo/tools/standard_sd_stopping.py",
+    "collect",
+    "--agreement",
+    "/results/standard_sd_search_20260907/llama1b_mxnf4_int6_kivi_turns10/agreement.json",
+    "--output",
+    "/results/standard_sd_stopping_20260907/llama1b/branches.json",
+    "--draft-model",
+    "meta-llama/Llama-3.2-1B",
+    "--voyager-root",
+    "/opt/voyager-compiler"
+  ],
+  "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+  "estimated_resource_usd": 0.2918235473509887,
+  "estimate_excludes": "startup, build, storage; uses campaign resource rates"
+}
+✓ App completed. View run at 
+https://modal.com/apps/ryan10035869/main/ap-evSfApZQIK8ixlFANghlUy

@@ -291,7 +291,11 @@ python tools/run_medusa_mtbench.py \
 This writes FastChat-shaped answers to
 `run_logs/medusa_mtbench_mini_answers.jsonl` and detailed Medusa step traces to
 `run_logs/medusa_mtbench_mini_answers.traces.jsonl`. The bundled question file
-is only a local smoke test. For the real MT-Bench questions, download
+is only a local smoke test. `examples/mtbench_diverse5_questions.jsonl` is a
+small, disjoint follow-up set with one official MT-Bench question each from
+writing, roleplay, reasoning, math, and coding (IDs 86, 96, 106, 116, and 126).
+It is intended for workload-diversity checks, not for selecting a policy and
+then reporting that policy on the same five questions. For the full MT-Bench, download
 FastChat's `question.jsonl` and pass it with `--question-file`. A full
 paper-style run also needs an LLM judge, usually through the FastChat judge
 scripts, but start with generation-only because this inspectable Medusa verifier

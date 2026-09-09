@@ -1,0 +1,1005 @@
+{
+  "probes": {
+    "native_N33_cache1152": {
+      "extrapolated_full_model_ms": 174.050412,
+      "full_model_traffic_bytes": 4967698844.0,
+      "full_model_payload_bandwidth_GBs": 28.541724129903237,
+      "full_model_DRAM_payload_floor_ms": 155.240588875,
+      "full_model_counted_macs": 258726952960.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.3629164635358634,
+      "probe_busy_compute_fraction": 0.921359740739421,
+      "probe_busy_dram_fraction": 0.9670535269359841,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 5.158284,
+      "probe_layer_traffic_bytes": 146466600,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.899708
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.0306
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 1.011484
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.011092
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.312543
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.298963
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.239192
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.20048
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.160944
+        },
+        {
+          "kernel": "mul_8_fused",
+          "ms": 0.15614
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.130168
+        },
+        {
+          "kernel": "quantize_mx_default_4",
+          "ms": 0.112748
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "llama2_N17_cache1152": {
+      "extrapolated_full_model_ms": 148.410498,
+      "full_model_traffic_bytes": 4235412700.0,
+      "full_model_payload_bandwidth_GBs": 28.538497997628173,
+      "full_model_DRAM_payload_floor_ms": 132.356646875,
+      "full_model_counted_macs": 118024830976.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.1941551061974066,
+      "probe_busy_compute_fraction": 0.8843851853068614,
+      "probe_busy_dram_fraction": 0.9470894597643209,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 4.567489,
+      "probe_layer_traffic_bytes": 130186432,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 2.198591
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 0.780766
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 0.773773
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.769012
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.303343
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.222688
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.126545
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.125672
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.08312
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "fold_context1152_N1": {
+      "extrapolated_full_model_ms": 149.525145,
+      "full_model_traffic_bytes": 3975135692.0,
+      "full_model_payload_bandwidth_GBs": 26.58506495345649,
+      "full_model_DRAM_payload_floor_ms": 124.222990375,
+      "full_model_counted_macs": 8075345920.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.013185207076709405,
+      "probe_busy_compute_fraction": 0.9418720698636434,
+      "probe_busy_dram_fraction": 0.9502318829477555,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 4.402295,
+      "probe_layer_traffic_bytes": 115745944,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.639842
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 0.991861
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 0.987015
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.98047
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.307072
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.292062
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.288606
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.267456
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+          "ms": 0.078462
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+          "ms": 0.078462
+        },
+        {
+          "kernel": "matmul_3_fused",
+          "ms": 0.03792
+        },
+        {
+          "kernel": "matmul_4_fused",
+          "ms": 0.03792
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "slide_buffers": {
+      "extrapolated_full_model_ms": 172.774259,
+      "full_model_traffic_bytes": 4750544540.0,
+      "full_model_payload_bandwidth_GBs": 27.495673067826615,
+      "full_model_DRAM_payload_floor_ms": 148.454516875,
+      "full_model_counted_macs": 137276686336.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.19398037759779946,
+      "probe_busy_compute_fraction": 0.9336667022417537,
+      "probe_busy_dram_fraction": 0.9551915173701634,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 5.123308,
+      "probe_layer_traffic_bytes": 139827720,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.769892
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.011375
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.005237
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.996098
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.30336
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293851
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.286432
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.228657
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.219592
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.144048
+        },
+        {
+          "kernel": "mul_8_fused",
+          "ms": 0.14314
+        },
+        {
+          "kernel": "quantize_mx_default_4",
+          "ms": 0.103638
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "vector128": {
+      "extrapolated_full_model_ms": 172.649826,
+      "full_model_traffic_bytes": 4750544540.0,
+      "full_model_payload_bandwidth_GBs": 27.515489879497476,
+      "full_model_DRAM_payload_floor_ms": 148.454516875,
+      "full_model_counted_macs": 137276686336.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.19412018405393586,
+      "probe_busy_compute_fraction": 0.9334594944354924,
+      "probe_busy_dram_fraction": 0.9554610681632016,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 5.119421,
+      "probe_layer_traffic_bytes": 139827720,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.769891
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.01137
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.004927
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.996093
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.303343
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.28848
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.226481
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.219592
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.144048
+        },
+        {
+          "kernel": "mul_8_fused",
+          "ms": 0.14314
+        },
+        {
+          "kernel": "quantize_mx_default_4",
+          "ms": 0.103638
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "native_N17": {
+      "extrapolated_full_model_ms": 172.649282,
+      "full_model_traffic_bytes": 4750544540.0,
+      "full_model_payload_bandwidth_GBs": 27.5155765779553,
+      "full_model_DRAM_payload_floor_ms": 148.454516875,
+      "full_model_counted_macs": 137276686336.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.1941207957065237,
+      "probe_busy_compute_fraction": 0.9334592654416021,
+      "probe_busy_dram_fraction": 0.9554643563069453,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 5.119405,
+      "probe_layer_traffic_bytes": 139827720,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.769891
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.01137
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.004927
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.996093
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.303343
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.28848
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.226481
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.219592
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.144048
+        },
+        {
+          "kernel": "mul_8_fused",
+          "ms": 0.14314
+        },
+        {
+          "kernel": "quantize_mx_default_4",
+          "ms": 0.103638
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "native_N1_cache1152": {
+      "extrapolated_full_model_ms": 141.335165,
+      "full_model_traffic_bytes": 3941551372.0,
+      "full_model_payload_bandwidth_GBs": 27.887973753736375,
+      "full_model_DRAM_payload_floor_ms": 123.173480375,
+      "full_model_counted_macs": 7840464896.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.013543522590432466,
+      "probe_busy_compute_fraction": 0.9420337973585329,
+      "probe_busy_dram_fraction": 0.9665834968352044,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 4.146376,
+      "probe_layer_traffic_bytes": 114696728,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.639842
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 0.991861
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 0.987015
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.98047
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.292062
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.288606
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.1832
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.151648
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+          "ms": 0.078462
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+          "ms": 0.078462
+        },
+        {
+          "kernel": "matmul_3_fused",
+          "ms": 0.03792
+        },
+        {
+          "kernel": "matmul_4_fused",
+          "ms": 0.03792
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "cache1152": {
+      "extrapolated_full_model_ms": 157.40647,
+      "full_model_traffic_bytes": 4458647004.0,
+      "full_model_payload_bandwidth_GBs": 28.325690830878806,
+      "full_model_DRAM_payload_floor_ms": 139.332718875,
+      "full_model_counted_macs": 133283708928.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.20672573370078118,
+      "probe_busy_compute_fraction": 0.9406664186237181,
+      "probe_busy_dram_fraction": 0.9679431966794921,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 4.64326,
+      "probe_layer_traffic_bytes": 130707336,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.769891
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.01137
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.004927
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.996093
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.303343
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.17712
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.125672
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.123409
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.08312
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+          "ms": 0.080655
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+          "ms": 0.080655
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "double_accum": {
+      "extrapolated_full_model_ms": 172.774259,
+      "full_model_traffic_bytes": 4750544540.0,
+      "full_model_payload_bandwidth_GBs": 27.495673067826615,
+      "full_model_DRAM_payload_floor_ms": 148.454516875,
+      "full_model_counted_macs": 137276686336.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.19398037759779946,
+      "probe_busy_compute_fraction": 0.9336667022417537,
+      "probe_busy_dram_fraction": 0.9551915173701634,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 5.123308,
+      "probe_layer_traffic_bytes": 139827720,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.769892
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.011375
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.005237
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.996098
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.30336
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293851
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.286432
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.228657
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.219592
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.144048
+        },
+        {
+          "kernel": "mul_8_fused",
+          "ms": 0.14314
+        },
+        {
+          "kernel": "quantize_mx_default_4",
+          "ms": 0.103638
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "eagle_N24_cache1152": {
+      "extrapolated_full_model_ms": 152.6556,
+      "full_model_traffic_bytes": 4396363248.0,
+      "full_model_payload_bandwidth_GBs": 28.799226808580883,
+      "full_model_DRAM_payload_floor_ms": 137.3863515,
+      "full_model_counted_macs": 187359821824.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.2996427513959527,
+      "probe_busy_compute_fraction": 0.9445746179739478,
+      "probe_busy_dram_fraction": 0.972500959257559,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 4.493009,
+      "probe_layer_traffic_bytes": 128698432,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.826641
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.019708
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.004423
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 1.002779
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.307341
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.296065
+        },
+        {
+          "kernel": "softmax_fused",
+          "ms": 0.174039
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.142268
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.13252
+        },
+        {
+          "kernel": "quantize_mx_default_9",
+          "ms": 0.10946
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+          "ms": 0.081529
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+          "ms": 0.081529
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "floating17": {
+      "extrapolated_full_model_ms": 161.191507,
+      "full_model_traffic_bytes": 4507631076.0,
+      "full_model_payload_bandwidth_GBs": 27.964445273161942,
+      "full_model_DRAM_payload_floor_ms": 140.863471125,
+      "full_model_counted_macs": 136706260992.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.20705527618151742,
+      "probe_busy_compute_fraction": 0.9499988802481371,
+      "probe_busy_dram_fraction": 0.9620642065718237,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 4.761841,
+      "probe_layer_traffic_bytes": 132239928,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.769891
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.01137
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.004927
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.996093
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.303343
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.247034
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.226978
+        },
+        {
+          "kernel": "softmax_fused",
+          "ms": 0.218286
+        },
+        {
+          "kernel": "quantize_mx_default_9",
+          "ms": 0.190968
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+          "ms": 0.080655
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+          "ms": 0.080655
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "split_bf16": {
+      "extrapolated_full_model_ms": 174.165986,
+      "full_model_traffic_bytes": 4813459100.0,
+      "full_model_payload_bandwidth_GBs": 27.637193751482567,
+      "full_model_DRAM_payload_floor_ms": 150.420596875,
+      "full_model_counted_macs": 137276686336.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.19243031759370052,
+      "probe_busy_compute_fraction": 0.930297938053282,
+      "probe_busy_dram_fraction": 0.9563899541011569,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 5.166802,
+      "probe_layer_traffic_bytes": 141793800,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.769891
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 1.01137
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 1.004927
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.996093
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.3176
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.303343
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.244758
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.219592
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.144048
+        },
+        {
+          "kernel": "mul_8_fused",
+          "ms": 0.14314
+        },
+        {
+          "kernel": "quantize_mx_default_4",
+          "ms": 0.103638
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "llama2_N17_full": {
+      "extrapolated_full_model_ms": 166.465214,
+      "full_model_traffic_bytes": 4645668252.0,
+      "full_model_payload_bandwidth_GBs": 27.90774204633528,
+      "full_model_DRAM_payload_floor_ms": 145.177132875,
+      "full_model_counted_macs": 122017808384.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.1789533277505053,
+      "probe_busy_compute_fraction": 0.8636413098793156,
+      "probe_busy_dram_fraction": 0.929273733550174,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 5.131506,
+      "probe_layer_traffic_bytes": 143005504,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 2.198591
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 0.780766
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 0.773773
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.769012
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.356448
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.303343
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+          "ms": 0.293847
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.230577
+        },
+        {
+          "kernel": "softmax",
+          "ms": 0.219592
+        },
+        {
+          "kernel": "index_copy_default",
+          "ms": 0.144048
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    },
+    "fold_context1151_N1": {
+      "extrapolated_full_model_ms": 149.525145,
+      "full_model_traffic_bytes": 3975135692.0,
+      "full_model_payload_bandwidth_GBs": 26.58506495345649,
+      "full_model_DRAM_payload_floor_ms": 124.222990375,
+      "full_model_counted_macs": 8075345920.0,
+      "matrix_peak_equivalent_useful_work_fraction": 0.013185207076709405,
+      "probe_busy_compute_fraction": 0.9418720698636434,
+      "probe_busy_dram_fraction": 0.9502318829477555,
+      "probe_busy_either_fraction": 1.0,
+      "probe_layer_ms": 4.402295,
+      "probe_layer_traffic_bytes": 115745944,
+      "largest_kernel_spans_ms": [
+        {
+          "kernel": "model_lm_head",
+          "ms": 8.639842
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_up_proj_fused",
+          "ms": 0.991861
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_down_proj_fused",
+          "ms": 0.987015
+        },
+        {
+          "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+          "ms": 0.98047
+        },
+        {
+          "kernel": "matmul_mx_default_1_fused",
+          "ms": 0.307072
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+          "ms": 0.292062
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+          "ms": 0.288606
+        },
+        {
+          "kernel": "matmul_mx_default_fused",
+          "ms": 0.267456
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+          "ms": 0.078462
+        },
+        {
+          "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+          "ms": 0.078462
+        },
+        {
+          "kernel": "matmul_3_fused",
+          "ms": 0.03792
+        },
+        {
+          "kernel": "matmul_4_fused",
+          "ms": 0.03792
+        }
+      ],
+      "interpretation": "Payload rate is not hardware utilization. Busy intervals include stalls; matrix peak equivalent work is not an independent free-capacity estimate. Full-model traffic/work use the same one-layer extrapolation as latency."
+    }
+  },
+  "policies": {
+    "jack160": {
+      "source": "voyager_out/standard_sd_search_20260907/policy_search/jack160_mxnf4_int6/summary.json",
+      "policy": {
+        "name": "heuristic_4_32",
+        "kind": "heuristic",
+        "initial": 8,
+        "low": 4,
+        "high": 32
+      },
+      "baseline_tok_s": 35.31905068844047,
+      "tokens_per_step": 7.252124645892351,
+      "target_fraction": 0.7611385094261408,
+      "draft_fraction": 0.2388614905738593,
+      "half_draft_cost_tok_s_fixed_acceptance": 40.109338929791534,
+      "half_target_cost_tok_s_fixed_acceptance": 57.01856253854522,
+      "fixed_step_hindsight_truncation_tok_s": 39.99929039869497,
+      "remove_target_boundary_guard_fixed_numerics_tok_s": 36.897567809240364,
+      "first128_tok_s": 22.534480843701473,
+      "counts": {
+        "selected_guesses": 7086,
+        "accepted_guesses": 4414,
+        "unneeded_after_first_mismatch": 2244,
+        "capped_steps": 107,
+        "zero_k_steps": 46
+      },
+      "confidence_buckets": {
+        "<0.5": {
+          "positions": 673,
+          "matches": 369
+        },
+        "0.5-0.8": {
+          "positions": 710,
+          "matches": 607
+        },
+        ">=0.8": {
+          "positions": 3737,
+          "matches": 3700
+        }
+      },
+      "caveat": "Hindsight sees rejection before drafting; it is not executable and is not a global optimum bound. Boundary-guard removal assumes a new transactional cache implementation and unchanged agreement."
+    },
+    "llama1b": {
+      "source": "voyager_out/standard_sd_search_20260907/policy_search/llama1b_mxnf4_int6/summary.json",
+      "policy": {
+        "name": "recent_4_12_0.8",
+        "kind": "recent",
+        "low": 4,
+        "high": 12,
+        "threshold": 0.8
+      },
+      "baseline_tok_s": 16.559577045155855,
+      "tokens_per_step": 5.333333333333333,
+      "target_fraction": 0.4862260941499658,
+      "draft_fraction": 0.5137739058500341,
+      "half_draft_cost_tok_s_fixed_acceptance": 22.28406177275062,
+      "half_target_cost_tok_s_fixed_acceptance": 21.878534147220762,
+      "fixed_step_hindsight_truncation_tok_s": 18.93581290978139,
+      "remove_target_boundary_guard_fixed_numerics_tok_s": 16.751595512949805,
+      "first128_tok_s": 13.799382992675207,
+      "counts": {
+        "selected_guesses": 5656,
+        "accepted_guesses": 4160,
+        "unneeded_after_first_mismatch": 1054,
+        "capped_steps": 97,
+        "zero_k_steps": 51
+      },
+      "confidence_buckets": {
+        "<0.5": {
+          "positions": 800,
+          "matches": 415
+        },
+        "0.5-0.8": {
+          "positions": 995,
+          "matches": 908
+        },
+        ">=0.8": {
+          "positions": 3325,
+          "matches": 3310
+        }
+      },
+      "caveat": "Hindsight sees rejection before drafting; it is not executable and is not a global optimum bound. Boundary-guard removal assumes a new transactional cache implementation and unchanged agreement."
+    }
+  },
+  "eagle3": {
+    "target_ms": 70470.46207999998,
+    "draft_frontier_ms": 15174.28796,
+    "extra_transfer_ms": 135.692928,
+    "controller_ms": 890.3999999999992,
+    "tokens": 1820,
+    "steps": 424,
+    "draft_carry_ms": 3271.3339697500005,
+    "total_ms": 89942.17693774999,
+    "tokens_per_second": 20.23522291727098,
+    "tokens_per_step": 4.2924528301886795,
+    "speedup": 3.061897612180358,
+    "controller_us_per_pool_item": 10
+  },
+  "eagle3_sensitivity_tok_s": {
+    "0": 20.437548385724384,
+    "10": 20.23522291727098,
+    "50": 19.464454373983873,
+    "100": 18.579812818559887
+  },
+  "new_modal_spend_usd": 0
+}

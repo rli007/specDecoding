@@ -1,0 +1,360 @@
+"""Cost-aware EAGLE-3 experiments using the pinned official neural model.
+
+Actual dynamic trees are generated and verified for every configuration; unlike
+standard SD, EAGLE features depend on the accepted block, so rank replay alone
+cannot establish equivalence. Only first-turn public MT-Bench questions are used.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+TARGET = "meta-llama/Llama-3.1-8B-Instruct"
+DRAFT = "yuhuili/EAGLE3-LLaMA3.1-Instruct-8B"
+EAGLE_COMMIT = "cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b"
+TRAIN = (81, 91, 101, 111, 121, 131)
+HELDOUT = (82, 92, 102, 112, 122, 132)
+
+
+def write_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2) + "\n")
+    temporary.replace(path)
+
+
+def configurations():
+    points = [(60,5,10), (32,5,10), (16,5,10), (32,3,8),
+              (16,3,8), (24,5,4), (16,5,4), (32,7,4),
+              (24,7,4), (16,7,2), (12,5,2), (24,9,2),
+              (12,10,1), (8,6,1), (16,3,4), (32,5,8),
+              (48,7,6), (24,5,6), (48,9,4)]
+    return [{"name": f"N{n}_D{d}_K{k}", "nodes": n, "depth": d, "width": k}
+            for n,d,k in points]
+
+
+def choose_config(config, recent):
+    if "adaptive" not in config:
+        return config
+    branch = "high" if recent >= config["adaptive"]["threshold"] else "low"
+    return config["adaptive"][branch]
+
+
+def validate_config(config):
+    if "adaptive" in config:
+        for branch in ("low", "high"):
+            validate_config(config["adaptive"][branch])
+        return
+    n,d,k = (config[key] for key in ("nodes", "depth", "width"))
+    if min(n,k) < 1 or d < 0 or n - 1 > k + d*k*k:
+        raise ValueError(f"Invalid candidate-pool capacity: {config}")
+
+
+def set_config(model, config):
+    validate_config(config)
+    layer = model.ea_layer
+    layer.total_tokens = config["nodes"] - 1
+    layer.depth = config["depth"]
+    layer.top_k = config["width"]
+    layer._search_early_stop = config.get('early_stop',False)
+    layer.init_tree()
+
+
+def allocate_cache(model, length=4096):
+    from eagle.model.kv_cache import initialize_past_key_values
+    if not hasattr(model, "past_key_values"):
+        (model.past_key_values, model.past_key_values_data,
+         model.current_length_data) = initialize_past_key_values(model.base_model, max_length=length)
+    model.current_length_data.zero_()
+    model.base_model.model.tree_mask = None
+    model.base_model.model.tree_mode = None
+    model.ea_layer.reset_kv()
+
+
+def generate(model, prompt_ids, config, maximum, stops):
+    """Official greedy acceptance and KV gather, without unused final drafting.
+
+    Carry processes accepted target features with shifted token embeddings.
+    Every expansion round and every speculative physical cache position is
+    recorded, even if the selected target tree discards that candidate.
+    """
+    import torch
+    from eagle.model.utils import evaluate_posterior, tree_decoding
+    allocate_cache(model)
+    ids = prompt_ids.clone()
+    prompt_length = ids.shape[1]
+    started = time.perf_counter()
+    outputs, logits, _ = model(ids, past_key_values=model.past_key_values, output_orig=True)
+    features = torch.cat(outputs["hidden_states"], dim=-1)
+    pending = logits[:, -1:].argmax(-1)
+    torch.cuda.synchronize()
+    prefill_seconds = time.perf_counter() - started
+    started = time.perf_counter()
+    rows, recent = [], 4.0
+    while ids.shape[1] - prompt_length < maximum:
+        chosen = choose_config(config, recent)
+        set_config(model, chosen)
+        carry_width = features.shape[1]
+        root_prefix = ids.shape[1]
+        draft, retrieve, mask, positions = model.ea_layer.topK_genrate(
+            features, torch.cat((ids, pending), dim=1), model.base_model.lm_head, None)
+        model.base_model.model.tree_mask = mask
+        tree_logits, tree_features, _ = tree_decoding(
+            model, draft, model.past_key_values, positions, ids, retrieve)
+        padded = torch.cat((draft, torch.full((1,1), -1, dtype=torch.long, device=ids.device)), dim=1)
+        candidates = padded[0, retrieve]
+        best, accepted, next_logits = evaluate_posterior(tree_logits, candidates, None)
+        raw_count = int(accepted) + 1
+        count = min(raw_count, maximum - (ids.shape[1] - prompt_length))
+        block = candidates[best, :count]
+        for j, token in enumerate(block.tolist()):
+            if token in stops:
+                count = j + 1
+                break
+        block = candidates[best, :count]
+        selected = retrieve[best, :count] + root_prefix
+        for data in model.past_key_values_data:
+            gathered = data[..., selected.to(data.device), :]
+            data[..., root_prefix:root_prefix + count, :].copy_(gathered)
+        model.current_length_data.fill_(root_prefix + count)
+        features = tree_features[:, retrieve[best, :count]]
+        pending = next_logits.argmax().reshape(1,1)
+        ids = torch.cat((ids, block[None].to(ids.device)), dim=1)
+        actual_depth = model.ea_layer._search_expansions
+        rows.append({"prefix": root_prefix, "nodes": draft.shape[1], "depth": actual_depth,
+                     "configured_depth":chosen['depth'],"bound_checks":model.ea_layer._search_bound_checks,
+                     "width": chosen["width"], "carry_width": carry_width,
+                     "initial_carry": len(rows) == 0, "appended": count,
+                     "raw_appended": raw_count, "tree_max_depth": int(positions.max()),
+                     "candidate_pool": chosen["width"] + actual_depth*chosen["width"]**2,
+                     "draft_speculative_slots": actual_depth*chosen["width"],
+                     "recent_before": recent})
+        recent = .75*recent + .25*raw_count
+        if int(block[-1]) in stops:
+            break
+    torch.cuda.synchronize()
+    return {"tokens": ids[0,prompt_length:].tolist(), "steps": rows,
+            "prefill_seconds": prefill_seconds, "decode_seconds": time.perf_counter()-started}
+
+
+def baseline(model, prompt, maximum, stops):
+    import torch
+    allocate_cache(model)
+    result = []
+    incoming = prompt
+    for _ in range(maximum):
+        _, logits, _ = model(incoming, past_key_values=model.past_key_values, output_orig=True)
+        incoming = logits[:, -1:].argmax(-1)
+        token = int(incoming.item())
+        result.append(token)
+        if token in stops:
+            break
+    return result
+
+
+def reference_features(model, prompt, maximum, stops):
+    """Sequential target features, aligned with each input token position."""
+    import torch
+    allocate_cache(model)
+    result, features = [], []
+    incoming = prompt
+    for i in range(maximum + 1):
+        outputs, logits, _ = model(incoming, past_key_values=model.past_key_values, output_orig=True)
+        features.append(torch.cat(outputs['hidden_states'],dim=-1).cpu())
+        if i == maximum or (result and result[-1] in stops):
+            break
+        incoming = logits[:, -1:].argmax(-1)
+        result.append(int(incoming.item()))
+    return result, torch.cat(features,dim=1)
+
+
+def longest_match(paths, draft_ids, tokens, offset):
+    best_path, best_count = None, 0
+    for path in paths:
+        count = 0
+        for node in path:
+            if node < 0 or offset+count >= len(tokens) or draft_ids[node] != tokens[offset+count]:
+                break
+            count += 1
+        if count > best_count:
+            best_path,best_count = path,count
+    return best_path,best_count
+
+
+def generate_from_reference(model, prompt, tokens, all_features, config, verify_bound=0):
+    """Run every actual EAGLE draft branch against a fixed target oracle.
+
+    Both target tokens and the multi-layer features are from sequential target
+    execution. This isolates proposal efficiency; it does not validate batched
+    quantized target verification or give GPU end-to-end throughput.
+    """
+    import torch
+    model.ea_layer.reset_kv()
+    device = prompt.device
+    prefix = prompt.shape[1]
+    all_ids = torch.cat((prompt,torch.tensor([tokens],device=device)),dim=1)
+    features = all_features[:,:prefix].to(device)
+    offset, recent, rows = 0, 4.0, []
+    started = time.perf_counter()
+    while offset < len(tokens):
+        chosen = choose_config(config,recent)
+        set_config(model,chosen)
+        carry = features.shape[1]
+        saved_kv = model.ea_layer.stable_kv
+        draft,retrieve,mask,positions = model.ea_layer.topK_genrate(
+            features,all_ids[:,:prefix+offset+1],model.base_model.lm_head,None)
+        actual_depth = model.ea_layer._search_expansions
+        bound_checks = model.ea_layer._search_bound_checks
+        compared = False
+        checked = sum(row.get('bound_tree_verified',False) for row in rows)
+        if chosen.get('early_stop') and checked<verify_bound and (not rows or actual_depth<chosen['depth']):
+            stable = model.ea_layer.stable_kv
+            model.ea_layer.stable_kv = saved_kv
+            model.ea_layer._search_early_stop = False
+            original = model.ea_layer.topK_genrate(features,all_ids[:,:prefix+offset+1],model.base_model.lm_head,None)
+            for a,b in zip((draft,retrieve,mask,positions),original):
+                torch.testing.assert_close(a,b,rtol=0,atol=0)
+            model.ea_layer.stable_kv = stable
+            model.ea_layer._search_early_stop = True
+            compared = True
+        draft_ids = draft[0].tolist()
+        best_path,best_count = longest_match(retrieve.tolist(),draft_ids,tokens,offset)
+        assert best_count >= 1 and draft_ids[0] == tokens[offset]
+        rows.append({'prefix':prefix+offset,'nodes':draft.shape[1],'depth':actual_depth,
+                     'configured_depth':chosen['depth'],'bound_checks':bound_checks,'bound_tree_verified':compared,
+                     'width':chosen['width'],'carry_width':carry,'initial_carry':offset==0,
+                     'appended':best_count,'raw_appended':best_count,'tree_max_depth':int(positions.max()),
+                     'candidate_pool':chosen['width']+actual_depth*chosen['width']**2,
+                     'draft_speculative_slots':actual_depth*chosen['width'],'recent_before':recent})
+        features = all_features[:,prefix+offset:prefix+offset+best_count].to(device)
+        offset += best_count
+        recent = .75*recent + .25*best_count
+    torch.cuda.synchronize()
+    return {'tokens':tokens,'steps':rows,'prefill_seconds':None,
+            'decode_seconds':time.perf_counter()-started,'oracle_replay':True}
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--configs", type=Path)
+    parser.add_argument("--question-ids", default=",".join(map(str,TRAIN)))
+    parser.add_argument("--max-tokens", type=int, default=128)
+    parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--oracle", action="store_true")
+    parser.add_argument("--precision", choices=('bf16','draft_int6','target_mixed','sphinx_mixed'),default='bf16')
+    parser.add_argument("--quantization-maps", type=Path)
+    parser.add_argument("--reference-source", type=Path)
+    parser.add_argument("--verify-bound", type=int,default=0)
+    args = parser.parse_args()
+    import urllib.request
+    import torch
+    from eagle.model.ea_model import EaModel
+    torch.set_num_threads(2)
+    torch.manual_seed(0)
+    torch.set_grad_enabled(False)
+    args.output.mkdir(parents=True, exist_ok=True)
+    question_file = Path("/tmp/eagle3_mtbench_questions.jsonl")
+    if not question_file.exists():
+        urllib.request.urlretrieve("https://raw.githubusercontent.com/lm-sys/FastChat/main/fastchat/llm_judge/data/mt_bench/question.jsonl", question_file)
+    wanted = set(map(int, args.question_ids.split(",")))
+    questions = [json.loads(line) for line in question_file.read_text().splitlines() if line.strip()]
+    questions = [q for q in questions if q["question_id"] in wanted]
+    assert len(questions) == len(wanted)
+    configs = json.loads(args.configs.read_text()) if args.configs else configurations()
+    if args.smoke:
+        configs = configs[:1] + [configurations()[6]]
+    for config in configs:
+        validate_config(config)
+    model = EaModel.from_pretrained(base_model_path=TARGET, ea_model_path=DRAFT,
+        torch_dtype=torch.bfloat16, low_cpu_mem_usage=True, device_map="auto",
+        use_eagle3=True, total_token=60, depth=5, top_k=10).eval()
+    from tools.eagle3_early_stop import install as install_bound
+    bound_provenance = install_bound(model.ea_layer)
+    from huggingface_hub import try_to_load_from_cache
+    provenance = {'model_config_cache_paths':{
+        key:str(try_to_load_from_cache(key,'config.json')) for key in (TARGET,DRAFT)},
+        'source_sha256':{name:hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest()
+                         for name in ('eagle3_search.py','eagle3_quantization.py','eagle3_early_stop.py')},
+                  'early_stop':bound_provenance}
+    if args.precision != 'bf16':
+        from tools.eagle3_quantization import Quantizer,install
+        quantizer = Quantizer(args.quantization_maps,model.ea_layer.lm_head.weight.device,compile_kernel=True)
+        if args.precision in ('target_mixed','sphinx_mixed') and not (args.oracle and args.reference_source):
+            print('QUANTIZE TARGET',install(model.base_model,quantizer,'nf4_6'),flush=True)
+        if args.precision != 'target_mixed':
+            print('QUANTIZE DRAFT',install(model.ea_layer,quantizer,'int6'),flush=True)
+    tokenizer = model.get_tokenizer()
+    stops = {tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids("<|eot_id|>")}
+    prompts, saved_features = {}, {}
+    baseline_file = args.output / "baselines.json"
+    references = json.loads(baseline_file.read_text()) if baseline_file.exists() else {}
+    if args.reference_source:
+        assert args.oracle, 'Reference reuse is only supported for oracle replay'
+        source_evidence = next(args.reference_source.glob('N*.json'))
+        evidence = json.loads(source_evidence.read_text())
+        assert evidence['max_tokens'] == args.max_tokens
+        source_quant = evidence['precision'] in ('target_mixed','sphinx_mixed')
+        assert source_quant == (args.precision in ('target_mixed','sphinx_mixed'))
+        references = json.loads((args.reference_source/'baselines.json').read_text())
+        write_json(baseline_file,references)
+    for question in questions:
+        qid = str(question["question_id"])
+        prompt = tokenizer.apply_chat_template([
+            {"role":"system", "content":"You are a helpful assistant."},
+            {"role":"user", "content":question["turns"][0]}], tokenize=False, add_generation_prompt=True)
+        ids = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").input_ids.cuda()
+        prompts[qid] = ids
+        feature_file = (args.reference_source or args.output) / f'features_{qid}.pt'
+        if qid in references:
+            assert references[qid]['prompt_ids'] == ids[0].tolist()
+        if qid not in references or (args.oracle and not feature_file.exists()):
+            if args.oracle:
+                tokens,features = reference_features(model,ids,args.max_tokens,stops)
+                torch.save(features,feature_file)
+            else:
+                tokens = baseline(model,ids,args.max_tokens,stops)
+            references[qid] = {"tokens": tokens,
+                               "prompt_ids": ids[0].tolist(), "category": question["category"]}
+            write_json(baseline_file, references)
+        if args.oracle:
+            saved_features[qid] = torch.load(feature_file,weights_only=True)
+        print("BASELINE", qid, len(references[qid]["tokens"]), flush=True)
+    for config in configs:
+        output = args.output / (config["name"] + ".json")
+        if output.exists() and json.loads(output.read_text()).get("status") == "complete":
+            print("REUSE", config["name"], flush=True)
+            continue
+        records = []
+        for question in questions:
+            qid = str(question["question_id"])
+            ref = references[qid]["tokens"]
+            result = (generate_from_reference(model,prompts[qid],ref,saved_features[qid],config,args.verify_bound)
+                      if args.oracle else generate(model, prompts[qid], config, args.max_tokens, stops))
+            common = 0
+            while common < min(len(ref), len(result["tokens"])) and ref[common] == result["tokens"][common]:
+                common += 1
+            result.update(question_id=int(qid), category=question["category"],
+                          greedy_equal=result["tokens"] == ref, matching_prefix=common,
+                          prompt_tokens=prompts[qid].shape[1])
+            records.append(result)
+            print("RESULT", config["name"], qid, len(result["tokens"]), len(result["steps"]),
+                  "equal", result["greedy_equal"], flush=True)
+        write_json(output, {"status":"complete", "config":config, "records":records,
+                   "precision":args.precision, "cache":"floating BF16; no native KIVI",
+                   "oracle_replay":args.oracle, "target":TARGET, "draft":DRAFT,
+                   "eagle_commit":EAGLE_COMMIT, "max_tokens":args.max_tokens,
+                   "provenance":provenance,
+                   "reference_source":str(args.reference_source) if args.reference_source else None,
+                   "question_file_sha256":hashlib.sha256(question_file.read_bytes()).hexdigest()})
+
+
+if __name__ == "__main__":
+    main()

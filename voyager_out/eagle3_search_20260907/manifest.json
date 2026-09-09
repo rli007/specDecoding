@@ -1,0 +1,17 @@
+{
+  "sha256": {
+    "tools/eagle3_search.py": "1984ac2b8fae5c21ed8239751549f0f198c79c6031e2cce840dad1e9e3a87dec",
+    "tools/eagle3_quantization.py": "c2db186ead0871e458cffd229f6d52df37afa5035e340c36c9116a4b4a8c6fa9",
+    "tools/eagle3_early_stop.py": "bb9cd1932a87508f8b8a4f0928dd0b48d8606968202643b375da78b24b73e339",
+    "tools/profile_eagle3_cost.py": "2f5f6220cda28e8583e3d3df7a43535a166747b8d06137adf38c4fe08025187b",
+    "tools/profile_eagle3_target_cost.py": "81a30cd5cb81ce8f0c0a0def52f389e3916be4cc21537c646675a6ec4498d139",
+    "tools/run_eagle3_cost_sweep.py": "076b07c033da8e7a3df3f067e11e02a70de20a73b638ec3121724316bcfce15c",
+    "tools/summarize_eagle3_search.py": "23467ecde0a4ffb911de86a1dfe4a13a5a229d9f3f4b36e1879c55d79b4194f6",
+    "tools/report_eagle3_search.py": "9a92a142a86f1fa5ae8cf1e9289359072efce644534efb4b8e332887e4666e31",
+    "tools/test_eagle3_search.py": "9c1bf1299f6968a35645d297b6ccf0af90400025794c7533f56c9ec11e747003",
+    "tools/check_eagle3_quantized_mask.py": "2264415a72b1f12e503d08a2ccf47c082bb8084c412d99a13ba26534695c0b1f",
+    "scripts/run_eagle3_search_on_modal.py": "f0cd5287b5bd24cf407eb2428d932c26788f3c9d05018bd76784afae09db7d06",
+    "voyager_out/eagle3_search_20260907/frozen_selection.json": "2e00e753f6560a54c592d737a1eb683e5d5f978bc43550b95ccd6f77339f0c3b",
+    "voyager_out/eagle3_search_20260907/quantization_maps.json": "3e3bedf1f5084e4e37bce3f5dcd801424c3d8c29d574ef0ca813f7b297bf44f5"
+  }
+}

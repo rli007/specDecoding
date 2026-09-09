@@ -238,6 +238,11 @@ def main() -> None:
         # decoder-layer cost from fixed embeddings/final norm/lm_head work.
         model.model.layers = nn.ModuleList(model.model.layers[: args.num_layers])
         model.config.num_hidden_layers = args.num_layers
+        # Newer Transformers configs (including Qwen2) carry one cache type
+        # entry per original decoder layer. StaticCache sizes itself from this
+        # list when present, so keep it aligned with the truncated layer stack.
+        if getattr(model.config, "layer_types", None) is not None:
+            model.config.layer_types = model.config.layer_types[: args.num_layers]
 
     tokenizer = AutoTokenizer.from_pretrained(
         args.tokenizer_name_or_path or args.model_name_or_path
@@ -422,8 +427,6 @@ def main() -> None:
         transform(
             gm,
             example_args,
-            context_len=args.context_length,
-            max_new_tokens=128,
             **sphinx_transform_args(args, build_vector_pipeline()),
         )
         voyager_compile(

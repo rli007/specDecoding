@@ -1,0 +1,323 @@
+{
+  "llama2": {
+    "screen_best": {
+      "draft_key": "jack160",
+      "qconfig": "mxnf4_int6",
+      "policy": {
+        "name": "confidence_6_24_0.8",
+        "kind": "confidence",
+        "low": 6,
+        "high": 24,
+        "threshold": 0.8
+      },
+      "tokens_per_second": 35.38141865976748,
+      "speedup": 4.874028785000481,
+      "target_time_fraction": 0.700995910033206,
+      "training_tps": 31.744081777627855,
+      "heldout_tps": 42.72471777429618,
+      "rollout_validated": true
+    },
+    "training_selected": {
+      "draft_key": "jack160",
+      "qconfig": "mxnf4_int6",
+      "policy": {
+        "name": "heuristic_4_32",
+        "kind": "heuristic",
+        "initial": 8,
+        "low": 4,
+        "high": 32
+      },
+      "tokens_per_second": 35.31905068844047,
+      "speedup": 4.865437176777162,
+      "target_time_fraction": 0.7611385094261408,
+      "training_tps": 32.405216372059655,
+      "heldout_tps": 40.82551544321405,
+      "rollout_validated": true
+    },
+    "control": {
+      "draft_key": "amd135",
+      "qconfig": "mxnf4_attn_head_int6",
+      "policy": {
+        "name": "fixed_k14",
+        "kind": "fixed",
+        "k": 14
+      },
+      "tokens_per_second": 29.96559580851701,
+      "speedup": 4.127962700842179,
+      "target_time_fraction": 0.7474139797011243,
+      "training_tps": 27.34367931992287,
+      "heldout_tps": 34.99963614545742,
+      "rollout_validated": false
+    },
+    "normal_tps": 7.259173103091141,
+    "screen_gain_over_control": 0.18073469607806558,
+    "heldout_gain_training_selected": 0.16645542466625796,
+    "first_128_tps": 21.742616173381997,
+    "first_128_control_tps": 20.767056988136225,
+    "question_gains": [
+      {
+        "question_id": 81,
+        "gain_over_control": 0.00787761529948905
+      },
+      {
+        "question_id": 82,
+        "gain_over_control": 0.1497887264780695
+      },
+      {
+        "question_id": 83,
+        "gain_over_control": 0.24405263348090744
+      },
+      {
+        "question_id": 84,
+        "gain_over_control": 0.15379217810632584
+      },
+      {
+        "question_id": 85,
+        "gain_over_control": 0.29076345425650896
+      }
+    ]
+  },
+  "llama31": {
+    "screen_best": {
+      "draft_key": "llama1b",
+      "qconfig": "w4a16",
+      "policy": {
+        "name": "heuristic_2_24",
+        "kind": "heuristic",
+        "initial": 8,
+        "low": 2,
+        "high": 24
+      },
+      "tokens_per_second": 16.823671420690086,
+      "speedup": 2.515561908611042,
+      "target_time_fraction": 0.421677295741355,
+      "training_tps": 13.71822497102417,
+      "heldout_tps": 25.47345483378331,
+      "rollout_validated": true
+    },
+    "training_selected": {
+      "draft_key": "llama1b",
+      "qconfig": "mxnf4_int6",
+      "policy": {
+        "name": "recent_4_12_0.8",
+        "kind": "recent",
+        "low": 4,
+        "high": 12,
+        "threshold": 0.8
+      },
+      "tokens_per_second": 16.559577045155855,
+      "speedup": 2.476073158815601,
+      "target_time_fraction": 0.4862260941499658,
+      "training_tps": 13.80981560891006,
+      "heldout_tps": 23.611833761006338,
+      "rollout_validated": true
+    },
+    "control": {
+      "draft_key": "llama1b",
+      "qconfig": "mxnf4_attn_head_int6",
+      "policy": {
+        "name": "fixed_k12",
+        "kind": "fixed",
+        "k": 12
+      },
+      "tokens_per_second": 13.085148785351032,
+      "speedup": 1.9565587694761872,
+      "target_time_fraction": 0.3517400212543383,
+      "training_tps": 10.092554550640697,
+      "heldout_tps": 23.56718689891709,
+      "rollout_validated": false
+    },
+    "normal_tps": 6.687838356552003,
+    "screen_gain_over_control": 0.28570730808383105,
+    "heldout_gain_training_selected": 0.001894450206583631,
+    "first_128_tps": 14.005920730789894,
+    "first_128_control_tps": 10.511256870338952,
+    "question_gains": [
+      {
+        "question_id": 81,
+        "gain_over_control": 0.41642183052078807
+      },
+      {
+        "question_id": 82,
+        "gain_over_control": 0.3911945591444135
+      },
+      {
+        "question_id": 83,
+        "gain_over_control": 0.2112529565573691
+      },
+      {
+        "question_id": 84,
+        "gain_over_control": 0.1080349088236443
+      },
+      {
+        "question_id": 85,
+        "gain_over_control": 0.051923216701639685
+      }
+    ]
+  },
+  "scope": "Projected steady-state decode on five writing questions; target block numerical equivalence unvalidated",
+  "configurations": 10,
+  "policies_per_configuration": 302,
+  "validation": [
+    {
+      "draft": "amd135",
+      "qconfig": "mxnf4_attn_head_int6",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 974,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "amd135",
+      "qconfig": "mxnf4_int6",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 933,
+          "status": "passed"
+        },
+        {
+          "policy": "recent_6_16_0.4",
+          "matched_steps": 750,
+          "status": "passed"
+        },
+        {
+          "policy": "heuristic_4_32",
+          "matched_steps": 790,
+          "status": "passed"
+        },
+        {
+          "policy": "fixed_k14",
+          "matched_steps": 743,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "amd135",
+      "qconfig": "w4a16",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 982,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "jack160",
+      "qconfig": "mxnf4_attn_head_int6",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 1004,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "jack160",
+      "qconfig": "mxnf4_int6",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 898,
+          "status": "passed"
+        },
+        {
+          "policy": "heuristic_4_32",
+          "matched_steps": 706,
+          "status": "passed"
+        },
+        {
+          "policy": "confidence_6_24_0.8",
+          "matched_steps": 621,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "jack68",
+      "qconfig": "mxnf4_attn_head_int6",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 1135,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "jack68",
+      "qconfig": "mxnf4_int6",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 1098,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "llama1b",
+      "qconfig": "mxnf4_attn_head_int6",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 993,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "llama1b",
+      "qconfig": "mxnf4_int6",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 950,
+          "status": "passed"
+        },
+        {
+          "policy": "heuristic_2_24",
+          "matched_steps": 817,
+          "status": "passed"
+        },
+        {
+          "policy": "fixed_k7",
+          "matched_steps": 1001,
+          "status": "passed"
+        },
+        {
+          "policy": "recent_4_12_0.8",
+          "matched_steps": 960,
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "draft": "llama1b",
+      "qconfig": "w4a16",
+      "checks": [
+        {
+          "policy": "fixed_k8",
+          "matched_steps": 957,
+          "status": "passed"
+        },
+        {
+          "policy": "heuristic_2_24",
+          "matched_steps": 806,
+          "status": "passed"
+        },
+        {
+          "policy": "recent_4_16_0.95",
+          "matched_steps": 959,
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "name": "vector128",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "17",
+      "--random-weights",
+      "--audit-vector",
+      "128",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/vector128"
+    ],
+    "log": "scratch/repo_efficiency_20260907/vector128.log"
+  },
+  {
+    "name": "slide_buffers",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "17",
+      "--random-weights",
+      "--audit-slide-buffers",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/slide_buffers"
+    ],
+    "log": "scratch/repo_efficiency_20260907/slide_buffers.log"
+  },
+  {
+    "name": "double_accum",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "17",
+      "--random-weights",
+      "--audit-double-accum",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/double_accum"
+    ],
+    "log": "scratch/repo_efficiency_20260907/double_accum.log"
+  },
+  {
+    "name": "cache1152",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "17",
+      "--random-weights",
+      "--audit-cache-slots",
+      "1152",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/cache1152"
+    ],
+    "log": "scratch/repo_efficiency_20260907/cache1152.log"
+  },
+  {
+    "name": "split_bf16",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "17",
+      "--random-weights",
+      "--no-kivi",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/split_bf16"
+    ],
+    "log": "scratch/repo_efficiency_20260907/split_bf16.log"
+  },
+  {
+    "name": "floating17",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "17",
+      "--random-weights",
+      "--audit-mode",
+      "floating_tree",
+      "--no-kivi",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/floating17"
+    ],
+    "log": "scratch/repo_efficiency_20260907/floating17.log"
+  }
+]

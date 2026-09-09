@@ -43,6 +43,7 @@ GPU_KIND = os.environ.get("SUITE_GPU", "A10G")
 RESULTS_DIR = "/results"
 MINI_QUESTIONS = "examples/mini_mtbench_questions.jsonl"
 FULL_QUESTIONS = "/tmp/mt_bench/question.jsonl"
+DIVERSE_QUESTIONS = "examples/mtbench_diverse5_questions.jsonl"
 QUESTION_URL = (
     "https://raw.githubusercontent.com/lm-sys/FastChat/main/"
     "fastchat/llm_judge/data/mt_bench/question.jsonl"
@@ -117,6 +118,20 @@ PAIRS = {
         "baseline_id": "llama-3.1-8b-greedy-baseline",
         "baseline_method": "llama-3.1-8b-baseline",
         "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-drafter-500m-from-1b",
+        "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b",
+        "medusa_method_prefix": "medusa-llama-3.1-8b",
+        "eagle_drafter": None,
+        "eagle_id": None,
+    },
+    "llama31_qwama500": {
+        "target": "meta-llama/Meta-Llama-3.1-8B",
+        "draft": "turboderp/Qwama-0.5B-Instruct",
+        "heads": None,
+        "prompt_style": "plain",
+        "stop": ["User:", "Assistant:"],
+        "baseline_id": "llama-3.1-8b-greedy-baseline",
+        "baseline_method": "llama-3.1-8b-baseline",
+        "assisted_id_prefix": "stripped-assisted-llama-3.1-8b-qwama-0.5b-instruct",
         "medusa_id_prefix": "first-principles-medusa-llama-3.1-8b",
         "medusa_method_prefix": "medusa-llama-3.1-8b",
         "eagle_drafter": None,
@@ -512,6 +527,7 @@ def main(
     parallel: bool = False,
     typical_temperature: float = 0.7,
     pair: str = "vicuna7b",
+    question_set: str = "writing5",
     only: str = "",
 ):
     """Suite = Medusa (greedy) at each tree size, greedy baseline, assisted K sweep,
@@ -523,6 +539,8 @@ def main(
         raise ValueError("--typical-temperature must be >= 0 (0 disables typical runs).")
     if pair not in PAIRS:
         raise ValueError(f"--pair must be one of {sorted(PAIRS)}")
+    if question_set not in {"writing5", "diverse5"}:
+        raise ValueError("--question-set must be writing5 or diverse5")
     pair_spec = PAIRS[pair]
     if assistant_schedule not in {"constant", "heuristic"}:
         raise ValueError("--assistant-schedule must be constant or heuristic")
@@ -540,9 +558,13 @@ def main(
         out_dir = f"{RESULTS_DIR}/smoke"
         sizes = [64]
     elif stage == "full":
-        question_file = FULL_QUESTIONS
+        question_file = (
+            FULL_QUESTIONS if question_set == "writing5" else DIVERSE_QUESTIONS
+        )
         # Limited runs get their own folder so a later full run can't overwrite them.
         out_dir = f"{RESULTS_DIR}/gpu_suite_full" if limit == 0 else f"{RESULTS_DIR}/gpu_suite_limit{limit}"
+        if question_set == "diverse5":
+            out_dir += "_diverse5"
         sizes = [int(part) for part in tree_sizes.split(",") if part.strip()]
     else:
         raise ValueError("stage must be 'smoke' or 'full'")

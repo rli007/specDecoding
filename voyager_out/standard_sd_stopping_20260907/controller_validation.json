@@ -1,0 +1,63 @@
+{
+  "compiler_command": [
+    "cc",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-shared",
+    "-fPIC",
+    "-I",
+    "/Users/rli7/Desktop/specDecoding",
+    "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_stopping_20260907/controller_check.c",
+    "-o",
+    "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_stopping_20260907/controller_check.so"
+  ],
+  "boundary_cases": 9975,
+  "models": {
+    "jack160": {
+      "policy": {
+        "name": "margin_0.5_k24_bank",
+        "rule": "margin",
+        "threshold": 0.5,
+        "max_k": 24,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          16,
+          24
+        ],
+        "kernel_bank": true
+      },
+      "checkpoint_mask_hex": "0x1011116",
+      "checked_steps": 686,
+      "status": "exact",
+      "scope": "Host C controller equals actual-neural-statistic replay; not a chip execution test"
+    },
+    "llama1b": {
+      "policy": {
+        "name": "margin_1_k24_bank",
+        "rule": "margin",
+        "threshold": 1.0,
+        "max_k": 24,
+        "checkpoints": [
+          1,
+          2,
+          4,
+          8,
+          12,
+          16,
+          24
+        ],
+        "kernel_bank": true
+      },
+      "checkpoint_mask_hex": "0x1011116",
+      "checked_steps": 877,
+      "status": "exact",
+      "scope": "Host C controller equals actual-neural-statistic replay; not a chip execution test"
+    }
+  }
+}

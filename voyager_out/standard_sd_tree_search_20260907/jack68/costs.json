@@ -1,0 +1,51 @@
+{
+  "target_ms": {
+    "1": 137.756737,
+    "13": 159.753213,
+    "15": 163.005169,
+    "17": 166.465214,
+    "2": 141.30165,
+    "25": 179.681959,
+    "33": 193.356983,
+    "5": 146.284126,
+    "7": 149.653002,
+    "9": 152.957399,
+    "49": 221.983603,
+    "65": 260.85696
+  },
+  "draft_ms": {
+    "1": 1.190637,
+    "2": 1.228313,
+    "16": 1.778965,
+    "32": 2.428613,
+    "4": 1.306151,
+    "8": 1.459586
+  },
+  "target_sources": [
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N1/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N13/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N15/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N17/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N2/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N25/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N33/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N5/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N7/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N9/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_target/llama2/N49/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_target/llama2/N65/summary.json"
+  ],
+  "draft_sources": [
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/jack68/N1/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/jack68/N2/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack68/N16/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack68/N32/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack68/N4/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack68/N8/summary.json"
+  ],
+  "target_kv_bytes_per_token": 524288,
+  "draft_kv_bytes_per_token": 6144,
+  "draft_vocab_size": 32000,
+  "hardware": "32 GB/s, 1.75 MiB, 64x64, 1GHz, vector width64",
+  "scope": "Native causal width schedules used as initial tree cost proxies; cache gather and extra selection charged separately."
+}

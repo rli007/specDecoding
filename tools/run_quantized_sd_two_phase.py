@@ -96,6 +96,22 @@ def require(args: argparse.Namespace, *names: str) -> None:
         raise ValueError(f"{args.phase} phase requires {', '.join(missing)}")
 
 
+def normalize_pad_token_id(generator, tokenizer) -> None:
+    """Keep synthetic right-padding IDs inside the model embedding table."""
+    model_vocab_size = getattr(tokenizer, "vocab_size", None)
+    if model_vocab_size is None:
+        model_vocab_size = len(tokenizer)
+    model_vocab_size = int(model_vocab_size)
+    if 0 <= int(generator.pad_token_id) < model_vocab_size:
+        return
+    valid_eos = sorted(
+        token
+        for token in normalize_eos_ids(generator)
+        if 0 <= token < model_vocab_size
+    )
+    generator.pad_token_id = valid_eos[0] if valid_eos else 0
+
+
 def move_graph_to(graph: torch.nn.Module, device: torch.device) -> None:
     """Move registered state plus every tensor read by an FX get_attr node."""
     graph.to(device)
@@ -139,6 +155,12 @@ def build_one(args: argparse.Namespace, model_id: str):
         cache_len=args.cache_len,
         device=build_device,
     )
+    # Some tokenizers expose added special-token aliases beyond the model's
+    # embedding table.  Qwama, for example, reports pad ID 128256 while its
+    # model vocabulary has rows 0..128255.  Right-padding is discarded before
+    # cache load and cannot affect logits at the last real prompt position, but
+    # the embedding lookup still requires every padded ID to be in range.
+    normalize_pad_token_id(generator, tokenizer)
     if build_device != device:
         # Prefill and decode share decoded weights while co-resident. Moving
         # both modules separately would duplicate those weights on the GPU.

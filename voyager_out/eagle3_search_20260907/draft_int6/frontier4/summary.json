@@ -1,0 +1,37 @@
+{
+  "status": "complete",
+  "mode": "frontier",
+  "width": 4,
+  "qconfig": "mxnf4_int6",
+  "latency_ms": 7.071084,
+  "hardware": {
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "vector_unit_width": null,
+    "frequency": 1.0,
+    "input_buffer_size": 1024,
+    "weight_buffer_size": 1024,
+    "accum_buffer_size": 1024,
+    "double_buffered_accum_buffer": false,
+    "scratchpad_size": 1835008,
+    "scratchpad_offset": 0,
+    "num_banks": 16,
+    "bank_width": 32,
+    "double_buffered_l2": true,
+    "dram_size": 16.0,
+    "dram_bandwidth": 32.0,
+    "dram_access_latency": 100.0
+  },
+  "cache": "BF16 2048 slots, context 1024",
+  "mask": "runtime causal carry / sibling frontier",
+  "position_ids": "runtime logical positions",
+  "weights": "seeded random, official EAGLE-3 8B adapter shapes",
+  "norm_softmax": "bf16",
+  "scratchpad_bytes": 1835008,
+  "dram_read_bytes": 202117096,
+  "dram_write_bytes": 3277496,
+  "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+  "elapsed_seconds": 32.8256777911447
+}

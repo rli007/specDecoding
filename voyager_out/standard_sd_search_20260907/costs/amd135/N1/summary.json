@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "model": "amd/AMD-Llama-135m",
+  "tokens": 1,
+  "qconfig": "mxnf4_attn_head_int6",
+  "kivi": true,
+  "norm_softmax": "bf16",
+  "context": 1024,
+  "cache_slots": 2048,
+  "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+  "hardware": {
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "vector_unit_width": null,
+    "frequency": 1.0,
+    "input_buffer_size": 1024,
+    "weight_buffer_size": 1024,
+    "accum_buffer_size": 1024,
+    "double_buffered_accum_buffer": false,
+    "scratchpad_size": 1835008,
+    "scratchpad_offset": 0,
+    "num_banks": 16,
+    "bank_width": 32,
+    "double_buffered_l2": true,
+    "dram_size": 16.0,
+    "dram_bandwidth": 32.0,
+    "dram_access_latency": 100.0
+  },
+  "latency_ms": 0.782198,
+  "decoder_layer_ms": 0.323647,
+  "rest_ms": 0.458551,
+  "extrapolated_layers": 12,
+  "extrapolated_full_model_ms": 4.342315,
+  "extrapolation": "Rest plus layer-count times first-layer span; requires deeper-graph validation",
+  "dram_read_bytes": 18412472,
+  "dram_write_bytes": 794888,
+  "dram_kv_bytes": 2214912,
+  "scratchpad_bytes": 1376384,
+  "elapsed_seconds": 20.648835999891162
+}

@@ -1,0 +1,85 @@
+{
+  "status": "complete",
+  "voyager_commit": "9dc7e5b8b51df2c3ec1701f59f97f95718518d85",
+  "model": "meta-llama/Llama-2-7b-hf",
+  "qconfig": "mxnf4_attn_head_int6",
+  "kivi": false,
+  "context_length": 1024,
+  "compile_scope": "one_decoder_layer_plus_embed_rotary_norm_lm_head; 32-layer value is affine extrapolation",
+  "hardware": {
+    "frequency_ghz": 1.0,
+    "dram_bandwidth_gbs": 32.0,
+    "dram_access_latency_ns": 100.0,
+    "scratchpad_bytes": 1835008,
+    "scratchpad_mib": 1.75,
+    "num_banks": 16,
+    "bank_width_bytes": 32,
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "double_buffered_l2": true
+  },
+  "points": [
+    {
+      "tokens": 1,
+      "name": "llama_decode_K1",
+      "latency_ms": 6.42443,
+      "decoder_layer_ms": 4.247641,
+      "rest_ms": 2.176789,
+      "extrapolated_full_model_ms": 138.101301,
+      "per_token_slot_ms": 6.42443,
+      "dram_read_mb": 186.0697,
+      "dram_weight_mb": 172.054613,
+      "dram_activation_mb": 3.177064,
+      "dram_kv_mb": 14.58176,
+      "dram_write_mb": 3.743737,
+      "busy_compute_ms": 5.659814,
+      "busy_dram_ms": 6.139396,
+      "scratchpad_bytes": 1720320,
+      "latency_vs_k1_pct": 0.0
+    },
+    {
+      "tokens": 6,
+      "name": "llama_verify_K6",
+      "latency_ms": 6.59849,
+      "decoder_layer_ms": 4.396043,
+      "rest_ms": 2.202447,
+      "extrapolated_full_model_ms": 142.875823,
+      "per_token_slot_ms": 1.0997483333333333,
+      "dram_read_mb": 188.814088,
+      "dram_weight_mb": 172.180648,
+      "dram_activation_mb": 8.537617,
+      "dram_kv_mb": 14.66368,
+      "dram_write_mb": 6.567857,
+      "busy_compute_ms": 5.874634,
+      "busy_dram_ms": 6.303779,
+      "scratchpad_bytes": 1835008,
+      "latency_vs_k1_pct": 2.709345420527587
+    },
+    {
+      "tokens": 64,
+      "name": "llama_verify_K64",
+      "latency_ms": 9.122894,
+      "decoder_layer_ms": 6.647758,
+      "rest_ms": 2.475136,
+      "extrapolated_full_model_ms": 215.203392,
+      "per_token_slot_ms": 0.14254521875,
+      "dram_read_mb": 222.081296,
+      "dram_weight_mb": 174.082584,
+      "dram_activation_mb": 71.043849,
+      "dram_kv_mb": 17.063936,
+      "dram_write_mb": 40.109073,
+      "busy_compute_ms": 7.251254,
+      "busy_dram_ms": 8.424953,
+      "scratchpad_bytes": 1835008,
+      "latency_vs_k1_pct": 42.0031660396331
+    }
+  ],
+  "notes": [
+    "Deterministic valid token IDs replaced Wikitext calibration text; tensor shapes and compiled schedule are unchanged.",
+    "Profiler includes a compatibility shim for K-position cache writes that stay within one 128-token residual chunk.",
+    "KIVI is intentionally off; this isolates mxnf4_attn_head_int6 and retains the residual-cache behavior of Voyager's decode path.",
+    "The local summary was recovered from the complete Modal RESULT records after a post-profile git-provenance lookup failed; all three schedule workbooks and Perfetto traces were downloaded from the results volume."
+  ]
+}

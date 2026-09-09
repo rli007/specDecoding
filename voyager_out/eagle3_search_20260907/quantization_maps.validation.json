@@ -1,0 +1,138 @@
+[
+  {
+    "kind": "nf4_6",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.float32",
+    "exact": true
+  }
+]

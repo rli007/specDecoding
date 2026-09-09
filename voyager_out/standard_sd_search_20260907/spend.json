@@ -1,0 +1,168 @@
+{
+  "recorded_invocations": 19,
+  "recorded_resource_estimate_usd": 2.3542905075766316,
+  "rate_source": "https://modal.com/pricing",
+  "rates_checked": "2026-09-07",
+  "not_an_invoice": true,
+  "excluded": [
+    "Image build and startup before timed subprocess",
+    "Incomplete/stopped INT4 sweep",
+    "Stopped sequential 8B validation",
+    "Failed smoke attempts without retained resource records"
+  ],
+  "notes": "Counts requested CPU and all allocated memory continuously; actual memory billing may be lower. Local compiler probes and policy replay incur no Modal cost. Raw logs remain in gitignored run_logs.",
+  "invocations": [
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/amd135_mxnf4_attn_head_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/amd135_mxnf4_attn_head_int6_kivi_turns10/agreement.json",
+      "gpu": "L4",
+      "elapsed_seconds": 167.048862716,
+      "estimated_resource_usd": 0.053328678933455845,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/amd135_smoke_fixed/amd135_mxnf4_attn_head_int6_kivi_turns2/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/amd135_mxnf4_attn_head_int6_kivi_turns2/agreement.json",
+      "gpu": "L4",
+      "elapsed_seconds": 93.692809168,
+      "estimated_resource_usd": 0.029910492398792322,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/amd135_mxnf4_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/amd135_mxnf4_int6_kivi_turns10/agreement.json",
+      "gpu": "A100-80GB (allocation inferred from recorded launcher command)",
+      "elapsed_seconds": 157.608057777,
+      "estimated_resource_usd": 0.12883513074923086,
+      "metadata_correction": "Corrected remote metadata default; initial INT6 sweep was launched with SD_SEARCH_GPU=A100-80GB"
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/amd135_mxnf4_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/amd135_mxnf4_int6_kivi_turns10/agreement.json",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "elapsed_seconds": 269.516765773,
+      "estimated_resource_usd": 0.22031378501348106,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/amd135_w4a16_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/amd135_w4a16_kivi_turns10/agreement.json",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "elapsed_seconds": 137.872623442,
+      "estimated_resource_usd": 0.11270259730642845,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/jack160_mxnf4_attn_head_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/jack160_mxnf4_attn_head_int6_kivi_turns10/agreement.json",
+      "gpu": "L4",
+      "elapsed_seconds": 174.14206488600007,
+      "estimated_resource_usd": 0.05559311279420667,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/jack160_mxnf4_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/jack160_mxnf4_int6_kivi_turns10/agreement.json",
+      "gpu": "A100-80GB (allocation inferred from recorded launcher command)",
+      "elapsed_seconds": 168.74610995700002,
+      "estimated_resource_usd": 0.13793982012325007,
+      "metadata_correction": "Corrected remote metadata default; initial INT6 sweep was launched with SD_SEARCH_GPU=A100-80GB"
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/jack68_mxnf4_attn_head_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/jack68_mxnf4_attn_head_int6_kivi_turns10/agreement.json",
+      "gpu": "L4",
+      "elapsed_seconds": 67.81180076700002,
+      "estimated_resource_usd": 0.02164823927685709,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/jack68_mxnf4_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/jack68_mxnf4_int6_kivi_turns10/agreement.json",
+      "gpu": "A100-80GB (allocation inferred from recorded launcher command)",
+      "elapsed_seconds": 67.608100008,
+      "estimated_resource_usd": 0.05526556527053951,
+      "metadata_correction": "Corrected remote metadata default; initial INT6 sweep was launched with SD_SEARCH_GPU=A100-80GB"
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/llama1b_mxnf4_attn_head_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/llama1b_mxnf4_attn_head_int6_kivi_turns10/agreement.json",
+      "gpu": "L4",
+      "elapsed_seconds": 473.761538287,
+      "estimated_resource_usd": 0.1512436334827419,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/llama1b_mxnf4_int6_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/llama1b_mxnf4_int6_kivi_turns10/agreement.json",
+      "gpu": "A100-80GB (allocation inferred from recorded launcher command)",
+      "elapsed_seconds": 270.601188201,
+      "estimated_resource_usd": 0.22120023528302543,
+      "metadata_correction": "Corrected remote metadata default; initial INT6 sweep was launched with SD_SEARCH_GPU=A100-80GB"
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/results/llama1b_w4a16_kivi_turns10/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/llama1b_w4a16_kivi_turns10/agreement.json",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "elapsed_seconds": 269.762224031,
+      "estimated_resource_usd": 0.22051443241190063,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/separate_checks/validation/jack160_mxnf4_int6_kivi_turns10/confidence_6_24_0.8/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/validation/jack160_mxnf4_int6_kivi_turns10/confidence_6_24_0.8/agreement.json",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "elapsed_seconds": 138.298698981,
+      "estimated_resource_usd": 0.11305088849502863,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/separate_checks/validation/jack160_mxnf4_int6_kivi_turns10/heuristic_4_32/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/validation/jack160_mxnf4_int6_kivi_turns10/heuristic_4_32/agreement.json",
+      "gpu": "NVIDIA A100 80GB PCIe",
+      "elapsed_seconds": 123.613746126,
+      "estimated_resource_usd": 0.10104682063323743,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/separate_checks/validation/llama1b_mxnf4_int6_kivi_turns10/fixed_k7/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/validation/llama1b_mxnf4_int6_kivi_turns10/fixed_k7/agreement.json",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "elapsed_seconds": 189.97491236300002,
+      "estimated_resource_usd": 0.15529309236201072,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/separate_checks/validation/llama1b_mxnf4_int6_kivi_turns10/heuristic_2_24/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/validation/llama1b_mxnf4_int6_kivi_turns10/heuristic_2_24/agreement.json",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "elapsed_seconds": 183.51262144100002,
+      "estimated_resource_usd": 0.15001055727073104,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/separate_checks/validation/llama1b_mxnf4_int6_kivi_turns10/recent_4_12_0.8/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/validation/llama1b_mxnf4_int6_kivi_turns10/recent_4_12_0.8/agreement.json",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "elapsed_seconds": 172.360756349,
+      "estimated_resource_usd": 0.14089457666992655,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/separate_checks/validation/llama1b_w4a16_kivi_turns10/heuristic_2_24/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/validation/llama1b_w4a16_kivi_turns10/heuristic_2_24/agreement.json",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "elapsed_seconds": 183.974575627,
+      "estimated_resource_usd": 0.15038817710053487,
+      "metadata_correction": null
+    },
+    {
+      "source": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907/separate_checks/validation/llama1b_w4a16_kivi_turns10/recent_4_16_0.95/run_metadata.json",
+      "path": "/results/standard_sd_search_20260907/validation/llama1b_w4a16_kivi_turns10/recent_4_16_0.95/agreement.json",
+      "gpu": "NVIDIA A100-SXM4-80GB",
+      "elapsed_seconds": 165.285124292,
+      "estimated_resource_usd": 0.13511067200125246,
+      "metadata_correction": null
+    }
+  ]
+}

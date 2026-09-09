@@ -1,0 +1,773 @@
+W0907 19:08:57.923000 69690 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W0907 19:08:57.945000 69690 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0907 19:08:58.007000 69690 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] loading configuration file config.json from cache at /Users/rli7/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B/snapshots/4e20de362430cd3b72f300e6b0f18e50e7166e08/config.json
+[transformers] Model config LlamaConfig {
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 128000,
+  "dtype": "bfloat16",
+  "eos_token_id": 128001,
+  "head_dim": 64,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 8192,
+  "max_position_embeddings": 131072,
+  "mlp_bias": false,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 16,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "pretraining_tp": 1,
+  "rms_norm_eps": 1e-05,
+  "rope_parameters": {
+    "factor": 32.0,
+    "high_freq_factor": 4.0,
+    "low_freq_factor": 1.0,
+    "original_max_position_embeddings": 8192,
+    "rope_theta": 500000.0,
+    "rope_type": "llama3"
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.13.0",
+  "use_cache": true,
+  "vocab_size": 128256
+}
+
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] loading configuration file config.json from cache at /Users/rli7/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B/snapshots/4e20de362430cd3b72f300e6b0f18e50e7166e08/config.json
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config LlamaConfig {
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 128000,
+  "dtype": "bfloat16",
+  "eos_token_id": 128001,
+  "head_dim": 64,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 8192,
+  "max_position_embeddings": 131072,
+  "mlp_bias": false,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 1,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "pretraining_tp": 1,
+  "rms_norm_eps": 1e-05,
+  "rope_parameters": {
+    "factor": 32.0,
+    "high_freq_factor": 4.0,
+    "low_freq_factor": 1.0,
+    "original_max_position_embeddings": 8192,
+    "rope_theta": 500000.0,
+    "rope_type": "llama3"
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.13.0",
+  "use_cache": true,
+  "vocab_size": 128256
+}
+
+[transformers] loading weights file model.safetensors from cache at /Users/rli7/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B/snapshots/4e20de362430cd3b72f300e6b0f18e50e7166e08/model.safetensors
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 128000,
+  "eos_token_id": 128001,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+Loading weights:   0%|          | 0/11 [00:00<?, ?it/s]Loading weights: 100%|██████████| 11/11 [00:00<00:00, 3856.99it/s]
+[transformers] [1mLlamaForCausalLM LOAD REPORT[0m from: meta-llama/Llama-3.2-1B
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{1...15}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+model.layers.{1...15}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{1...15}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{1...15}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{1...15}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{1...15}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{1...15}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{1...15}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{1...15}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] loading configuration file generation_config.json from cache at /Users/rli7/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B/snapshots/4e20de362430cd3b72f300e6b0f18e50e7166e08/generation_config.json
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 128000,
+  "do_sample": true,
+  "eos_token_id": 128001,
+  "temperature": 0.6,
+  "top_p": 0.9
+}
+
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/output_graph.py:2242: UserWarning: While compiling, we found certain side effects happened in the model.forward. Here are the list of potential sources you can double check: ["G['__import_transformers_dot_utils_dot_output_capturing']._active_collector"]
+  warnings.warn(
+Cannot fuse transpose with cat
+Cannot fuse transpose_int_4 with dequantize_default_2
+Cannot fuse transpose_int_5 with dequantize_default_2
+Cannot fuse transpose_int_3 with dequantize_default_2
+Traceback (most recent call last):
+  File "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_cost.py", line 130, in <module>
+    main()
+    ~~~~^^
+  File "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_cost.py", line 101, in main
+    bufferize_graph(graph, pipelined=config.double_buffered_l2, tiler=tiler)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/bufferize/bufferization.py", line 942, in bufferize_graph
+    sub_gm = build_pointwise(node, num_slots=num_slots, tiler=tiler)
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/bufferize/pipeline.py", line 2948, in build_pointwise
+    gm = build_pipelined_buffers(
+        kernel,
+    ...<6 lines>...
+        bank_groups=_bank_group_list(node, in_specs, out_specs, scratch_specs),
+    )
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/bufferize/pipeline.py", line 1115, in build_pipelined_buffers
+    gm = export_model(pattern, inputs, kwargs=kwargs)
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/export_utils.py", line 65, in export_model
+    gm = torch.export.export(*export_args, **export_kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/__init__.py", line 171, in export
+    return _export(
+        mod,
+    ...<6 lines>...
+        prefer_deferred_runtime_asserts_over_guards=prefer_deferred_runtime_asserts_over_guards,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1310, in wrapper
+    ep = fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/exported_program.py", line 124, in wrapper
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+    return function(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2512, in _export
+    ep = _export_for_training(
+        mod,
+    ...<5 lines>...
+        prefer_deferred_runtime_asserts_over_guards=prefer_deferred_runtime_asserts_over_guards,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1310, in wrapper
+    ep = fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/exported_program.py", line 124, in wrapper
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2300, in _export_for_training
+    export_artifact = export_func(
+        mod=mod,
+    ...<6 lines>...
+        _to_aten_func=_export_to_aten_ir_make_fx,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2229, in _non_strict_export
+    aten_export_artifact = _to_aten_func(
+        patched_mod,
+    ...<5 lines>...
+        transform=_tuplify_outputs,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2006, in _export_to_aten_ir_make_fx
+    gm, graph_signature = transform(_make_fx_helper)(
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        stack,
+        ^^^^^^
+    ...<3 lines>...
+        kwargs=fake_kwargs,
+        ^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2136, in _aot_export_non_strict
+    gm, sig = aot_export(stack, wrapped_mod, args, kwargs=kwargs, **flags)
+              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1914, in _make_fx_helper
+    gm = make_fx(
+    ...<2 lines>...
+        pre_dispatch=True,
+    )(*flat_args)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2965, in wrapped
+    return make_fx_tracer.trace(f, *args)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2867, in trace
+    return self._trace_inner(f, *args)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2828, in _trace_inner
+    t = dispatch_trace(
+        wrap_key(func, args, self.fx_tracer, self.pre_dispatch),
+        tracer=self.fx_tracer,
+        concrete_args=tuple(phs),
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1297, in _fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 1673, in dispatch_trace
+    graph = tracer.trace(root, concrete_args)  # type: ignore[arg-type]
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2402, in trace
+    res = super().trace(root, concrete_args)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1297, in _fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 912, in trace
+    (self.create_arg(fn(*args)),),
+                     ~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 1743, in wrapped
+    out = f(*tensors)  # type:ignore[call-arg]
+  File "<string>", line 1, in <lambda>
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 1798, in wrapped_fn
+    return tuple(flat_fn(*args))
+                 ~~~~~~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/utils.py", line 192, in flat_fn
+    tree_out = fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_functorch/_aot_autograd/graph_capture_wrappers.py", line 1536, in functional_call
+    out = mod(*args[params_len:], **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 886, in module_call_wrapper
+    return self.call_module(mod, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2491, in call_module
+    return Tracer.call_module(self, m, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 577, in call_module
+    ret_val = forward(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 879, in forward
+    return _orig_module_call(mod, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/export/_trace.py", line 2120, in forward
+    tree_out = mod(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 886, in module_call_wrapper
+    return self.call_module(mod, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/proxy_tensor.py", line 2491, in call_module
+    return Tracer.call_module(self, m, forward, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 577, in call_module
+    ret_val = forward(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/_symbolic_trace.py", line 879, in forward
+    return _orig_module_call(mod, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/bufferize/pipeline.py", line 829, in forward
+    final = while_loop(cond_fn, body_fn, init)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_higher_order_ops/while_loop.py", line 253, in while_loop
+    return _hop_compile_and_call(
+        _while_loop_op_wrapper,
+        (flat_cond_fn, flat_body_fn, tuple(flat_inputs), tuple()),
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_higher_order_ops/utils.py", line 112, in _hop_compile_and_call
+    return torch.compile(fn, backend=backend, fullgraph=True)(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        *args, **(kwargs or {})
+        ^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1047, in compile_wrapper
+    result = fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 2474, in __call__
+    result = self._torchdynamo_orig_backend(
+        frame, cache_entry, self.hooks, frame_state, skip=1
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 736, in __call__
+    result = _compile(
+        frame.f_code,
+    ...<16 lines>...
+        convert_frame_box=self._box,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 1961, in _compile
+    guarded_code, tracer_output = compile_inner(code, one_graph, hooks)
+                                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_utils_internal.py", line 96, in wrapper_function
+    return function(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 1571, in compile_inner
+    result = _compile_inner(code, one_graph, hooks)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 1630, in _compile_inner
+    dynamo_output = compile_frame(
+        code,
+    ...<11 lines>...
+        package=package,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 1478, in compile_frame
+    bytecode, tracer_output = transform_code_object(code, transform)
+                              ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/bytecode_transformation.py", line 1626, in transform_code_object
+    tracer_output = transformations(instructions, code_options)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 1450, in transform
+    tracer_output = trace_frame(
+        code,
+    ...<14 lines>...
+        package=package,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 343, in _fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 911, in trace_frame
+    run_tracer()
+    ~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/convert_frame.py", line 892, in run_tracer
+    tracer.run()
+    ~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 2851, in CALL_FUNCTION_EX
+    self.call_function(fn, argsvars.items, kwargsvars)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+    return getattr(self.realize(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2081, in wrapped_call_function
+    return original_call_function(self, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2161, in call_function
+    return dispatch_torch_function(tx, self, args, kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/torch_function.py", line 557, in dispatch_torch_function
+    res = tx.symbolic_torch_function_state.call_torch_function_mode(
+        tx, fn, types, args, kwargs
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/torch_function.py", line 324, in call_torch_function_mode
+    return cur_mode.call_torch_function(tx, fn, types, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/torch_function.py", line 193, in call_torch_function
+    return call_torch_function(
+        tx,
+    ...<4 lines>...
+        kwargs,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/torch_function.py", line 511, in call_torch_function
+    return torch_function_var.call_function(tx, tf_args, {})
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 1669, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 810, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 2851, in CALL_FUNCTION_EX
+    self.call_function(fn, argsvars.items, kwargsvars)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2081, in wrapped_call_function
+    return original_call_function(self, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2163, in call_function
+    return self._call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2540, in _call_function
+    return _call_while_loop(
+        self, tx, args, kwargs, stack_output=False, hop_name=self._HOP_NAME
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 829, in _call_while_loop
+    ) = speculate_subgraph(
+        ~~~~~~~~~~~~~~~~~~^
+        tx,
+        ^^^
+    ...<9 lines>...
+        remove_consts_from_outputs=False,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 1921, in speculate_subgraph
+    output = trace_hop_function(
+        f,
+    ...<5 lines>...
+        sub_kwargs,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 1405, in trace_hop_function
+    output = f.call_function(tx, args, sub_kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 810, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 2851, in CALL_FUNCTION_EX
+    self.call_function(fn, argsvars.items, kwargsvars)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+    return getattr(self.realize(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 810, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4171, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4162, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 1669, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 810, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4171, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4162, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 810, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4171, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4162, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 810, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4171, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4162, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2081, in wrapped_call_function
+    return original_call_function(self, *args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2163, in call_function
+    return self._call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2384, in _call_function
+    (true_r, true_spec, true_graph, true_lifted_freevars) = speculate_branch(True)
+                                                            ~~~~~~~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 2341, in speculate_branch
+    ) = speculate_subgraph(
+        ~~~~~~~~~~~~~~~~~~^
+        tx,
+        ^^^
+    ...<9 lines>...
+        supports_aliasing=self.supports_aliasing,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 1921, in speculate_subgraph
+    output = trace_hop_function(
+        f,
+    ...<5 lines>...
+        sub_kwargs,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py", line 1405, in trace_hop_function
+    output = f.call_function(tx, args, sub_kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4171, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4162, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4171, in CALL
+    self._call(inst)
+    ~~~~~~~~~~^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4162, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 1669, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 810, in call_function
+    return super().call_function(tx, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/functions.py", line 489, in call_function
+    return tx.inline_user_function_return(self, [*self.self_args(), *args], kwargs)  # type: ignore[attr-defined]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1408, in inline_user_function_return
+    return InliningInstructionTranslator.inline_call(self, fn, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5241, in inline_call
+    return tracer.inline_call_()
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 5462, in inline_call_
+    self.run()
+    ~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1813, in run
+    while self.step():
+          ~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1480, in step
+    self.dispatch_table[inst.opcode](self, inst)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1017, in wrapper
+    return inner_fn(self, inst)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4386, in CALL_KW
+    self._call(inst, call_kw=True)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 4162, in _call
+    self.call_function(fn, args, kwargs)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/symbolic_convert.py", line 1381, in call_function
+    self.push(fn.call_function(self, args, kwargs))  # type: ignore[arg-type]
+              ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/lazy.py", line 294, in realize_and_forward
+    return getattr(self.realize(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/torch.py", line 2694, in call_function
+    tensor_variable = wrap_fx_proxy(
+        tx=tx,
+    ...<4 lines>...
+        ),
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/builder.py", line 3090, in wrap_fx_proxy
+    return wrap_fx_proxy_cls(target_cls=TensorVariable, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/builder.py", line 3165, in wrap_fx_proxy_cls
+    out: VTTypeAlias = _wrap_fx_proxy(
+                       ~~~~~~~~~~~~~~^
+        target_cls, tx, proxy, example_value, subclass_type, **options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/builder.py", line 3289, in _wrap_fx_proxy
+    example_value = get_fake_value(proxy.node, tx, allow_non_graph_fake=True)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/utils.py", line 3751, in get_fake_value
+    return _get_fake_value_impl(node, tx, allow_non_graph_fake)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/utils.py", line 3835, in _get_fake_value_impl
+    ret_val = wrap_fake_exception(
+        lambda: run_node(tx.output, node, args, kwargs, nnmodule)
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/utils.py", line 3228, in wrap_fake_exception
+    return fn()
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/utils.py", line 3836, in <lambda>
+    lambda: run_node(tx.output, node, args, kwargs, nnmodule)
+            ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/utils.py", line 4019, in run_node
+    return node.target(*args, **kwargs)  # type: ignore[operator]
+           ~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_ops.py", line 1275, in __call__
+    return self._op(*args, **kwargs)
+           ~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_compile.py", line 54, in inner
+    return disable_fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/eval_frame.py", line 1298, in _fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/utils/_stats.py", line 29, in wrapper
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1465, in __torch_dispatch__
+    return self.dispatch(func, types, args, kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 2242, in dispatch
+    return self._cached_dispatch_impl(func, types, args, kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1557, in _cached_dispatch_impl
+    key = self._cache_key(state, func, args, kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1680, in _cache_key
+    self._prep_args_for_hash(key_values, args, state, id_hashed_objects)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1798, in _prep_args_for_hash
+    metadata = extract_tensor_metadata(arg)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_subclasses/fake_tensor.py", line 1148, in extract_tensor_metadata
+    memory_format = suggest_memory_format(t)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_prims_common/__init__.py", line 2071, in suggest_memory_format
+    if are_strides_like_channels_last_or_false(x.shape, x.stride()):
+       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/_prims_common/__init__.py", line 2056, in are_strides_like_channels_last_or_false
+    if guard_or_true(strides[d] < min):
+                     ^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/sym_node.py", line 1957, in binary_magic_impl
+    ret = wrap_node(getattr(self.node, method_attr)(other_node))
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/sym_node.py", line 403, in lt
+    return self._lt(other)  # type: ignore[attr-defined]
+           ~~~~~~~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/sym_node.py", line 1416, in wrapper
+    result = fn(self, other)
+  File "/opt/anaconda3/lib/python3.13/site-packages/torch/fx/experimental/sym_node.py", line 1467, in binary_magic_impl
+    out_hint = op(self.hint, other.hint)
+KeyboardInterrupt

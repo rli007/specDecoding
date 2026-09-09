@@ -1,0 +1,5 @@
+{
+  "status": "IR emitted",
+  "binary_bytes": 325509,
+  "scope": "Voyager protobuf emission only; no tensor dump or backend execution"
+}

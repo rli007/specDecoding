@@ -1,0 +1,53 @@
+{
+  "full_tree": [
+    {
+      "policy": "N28_D5_K6",
+      "question_id": 82,
+      "greedy_equal": false,
+      "matching_prefix": 18,
+      "generated_tokens": 121
+    },
+    {
+      "policy": "N28_D5_K6",
+      "question_id": 112,
+      "greedy_equal": false,
+      "matching_prefix": 6,
+      "generated_tokens": 110
+    },
+    {
+      "policy": "N60_D5_K10",
+      "question_id": 82,
+      "greedy_equal": false,
+      "matching_prefix": 18,
+      "generated_tokens": 121
+    },
+    {
+      "policy": "N60_D5_K10",
+      "question_id": 112,
+      "greedy_equal": false,
+      "matching_prefix": 6,
+      "generated_tokens": 107
+    },
+    {
+      "policy": "N24_D5_K6",
+      "question_id": 82,
+      "greedy_equal": false,
+      "matching_prefix": 2,
+      "generated_tokens": 128
+    },
+    {
+      "policy": "N24_D5_K6",
+      "question_id": 112,
+      "greedy_equal": false,
+      "matching_prefix": 6,
+      "generated_tokens": 95
+    }
+  ],
+  "bound_tensor_comparisons": 98,
+  "bound_verified_steps": 1536,
+  "bound_saved_rounds": 233,
+  "all_bound_accepted_blocks_equal": true,
+  "recollected_training_prefixes_equal": true,
+  "local_quantizer_oracle_comparisons": 12,
+  "compiled_cuda_quantizer_comparisons_per_run": 6
+}

@@ -1,0 +1,224 @@
+{
+  "jack160": {
+    "baseline_tok_s": 35.31905068844047,
+    "windows": [
+      {
+        "start": 0,
+        "end": 127,
+        "positions": 1280,
+        "matches": 1052,
+        "confidence_sum": 939.3275827541947,
+        "repeated_fourgram": 670,
+        "agreement": 0.821875,
+        "mean_confidence": 0.7338496740267146,
+        "repeated_fourgram_fraction": 0.5234375
+      },
+      {
+        "start": 128,
+        "end": 255,
+        "positions": 1280,
+        "matches": 1195,
+        "confidence_sum": 1066.5188908353448,
+        "repeated_fourgram": 1070,
+        "agreement": 0.93359375,
+        "mean_confidence": 0.8332178834651132,
+        "repeated_fourgram_fraction": 0.8359375
+      },
+      {
+        "start": 256,
+        "end": 383,
+        "positions": 1280,
+        "matches": 1208,
+        "confidence_sum": 1106.4872747212648,
+        "repeated_fourgram": 1274,
+        "agreement": 0.94375,
+        "mean_confidence": 0.8644431833759881,
+        "repeated_fourgram_fraction": 0.9953125
+      },
+      {
+        "start": 384,
+        "end": 511,
+        "positions": 1280,
+        "matches": 1221,
+        "confidence_sum": 1122.1743657439947,
+        "repeated_fourgram": 1280,
+        "agreement": 0.95390625,
+        "mean_confidence": 0.8766987232374959,
+        "repeated_fourgram_fraction": 1.0
+      }
+    ],
+    "late_caps": [
+      {
+        "after": 128,
+        "maximum": 4,
+        "target_ms": 176162.7779179191,
+        "draft_ms": 26610.715849000233,
+        "steps": 1198,
+        "tokens": 5120,
+        "total_ms": 202773.49376691933,
+        "tokens_per_second": 25.24984851267223
+      },
+      {
+        "after": 128,
+        "maximum": 8,
+        "target_ms": 135004.73693591828,
+        "draft_ms": 30212.73978600057,
+        "steps": 894,
+        "tokens": 5120,
+        "total_ms": 165217.47672191885,
+        "tokens_per_second": 30.989457662627206
+      },
+      {
+        "after": 128,
+        "maximum": 12,
+        "target_ms": 119260.71984341754,
+        "draft_ms": 32134.71558299995,
+        "steps": 776,
+        "tokens": 5120,
+        "total_ms": 151395.43542641748,
+        "tokens_per_second": 33.8187210570722
+      },
+      {
+        "after": 256,
+        "maximum": 4,
+        "target_ms": 155446.51357708426,
+        "draft_ms": 29226.007753000165,
+        "steps": 1043,
+        "tokens": 5120,
+        "total_ms": 184672.52133008442,
+        "tokens_per_second": 27.72475278467927
+      },
+      {
+        "after": 256,
+        "maximum": 8,
+        "target_ms": 128422.69556175105,
+        "draft_ms": 31730.737283000377,
+        "steps": 843,
+        "tokens": 5120,
+        "total_ms": 160153.43284475143,
+        "tokens_per_second": 31.96934282990484
+      },
+      {
+        "after": 256,
+        "maximum": 12,
+        "target_ms": 117128.17823408397,
+        "draft_ms": 32850.580445999985,
+        "steps": 759,
+        "tokens": 5120,
+        "total_ms": 149978.75868008396,
+        "tokens_per_second": 34.138167598262015
+      }
+    ]
+  },
+  "llama1b": {
+    "baseline_tok_s": 16.559577045155855,
+    "windows": [
+      {
+        "start": 0,
+        "end": 127,
+        "positions": 1280,
+        "matches": 1095,
+        "confidence_sum": 934.9616161212325,
+        "repeated_fourgram": 469,
+        "agreement": 0.85546875,
+        "mean_confidence": 0.7304387625947129,
+        "repeated_fourgram_fraction": 0.36640625
+      },
+      {
+        "start": 128,
+        "end": 255,
+        "positions": 1280,
+        "matches": 1143,
+        "confidence_sum": 980.9756223782897,
+        "repeated_fourgram": 881,
+        "agreement": 0.89296875,
+        "mean_confidence": 0.7663872049830388,
+        "repeated_fourgram_fraction": 0.68828125
+      },
+      {
+        "start": 256,
+        "end": 383,
+        "positions": 1280,
+        "matches": 1189,
+        "confidence_sum": 1053.3652575574815,
+        "repeated_fourgram": 1077,
+        "agreement": 0.92890625,
+        "mean_confidence": 0.8229416074667825,
+        "repeated_fourgram_fraction": 0.84140625
+      },
+      {
+        "start": 384,
+        "end": 511,
+        "positions": 1280,
+        "matches": 1206,
+        "confidence_sum": 1076.491833999753,
+        "repeated_fourgram": 1139,
+        "agreement": 0.9421875,
+        "mean_confidence": 0.841009245312307,
+        "repeated_fourgram_fraction": 0.88984375
+      }
+    ],
+    "late_caps": [
+      {
+        "after": 128,
+        "maximum": 4,
+        "target_ms": 196393.39461150297,
+        "draft_ms": 146072.82066799953,
+        "steps": 1278,
+        "tokens": 5120,
+        "total_ms": 342466.2152795025,
+        "tokens_per_second": 14.950379837676342
+      },
+      {
+        "after": 128,
+        "maximum": 8,
+        "target_ms": 164227.03213550142,
+        "draft_ms": 154996.6780339995,
+        "steps": 1056,
+        "tokens": 5120,
+        "total_ms": 319223.7101695009,
+        "tokens_per_second": 16.03890888080146
+      },
+      {
+        "after": 128,
+        "maximum": 12,
+        "target_ms": 150334.61272950194,
+        "draft_ms": 158852.02809100095,
+        "steps": 960,
+        "tokens": 5120,
+        "total_ms": 309186.6408205029,
+        "tokens_per_second": 16.5595770451557
+      },
+      {
+        "after": 256,
+        "maximum": 4,
+        "target_ms": 182058.5164565026,
+        "draft_ms": 150120.55955400015,
+        "steps": 1179,
+        "tokens": 5120,
+        "total_ms": 332179.07601050276,
+        "tokens_per_second": 15.413372995950285
+      },
+      {
+        "after": 256,
+        "maximum": 8,
+        "target_ms": 159281.2703130014,
+        "draft_ms": 155966.0399069999,
+        "steps": 1022,
+        "tokens": 5120,
+        "total_ms": 315247.3102200013,
+        "tokens_per_second": 16.24121708263557
+      },
+      {
+        "after": 256,
+        "maximum": 12,
+        "target_ms": 150334.61272950194,
+        "draft_ms": 158852.02809100095,
+        "steps": 960,
+        "tokens": 5120,
+        "total_ms": 309186.6408205029,
+        "tokens_per_second": 16.5595770451557
+      }
+    ]
+  }
+}

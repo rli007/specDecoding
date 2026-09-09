@@ -1,0 +1,14 @@
+{
+  "tools/standard_sd_stopping.py": "f40ab57756f7197d99311dffecf020bde48a7562d253f4ed5ce6be69dc228001",
+  "tools/test_standard_sd_stopping.py": "4becfed12d3a50d8b18e0e0e5063ee0ba86d32d05c0404ae98989b46b2930234",
+  "tools/check_sd_stopping_controller.py": "c43157aebbe2f702c515b006b22201100e985ea37b62397b4ba6df0382f0ba3b",
+  "tools/check_standard_sd_codegen.py": "e99aa6a0f54fdf2d3d36340e6a8adb5a1dc959ee18fee5fa7e855f1a541df576",
+  "tools/analyze_sd_output_position.py": "f31c4b10c5e12cc088e8edfef137e29ee404319e36211c9764978a21c801490b",
+  "scripts/run_standard_sd_stopping_on_modal.py": "9beffca8e7b7719da0657e20539476b474aa26db08df5b4ea6fdefb9d45138c7",
+  "decoders/sd_stopping_controller.h": "54dc8d30adf443698b57ddb95da2d6ac2cf7593bf6a7244f22d2c8a9c4f1cc67",
+  "voyager_out/standard_sd_stopping_20260907/controller_validation.json": "d6576dd018ea7d89101bc8984f7dc4d4cea42180b39f7507b6821ae80d9c90a0",
+  "voyager_out/standard_sd_stopping_20260907/jack160.json": "6c9a501e34d065c45268875213ee83d59576a5d8b47efbabe96ab9fcb376550e",
+  "voyager_out/standard_sd_stopping_20260907/llama1b.json": "6c3132e0248ef384c17e2e23b6ad1a7fb26753339c4b0c85c378e41568781a40",
+  "voyager_out/standard_sd_stopping_20260907/output_position.json": "ad81831b8e61a8d6a2080927341912fdfc155bdb45ee397b0df68c331b909480",
+  "voyager_out/standard_sd_stopping_20260907/spend.json": "1f1d808220ed5cbe9505cd8e20c6cba32ecbd29cf21fe2b32301cb285293eba2"
+}

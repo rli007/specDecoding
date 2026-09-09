@@ -15,6 +15,7 @@ LOCAL_VOYAGER = Path.home() / "Desktop" / "voyager" / "voyager-compiler"
 VOYAGER_COMMIT = "4439baa5e84ea8a20567e2e4a71c4d21add41210"
 RESULTS = "/results"
 QUESTIONS = "/tmp/mt_bench/question.jsonl"
+DIVERSE_QUESTIONS = "/repo/examples/mtbench_diverse5_questions.jsonl"
 QUESTION_URL = (
     "https://raw.githubusercontent.com/lm-sys/FastChat/main/"
     "fastchat/llm_judge/data/mt_bench/question.jsonl"
@@ -80,17 +81,26 @@ def run_pair(
     qconfig: str,
     kivi: bool,
     reuse_target_traces: bool,
+    question_set: str,
 ) -> dict:
     import subprocess
     import urllib.request
 
     pair = PAIRS[name]
-    question_path = Path(QUESTIONS)
-    if not question_path.exists():
-        question_path.parent.mkdir(parents=True, exist_ok=True)
-        urllib.request.urlretrieve(QUESTION_URL, question_path)
+    if question_set == "writing5":
+        question_path = Path(QUESTIONS)
+        if not question_path.exists():
+            question_path.parent.mkdir(parents=True, exist_ok=True)
+            urllib.request.urlretrieve(QUESTION_URL, question_path)
+        selected_questions = QUESTIONS
+        question_suffix = ""
+    elif question_set == "diverse5":
+        selected_questions = DIVERSE_QUESTIONS
+        question_suffix = "_diverse5"
+    else:
+        raise ValueError(f"unknown question set: {question_set}")
 
-    tag = f"{name}_{qconfig}_{'kivi' if kivi else 'bf16kv'}"
+    tag = f"{name}_{qconfig}_{'kivi' if kivi else 'bf16kv'}{question_suffix}"
     out = Path(RESULTS) / "quantized_standard_sd" / tag
     out.mkdir(parents=True, exist_ok=True)
     target_traces = out / "target_traces.jsonl"
@@ -120,7 +130,7 @@ def run_pair(
         "--phase",
         "target",
         "--question-file",
-        QUESTIONS,
+        selected_questions,
         "--target-traces-jsonl",
         str(target_traces),
         "--answers-jsonl",
@@ -171,7 +181,10 @@ def main(
     kivi: bool = True,
     parallel: bool = False,
     reuse_target_traces: bool = False,
+    question_set: str = "diverse5",
 ):
+    if question_set not in {"diverse5", "writing5"}:
+        raise ValueError("--question-set must be diverse5 or writing5")
     if stage == "smoke":
         limit, max_new_tokens = 1, 32
     elif stage == "full":
@@ -183,7 +196,7 @@ def main(
     if unknown:
         raise ValueError(f"unknown pair(s): {sorted(unknown)}")
     args = [
-        (name, limit, max_new_tokens, qconfig, kivi, reuse_target_traces)
+        (name, limit, max_new_tokens, qconfig, kivi, reuse_target_traces, question_set)
         for name in names
     ]
     if parallel:
@@ -212,7 +225,8 @@ def main(
                     "summary": (
                         f"{RESULTS}/quantized_standard_sd/"
                         f"{('llama31_8b' if '3.1' in payload['target_model'] else 'llama2_7b')}_"
-                        f"{qconfig}_{'kivi' if kivi else 'bf16kv'}/summary.json"
+                        f"{qconfig}_{'kivi' if kivi else 'bf16kv'}"
+                        f"{'_diverse5' if question_set == 'diverse5' else ''}/summary.json"
                     ),
                 },
                 indent=2,

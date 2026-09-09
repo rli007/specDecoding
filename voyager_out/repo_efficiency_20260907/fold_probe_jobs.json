@@ -1,0 +1,38 @@
+[
+  {
+    "name": "fold_context1151_N1",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "1",
+      "--context",
+      "1151",
+      "--random-weights",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/fold_context1151_N1"
+    ],
+    "log": "scratch/repo_efficiency_20260907/fold_context1151_N1.log"
+  },
+  {
+    "name": "fold_context1152_N1",
+    "returncode": 0,
+    "args": [
+      "/opt/anaconda3/bin/python",
+      "tools/profile_repo_efficiency.py",
+      "--model",
+      "meta-llama/Meta-Llama-3.1-8B",
+      "--tokens",
+      "1",
+      "--context",
+      "1152",
+      "--random-weights",
+      "--output",
+      "voyager_out/repo_efficiency_20260907/fold_context1152_N1"
+    ],
+    "log": "scratch/repo_efficiency_20260907/fold_context1152_N1.log"
+  }
+]

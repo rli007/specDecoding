@@ -1,0 +1,20 @@
+[
+  {
+    "name": "N24_D5_K6",
+    "nodes": 24,
+    "depth": 5,
+    "width": 6
+  },
+  {
+    "name": "N28_D5_K6",
+    "nodes": 28,
+    "depth": 5,
+    "width": 6
+  },
+  {
+    "name": "N60_D5_K10",
+    "nodes": 60,
+    "depth": 5,
+    "width": 10
+  }
+]

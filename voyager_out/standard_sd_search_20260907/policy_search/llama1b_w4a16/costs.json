@@ -1,0 +1,41 @@
+{
+  "target_ms": {
+    "1": 149.525145,
+    "13": 166.155601,
+    "17": 172.649282,
+    "2": 148.691673,
+    "25": 184.811281,
+    "3": 150.349325,
+    "33": 197.413723,
+    "5": 153.473234,
+    "6": 155.035994,
+    "8": 158.18151,
+    "9": 159.755035
+  },
+  "draft_ms": {
+    "1": 28.783581,
+    "2": 27.423665
+  },
+  "target_sources": [
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N1/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N13/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N17/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N2/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N25/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N3/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N33/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N5/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N6/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N8/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N9/summary.json"
+  ],
+  "draft_sources": [
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_w4a16/llama1b/N1/summary.json",
+    "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_w4a16/llama1b/N2/summary.json"
+  ],
+  "hardware": "32 GB/s, 1.75 MiB, 16 banks x 32 B, 64x64, inherited vector width 64, 1 GHz",
+  "numerics": "NF4 target with INT6 attention/head input, BF16 norm/softmax, KIVI uint2 signed FP8 parameters",
+  "context": 1024,
+  "cache_slots": 2048,
+  "extrapolation": "One-layer decoder span extrapolated to full model; direct shape anchors, linear interpolation between anchors"
+}

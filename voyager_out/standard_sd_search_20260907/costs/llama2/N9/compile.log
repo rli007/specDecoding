@@ -1,0 +1,22 @@
+W0907 18:57:28.203000 67584 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W0907 18:57:28.219000 67584 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0907 18:57:28.267000 67584 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 1,
+  "eos_token_id": 2,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/output_graph.py:2242: UserWarning: While compiling, we found certain side effects happened in the model.forward. Here are the list of potential sources you can double check: ["G['__import_transformers_dot_utils_dot_output_capturing']._active_collector"]
+  warnings.warn(
+Cannot fuse transpose with cat
+Cannot fuse transpose_4 with dequantize_default_3
+Cannot fuse transpose_7 with dequantize_default_3
+Cannot fuse transpose_8 with dequantize_default_3
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py:2262: UserWarning: Pred is a Python constant. When used with torch.cond, it specializes on one of the branches. If you want torch.cond to preserve two branches, please make the predicate a boolean tensor or a SymBool.
+  warnings.warn(
+RESULT {"status": "complete", "model": "meta-llama/Llama-2-7b-hf", "tokens": 9, "qconfig": "mxnf4_attn_head_int6", "kivi": true, "norm_softmax": "bf16", "context": 1024, "cache_slots": 2048, "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23", "hardware": {"pe_array_size": [64, 64], "vector_unit_width": null, "frequency": 1.0, "input_buffer_size": 1024, "weight_buffer_size": 1024, "accum_buffer_size": 1024, "double_buffered_accum_buffer": false, "scratchpad_size": 1835008, "scratchpad_offset": 0, "num_banks": 16, "bank_width": 32, "double_buffered_l2": true, "dram_size": 16.0, "dram_bandwidth": 32.0, "dram_access_latency": 100.0}, "latency_ms": 6.926753, "decoder_layer_ms": 4.710666, "rest_ms": 2.216087, "probe_layers": 1, "extrapolated_layers": 32, "weights": "seeded random, architecture matched", "extrapolated_full_model_ms": 152.957399, "extrapolation": "Rest plus full/probe layer-count times decoder-block span", "dram_read_bytes": 188960988, "dram_write_bytes": 10050592, "dram_kv_bytes": 11943936, "scratchpad_bytes": 1835008, "elapsed_seconds": 38.8070712920744}

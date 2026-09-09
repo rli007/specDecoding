@@ -1,0 +1,20 @@
+{
+  "target_model": "meta-llama/Llama-3.1-8B-Instruct",
+  "eagle_model": "yuhuili/EAGLE3-LLaMA3.1-Instruct-8B",
+  "eagle_commit": "cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b",
+  "parameters": {
+    "total_token": 24,
+    "depth": 5,
+    "top_k": 6
+  },
+  "early_stop": false,
+  "target_precision": "NF4 weights/activations; INT6 attention and head input",
+  "draft_precision": "NF4 weights / INT6 activations and attention",
+  "cache": "BF16; no KIVI",
+  "status": "Projected candidate; full quantized tree output fidelity failed",
+  "alternate_parameters": {
+    "total_token": 28,
+    "depth": 5,
+    "top_k": 6
+  }
+}

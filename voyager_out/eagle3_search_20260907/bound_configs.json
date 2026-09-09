@@ -1,0 +1,92 @@
+[
+  {
+    "name": "N24_D5_K6_bound",
+    "nodes": 24,
+    "depth": 5,
+    "width": 6,
+    "early_stop": true
+  },
+  {
+    "name": "N28_D5_K6_bound",
+    "nodes": 28,
+    "depth": 5,
+    "width": 6,
+    "early_stop": true
+  },
+  {
+    "name": "N24_D4_K6_bound",
+    "nodes": 24,
+    "depth": 4,
+    "width": 6,
+    "early_stop": true
+  },
+  {
+    "name": "recent3_N16_N24_bound",
+    "adaptive": {
+      "threshold": 3,
+      "low": {
+        "name": "N16_D3_K4",
+        "nodes": 16,
+        "depth": 3,
+        "width": 4,
+        "early_stop": true
+      },
+      "high": {
+        "name": "N24_D5_K6",
+        "nodes": 24,
+        "depth": 5,
+        "width": 6,
+        "early_stop": true
+      }
+    }
+  },
+  {
+    "name": "N32_D5_K8_bound",
+    "nodes": 32,
+    "depth": 5,
+    "width": 8,
+    "early_stop": true
+  },
+  {
+    "name": "N24_D5_K8_bound",
+    "nodes": 24,
+    "depth": 5,
+    "width": 8,
+    "early_stop": true
+  },
+  {
+    "name": "N60_D5_K10_bound",
+    "nodes": 60,
+    "depth": 5,
+    "width": 10,
+    "early_stop": true
+  },
+  {
+    "name": "N48_D9_K4_bound",
+    "nodes": 48,
+    "depth": 9,
+    "width": 4,
+    "early_stop": true
+  },
+  {
+    "name": "N32_D7_K4_bound",
+    "nodes": 32,
+    "depth": 7,
+    "width": 4,
+    "early_stop": true
+  },
+  {
+    "name": "N24_D7_K4_bound",
+    "nodes": 24,
+    "depth": 7,
+    "width": 4,
+    "early_stop": true
+  },
+  {
+    "name": "N16_D3_K4_bound",
+    "nodes": 16,
+    "depth": 3,
+    "width": 4,
+    "early_stop": true
+  }
+]

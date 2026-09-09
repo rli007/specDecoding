@@ -1,0 +1,52 @@
+{
+  "status": "complete",
+  "model": "meta-llama/Meta-Llama-3.1-8B",
+  "tokens": 33,
+  "qconfig": "mxnf4_attn_head_int6",
+  "kivi": true,
+  "norm_softmax": "bf16",
+  "context": 1024,
+  "cache_slots": 1152,
+  "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+  "hardware": {
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "vector_unit_width": null,
+    "frequency": 1.0,
+    "input_buffer_size": 1024,
+    "weight_buffer_size": 1024,
+    "accum_buffer_size": 1024,
+    "double_buffered_accum_buffer": false,
+    "scratchpad_size": 1835008,
+    "scratchpad_offset": 0,
+    "num_banks": 16,
+    "bank_width": 32,
+    "double_buffered_l2": true,
+    "dram_size": 16.0,
+    "dram_bandwidth": 32.0,
+    "dram_access_latency": 100.0
+  },
+  "latency_ms": 14.143608,
+  "decoder_layer_ms": 5.158284,
+  "rest_ms": 8.985324,
+  "probe_layers": 1,
+  "extrapolated_layers": 32,
+  "weights": "seeded random, architecture matched",
+  "extrapolated_full_model_ms": 174.050412,
+  "extrapolation": "Rest plus full/probe layer-count times decoder-block span",
+  "dram_read_bytes": 402577552,
+  "dram_write_bytes": 24656692,
+  "dram_kv_bytes": 1359872,
+  "scratchpad_bytes": 1835008,
+  "elapsed_seconds": 70.26590224984102,
+  "audit_overrides": {
+    "audit_mode": "chain",
+    "audit_vector": null,
+    "audit_slide_buffers": false,
+    "audit_double_accum": false,
+    "audit_cache_slots": 1152
+  },
+  "scope": "Local analytical compiler probe; no runtime numerical validation"
+}

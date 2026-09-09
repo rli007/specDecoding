@@ -1,0 +1,47 @@
+{
+  "timed_calls": [
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 171.629309354,
+      "command": [
+        "python",
+        "/repo/tools/standard_sd_stopping.py",
+        "collect",
+        "--agreement",
+        "/results/standard_sd_search_20260907/jack160_mxnf4_int6_kivi_turns10/agreement.json",
+        "--output",
+        "/results/standard_sd_stopping_20260907/jack160/branches.json",
+        "--draft-model",
+        "JackFram/llama-160m",
+        "--voyager-root",
+        "/opt/voyager-compiler"
+      ],
+      "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+      "estimated_resource_usd": 0.14029666263833374,
+      "estimate_excludes": "startup, build, storage; uses campaign resource rates"
+    },
+    {
+      "exit_code": 0,
+      "elapsed_seconds": 356.9969017310001,
+      "command": [
+        "python",
+        "/repo/tools/standard_sd_stopping.py",
+        "collect",
+        "--agreement",
+        "/results/standard_sd_search_20260907/llama1b_mxnf4_int6_kivi_turns10/agreement.json",
+        "--output",
+        "/results/standard_sd_stopping_20260907/llama1b/branches.json",
+        "--draft-model",
+        "meta-llama/Llama-3.2-1B",
+        "--voyager-root",
+        "/opt/voyager-compiler"
+      ],
+      "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+      "estimated_resource_usd": 0.2918235473509887,
+      "estimate_excludes": "startup, build, storage; uses campaign resource rates"
+    }
+  ],
+  "estimated_resource_usd": 0.43212020998932243,
+  "unmetered_attempt": "Initial remote module import failed before collection",
+  "excludes": "startup, build, storage; estimate is not an invoice"
+}

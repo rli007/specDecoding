@@ -1,0 +1,76 @@
+{
+  "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+  "model": "meta-llama/Llama-2-7b-hf",
+  "qconfig": "mxnf4_attn_head_int6",
+  "kivi": false,
+  "context_length": 1024,
+  "hardware": {
+    "frequency_ghz": 1.0,
+    "dram_bandwidth_gbs": 32.0,
+    "dram_access_latency_ns": 100.0,
+    "scratchpad_bytes": 1835008,
+    "num_banks": 16,
+    "bank_width_bytes": 32,
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "double_buffered_l2": true
+  },
+  "points": [
+    {
+      "name": "llama_decode_K1",
+      "tokens": 1,
+      "latency_ms": 6.42443,
+      "decoder_layer_ms": 4.247641,
+      "rest_ms": 2.176789,
+      "extrapolated_layers": 32,
+      "extrapolated_full_model_ms": 138.101301,
+      "per_token_slot_ms": 6.42443,
+      "dram_read_mb": 186.0697,
+      "dram_weight_mb": 172.054613,
+      "dram_activation_mb": 3.177064,
+      "dram_kv_mb": 14.58176,
+      "dram_write_mb": 3.743737,
+      "busy_compute_ms": 5.659814,
+      "busy_dram_ms": 6.139396,
+      "scratchpad_bytes": 1720320
+    },
+    {
+      "name": "llama_verify_K6",
+      "tokens": 6,
+      "latency_ms": 6.598308,
+      "decoder_layer_ms": 4.395861,
+      "rest_ms": 2.202447,
+      "extrapolated_layers": 32,
+      "extrapolated_full_model_ms": 142.869999,
+      "per_token_slot_ms": 1.099718,
+      "dram_read_mb": 188.81404,
+      "dram_weight_mb": 172.180648,
+      "dram_activation_mb": 8.537569,
+      "dram_kv_mb": 14.66368,
+      "dram_write_mb": 6.567857,
+      "busy_compute_ms": 5.874554,
+      "busy_dram_ms": 6.303677,
+      "scratchpad_bytes": 1835008
+    },
+    {
+      "name": "llama_verify_K64",
+      "tokens": 64,
+      "latency_ms": 9.122698,
+      "decoder_layer_ms": 6.647562,
+      "rest_ms": 2.475136,
+      "extrapolated_layers": 32,
+      "extrapolated_full_model_ms": 215.19712,
+      "per_token_slot_ms": 0.14254215625,
+      "dram_read_mb": 222.080784,
+      "dram_weight_mb": 174.082584,
+      "dram_activation_mb": 71.043337,
+      "dram_kv_mb": 17.063936,
+      "dram_write_mb": 40.109073,
+      "busy_compute_ms": 7.251174,
+      "busy_dram_ms": 8.424837,
+      "scratchpad_bytes": 1835008
+    }
+  ]
+}
