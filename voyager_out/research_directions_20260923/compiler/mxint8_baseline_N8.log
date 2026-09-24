@@ -1,0 +1,83 @@
+W0923 15:13:42.772000 66508 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W0923 15:13:42.788000 66508 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0923 15:13:42.835000 66508 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] loading configuration file config.json from cache at /Users/rli7/.cache/huggingface/hub/models--meta-llama--Meta-Llama-3.1-8B/snapshots/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b/config.json
+[transformers] Model config LlamaConfig {
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 128000,
+  "dtype": "bfloat16",
+  "eos_token_id": 128001,
+  "head_dim": 128,
+  "hidden_act": "silu",
+  "hidden_size": 4096,
+  "initializer_range": 0.02,
+  "intermediate_size": 14336,
+  "max_position_embeddings": 131072,
+  "mlp_bias": false,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 32,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "pretraining_tp": 1,
+  "rms_norm_eps": 1e-05,
+  "rope_parameters": {
+    "factor": 8.0,
+    "high_freq_factor": 4.0,
+    "low_freq_factor": 1.0,
+    "original_max_position_embeddings": 8192,
+    "rope_theta": 500000.0,
+    "rope_type": "llama3"
+  },
+  "tie_word_embeddings": false,
+  "transformers_version": "5.13.0",
+  "use_cache": true,
+  "vocab_size": 128256
+}
+
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 128000,
+  "eos_token_id": 128001,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/output_graph.py:2242: UserWarning: While compiling, we found certain side effects happened in the model.forward. Here are the list of potential sources you can double check: ["G['__import_transformers_dot_utils_dot_output_capturing']._active_collector"]
+  warnings.warn(
+Cannot fuse transpose with cat
+Traceback (most recent call last):
+  File "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_cost.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_cost.py", line 118, in main
+    bufferize_graph(graph, pipelined=config.double_buffered_l2, tiler=tiler)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/bufferize/bufferization.py", line 849, in bufferize_graph
+    prefetch_tilings(
+    ~~~~~~~~~~~~~~~~^
+        [n for n in graph.nodes if is_gemm_op(get_anchor_node(n))],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        tiler,
+        ^^^^^^
+    )
+    ^
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py", line 2069, in prefetch_tilings
+    prepared = _prepare_search(
+        node, tiler, tiler.constraints.get(get_anchor_node(node))
+    )
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py", line 1737, in _prepare_search
+    of_scale_bits = get_dtype_width(out_dtype[-2]) if mx_out else 0
+                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/cost.py", line 55, in get_dtype_width
+    return round(dtype_byte_size(dtype) * 8)
+                 ~~~~~~~~~~~~~~~^^^^^^^
+  File "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/node_info.py", line 629, in dtype_byte_size
+    raise ValueError(f"`dtype` is not a valid dtype: {dtype}.")
+ValueError: `dtype` is not a valid dtype: None.

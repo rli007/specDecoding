@@ -1,0 +1,6173 @@
+{
+  "model": "JackFram/llama-160m",
+  "revision": "aca9b687d1425f863dcf5de9a4c96e3fe36266dd",
+  "k": 4,
+  "tokens": 128,
+  "format": "W4 weights; A4 decoder baseline/A8 selected inputs; block32 symmetric power-of-two scales; FP32 attention/KV storage; A8 head; same diagnostic format as precision_memory",
+  "scope": "real greedy draft candidates, mutable cache, rollback, correction and commit refinement; deterministic saved target path as verifier oracle; no measured target or accelerator latency",
+  "cost_scope": "counts exclude prefill and include rejected draft work and non-final catchup; replay weights counted per repair for bandwidth model; CPU wall time is experiment runtime only",
+  "rows": [
+    {
+      "question_id": 81,
+      "split": "train",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29871,
+            29896,
+            29900,
+            29900
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            30010,
+            29885,
+            14040,
+            363
+          ]
+        },
+        {
+          "offset": 2,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            345,
+            1063,
+            263,
+            2217
+          ]
+        },
+        {
+          "offset": 3,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            3063,
+            363,
+            263,
+            2602
+          ]
+        },
+        {
+          "offset": 4,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29892,
+            306,
+            29915,
+            29885
+          ]
+        },
+        {
+          "offset": 7,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29915,
+            29873,
+            505,
+            738
+          ]
+        },
+        {
+          "offset": 10,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            306,
+            29915,
+            29885
+          ]
+        },
+        {
+          "offset": 11,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29879,
+            1048,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 12,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            526,
+            1811,
+            304,
+            1827
+          ]
+        },
+        {
+          "offset": 13,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            304,
+            29889,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 14,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1438,
+            3838,
+            470,
+            825
+          ]
+        },
+        {
+          "offset": 15,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29879,
+            29908,
+            322,
+            376
+          ]
+        },
+        {
+          "offset": 16,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29908,
+            322,
+            825,
+            366
+          ]
+        },
+        {
+          "offset": 17,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29908,
+            322,
+            825,
+            366
+          ]
+        },
+        {
+          "offset": 18,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            5049,
+            29908,
+            470,
+            376
+          ]
+        },
+        {
+          "offset": 19,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            9850,
+            12618,
+            29908,
+            13
+          ]
+        },
+        {
+          "offset": 22,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29908,
+            322,
+            306,
+            4658
+          ]
+        },
+        {
+          "offset": 23,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            278,
+            12551,
+            29908,
+            13
+          ]
+        },
+        {
+          "offset": 24,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            12551,
+            29892,
+            470,
+            263
+          ]
+        },
+        {
+          "offset": 25,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            17487,
+            304,
+            26901,
+            29875
+          ]
+        },
+        {
+          "offset": 30,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            12141,
+            292,
+            278,
+            1900
+          ]
+        },
+        {
+          "offset": 33,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29908,
+            322,
+            376,
+            29902
+          ]
+        },
+        {
+          "offset": 34,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            322,
+            1818,
+            29899,
+            29879
+          ]
+        },
+        {
+          "offset": 38,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            9850,
+            3686,
+            9409,
+            29908
+          ]
+        },
+        {
+          "offset": 39,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            1953,
+            1213,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 42,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29902,
+            29915,
+            29885,
+            7423
+          ]
+        },
+        {
+          "offset": 43,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29901,
+            306,
+            29915,
+            29885
+          ]
+        },
+        {
+          "offset": 48,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29892,
+            306,
+            1016,
+            29915
+          ]
+        },
+        {
+          "offset": 53,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            2274,
+            825,
+            366,
+            2099
+          ]
+        },
+        {
+          "offset": 58,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            376,
+            3068,
+            29915,
+            29873
+          ]
+        },
+        {
+          "offset": 60,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            385,
+            3033,
+            6751,
+            9850
+          ]
+        },
+        {
+          "offset": 65,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1400,
+            1048,
+            263,
+            7786
+          ]
+        },
+        {
+          "offset": 70,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            304,
+            26901,
+            29875,
+            29892
+          ]
+        },
+        {
+          "offset": 75,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            292,
+            16375,
+            29892,
+            322
+          ]
+        },
+        {
+          "offset": 78,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            322,
+            1818,
+            29899,
+            4149
+          ]
+        },
+        {
+          "offset": 83,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            1953,
+            1213,
+            13,
+            2659
+          ]
+        },
+        {
+          "offset": 87,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 92,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            7423,
+            29892,
+            306,
+            1016
+          ]
+        },
+        {
+          "offset": 97,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29873,
+            2274,
+            825,
+            366
+          ]
+        },
+        {
+          "offset": 102,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            491,
+            376,
+            12717,
+            5828
+          ]
+        },
+        {
+          "offset": 105,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            263,
+            9850,
+            12618,
+            1048
+          ]
+        },
+        {
+          "offset": 106,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            3033,
+            6751,
+            9850,
+            12618
+          ]
+        },
+        {
+          "offset": 111,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1048,
+            263,
+            7786,
+            17487
+          ]
+        },
+        {
+          "offset": 116,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            26901,
+            29875,
+            29892,
+            12141
+          ]
+        },
+        {
+          "offset": 121,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            16375,
+            27482,
+            322,
+            1818
+          ]
+        },
+        {
+          "offset": 126,
+          "proposed": 2,
+          "accepted": 2,
+          "committed": 2,
+          "candidates": [
+            4149,
+            19650
+          ]
+        }
+      ],
+      "forward_calls": 197,
+      "forward_macs": 27150974976,
+      "upgraded_macs": 1394343936,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 82,
+      "split": "train",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1724,
+            338,
+            278,
+            4328
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            4154,
+            292,
+            263,
+            620
+          ]
+        },
+        {
+          "offset": 3,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2846,
+            9461,
+            7780,
+            1691
+          ]
+        },
+        {
+          "offset": 4,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            15837,
+            310,
+            278,
+            11780
+          ]
+        },
+        {
+          "offset": 5,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            363,
+            596,
+            289,
+            2209
+          ]
+        },
+        {
+          "offset": 6,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            596,
+            2428,
+            29888,
+            550
+          ]
+        },
+        {
+          "offset": 9,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29915,
+            29879,
+            16705,
+            373
+          ]
+        },
+        {
+          "offset": 14,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            525,
+            2182,
+            4254,
+            29915
+          ]
+        },
+        {
+          "offset": 18,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            4231,
+            273,
+            1455,
+            13969
+          ]
+        },
+        {
+          "offset": 23,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            366,
+            13240,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 27,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1048,
+            278,
+            18161,
+            13676
+          ]
+        },
+        {
+          "offset": 28,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            1048,
+            278,
+            4902,
+            310
+          ]
+        },
+        {
+          "offset": 31,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            322,
+            278,
+            9324
+          ]
+        },
+        {
+          "offset": 32,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29892,
+            278,
+            12463,
+            4180
+          ]
+        },
+        {
+          "offset": 34,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            3114,
+            29892,
+            322,
+            278
+          ]
+        },
+        {
+          "offset": 39,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            537,
+            310,
+            278,
+            17099
+          ]
+        },
+        {
+          "offset": 42,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            1080,
+            29889,
+            13,
+            7900
+          ]
+        },
+        {
+          "offset": 44,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29889,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 46,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            278,
+            4876,
+            11473,
+            29892
+          ]
+        },
+        {
+          "offset": 49,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            322,
+            304,
+            278,
+            1298
+          ]
+        },
+        {
+          "offset": 54,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            13,
+            7900,
+            22137,
+            29901
+          ]
+        },
+        {
+          "offset": 56,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29901,
+            360,
+            4154,
+            263
+          ]
+        },
+        {
+          "offset": 61,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            4876,
+            25738,
+            596,
+            2428
+          ]
+        },
+        {
+          "offset": 66,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29915,
+            29879,
+            16705,
+            373
+          ]
+        },
+        {
+          "offset": 71,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            525,
+            2182,
+            4254,
+            368
+          ]
+        },
+        {
+          "offset": 76,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            273,
+            1455,
+            13969,
+            29915
+          ]
+        },
+        {
+          "offset": 81,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            13240,
+            29889,
+            19152,
+            278
+          ]
+        },
+        {
+          "offset": 84,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            10816,
+            1048,
+            278,
+            848
+          ]
+        },
+        {
+          "offset": 89,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29892,
+            322,
+            278,
+            12463
+          ]
+        },
+        {
+          "offset": 91,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            3114,
+            29892,
+            322,
+            278
+          ]
+        },
+        {
+          "offset": 96,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            537,
+            310,
+            26971,
+            29889
+          ]
+        },
+        {
+          "offset": 99,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            1080,
+            29889,
+            19152,
+            278
+          ]
+        },
+        {
+          "offset": 101,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29889,
+            19152,
+            278,
+            4876
+          ]
+        },
+        {
+          "offset": 106,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            322,
+            304,
+            278,
+            1298
+          ]
+        },
+        {
+          "offset": 111,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            13,
+            29928,
+            4154,
+            29901
+          ]
+        },
+        {
+          "offset": 113,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29901,
+            360,
+            4154,
+            263
+          ]
+        },
+        {
+          "offset": 118,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            4876,
+            25738,
+            596,
+            2428
+          ]
+        },
+        {
+          "offset": 123,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29915,
+            29879,
+            16705,
+            373
+          ]
+        }
+      ],
+      "forward_calls": 167,
+      "forward_macs": 23016308736,
+      "upgraded_macs": 1182007296,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 83,
+      "split": "train",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            306,
+            29915,
+            345,
+            1063
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            366,
+            508,
+            1074,
+            393
+          ]
+        },
+        {
+          "offset": 2,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            263,
+            4982,
+            6139,
+            363
+          ]
+        },
+        {
+          "offset": 3,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1342,
+            310,
+            263,
+            4982
+          ]
+        },
+        {
+          "offset": 4,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            310,
+            278,
+            664,
+            3493
+          ]
+        },
+        {
+          "offset": 7,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            607,
+            338,
+            1048
+          ]
+        },
+        {
+          "offset": 8,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            3704,
+            1820,
+            3291
+          ]
+        },
+        {
+          "offset": 9,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            825,
+            29973,
+            13,
+            1576
+          ]
+        },
+        {
+          "offset": 10,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29902,
+            505,
+            263,
+            2217
+          ]
+        },
+        {
+          "offset": 11,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29901,
+            1724,
+            338,
+            278
+          ]
+        },
+        {
+          "offset": 13,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            3518,
+            3277,
+            278,
+            716
+          ]
+        },
+        {
+          "offset": 15,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            716,
+            304,
+            278
+          ]
+        },
+        {
+          "offset": 17,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            4733,
+            310,
+            278,
+            5001
+          ]
+        },
+        {
+          "offset": 18,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            561,
+            2873,
+            29901,
+            278
+          ]
+        },
+        {
+          "offset": 19,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            4733,
+            322,
+            1009,
+            18067
+          ]
+        },
+        {
+          "offset": 22,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1009,
+            5680,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 23,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            12651,
+            1546,
+            278,
+            4733
+          ]
+        },
+        {
+          "offset": 24,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            5742,
+            1269,
+            1904,
+            29889
+          ]
+        },
+        {
+          "offset": 25,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            1904,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 27,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29889,
+            13,
+            2928,
+            3518
+          ]
+        },
+        {
+          "offset": 30,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            9303,
+            29901,
+            450,
+            15040
+          ]
+        },
+        {
+          "offset": 31,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29879,
+            29901,
+            910,
+            338
+          ]
+        },
+        {
+          "offset": 32,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29896,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 35,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            4366,
+            29879,
+            278,
+            1023
+          ]
+        },
+        {
+          "offset": 37,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            12651,
+            1546,
+            278,
+            1023
+          ]
+        },
+        {
+          "offset": 38,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            3291,
+            322,
+            19310,
+            275
+          ]
+        },
+        {
+          "offset": 39,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            278,
+            1023,
+            15040
+          ]
+        },
+        {
+          "offset": 41,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1904,
+            29889,
+            13,
+            2558
+          ]
+        },
+        {
+          "offset": 42,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            6710,
+            1904,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 44,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            322,
+            7252,
+            278,
+            1820
+          ]
+        },
+        {
+          "offset": 45,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            278,
+            5680,
+            29892,
+            5680
+          ]
+        },
+        {
+          "offset": 46,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            4511,
+            2068,
+            29892
+          ]
+        },
+        {
+          "offset": 47,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29892,
+            16988,
+            2834,
+            29892
+          ]
+        },
+        {
+          "offset": 52,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            16988,
+            2834,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 53,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            13284,
+            29889,
+            13,
+            2558
+          ]
+        },
+        {
+          "offset": 58,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            29871,
+            29906,
+            29901,
+            1724
+          ]
+        },
+        {
+          "offset": 62,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            1558,
+            278,
+            12651,
+            1546
+          ]
+        },
+        {
+          "offset": 65,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            310,
+            278,
+            15040,
+            6710
+          ]
+        },
+        {
+          "offset": 68,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            15040,
+            561,
+            2873,
+            29892
+          ]
+        },
+        {
+          "offset": 70,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            4733,
+            29892,
+            3704,
+            16988
+          ]
+        },
+        {
+          "offset": 74,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29892,
+            16988,
+            2834,
+            29892
+          ]
+        },
+        {
+          "offset": 76,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            3081,
+            29892,
+            322,
+            16988
+          ]
+        },
+        {
+          "offset": 80,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            16988,
+            2834,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 81,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            7271,
+            29889,
+            13,
+            2558
+          ]
+        },
+        {
+          "offset": 86,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            29871,
+            29941,
+            29901,
+            1724
+          ]
+        },
+        {
+          "offset": 90,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            598,
+            278,
+            5680,
+            310
+          ]
+        },
+        {
+          "offset": 93,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            278,
+            1023,
+            15040
+          ]
+        },
+        {
+          "offset": 95,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1904,
+            29892,
+            3704,
+            16988
+          ]
+        },
+        {
+          "offset": 96,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            6710,
+            1904,
+            29892,
+            3704
+          ]
+        },
+        {
+          "offset": 98,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            3704,
+            16988,
+            2834,
+            29892
+          ]
+        },
+        {
+          "offset": 100,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            16988,
+            2834,
+            29892,
+            16988
+          ]
+        },
+        {
+          "offset": 101,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            310,
+            278,
+            1904,
+            29892
+          ]
+        },
+        {
+          "offset": 104,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            13258,
+            358,
+            29892,
+            322
+          ]
+        },
+        {
+          "offset": 105,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            322,
+            278,
+            12463
+          ]
+        },
+        {
+          "offset": 106,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            12463,
+            8666,
+            310
+          ]
+        },
+        {
+          "offset": 108,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            278,
+            2847,
+            1797
+          ]
+        },
+        {
+          "offset": 110,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            17696,
+            25413,
+            975,
+            278
+          ]
+        },
+        {
+          "offset": 112,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            13,
+            2558,
+            8984
+          ]
+        },
+        {
+          "offset": 113,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29889,
+            13,
+            2558,
+            8984
+          ]
+        },
+        {
+          "offset": 116,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            10085,
+            29901,
+            450,
+            1023
+          ]
+        },
+        {
+          "offset": 119,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            5219,
+            310,
+            278,
+            10230
+          ]
+        },
+        {
+          "offset": 120,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            675,
+            278,
+            12463,
+            3291
+          ]
+        },
+        {
+          "offset": 123,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            3291,
+            310,
+            278,
+            10230
+          ]
+        },
+        {
+          "offset": 125,
+          "proposed": 3,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            12141,
+            29879,
+            310
+          ]
+        },
+        {
+          "offset": 126,
+          "proposed": 2,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            800,
+            310
+          ]
+        },
+        {
+          "offset": 127,
+          "proposed": 1,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2446
+          ]
+        }
+      ],
+      "forward_calls": 261,
+      "forward_macs": 35971596288,
+      "upgraded_macs": 1847328768,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 84,
+      "split": "writing_eval",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            450,
+            6221,
+            2602,
+            310
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            505,
+            263,
+            2846,
+            310
+          ]
+        },
+        {
+          "offset": 2,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29881,
+            763,
+            304,
+            367
+          ]
+        },
+        {
+          "offset": 3,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            263,
+            2217,
+            2586,
+            901
+          ]
+        },
+        {
+          "offset": 4,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29892,
+            306,
+            29915,
+            29885
+          ]
+        },
+        {
+          "offset": 6,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            306,
+            508,
+            29915,
+            29873
+          ]
+        },
+        {
+          "offset": 8,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            345,
+            1063,
+            19587,
+            29889
+          ]
+        },
+        {
+          "offset": 9,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            451,
+            8852,
+            297,
+            445
+          ]
+        },
+        {
+          "offset": 11,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            297,
+            278,
+            8034,
+            15128
+          ]
+        },
+        {
+          "offset": 12,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            437,
+            393,
+            29889,
+            306
+          ]
+        },
+        {
+          "offset": 13,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            366,
+            263,
+            1024,
+            29889
+          ]
+        },
+        {
+          "offset": 15,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            9848,
+            29889,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 16,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29889,
+            306,
+            29915,
+            345
+          ]
+        },
+        {
+          "offset": 18,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29902,
+            29915,
+            29885,
+            7423
+          ]
+        },
+        {
+          "offset": 19,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29901,
+            306,
+            29915,
+            29885
+          ]
+        },
+        {
+          "offset": 21,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            338,
+            393,
+            577,
+            29973
+          ]
+        },
+        {
+          "offset": 22,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29973,
+            13,
+            29902,
+            29915
+          ]
+        },
+        {
+          "offset": 25,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            22137,
+            29901,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 28,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            306,
+            29915,
+            29885,
+            451
+          ]
+        },
+        {
+          "offset": 32,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1781,
+            6216,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 33,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29889,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 38,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29892,
+            306,
+            29915,
+            29885
+          ]
+        },
+        {
+          "offset": 41,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29889,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 44,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 49,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            263,
+            5199,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 50,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29892,
+            306,
+            1016,
+            29915
+          ]
+        },
+        {
+          "offset": 52,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            306,
+            508,
+            29915,
+            29873
+          ]
+        },
+        {
+          "offset": 54,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29885,
+            451,
+            6068,
+            304
+          ]
+        },
+        {
+          "offset": 59,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            366,
+            738,
+            1371,
+            29889
+          ]
+        },
+        {
+          "offset": 64,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            2659,
+            29901,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 67,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            451,
+            29973,
+            13,
+            2659
+          ]
+        },
+        {
+          "offset": 70,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29915,
+            345,
+            2355,
+            841
+          ]
+        },
+        {
+          "offset": 72,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            7423,
+            29892,
+            541,
+            306
+          ]
+        },
+        {
+          "offset": 73,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2217,
+            2586,
+            5742,
+            29889
+          ]
+        },
+        {
+          "offset": 74,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 75,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            322,
+            306,
+            29915,
+            29885
+          ]
+        },
+        {
+          "offset": 76,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29889,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 79,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 84,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            451,
+            263,
+            19964,
+            29889
+          ]
+        },
+        {
+          "offset": 85,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29892,
+            541,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 90,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            451,
+            6068,
+            304,
+            2367
+          ]
+        },
+        {
+          "offset": 95,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            738,
+            1371,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 100,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29901,
+            306,
+            29915,
+            29885
+          ]
+        },
+        {
+          "offset": 102,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            451,
+            29973,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 107,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            263,
+            19964,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 110,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            2086,
+            29889,
+            13,
+            2659
+          ]
+        },
+        {
+          "offset": 114,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            306,
+            29915
+          ]
+        },
+        {
+          "offset": 119,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            7423,
+            29892,
+            541,
+            306
+          ]
+        },
+        {
+          "offset": 124,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 4,
+          "candidates": [
+            29885,
+            451,
+            6068,
+            304
+          ]
+        }
+      ],
+      "forward_calls": 207,
+      "forward_macs": 28529197056,
+      "upgraded_macs": 1465122816,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 85,
+      "split": "writing_eval",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            450,
+            1667,
+            8034,
+            338
+          ]
+        },
+        {
+          "offset": 2,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            310,
+            278,
+            3762,
+            338
+          ]
+        },
+        {
+          "offset": 3,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            367,
+            5439,
+            297,
+            263
+          ]
+        },
+        {
+          "offset": 7,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            13,
+            29902,
+            505
+          ]
+        },
+        {
+          "offset": 8,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            322,
+            338,
+            451,
+            9078
+          ]
+        },
+        {
+          "offset": 10,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            367,
+            5439,
+            297,
+            278
+          ]
+        },
+        {
+          "offset": 12,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            304,
+            278,
+            2931,
+            29889
+          ]
+        },
+        {
+          "offset": 13,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            13,
+            7900,
+            22137,
+            29901
+          ]
+        },
+        {
+          "offset": 15,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29901,
+            450,
+            2931,
+            881
+          ]
+        },
+        {
+          "offset": 17,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            915,
+            263,
+            2931,
+            393
+          ]
+        },
+        {
+          "offset": 20,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            14803,
+            29892,
+            18215,
+            29892
+          ]
+        },
+        {
+          "offset": 21,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2931,
+            393,
+            508,
+            367
+          ]
+        },
+        {
+          "offset": 22,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2927,
+            1319,
+            2931,
+            29889
+          ]
+        },
+        {
+          "offset": 23,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            2931,
+            29889,
+            13,
+            2659
+          ]
+        },
+        {
+          "offset": 25,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            411,
+            263,
+            2586,
+            310
+          ]
+        },
+        {
+          "offset": 26,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            278,
+            1556,
+            7786,
+            322
+          ]
+        },
+        {
+          "offset": 27,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            4086,
+            29889,
+            13,
+            29902
+          ]
+        },
+        {
+          "offset": 28,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            708,
+            29889,
+            13,
+            3492
+          ]
+        },
+        {
+          "offset": 30,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            263,
+            4549,
+            10977,
+            29889
+          ]
+        },
+        {
+          "offset": 31,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            1230,
+            4086,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 35,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            8453,
+            825,
+            366,
+            1348
+          ]
+        },
+        {
+          "offset": 36,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            297,
+            2211,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 38,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1135,
+            1023,
+            14880,
+            29879
+          ]
+        },
+        {
+          "offset": 43,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            450
+          ]
+        },
+        {
+          "offset": 45,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            22137,
+            29901,
+            450,
+            2931
+          ]
+        },
+        {
+          "offset": 48,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            338,
+            278,
+            1556,
+            5189
+          ]
+        },
+        {
+          "offset": 51,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1556,
+            4100,
+            304,
+            278
+          ]
+        },
+        {
+          "offset": 52,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29879,
+            1556,
+            4100,
+            19911
+          ]
+        },
+        {
+          "offset": 54,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            322,
+            825,
+            437
+          ]
+        },
+        {
+          "offset": 55,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            306
+          ]
+        },
+        {
+          "offset": 59,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            915,
+            263,
+            2931,
+            393
+          ]
+        },
+        {
+          "offset": 62,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            3640,
+            322,
+            1532,
+            29899
+          ]
+        },
+        {
+          "offset": 65,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            2931,
+            29892,
+            773,
+            4549
+          ]
+        },
+        {
+          "offset": 70,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            708,
+            322,
+            907,
+            1230
+          ]
+        },
+        {
+          "offset": 75,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29889,
+            3529,
+            1234,
+            297
+          ]
+        },
+        {
+          "offset": 80,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1135,
+            1023,
+            14880,
+            29879
+          ]
+        },
+        {
+          "offset": 85,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            1724
+          ]
+        },
+        {
+          "offset": 86,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            437,
+            366,
+            1348,
+            1048
+          ]
+        },
+        {
+          "offset": 87,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            278,
+            2931,
+            29915,
+            29879
+          ]
+        },
+        {
+          "offset": 92,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29973,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 95,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 100,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            2931,
+            29915,
+            29879,
+            1024
+          ]
+        },
+        {
+          "offset": 105,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            1724
+          ]
+        },
+        {
+          "offset": 109,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            915,
+            263,
+            2931,
+            366
+          ]
+        },
+        {
+          "offset": 112,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            3640,
+            322,
+            5412,
+            2931
+          ]
+        },
+        {
+          "offset": 117,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            773,
+            4549,
+            6382,
+            708
+          ]
+        },
+        {
+          "offset": 122,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            907,
+            1230,
+            4086,
+            29889
+          ]
+        },
+        {
+          "offset": 127,
+          "proposed": 1,
+          "accepted": 1,
+          "committed": 1,
+          "candidates": [
+            1234
+          ]
+        }
+      ],
+      "forward_calls": 200,
+      "forward_macs": 27564441600,
+      "upgraded_macs": 1415577600,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 86,
+      "split": "mixed_eval",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            306,
+            30010,
+            29885,
+            263
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            4982,
+            338,
+            263,
+            4802
+          ]
+        },
+        {
+          "offset": 2,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            292,
+            14311,
+            338,
+            14040
+          ]
+        },
+        {
+          "offset": 3,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            338,
+            263,
+            2058,
+            988
+          ]
+        },
+        {
+          "offset": 6,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            504,
+            1847,
+            4038,
+            29889
+          ]
+        },
+        {
+          "offset": 9,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            2472,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 11,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            13,
+            1576,
+            289
+          ]
+        },
+        {
+          "offset": 12,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            322,
+            278,
+            289,
+            504
+          ]
+        },
+        {
+          "offset": 13,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            411,
+            278,
+            1556,
+            5972
+          ]
+        },
+        {
+          "offset": 16,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            278,
+            289,
+            504
+          ]
+        },
+        {
+          "offset": 18,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29899,
+            1484,
+            29899,
+            1484
+          ]
+        },
+        {
+          "offset": 19,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            322,
+            278,
+            289
+          ]
+        },
+        {
+          "offset": 20,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            278,
+            19756,
+            29892,
+            322
+          ]
+        },
+        {
+          "offset": 21,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            304,
+            278,
+            6641,
+            29889
+          ]
+        },
+        {
+          "offset": 22,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            5305,
+            29889,
+            13,
+            7900
+          ]
+        },
+        {
+          "offset": 23,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            4561,
+            11909,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 24,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 25,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            322,
+            278,
+            289,
+            504
+          ]
+        },
+        {
+          "offset": 26,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            301,
+            1242,
+            310,
+            278
+          ]
+        },
+        {
+          "offset": 27,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            10071,
+            310,
+            278,
+            9999
+          ]
+        },
+        {
+          "offset": 28,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            274,
+            25667,
+            271
+          ]
+        },
+        {
+          "offset": 30,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            322,
+            278,
+            10083
+          ]
+        },
+        {
+          "offset": 31,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29899,
+            15287,
+            1965,
+            29892
+          ]
+        },
+        {
+          "offset": 32,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            12535,
+            18423,
+            29892,
+            322
+          ]
+        },
+        {
+          "offset": 37,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            10083,
+            310,
+            278,
+            528
+          ]
+        },
+        {
+          "offset": 38,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            263,
+            2846,
+            901
+          ]
+        },
+        {
+          "offset": 40,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            1319,
+            6575,
+            3780,
+            292
+          ]
+        },
+        {
+          "offset": 42,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            497,
+            301,
+            272,
+            2722
+          ]
+        },
+        {
+          "offset": 43,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            310,
+            278,
+            11302,
+            29889
+          ]
+        },
+        {
+          "offset": 44,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1312,
+            411,
+            278,
+            289
+          ]
+        },
+        {
+          "offset": 45,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            18403,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 47,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29889,
+            13,
+            29907,
+            4085
+          ]
+        },
+        {
+          "offset": 50,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29901,
+            450,
+            289,
+            504
+          ]
+        },
+        {
+          "offset": 52,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1403,
+            29973,
+            13,
+            1576
+          ]
+        },
+        {
+          "offset": 53,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            322,
+            8453,
+            278,
+            1024
+          ]
+        },
+        {
+          "offset": 54,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            4655,
+            9999,
+            29886,
+            1575
+          ]
+        },
+        {
+          "offset": 55,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            411,
+            263,
+            2910
+          ]
+        },
+        {
+          "offset": 56,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            366,
+            526,
+            297,
+            29889
+          ]
+        },
+        {
+          "offset": 57,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            263,
+            7303,
+            310,
+            4780
+          ]
+        },
+        {
+          "offset": 58,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29892,
+            322,
+            920,
+            29973
+          ]
+        },
+        {
+          "offset": 60,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            2159,
+            29892,
+            278
+          ]
+        },
+        {
+          "offset": 62,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            310,
+            278,
+            9999,
+            29892
+          ]
+        },
+        {
+          "offset": 63,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            9999,
+            292,
+            16650
+          ]
+        },
+        {
+          "offset": 65,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            16538,
+            29892,
+            278
+          ]
+        },
+        {
+          "offset": 67,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            414,
+            29892,
+            278,
+            4072
+          ]
+        },
+        {
+          "offset": 68,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            278,
+            4072,
+            310
+          ]
+        },
+        {
+          "offset": 69,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            278,
+            4072,
+            310,
+            9687
+          ]
+        },
+        {
+          "offset": 70,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            393,
+            508,
+            367,
+            20848
+          ]
+        },
+        {
+          "offset": 71,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            278,
+            4072,
+            310,
+            274
+          ]
+        },
+        {
+          "offset": 72,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            6199,
+            310,
+            5858
+          ]
+        },
+        {
+          "offset": 74,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            310,
+            278,
+            9999,
+            29889
+          ]
+        },
+        {
+          "offset": 75,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            450
+          ]
+        },
+        {
+          "offset": 77,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            450,
+            9999
+          ]
+        },
+        {
+          "offset": 82,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            338,
+            10423,
+            411,
+            278
+          ]
+        },
+        {
+          "offset": 84,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            289,
+            504,
+            1847,
+            19766
+          ]
+        },
+        {
+          "offset": 85,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            911,
+            310,
+            2927,
+            29892
+          ]
+        },
+        {
+          "offset": 88,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            4539,
+            29915,
+            29879,
+            5381
+          ]
+        },
+        {
+          "offset": 89,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            10423,
+            411,
+            278
+          ]
+        },
+        {
+          "offset": 90,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            5381,
+            267,
+            29892,
+            10423
+          ]
+        },
+        {
+          "offset": 91,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            3554,
+            29892,
+            10423,
+            411
+          ]
+        },
+        {
+          "offset": 94,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            278,
+            5076,
+            310,
+            15649
+          ]
+        },
+        {
+          "offset": 95,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            12875,
+            310,
+            4452,
+            393
+          ]
+        },
+        {
+          "offset": 98,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            943,
+            29889,
+            13,
+            10601
+          ]
+        },
+        {
+          "offset": 100,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            7807,
+            22535,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 102,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            515,
+            1009,
+            29879,
+            29889
+          ]
+        },
+        {
+          "offset": 104,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            304,
+            567,
+            322,
+            2420
+          ]
+        },
+        {
+          "offset": 105,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            304,
+            27654,
+            322,
+            7738
+          ]
+        },
+        {
+          "offset": 107,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29886,
+            583,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 108,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            25554,
+            29879,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 112,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            9999,
+            338,
+            10423,
+            411
+          ]
+        },
+        {
+          "offset": 113,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            338,
+            19780,
+            29892,
+            411
+          ]
+        },
+        {
+          "offset": 115,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1312,
+            411,
+            263,
+            12875
+          ]
+        },
+        {
+          "offset": 116,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            411,
+            263,
+            12875
+          ]
+        },
+        {
+          "offset": 117,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2989,
+            310,
+            278,
+            289
+          ]
+        },
+        {
+          "offset": 118,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            4626,
+            424,
+            29892,
+            411
+          ]
+        },
+        {
+          "offset": 123,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            11509,
+            304,
+            289,
+            504
+          ]
+        },
+        {
+          "offset": 124,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            278,
+            289,
+            504
+          ]
+        },
+        {
+          "offset": 126,
+          "proposed": 2,
+          "accepted": 2,
+          "committed": 2,
+          "candidates": [
+            357,
+            322
+          ]
+        }
+      ],
+      "forward_calls": 313,
+      "forward_macs": 43138351104,
+      "upgraded_macs": 2215378944,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 96,
+      "split": "mixed_eval",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            306,
+            505,
+            263,
+            1781
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2217,
+            2586,
+            310,
+            278
+          ]
+        },
+        {
+          "offset": 2,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1824,
+            393,
+            338,
+            8688
+          ]
+        },
+        {
+          "offset": 3,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            338,
+            263,
+            1824,
+            29885
+          ]
+        },
+        {
+          "offset": 6,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            263,
+            6601,
+            1824
+          ]
+        },
+        {
+          "offset": 8,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            848,
+            393,
+            508,
+            367
+          ]
+        },
+        {
+          "offset": 9,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            393,
+            508,
+            27599,
+            322
+          ]
+        },
+        {
+          "offset": 10,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            23869,
+            29897,
+            393,
+            508
+          ]
+        },
+        {
+          "offset": 13,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            292,
+            393,
+            508,
+            367
+          ]
+        },
+        {
+          "offset": 14,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            508,
+            367,
+            1304,
+            304
+          ]
+        },
+        {
+          "offset": 15,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            263,
+            6601,
+            304,
+            5110
+          ]
+        },
+        {
+          "offset": 16,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            6509,
+            304,
+            5110,
+            322
+          ]
+        },
+        {
+          "offset": 18,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            304,
+            2189,
+            2253,
+            1135
+          ]
+        },
+        {
+          "offset": 20,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            322,
+            1889,
+            848,
+            515
+          ]
+        },
+        {
+          "offset": 21,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29899,
+            4561,
+            20890,
+            304
+          ]
+        },
+        {
+          "offset": 24,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1973,
+            29889,
+            13,
+            29902
+          ]
+        },
+        {
+          "offset": 25,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            373,
+            263,
+            731,
+            310
+          ]
+        },
+        {
+          "offset": 27,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            310,
+            2927,
+            322,
+            29914
+          ]
+        },
+        {
+          "offset": 28,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            278,
+            5177,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 29,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            848,
+            29889,
+            13,
+            1576
+          ]
+        },
+        {
+          "offset": 30,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            848,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 32,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            13,
+            3492,
+            508
+          ]
+        },
+        {
+          "offset": 33,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29889,
+            13,
+            6295,
+            29892
+          ]
+        },
+        {
+          "offset": 36,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29901,
+            306,
+            505,
+            263
+          ]
+        },
+        {
+          "offset": 38,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            338,
+            278,
+            4328,
+            1546
+          ]
+        },
+        {
+          "offset": 43,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1781,
+            322,
+            263,
+            1781
+          ]
+        },
+        {
+          "offset": 44,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            1904,
+            322,
+            263,
+            5199
+          ]
+        },
+        {
+          "offset": 48,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29973,
+            13,
+            1451,
+            271
+          ]
+        },
+        {
+          "offset": 49,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29973,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 54,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1724,
+            338,
+            278,
+            4328
+          ]
+        },
+        {
+          "offset": 55,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            4086,
+            1904,
+            338,
+            263
+          ]
+        },
+        {
+          "offset": 60,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            310,
+            263,
+            13563,
+            1904
+          ]
+        },
+        {
+          "offset": 62,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2801,
+            29899,
+            29933,
+            466
+          ]
+        },
+        {
+          "offset": 63,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            393,
+            338,
+            263,
+            1134
+          ]
+        },
+        {
+          "offset": 64,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            393,
+            338,
+            263,
+            1134
+          ]
+        },
+        {
+          "offset": 66,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            4933,
+            6509,
+            304,
+            5706
+          ]
+        },
+        {
+          "offset": 69,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            304,
+            5706,
+            5199,
+            29899
+          ]
+        },
+        {
+          "offset": 74,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1426,
+            2729,
+            373,
+            15038
+          ]
+        },
+        {
+          "offset": 79,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            2919,
+            26999,
+            310,
+            1426
+          ]
+        },
+        {
+          "offset": 84,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29889,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 86,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            4086,
+            1904,
+            338,
+            263
+          ]
+        },
+        {
+          "offset": 87,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            7451,
+            338,
+            263,
+            1134
+          ]
+        },
+        {
+          "offset": 89,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            470,
+            13563,
+            7451,
+            29892
+          ]
+        },
+        {
+          "offset": 90,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            278,
+            916,
+            1361,
+            29892
+          ]
+        },
+        {
+          "offset": 95,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            263,
+            13563,
+            7451,
+            393
+          ]
+        },
+        {
+          "offset": 97,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            310,
+            319,
+            13563,
+            7451
+          ]
+        },
+        {
+          "offset": 100,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            1904,
+            292,
+            393,
+            3913
+          ]
+        },
+        {
+          "offset": 102,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            3913,
+            4933,
+            6509,
+            14009
+          ]
+        },
+        {
+          "offset": 104,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            4086,
+            6509,
+            304,
+            5706
+          ]
+        },
+        {
+          "offset": 106,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            304,
+            5706,
+            5199,
+            29899
+          ]
+        },
+        {
+          "offset": 107,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            4561,
+            263,
+            6601,
+            9495
+          ]
+        },
+        {
+          "offset": 108,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            13208,
+            29897,
+            304,
+            5706
+          ]
+        },
+        {
+          "offset": 111,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 112,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            5706,
+            5199,
+            29899,
+            4561
+          ]
+        },
+        {
+          "offset": 113,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            5199,
+            4086,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 114,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1889,
+            2919,
+            26999,
+            310
+          ]
+        },
+        {
+          "offset": 115,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            304,
+            5199,
+            29899,
+            5563
+          ]
+        },
+        {
+          "offset": 117,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            5155,
+            29889,
+            13,
+            7900
+          ]
+        },
+        {
+          "offset": 118,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            322,
+            304,
+            5110,
+            515
+          ]
+        },
+        {
+          "offset": 119,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            13,
+            7900,
+            22137,
+            29901
+          ]
+        },
+        {
+          "offset": 121,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29901,
+            1724,
+            338,
+            278
+          ]
+        },
+        {
+          "offset": 126,
+          "proposed": 2,
+          "accepted": 2,
+          "committed": 2,
+          "candidates": [
+            1546,
+            263
+          ]
+        }
+      ],
+      "forward_calls": 254,
+      "forward_macs": 35006840832,
+      "upgraded_macs": 1797783552,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 106,
+      "split": "mixed_eval",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            306,
+            505,
+            263,
+            3239
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            937,
+            1023,
+            9506,
+            526
+          ]
+        },
+        {
+          "offset": 6,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29889,
+            450,
+            1473,
+            1023
+          ]
+        },
+        {
+          "offset": 7,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            322,
+            278,
+            1473,
+            1023
+          ]
+        },
+        {
+          "offset": 8,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            393,
+            278,
+            1473,
+            338
+          ]
+        },
+        {
+          "offset": 9,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1473,
+            338,
+            1565,
+            29889
+          ]
+        },
+        {
+          "offset": 10,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            338,
+            1565,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 11,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            338,
+            1565,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 16,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            450,
+            937
+          ]
+        },
+        {
+          "offset": 21,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            9506,
+            526,
+            1565,
+            29892
+          ]
+        },
+        {
+          "offset": 26,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            1473,
+            3229,
+            338
+          ]
+        },
+        {
+          "offset": 28,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            3229,
+            338,
+            1565,
+            29889
+          ]
+        },
+        {
+          "offset": 31,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29889,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 36,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            450,
+            1473,
+            1023,
+            9506
+          ]
+        },
+        {
+          "offset": 38,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1023,
+            9506,
+            526,
+            1565
+          ]
+        },
+        {
+          "offset": 43,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            577,
+            278,
+            4654,
+            3229
+          ]
+        },
+        {
+          "offset": 48,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1565,
+            29889,
+            13,
+            7900
+          ]
+        },
+        {
+          "offset": 49,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29889,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 54,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            450,
+            937,
+            1023,
+            9506
+          ]
+        },
+        {
+          "offset": 59,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1565,
+            29892,
+            577,
+            278
+          ]
+        },
+        {
+          "offset": 64,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            3229,
+            338,
+            1565,
+            29889
+          ]
+        },
+        {
+          "offset": 67,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29889,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 72,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            450,
+            937,
+            1023,
+            9506
+          ]
+        },
+        {
+          "offset": 77,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1565,
+            29892,
+            577,
+            278
+          ]
+        },
+        {
+          "offset": 82,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            3229,
+            338,
+            1565,
+            29889
+          ]
+        },
+        {
+          "offset": 87,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            7900,
+            22137,
+            29901,
+            450
+          ]
+        },
+        {
+          "offset": 92,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1023,
+            9506,
+            526,
+            1565
+          ]
+        },
+        {
+          "offset": 97,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            577,
+            278,
+            4654,
+            3229
+          ]
+        },
+        {
+          "offset": 102,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1565,
+            29889,
+            13,
+            7900
+          ]
+        },
+        {
+          "offset": 103,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29889,
+            13,
+            7900,
+            22137
+          ]
+        },
+        {
+          "offset": 108,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            450,
+            937,
+            1023,
+            9506
+          ]
+        },
+        {
+          "offset": 113,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            1565,
+            29892,
+            577,
+            278
+          ]
+        },
+        {
+          "offset": 118,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            3229,
+            338,
+            1565,
+            29889
+          ]
+        },
+        {
+          "offset": 123,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            7900,
+            22137,
+            29901,
+            450
+          ]
+        }
+      ],
+      "forward_calls": 157,
+      "forward_macs": 21638086656,
+      "upgraded_macs": 1111228416,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 116,
+      "split": "mixed_eval",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            306,
+            505,
+            304,
+            748
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29899,
+            764,
+            29892,
+            921
+          ]
+        },
+        {
+          "offset": 2,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29891,
+            29899,
+            29906,
+            29892
+          ]
+        },
+        {
+          "offset": 4,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29871,
+            29946,
+            29889,
+            13
+          ]
+        },
+        {
+          "offset": 7,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29892,
+            29871,
+            29946,
+            29916
+          ]
+        },
+        {
+          "offset": 9,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29899,
+            29891,
+            353,
+            29871
+          ]
+        },
+        {
+          "offset": 10,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29891,
+            353,
+            29871,
+            29946
+          ]
+        },
+        {
+          "offset": 15,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            921,
+            29930,
+            29891
+          ]
+        },
+        {
+          "offset": 16,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29906,
+            29892,
+            29871,
+            29941
+          ]
+        },
+        {
+          "offset": 19,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29930,
+            29891,
+            353,
+            29871
+          ]
+        },
+        {
+          "offset": 20,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29891,
+            353,
+            29871,
+            29946
+          ]
+        },
+        {
+          "offset": 25,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29892,
+            921,
+            29899,
+            29891
+          ]
+        },
+        {
+          "offset": 26,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29906,
+            29889,
+            13,
+            1576
+          ]
+        },
+        {
+          "offset": 28,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            29946,
+            29920,
+            29892,
+            29871
+          ]
+        },
+        {
+          "offset": 32,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29899,
+            29891,
+            353,
+            29871
+          ]
+        },
+        {
+          "offset": 37,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29920,
+            29899,
+            29946,
+            29920
+          ]
+        },
+        {
+          "offset": 39,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29906,
+            29899,
+            29946,
+            29920
+          ]
+        },
+        {
+          "offset": 44,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            921,
+            29899,
+            29891,
+            353
+          ]
+        },
+        {
+          "offset": 49,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29946,
+            29920,
+            29899,
+            29946
+          ]
+        },
+        {
+          "offset": 52,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29906,
+            29899,
+            29946,
+            29920
+          ]
+        },
+        {
+          "offset": 57,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29871,
+            29946,
+            29920,
+            29899
+          ]
+        },
+        {
+          "offset": 58,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29899,
+            29891,
+            353,
+            29871
+          ]
+        },
+        {
+          "offset": 63,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29920,
+            29899,
+            29946,
+            29920
+          ]
+        },
+        {
+          "offset": 65,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29906,
+            29899,
+            29946,
+            29920
+          ]
+        },
+        {
+          "offset": 70,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29871,
+            29946,
+            29920,
+            29892
+          ]
+        },
+        {
+          "offset": 71,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29899,
+            29891,
+            353,
+            29871
+          ]
+        },
+        {
+          "offset": 76,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29920,
+            29985,
+            29906,
+            29899
+          ]
+        },
+        {
+          "offset": 81,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29920,
+            29892,
+            29871,
+            29946
+          ]
+        },
+        {
+          "offset": 84,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29899,
+            29891,
+            353,
+            29871
+          ]
+        },
+        {
+          "offset": 89,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29920,
+            29985,
+            29906,
+            29899
+          ]
+        },
+        {
+          "offset": 94,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29920,
+            29892,
+            29871,
+            29946
+          ]
+        },
+        {
+          "offset": 97,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29899,
+            29891,
+            353,
+            29871
+          ]
+        },
+        {
+          "offset": 102,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29920,
+            29985,
+            29906,
+            29899
+          ]
+        },
+        {
+          "offset": 107,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29920,
+            29892,
+            29871,
+            29946
+          ]
+        },
+        {
+          "offset": 110,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29899,
+            29891,
+            353,
+            29871
+          ]
+        },
+        {
+          "offset": 115,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29920,
+            29985,
+            29906,
+            29899
+          ]
+        },
+        {
+          "offset": 120,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            29920,
+            29892,
+            921,
+            29899
+          ]
+        },
+        {
+          "offset": 125,
+          "proposed": 3,
+          "accepted": 3,
+          "committed": 3,
+          "candidates": [
+            353,
+            29871,
+            29946
+          ]
+        }
+      ],
+      "forward_calls": 168,
+      "forward_macs": 23154130944,
+      "upgraded_macs": 1189085184,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    },
+    {
+      "question_id": 126,
+      "split": "mixed_eval",
+      "policy": "v8",
+      "tokens": 128,
+      "rounds": [
+        {
+          "offset": 0,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29871,
+            29896,
+            29900,
+            29899
+          ]
+        },
+        {
+          "offset": 1,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            437,
+            366,
+            1348,
+            1048
+          ]
+        },
+        {
+          "offset": 2,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            278,
+            6588,
+            7688,
+            310
+          ]
+        },
+        {
+          "offset": 4,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2557,
+            363,
+            278,
+            4982
+          ]
+        },
+        {
+          "offset": 5,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            310,
+            278,
+            4982,
+            29973
+          ]
+        },
+        {
+          "offset": 8,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29973,
+            13,
+            29902,
+            30010
+          ]
+        },
+        {
+          "offset": 11,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29901,
+            1724,
+            338,
+            278
+          ]
+        },
+        {
+          "offset": 13,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29901,
+            1724,
+            338,
+            278
+          ]
+        },
+        {
+          "offset": 14,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29896,
+            29897,
+            470,
+            29871
+          ]
+        },
+        {
+          "offset": 15,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29897,
+            931,
+            13644,
+            310
+          ]
+        },
+        {
+          "offset": 16,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            1724,
+            338,
+            278,
+            931
+          ]
+        },
+        {
+          "offset": 17,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2659,
+            29901,
+            438,
+            29898
+          ]
+        },
+        {
+          "offset": 18,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 23,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            931,
+            13644,
+            310,
+            278
+          ]
+        },
+        {
+          "offset": 24,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            13644,
+            310,
+            278,
+            740
+          ]
+        },
+        {
+          "offset": 29,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            1724
+          ]
+        },
+        {
+          "offset": 33,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            29898,
+            29876,
+            467,
+            13
+          ]
+        },
+        {
+          "offset": 35,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            467,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 38,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 43,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            2913,
+            13644,
+            310,
+            278
+          ]
+        },
+        {
+          "offset": 44,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            13644,
+            310,
+            278,
+            740
+          ]
+        },
+        {
+          "offset": 49,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            438
+          ]
+        },
+        {
+          "offset": 51,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 56,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            931,
+            13644,
+            310,
+            278
+          ]
+        },
+        {
+          "offset": 57,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            13644,
+            310,
+            278,
+            740
+          ]
+        },
+        {
+          "offset": 62,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            438
+          ]
+        },
+        {
+          "offset": 67,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            29876,
+            467,
+            13,
+            2659
+          ]
+        },
+        {
+          "offset": 68,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            467,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 71,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 76,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            931,
+            13644,
+            310,
+            278
+          ]
+        },
+        {
+          "offset": 81,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29973,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 84,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 89,
+          "proposed": 4,
+          "accepted": 0,
+          "committed": 1,
+          "candidates": [
+            931,
+            13644,
+            310,
+            278
+          ]
+        },
+        {
+          "offset": 90,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            13644,
+            310,
+            278,
+            740
+          ]
+        },
+        {
+          "offset": 95,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            438
+          ]
+        },
+        {
+          "offset": 100,
+          "proposed": 4,
+          "accepted": 3,
+          "committed": 4,
+          "candidates": [
+            29896,
+            467,
+            13,
+            2659
+          ]
+        },
+        {
+          "offset": 104,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            22137,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 109,
+          "proposed": 4,
+          "accepted": 4,
+          "committed": 5,
+          "candidates": [
+            931,
+            13644,
+            310,
+            278
+          ]
+        },
+        {
+          "offset": 114,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29973,
+            13,
+            2659,
+            29901
+          ]
+        },
+        {
+          "offset": 117,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            22137,
+            29901,
+            1724,
+            338
+          ]
+        },
+        {
+          "offset": 120,
+          "proposed": 4,
+          "accepted": 2,
+          "committed": 3,
+          "candidates": [
+            29898,
+            29896,
+            29897,
+            338
+          ]
+        },
+        {
+          "offset": 123,
+          "proposed": 4,
+          "accepted": 1,
+          "committed": 2,
+          "candidates": [
+            13,
+            2659,
+            29901,
+            438
+          ]
+        },
+        {
+          "offset": 125,
+          "proposed": 3,
+          "accepted": 3,
+          "committed": 3,
+          "candidates": [
+            22137,
+            29901,
+            1724
+          ]
+        }
+      ],
+      "forward_calls": 185,
+      "forward_macs": 25497108480,
+      "upgraded_macs": 1309409280,
+      "replayed_macs": 0,
+      "replayed_weight_elements": 0,
+      "peak_captured_bytes": 0,
+      "output_equals_target_trace": true
+    }
+  ],
+  "elapsed_seconds": 25.31203583299066,
+  "sources": {
+    "run_logs/standard_sd_search_20260907/results/jack160_mxnf4_int6_kivi_turns10/agreement.json": "0e43361fa36fa767fdc4c332d92540cff38e0aa7f1d292dc16465c9973c5d0aa",
+    "run_logs/standard_sd_search_20260908/diverse5/jack160_mxnf4_int6_kivi_turns10/jack160_mxnf4_int6_kivi_turns10_diverse5/agreement.json": "274397f6152b55aa6c12134a403f337baa38f1b5e1282dc412fef86a3145a4e4"
+  }
+}

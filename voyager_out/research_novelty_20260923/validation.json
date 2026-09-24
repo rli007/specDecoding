@@ -1,0 +1,10 @@
+{
+  "scale_property_suite": "passed: 504 prefix comparisons, 36 packing permutations, 42 accepted paths",
+  "rollout_accounting": "120 records passed output/token/offset/catchup/MAC checks",
+  "python_compile": "new research scripts passed",
+  "brief_pages": 2,
+  "brief_uri_annotations": 8,
+  "local_markdown_links_checked": 18,
+  "visual_qa": "figure and both brief pages inspected; literal currency rendering corrected and re-inspected",
+  "modal_spend_usd": 0
+}

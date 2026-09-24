@@ -1,0 +1,191 @@
+{
+  "metrics_by_mode": {
+    "fp32": {
+      "train": {
+        "agreement": 0.7552083333333334,
+        "target_nll": 1.294595370265147,
+        "mean_prefix_length_window8": 4.239766081871345
+      },
+      "heldout": {
+        "agreement": 0.721875,
+        "target_nll": 1.3697312413452891,
+        "mean_prefix_length_window8": 2.9087719298245616
+      }
+    },
+    "a8": {
+      "train": {
+        "agreement": 0.734375,
+        "target_nll": 1.4985713722973106,
+        "mean_prefix_length_window8": 3.91812865497076
+      },
+      "heldout": {
+        "agreement": 0.703125,
+        "target_nll": 1.5795073100998707,
+        "mean_prefix_length_window8": 2.729824561403509
+      }
+    },
+    "a4": {
+      "train": {
+        "agreement": 0.5677083333333334,
+        "target_nll": 2.3883997156432692,
+        "mean_prefix_length_window8": 1.8771929824561404
+      },
+      "heldout": {
+        "agreement": 0.63125,
+        "target_nll": 2.0800611161626876,
+        "mean_prefix_length_window8": 1.8701754385964913
+      }
+    },
+    "repair_0": {
+      "train": {
+        "agreement": 0.5625,
+        "target_nll": 2.329288190450825,
+        "mean_prefix_length_window8": 1.7660818713450293
+      },
+      "heldout": {
+        "agreement": 0.640625,
+        "target_nll": 1.9967486016976181,
+        "mean_prefix_length_window8": 2.0631578947368423
+      }
+    },
+    "repair_1": {
+      "train": {
+        "agreement": 0.6458333333333334,
+        "target_nll": 2.2492748290339173,
+        "mean_prefix_length_window8": 2.0994152046783627
+      },
+      "heldout": {
+        "agreement": 0.640625,
+        "target_nll": 2.051863341181888,
+        "mean_prefix_length_window8": 2.312280701754386
+      }
+    },
+    "repair_2": {
+      "train": {
+        "agreement": 0.5520833333333334,
+        "target_nll": 2.2935205370595213,
+        "mean_prefix_length_window8": 1.3216374269005848
+      },
+      "heldout": {
+        "agreement": 0.6375,
+        "target_nll": 2.0714207375305707,
+        "mean_prefix_length_window8": 2.4456140350877194
+      }
+    },
+    "repair_3": {
+      "train": {
+        "agreement": 0.578125,
+        "target_nll": 2.2625628068929777,
+        "mean_prefix_length_window8": 1.6783625730994152
+      },
+      "heldout": {
+        "agreement": 0.653125,
+        "target_nll": 2.02256663418666,
+        "mean_prefix_length_window8": 2.1894736842105265
+      }
+    },
+    "repair_4": {
+      "train": {
+        "agreement": 0.6510416666666666,
+        "target_nll": 2.0210805138131036,
+        "mean_prefix_length_window8": 2.4444444444444446
+      },
+      "heldout": {
+        "agreement": 0.625,
+        "target_nll": 2.012421399159939,
+        "mean_prefix_length_window8": 2.2491228070175437
+      }
+    },
+    "repair_5": {
+      "train": {
+        "agreement": 0.5885416666666666,
+        "target_nll": 2.2943657939492064,
+        "mean_prefix_length_window8": 2.0116959064327484
+      },
+      "heldout": {
+        "agreement": 0.65,
+        "target_nll": 2.049830788516556,
+        "mean_prefix_length_window8": 2.491228070175439
+      }
+    },
+    "repair_6": {
+      "train": {
+        "agreement": 0.53125,
+        "target_nll": 2.4078856960162134,
+        "mean_prefix_length_window8": 1.3567251461988303
+      },
+      "heldout": {
+        "agreement": 0.640625,
+        "target_nll": 2.114733523200266,
+        "mean_prefix_length_window8": 2.3087719298245615
+      }
+    },
+    "repair_7": {
+      "train": {
+        "agreement": 0.578125,
+        "target_nll": 2.275019429186917,
+        "mean_prefix_length_window8": 1.8187134502923976
+      },
+      "heldout": {
+        "agreement": 0.634375,
+        "target_nll": 2.0194499935576458,
+        "mean_prefix_length_window8": 2.2035087719298247
+      }
+    },
+    "repair_8": {
+      "train": {
+        "agreement": 0.578125,
+        "target_nll": 2.284321642737268,
+        "mean_prefix_length_window8": 1.7426900584795322
+      },
+      "heldout": {
+        "agreement": 0.659375,
+        "target_nll": 2.022950015956303,
+        "mean_prefix_length_window8": 2.4
+      }
+    },
+    "repair_9": {
+      "train": {
+        "agreement": 0.5677083333333334,
+        "target_nll": 2.346450416054722,
+        "mean_prefix_length_window8": 1.5321637426900585
+      },
+      "heldout": {
+        "agreement": 0.65,
+        "target_nll": 2.0395104073017136,
+        "mean_prefix_length_window8": 2.210526315789474
+      }
+    },
+    "repair_10": {
+      "train": {
+        "agreement": 0.578125,
+        "target_nll": 2.3617459324874894,
+        "mean_prefix_length_window8": 1.8304093567251463
+      },
+      "heldout": {
+        "agreement": 0.659375,
+        "target_nll": 2.026016193063697,
+        "mean_prefix_length_window8": 2.263157894736842
+      }
+    },
+    "repair_11": {
+      "train": {
+        "agreement": 0.5520833333333334,
+        "target_nll": 2.3599038422489684,
+        "mean_prefix_length_window8": 1.736842105263158
+      },
+      "heldout": {
+        "agreement": 0.628125,
+        "target_nll": 2.0497732313757298,
+        "mean_prefix_length_window8": 1.9298245614035088
+      }
+    }
+  },
+  "training_selected_single_layer": "repair_4",
+  "heldout_prefix_gain_percent": 20.262664165103182,
+  "paired_question_bootstrap_95_delta_tokens": [
+    -0.024561403508771784,
+    0.9614035087719297
+  ],
+  "bootstrap_note": "Five-question descriptive interval, not token/window independence; first 64 target tokens only; no policy or kernel timing."
+}

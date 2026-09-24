@@ -1,0 +1,33 @@
+family,method,config,precision,tokens_per_step,step_ms,tok_s,ar_tok_s_same_precision,quant_only_speedup,sd_relative_speedup,speedup_vs_bf16_ar
+Vicuna-7B,AR,N=1,bf16,1.0000,219.623,4.553,4.553,1.000,1.000,1.000
+Vicuna-7B,Medusa-2,N=64,bf16,2.8887,268.497,10.759,4.553,1.000,2.363,2.363
+Vicuna-7B,EAGLE-1,N=26,bf16,3.6092,301.419,11.974,4.553,1.000,2.630,2.630
+Vicuna-7B,AR,N=1,sphinx_quantized,1.0000,74.003,13.513,13.513,2.968,1.000,2.968
+Vicuna-7B,Medusa-2,N=64,sphinx_quantized,2.8887,153.352,18.837,13.513,2.968,1.394,4.137
+Vicuna-7B,EAGLE-1,N=26,sphinx_quantized,3.6092,170.838,21.126,13.513,2.968,1.563,4.640
+Llama-3.1-8B,AR,N=1,bf16,1.0000,248.785,4.020,4.020,1.000,1.000,1.000
+Llama-3.1-8B,Std. SD,k=5 1B draft,bf16,4.7996,458.283,10.473,4.020,1.000,2.606,2.606
+Llama-3.1-8B,EAGLE-3,N=60,bf16,5.1289,341.427,15.022,4.020,1.000,3.737,3.737
+Llama-3.1-8B,AR,N=1,sphinx_quantized,1.0000,68.930,14.507,14.507,3.609,1.000,3.609
+Llama-3.1-8B,Std. SD,k=5 1B draft,sphinx_quantized,4.7996,190.094,25.249,14.507,3.609,1.740,6.281
+Llama-3.1-8B,EAGLE-3,N=60,sphinx_quantized,5.1289,181.819,28.209,14.507,3.609,1.944,7.018
+
+curve,precision,tree_nodes,target_ms,ratio_to_N1
+vicuna_target,bf16,1,219.623,1.000
+vicuna_target,bf16,4,220.831,1.006
+vicuna_target,bf16,8,222.377,1.013
+vicuna_target,bf16,16,225.426,1.026
+vicuna_target,bf16,32,231.410,1.054
+vicuna_target,bf16,64,244.709,1.114
+vicuna_target,bf16,96,278.221,1.267
+vicuna_target,bf16,120,327.407,1.491
+vicuna_target,bf16,128,334.613,1.524
+vicuna_target,sphinx_quantized,1,74.003,1.000
+vicuna_target,sphinx_quantized,4,125.491,1.696
+vicuna_target,sphinx_quantized,8,126.974,1.716
+vicuna_target,sphinx_quantized,16,129.926,1.756
+vicuna_target,sphinx_quantized,32,135.791,1.835
+vicuna_target,sphinx_quantized,64,147.071,1.987
+vicuna_target,sphinx_quantized,96,207.310,2.801
+vicuna_target,sphinx_quantized,120,254.557,3.440
+vicuna_target,sphinx_quantized,128,270.353,3.653

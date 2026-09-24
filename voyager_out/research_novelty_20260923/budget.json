@@ -1,0 +1,7 @@
+{
+  "user_cap_usd_exclusive": 6,
+  "new_modal_jobs": 0,
+  "new_modal_spend_usd": 0,
+  "execution": "local CPU using previously cached weights; no Modal API invoked",
+  "note": "CPU operation counts and analytic hardware estimates are not billed accelerator experiments"
+}

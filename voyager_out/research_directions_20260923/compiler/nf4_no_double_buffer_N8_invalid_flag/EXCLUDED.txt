@@ -1,0 +1,1 @@
+Excluded: compiler parser default kept double_buffered_l2=True despite requested False. Profiler corrected; rerun required.

@@ -1,0 +1,252 @@
+{
+  "scale": {
+    "cases": 14,
+    "nodes": 196,
+    "exact_factor_logits": true,
+    "unsafe_argmax_flips": 2,
+    "independent_codes": 78612480,
+    "incremental_codes": 2933029,
+    "shared_codes": 2886019,
+    "reduction_vs_incremental": 0.016027799247808283,
+    "misleading_naive_ratio": 27.2390722306402,
+    "saved_packed_int6_bytes": 35257.5,
+    "proposed_routing_bytes": 2488320,
+    "max_sequential_logit_error": 0.01965808868408203,
+    "max_permutation_logit_error": 0.03838920593261719,
+    "sequential_flips": 0,
+    "sequential_comparisons": 156,
+    "permutation_flips": 0
+  },
+  "hardware_sensitivity": [
+    {
+      "regime": "weight_bandwidth",
+      "target_verify_to_base_draft_ratio": 2,
+      "train_selected_baseline": [
+        "ar",
+        0
+      ],
+      "train_selected_refinement": [
+        "late_kv8",
+        4
+      ],
+      "heldout_refinement_speedup": 0.8486923622605816,
+      "heldout_speedup_ci": [
+        0.6951094901523688,
+        1.0271079067044522
+      ],
+      "posthoc_best_existing": [
+        "ar",
+        0
+      ],
+      "speedup_vs_posthoc_best_existing": 0.8486923622605816,
+      "train_refinement_speedup": 0.810897764174986
+    },
+    {
+      "regime": "weight_bandwidth",
+      "target_verify_to_base_draft_ratio": 5,
+      "train_selected_baseline": [
+        "all8",
+        4
+      ],
+      "train_selected_refinement": [
+        "late_kv8",
+        4
+      ],
+      "heldout_refinement_speedup": 0.8905367655927747,
+      "heldout_speedup_ci": [
+        0.8074138759218182,
+        0.9912033087760114
+      ],
+      "posthoc_best_existing": [
+        "all8",
+        4
+      ],
+      "speedup_vs_posthoc_best_existing": 0.8905367655927747,
+      "train_refinement_speedup": 0.8324395578363961
+    },
+    {
+      "regime": "weight_bandwidth",
+      "target_verify_to_base_draft_ratio": 10,
+      "train_selected_baseline": [
+        "all8",
+        4
+      ],
+      "train_selected_refinement": [
+        "late_kv8",
+        4
+      ],
+      "heldout_refinement_speedup": 0.8910092382216109,
+      "heldout_speedup_ci": [
+        0.8068782361341093,
+        0.9942472385730852
+      ],
+      "posthoc_best_existing": [
+        "all8",
+        4
+      ],
+      "speedup_vs_posthoc_best_existing": 0.8910092382216109,
+      "train_refinement_speedup": 0.8327517613260373
+    },
+    {
+      "regime": "weight_bandwidth",
+      "target_verify_to_base_draft_ratio": 20,
+      "train_selected_baseline": [
+        "all8",
+        8
+      ],
+      "train_selected_refinement": [
+        "late_kv8",
+        8
+      ],
+      "heldout_refinement_speedup": 0.8143807291402358,
+      "heldout_speedup_ci": [
+        0.7343818840420804,
+        0.9432926201424644
+      ],
+      "posthoc_best_existing": [
+        "all8",
+        8
+      ],
+      "speedup_vs_posthoc_best_existing": 0.8143807291402358,
+      "train_refinement_speedup": 0.7778292930371845
+    },
+    {
+      "regime": "weight_bandwidth",
+      "target_verify_to_base_draft_ratio": 50,
+      "train_selected_baseline": [
+        "all8",
+        8
+      ],
+      "train_selected_refinement": [
+        "late_kv8",
+        8
+      ],
+      "heldout_refinement_speedup": 0.8155310875646598,
+      "heldout_speedup_ci": [
+        0.7355618431019962,
+        0.9451300316293793
+      ],
+      "posthoc_best_existing": [
+        "all8",
+        8
+      ],
+      "speedup_vs_posthoc_best_existing": 0.8155310875646598,
+      "train_refinement_speedup": 0.7773609360092117
+    },
+    {
+      "regime": "bitserial_compute",
+      "target_verify_to_base_draft_ratio": 2,
+      "train_selected_baseline": [
+        "ar",
+        0
+      ],
+      "train_selected_refinement": [
+        "late_v8",
+        4
+      ],
+      "heldout_refinement_speedup": 0.811990446086988,
+      "heldout_speedup_ci": [
+        0.6592425395004302,
+        0.9943263573817139
+      ],
+      "posthoc_best_existing": [
+        "ar",
+        0
+      ],
+      "speedup_vs_posthoc_best_existing": 0.811990446086988,
+      "train_refinement_speedup": 0.782117890739622
+    },
+    {
+      "regime": "bitserial_compute",
+      "target_verify_to_base_draft_ratio": 5,
+      "train_selected_baseline": [
+        "v8",
+        4
+      ],
+      "train_selected_refinement": [
+        "late_v8",
+        4
+      ],
+      "heldout_refinement_speedup": 1.0224836804755335,
+      "heldout_speedup_ci": [
+        0.9828592711297249,
+        1.0722687710654195
+      ],
+      "posthoc_best_existing": [
+        "a4",
+        4
+      ],
+      "speedup_vs_posthoc_best_existing": 0.9817911220589688,
+      "train_refinement_speedup": 0.9711143269651598
+    },
+    {
+      "regime": "bitserial_compute",
+      "target_verify_to_base_draft_ratio": 10,
+      "train_selected_baseline": [
+        "v8",
+        4
+      ],
+      "train_selected_refinement": [
+        "late_kv8",
+        4
+      ],
+      "heldout_refinement_speedup": 1.0356512782355136,
+      "heldout_speedup_ci": [
+        1.0043349003676456,
+        1.0736995489149002
+      ],
+      "posthoc_best_existing": [
+        "kv8",
+        4
+      ],
+      "speedup_vs_posthoc_best_existing": 0.9933849568248584,
+      "train_refinement_speedup": 0.9795370292822478
+    },
+    {
+      "regime": "bitserial_compute",
+      "target_verify_to_base_draft_ratio": 20,
+      "train_selected_baseline": [
+        "all8",
+        8
+      ],
+      "train_selected_refinement": [
+        "late_kv8",
+        4
+      ],
+      "heldout_refinement_speedup": 0.965219255065077,
+      "heldout_speedup_ci": [
+        0.8799840254859869,
+        1.0490897430863664
+      ],
+      "posthoc_best_existing": [
+        "all8",
+        8
+      ],
+      "speedup_vs_posthoc_best_existing": 0.965219255065077,
+      "train_refinement_speedup": 0.920974181109458
+    },
+    {
+      "regime": "bitserial_compute",
+      "target_verify_to_base_draft_ratio": 50,
+      "train_selected_baseline": [
+        "all8",
+        8
+      ],
+      "train_selected_refinement": [
+        "late_kv8",
+        8
+      ],
+      "heldout_refinement_speedup": 0.8878545569477652,
+      "heldout_speedup_ci": [
+        0.8016563818650012,
+        1.0264855550744816
+      ],
+      "posthoc_best_existing": [
+        "all8",
+        8
+      ],
+      "speedup_vs_posthoc_best_existing": 0.8878545569477652,
+      "train_refinement_speedup": 0.847011677673147
+    }
+  ]
+}

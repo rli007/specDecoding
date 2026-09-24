@@ -40,6 +40,11 @@ def main():
     parser.add_argument("--layers", type=int, default=1)
     parser.add_argument("--threads", type=int, default=2)
     parser.add_argument("--random-weights", action="store_true")
+    parser.add_argument("--pe-array-size", default="64,64")
+    parser.add_argument("--dram-bandwidth", type=float, default=32)
+    parser.add_argument("--scratchpad-size", type=int, default=1835008)
+    parser.add_argument("--vector-unit-width", type=int)
+    parser.add_argument("--double-buffered-l2", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--output", type=Path, required=True)
     own = parser.parse_args()
     torch.set_num_threads(own.threads)
@@ -52,11 +57,18 @@ def main():
     llama.DECODE_MAX_GEN = 2048 - own.context
     argv = ["llama_decode", "--model_name_or_path", own.model, "--qconfig", own.qconfig,
             "--bf16", "--compile_single_layer", "--layout_policy", "systolic",
-            "--pe_array_size", "64,64", "--scratchpad_size", "1835008",
-            "--num_banks", "16", "--bank_width", "32", "--double_buffered_l2",
-            "--frequency", "1.0", "--dram_bandwidth", "32", "--dram_access_latency", "100",
+            "--pe_array_size", own.pe_array_size, "--scratchpad_size", str(own.scratchpad_size),
+            "--num_banks", "16", "--bank_width", "32",
+            "--frequency", "1.0", "--dram_bandwidth", str(own.dram_bandwidth), "--dram_access_latency", "100",
             "--context_length", str(own.context), "--model_output_dir", str(own.output)]
+    if own.double_buffered_l2:
+        argv.append("--double_buffered_l2")
+    if own.vector_unit_width is not None:
+        argv.extend(["--vector_unit_width", str(own.vector_unit_width)])
     args = _test_codegen_parser(test).parse_args(argv)
+    # The compiler parser defaults L2 buffering on, so omitting its flag is
+    # insufficient to represent an explicit --no-double-buffered-l2 request.
+    args.double_buffered_l2 = own.double_buffered_l2
     start = time.monotonic()
     try:
         config_model = AutoConfig.from_pretrained(own.model)

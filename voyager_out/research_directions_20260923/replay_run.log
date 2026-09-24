@@ -1,0 +1,74 @@
+{
+  "boundary": [
+    {
+      "model": "jack160",
+      "split": "train",
+      "k": 14,
+      "gain_percent": 4.953572281063234,
+      "budget_ms": 11.400116750985001
+    },
+    {
+      "model": "jack160",
+      "split": "heldout",
+      "k": 14,
+      "gain_percent": 5.215089023384567,
+      "budget_ms": 11.964120851415124
+    },
+    {
+      "model": "amd135",
+      "split": "train",
+      "k": 14,
+      "gain_percent": 4.426383726318672,
+      "budget_ms": 9.86445113656887
+    },
+    {
+      "model": "amd135",
+      "split": "heldout",
+      "k": 14,
+      "gain_percent": 7.264014801298302,
+      "budget_ms": 16.182062752848978
+    },
+    {
+      "model": "qwama",
+      "split": "train",
+      "k": 4,
+      "gain_percent": 1.2052324767313882,
+      "budget_ms": 2.477043218576726
+    },
+    {
+      "model": "qwama",
+      "split": "heldout",
+      "k": 4,
+      "gain_percent": 3.3314840301132964,
+      "budget_ms": 6.849146908988818
+    },
+    {
+      "model": "llama1b",
+      "split": "train",
+      "k": 4,
+      "gain_percent": 1.4056399260674146,
+      "budget_ms": 3.7161703220436677
+    },
+    {
+      "model": "llama1b",
+      "split": "heldout",
+      "k": 4,
+      "gain_percent": 2.8610928878331388,
+      "budget_ms": 7.567761621718413
+    }
+  ],
+  "scale_isolation": {
+    "tensor_cases": 256,
+    "unsafe_committed_changes": 178,
+    "unsafe_output_changes": 177,
+    "token_local_invariance_passes": 256,
+    "branch_commit_vs_sequential_passes": 54,
+    "limitation": "Numerical/storage primitive only. Per-token grouping changes the quantizer; transaction test uses immutable full blocks and raw residuals. Neither is an end-to-end tree decoder."
+  },
+  "roofline_selected_k": [
+    0,
+    1,
+    3,
+    6
+  ]
+}

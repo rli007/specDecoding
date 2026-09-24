@@ -1,0 +1,24 @@
+{
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "torch": "2.12.1",
+  "numpy": "2.3.5",
+  "transformers": "5.13.0",
+  "validation": "7 existing replay unit tests pass; all primitive assertions pass; 7 compiler hardware records checked; 2-page PDF and all local documentation links verified",
+  "artifacts_sha256": {
+    "tools/render_sd_research_statement.py": "bac993e8f58ceaadb24dc24d5f0c6e1431463447ee35377e66224373dd54f3f2",
+    "tools/report_sd_research_probes.py": "53cc9a7f09b1c4a15ab6e2ab1801a23148318c9fc43d0ab7916df71a1e5ddad6",
+    "tools/research_compiler_sensitivity.py": "ba15c39c02acd1a4f4d92228f86460aa78575befabbf82e41cc6c2f15756eecf",
+    "tools/research_layer_precision_probe.py": "c767e497d30f53b21496d27d8d5653b7dc123c6893b4929c770904616ca1deb3",
+    "tools/research_sd_quant_hardware.py": "5b4419781f6493c22af51000319604ec4ef8fade903c81c5a8a32229db8acabd",
+    "tools/profile_standard_sd_cost.py": "088648464adeb1eb3a099f536c2fb17b9f470197701d0e13c9553ca8f1d0e1fc",
+    "docs/sd_quant_hardware_research_notebook_2026-09-23.md": "916f8a14fd183f25e8f60e01d95bdcc220dd6a9f780acc5ea66671ac35bd813c",
+    "docs/sd_quant_hardware_research_statement_2026-09-23.md": "ee55727f3ebb08d601bb30abcb10ab1e0c99a83ea5fcb26f68ad3db05a664575",
+    "deliverables/sd_quant_hardware_research_statement_2026-09-23.pdf": "4cd437bd0210784b3477756bfa589c2dd73b3757f6a613285a077944042447cd",
+    "voyager_out/research_directions_20260923/experiments.json": "c3e45343b722bb9cc183a06a70206d83b6fe20ead48f6c70e7ca905695d3052b",
+    "voyager_out/research_directions_20260923/layer_probe.json": "5e616bae334e70319cfd266a75a67abf951c77c72b4832516fc29cb489a0f7a3",
+    "voyager_out/research_directions_20260923/layer_summary.json": "a9fd3ca05f437a82cf4ec699b5bbb90b322180290330ff09594fc547886280d8",
+    "voyager_out/research_directions_20260923/compiler/campaign.json": "0d5791457c872454db6b7ad9e18750cf9291e48a0f5f12f32ccd4c5aa885cb99",
+    "voyager_out/research_directions_20260923/research_probes.png": "afd9eff2e4352b6fe6865e9fc7f4e5e7a6f1ae0ddb8bcb56524e0c802d70c29e",
+    "voyager_out/research_directions_20260923/research_probes.pdf": "b939bc5dd27bdf78f1e4ca9f0d5b21d570065589b9e3aff9d18269fdac8b32a6"
+  }
+}

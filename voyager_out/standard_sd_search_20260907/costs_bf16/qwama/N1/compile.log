@@ -1,0 +1,166 @@
+W0923 14:45:00.150000 59645 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W0923 14:45:00.167000 59645 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0923 14:45:00.220000 59645 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] loading configuration file config.json from cache at /Users/rli7/.cache/huggingface/hub/models--turboderp--Qwama-0.5B-Instruct/snapshots/fa73d1257f7681af595c86521b332fe26981f179/config.json
+[transformers] Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 128000,
+  "dtype": "bfloat16",
+  "eos_token_id": 128009,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 24,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 24,
+  "num_key_value_heads": 2,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.13.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 128256
+}
+
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] loading configuration file config.json from cache at /Users/rli7/.cache/huggingface/hub/models--turboderp--Qwama-0.5B-Instruct/snapshots/fa73d1257f7681af595c86521b332fe26981f179/config.json
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Model config Qwen2Config {
+  "architectures": [
+    "Qwen2ForCausalLM"
+  ],
+  "attention_dropout": 0.0,
+  "bos_token_id": 128000,
+  "dtype": "bfloat16",
+  "eos_token_id": 128009,
+  "hidden_act": "silu",
+  "hidden_size": 896,
+  "initializer_range": 0.02,
+  "intermediate_size": 4864,
+  "layer_types": [
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention",
+    "full_attention"
+  ],
+  "max_position_embeddings": 32768,
+  "max_window_layers": 24,
+  "model_type": "qwen2",
+  "num_attention_heads": 14,
+  "num_hidden_layers": 1,
+  "num_key_value_heads": 2,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "rope_theta": 1000000.0,
+    "rope_type": "default"
+  },
+  "sliding_window": null,
+  "tie_word_embeddings": true,
+  "transformers_version": "5.13.0",
+  "use_cache": true,
+  "use_sliding_window": false,
+  "vocab_size": 128256
+}
+
+[transformers] loading weights file model.safetensors from cache at /Users/rli7/.cache/huggingface/hub/models--turboderp--Qwama-0.5B-Instruct/snapshots/fa73d1257f7681af595c86521b332fe26981f179/model.safetensors
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 128000,
+  "eos_token_id": 128009,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+Loading weights:   0%|          | 0/14 [00:00<?, ?it/s]Loading weights: 100%|██████████| 14/14 [00:00<00:00, 20234.41it/s]
+[transformers] [1mQwen2ForCausalLM LOAD REPORT[0m from: turboderp/Qwama-0.5B-Instruct
+Key                                                   | Status     |  | 
+------------------------------------------------------+------------+--+-
+model.layers.{1...23}.self_attn.q_proj.bias           | UNEXPECTED |  | 
+model.layers.{1...23}.self_attn.v_proj.bias           | UNEXPECTED |  | 
+model.layers.{1...23}.self_attn.k_proj.bias           | UNEXPECTED |  | 
+model.layers.{1...23}.mlp.down_proj.weight            | UNEXPECTED |  | 
+model.layers.{1...23}.input_layernorm.weight          | UNEXPECTED |  | 
+model.layers.{1...23}.mlp.up_proj.weight              | UNEXPECTED |  | 
+model.layers.{1...23}.mlp.gate_proj.weight            | UNEXPECTED |  | 
+model.layers.{1...23}.self_attn.q_proj.weight         | UNEXPECTED |  | 
+model.layers.{1...23}.self_attn.k_proj.weight         | UNEXPECTED |  | 
+model.layers.{1...23}.self_attn.v_proj.weight         | UNEXPECTED |  | 
+model.layers.{1...23}.post_attention_layernorm.weight | UNEXPECTED |  | 
+model.layers.{1...23}.self_attn.o_proj.weight         | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] loading configuration file generation_config.json from cache at /Users/rli7/.cache/huggingface/hub/models--turboderp--Qwama-0.5B-Instruct/snapshots/fa73d1257f7681af595c86521b332fe26981f179/generation_config.json
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 128000,
+  "eos_token_id": 128001
+}
+
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/output_graph.py:2242: UserWarning: While compiling, we found certain side effects happened in the model.forward. Here are the list of potential sources you can double check: ["G['__import_transformers_dot_utils_dot_output_capturing']._active_collector"]
+  warnings.warn(
+Cannot fuse transpose with cat
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py:2262: UserWarning: Pred is a Python constant. When used with torch.cond, it specializes on one of the branches. If you want torch.cond to preserve two branches, please make the predicate a boolean tensor or a SymBool.
+  warnings.warn(
+RESULT {"status": "complete", "model": "turboderp/Qwama-0.5B-Instruct", "tokens": 1, "qconfig": "bf16", "kivi": false, "norm_softmax": "bf16", "context": 1024, "cache_slots": 2048, "voyager_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23", "hardware": {"pe_array_size": [64, 64], "vector_unit_width": null, "frequency": 1.0, "input_buffer_size": 1024, "weight_buffer_size": 1024, "accum_buffer_size": 1024, "double_buffered_accum_buffer": false, "scratchpad_size": 1835008, "scratchpad_offset": 0, "num_banks": 16, "bank_width": 32, "double_buffered_l2": true, "dram_size": 16.0, "dram_bandwidth": 32.0, "dram_access_latency": 100.0}, "latency_ms": 8.664973, "decoder_layer_ms": 1.376152, "rest_ms": 7.288821, "probe_layers": 1, "extrapolated_layers": 24, "weights": "checkpoint", "extrapolated_full_model_ms": 40.316469, "extrapolation": "Rest plus full/probe layer-count times decoder-block span", "dram_read_bytes": 261416248, "dram_write_bytes": 792109, "dram_kv_bytes": 1442304, "scratchpad_bytes": 1720320, "elapsed_seconds": 15.572205999997095}
