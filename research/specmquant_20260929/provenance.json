@@ -1,0 +1,34 @@
+{
+  "capture": "post-run environment/source audit; per-run configuration in manifests and summaries",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+  "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+  "project": {
+    "path": "/Users/rli7/Desktop/specDecoding",
+    "commit": "f2e0cc6f62e2b38dcdcabdc7f4fd0e381a22f5e7",
+    "status": ""
+  },
+  "compiler": {
+    "path": "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler",
+    "commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+    "identity_method": "post-run comparison of all 150 tracked file contents against commit; no mismatches",
+    "source_audit": "compiler_source_audit.json"
+  },
+  "packages": {
+    "torch": "2.12.1",
+    "torchao": "0.17.0",
+    "transformers": "5.13.0",
+    "numpy": "2.3.5",
+    "voyager-compiler": "0.2.0"
+  },
+  "sources": {
+    "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_cost.py": "088648464adeb1eb3a099f536c2fb17b9f470197701d0e13c9553ca8f1d0e1fc",
+    "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_tree_cost.py": "610c20e5fe06d5cf18faae6b25301b498a12713470497b4cd22b89ba1fa6137a",
+    "/Users/rli7/Desktop/specDecoding/tools/profile_eagle3_cost.py": "2f5f6220cda28e8583e3d3df7a43535a166747b8d06137adf38c4fe08025187b",
+    "/Users/rli7/Desktop/specDecoding/tools/voyager_eagle3_drafter_sweep.py": "31af65aab67b90ac9c6f70ec1493af827e5211f3648607d2b5c233fc2b90006e",
+    "/Users/rli7/Desktop/specDecoding/tools/profile_spec_verify.py": "b3ec2f33fed51acfdac660e577cc097d9abe5e94b6a08e89eecd44c41bdc5f2e",
+    "research/specmquant_20260929/run_profile.py": "659a18e79604ac9f7ae490c90da0bdcbce39b0d317fb264eac19ba49b0af2a9d",
+    "research/specmquant_20260929/make_report.py": "f869470ad599d3148b5bf52ce4d8f36fd7647dcf84e2f5e6a84e3d1c8abace54",
+    "research/specmquant_20260929/run_campaign.py": "d0a9fda4166be92c30a667630d754405460e3de93c4dd5e527bb6ec0c45a104e",
+    "research/specmquant_20260929/analyze.py": "5bd42ce0458f38c29cb8972843e14551e1b073ca8f2b87d8928adb891bd9f489"
+  }
+}

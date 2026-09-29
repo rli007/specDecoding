@@ -1,0 +1,7055 @@
+[
+  {
+    "name": "carry_bf16_n4",
+    "kind": "carry",
+    "precision": "bf16",
+    "tokens": 4,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 14.095353,
+    "components_ms": {
+      "Quantize / layout / cache": 0.006024000000000001,
+      "Feature fusion": 1.608783,
+      "Norm / rotary / other": 0.025386999999999996,
+      "Attention projections": 2.1730899999999997,
+      "Attention products + softmax": 0.39964,
+      "FFN projections + fused tails": 5.672153,
+      "Vocabulary head": 4.210276
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "fc_1",
+        "component": "Feature fusion",
+        "ms": 1.608783,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000232,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000232,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000248,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.00036,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00036,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.00036,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00036,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000232,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000232,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_input_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.0035,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_hidden_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.0035,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.002348,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.081179,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.274057,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.274057,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000712,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000712,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.000912,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.001324,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.00154,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.002252,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.000328,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.000328,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000456,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_3",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000556,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_9",
+        "component": "Norm / rotary / other",
+        "ms": 0.000764,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_8_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.000992,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "add_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.000282,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000557,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000557,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.189018,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "softmax",
+        "component": "Attention products + softmax",
+        "ms": 0.02836,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.182262,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.543797,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_post_attention_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 0.0035,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 1.890465,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 1.892637,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 1.889051,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "norm_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.001452,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "head_1",
+        "component": "Vocabulary head",
+        "ms": 4.208076,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "log_softmax",
+        "component": "Vocabulary head",
+        "ms": 0.0022,
+        "bound": "",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 9.246614000000001,
+    "dram_busy_ms": 13.824848999999999,
+    "both_busy_ms": 8.976110000000002,
+    "compute_only_ms": 0.27050400000000074,
+    "dram_only_ms": 4.848738999999998,
+    "dram_read_bytes": 860794504.0,
+    "dram_write_bytes": 2006072.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "carry_nf4_n4",
+    "kind": "carry",
+    "precision": "nf4",
+    "tokens": 4,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 6.345181999999999,
+    "components_ms": {
+      "Quantize / layout / cache": 0.112008,
+      "Feature fusion": 0.820721,
+      "Norm / rotary / other": 0.025677,
+      "Attention products + softmax": 0.318034,
+      "Attention projections": 1.095795,
+      "FFN projections + fused tails": 2.86785,
+      "Vocabulary head": 1.105097
+    },
+    "kernels": [
+      {
+        "kernel": "quantize_mx_default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.003062,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "fc",
+        "component": "Feature fusion",
+        "ms": 0.820721,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000968,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "quantize_mx_default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.001281,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000296,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "quantize_mx_default_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.001486,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.000296,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_mx_default",
+        "component": "Attention products + softmax",
+        "ms": 0.001155,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000232,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000232,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000248,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.00036,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00036,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.00036,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00036,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000232,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000232,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_input_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.0035,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_hidden_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.0035,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.002348,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "quantize_mx_default_3",
+        "component": "Quantize / layout / cache",
+        "ms": 0.002196,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.546113,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.137051,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.137051,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000712,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000712,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.000912,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.001324,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.00154,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.002158,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.000328,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.000328,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000456,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_3",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000556,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_9",
+        "component": "Norm / rotary / other",
+        "ms": 0.000764,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "add_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.000282,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_8_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.001013,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000397,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000303,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000557,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "quantize_mx_default_12",
+        "component": "Quantize / layout / cache",
+        "ms": 0.097816,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.145151,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.027828,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_mx_default_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.1439,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.27558,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.003442,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 0.955576,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 0.955789,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 0.956485,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.001473,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "head",
+        "component": "Vocabulary head",
+        "ms": 1.102897,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "log_softmax",
+        "component": "Vocabulary head",
+        "ms": 0.0022,
+        "bound": "",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 6.154913999999999,
+    "dram_busy_ms": 3.9734120000000006,
+    "both_busy_ms": 3.783144,
+    "compute_only_ms": 2.371769999999999,
+    "dram_only_ms": 0.19026800000000055,
+    "dram_read_bytes": 233132648.0,
+    "dram_write_bytes": 3255736.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "draft_bf16_n1",
+    "kind": "draft",
+    "precision": "bf16",
+    "tokens": 1,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 48.172836000000004,
+    "components_ms": {
+      "Quantize / layout / cache": 0.023222,
+      "Norm / rotary / other": 0.22393000000000005,
+      "Attention projections": 8.710784,
+      "Attention products + softmax": 4.600448,
+      "FFN projections + fused tails": 26.193344000000003,
+      "Vocabulary head": 8.421108
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.000429,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00123,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 0.016064,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.282944,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.072704,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.072704,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.004224,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.004224,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.00576,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.006848,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.008928,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.011552,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.003456,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.003456,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.004608,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.005312,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.006624,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.00848,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "full_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.001616,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.005328,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.005328,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "matmul_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 2.235136,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_8_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.07456,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "softmax",
+        "component": "Attention products + softmax",
+        "ms": 0.130176,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "matmul_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 2.235136,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj",
+        "component": "Attention projections",
+        "ms": 2.282432,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "add_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.00992,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 0.016064,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj",
+        "component": "FFN projections + fused tails",
+        "ms": 8.73056,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "silu",
+        "component": "Norm / rotary / other",
+        "ms": 0.016512,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj",
+        "component": "FFN projections + fused tails",
+        "ms": 8.73056,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_11",
+        "component": "Norm / rotary / other",
+        "ms": 0.022208,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj",
+        "component": "FFN projections + fused tails",
+        "ms": 8.732224,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "add_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.00062,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.001004,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_embed_tokens",
+        "component": "Vocabulary head",
+        "ms": 8.421108,
+        "bound": "dma",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 43.389506,
+    "dram_busy_ms": 41.229962,
+    "both_busy_ms": 36.446631999999994,
+    "compute_only_ms": 6.942874000000003,
+    "dram_only_ms": 4.7833300000000065,
+    "dram_read_bytes": 2547402520.0,
+    "dram_write_bytes": 8528012.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "draft_nf4_n1",
+    "kind": "draft",
+    "precision": "nf4",
+    "tokens": 1,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 15.659906,
+    "components_ms": {
+      "Quantize / layout / cache": 1.621526,
+      "Norm / rotary / other": 0.5509229999999999,
+      "Attention projections": 1.6910720000000001,
+      "Attention products + softmax": 2.3621600000000003,
+      "FFN projections + fused tails": 7.207471999999999,
+      "Vocabulary head": 2.226753
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.000429,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00123,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.016912,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.6484,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.190224,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.190224,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "pad_default_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.003968,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.004224,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.004224,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.00576,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.006848,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.008928,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.011552,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "pad_default_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.006272,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "quantize_mx_default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.010704,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_tensor_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.003232,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_tensor_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.003968,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.003456,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.003456,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.004608,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.005312,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.006624,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.00848,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "pad_default_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.003968,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "full_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.001616,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "quantize_mx_default_12",
+        "component": "Quantize / layout / cache",
+        "ms": 0.007056,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_tensor_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.003392,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.005008,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_tensor_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.003232,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.004848,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00584,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 1.565056,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_tensor_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.396416,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_tensor_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.011392,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 1.120576,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.12672,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 1.114864,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "pad_default_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.006272,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "quantize_mx_default_11",
+        "component": "Quantize / layout / cache",
+        "ms": 0.010448,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_tensor_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.003712,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_tensor_8",
+        "component": "Norm / rotary / other",
+        "ms": 0.003232,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.662224,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.016912,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 2.377296,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 2.428352,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 2.401824,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.001065,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_embed_tokens",
+        "component": "Vocabulary head",
+        "ms": 2.226753,
+        "bound": "dma",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 13.122242000000002,
+    "dram_busy_ms": 13.509903999999999,
+    "both_busy_ms": 10.97224,
+    "compute_only_ms": 2.1500020000000006,
+    "dram_only_ms": 2.5376639999999977,
+    "dram_read_bytes": 747686072.0,
+    "dram_write_bytes": 43262124.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "frontier_bf16_n10",
+    "kind": "frontier",
+    "precision": "bf16",
+    "tokens": 10,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 12.61525,
+    "components_ms": {
+      "Quantize / layout / cache": 0.011906,
+      "Norm / rotary / other": 0.05148099999999999,
+      "Attention projections": 2.183463,
+      "Attention products + softmax": 0.44451399999999996,
+      "FFN projections + fused tails": 5.698269,
+      "Vocabulary head": 4.225617
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00032,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000504,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000504,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000504,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000504,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_input_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.00734,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_hidden_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.00734,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00542,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.08502,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.275786,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.275786,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00148,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.00148,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.00168,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00286,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.0031,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.00458,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.00052,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.00052,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00072,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_3",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00094,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_9",
+        "component": "Norm / rotary / other",
+        "ms": 0.00118,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_8_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.0017,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "add_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.000284,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000942,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000942,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.193266,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "softmax",
+        "component": "Attention products + softmax",
+        "ms": 0.067272,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.183976,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.546871,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_post_attention_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 0.00734,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 1.898915,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 1.903391,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 1.895963,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "norm_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00734,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "head_1",
+        "component": "Vocabulary head",
+        "ms": 4.205417,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "log_softmax",
+        "component": "Vocabulary head",
+        "ms": 0.0202,
+        "bound": "",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 6.840758000000001,
+    "dram_busy_ms": 12.348957,
+    "both_busy_ms": 6.574465,
+    "compute_only_ms": 0.2662929999999992,
+    "dram_only_ms": 5.774491999999999,
+    "dram_read_bytes": 766289736.0,
+    "dram_write_bytes": 5905536.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "frontier_nf4_n10",
+    "kind": "frontier",
+    "precision": "nf4",
+    "tokens": 10,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 6.637796,
+    "components_ms": {
+      "Quantize / layout / cache": 0.117191,
+      "Norm / rotary / other": 0.050947,
+      "Attention products + softmax": 0.35926199999999997,
+      "Attention projections": 1.0969410000000002,
+      "FFN projections + fused tails": 2.869305,
+      "Vocabulary head": 2.14415
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000968,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "quantize_mx_default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.001281,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000296,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "quantize_mx_default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.001486,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.000296,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_mx_default",
+        "component": "Attention products + softmax",
+        "ms": 0.001155,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00032,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000504,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000504,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000504,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000504,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.00028,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_input_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.00734,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_hidden_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.00734,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00542,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "quantize_mx_default_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.004794,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.546515,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.137252,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.137252,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00148,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.00148,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.00168,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00286,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.0031,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.004249,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.00052,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.00052,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00072,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat_3",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00094,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_9",
+        "component": "Norm / rotary / other",
+        "ms": 0.00118,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "add_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.000284,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_8_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.001687,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000542,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000308,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000942,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "quantize_mx_default_11",
+        "component": "Quantize / layout / cache",
+        "ms": 0.097816,
+        "bound": "dma",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.14612,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.066582,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul_mx_default_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.145405,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 0.275922,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.007045,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 0.955974,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 0.956205,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "layer_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 0.957126,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.007045,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "head",
+        "component": "Vocabulary head",
+        "ms": 2.12395,
+        "bound": "compute",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "log_softmax",
+        "component": "Vocabulary head",
+        "ms": 0.0202,
+        "bound": "",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 6.480029999999999,
+    "dram_busy_ms": 3.5478189999999996,
+    "both_busy_ms": 3.390053,
+    "compute_only_ms": 3.089977,
+    "dram_only_ms": 0.15776600000000052,
+    "dram_read_bytes": 205414648.0,
+    "dram_write_bytes": 6411968.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_bf16_n1",
+    "kind": "target",
+    "precision": "bf16",
+    "tokens": 1,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 260.98616,
+    "components_ms": {
+      "Quantize / layout / cache": 0.05320999999999999,
+      "Norm / rotary / other": 0.550202,
+      "Attention projections": 44.018176,
+      "Attention products + softmax": 17.852672,
+      "FFN projections + fused tails": 181.671296,
+      "Vocabulary head": 16.840604
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.000557,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000288,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000288,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000288,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000288,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 0.046464,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 17.468544,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.543616,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.543616,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.010496,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.010496,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.014592,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.017792,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.024064,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.03136,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.007424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.007424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.009984,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.011648,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.014848,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.019072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "full_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.003232,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.01168,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.01168,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 8.79616,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_8_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.14912,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax",
+        "component": "Attention products + softmax",
+        "ms": 0.260352,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 8.79616,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj",
+        "component": "Attention projections",
+        "ms": 17.4624,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.028032,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 0.046464,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj",
+        "component": "FFN projections + fused tails",
+        "ms": 60.615808,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "silu",
+        "component": "Norm / rotary / other",
+        "ms": 0.051456,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj",
+        "component": "FFN projections + fused tails",
+        "ms": 60.615808,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_11",
+        "component": "Norm / rotary / other",
+        "ms": 0.068992,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj",
+        "component": "FFN projections + fused tails",
+        "ms": 60.43968,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.000876,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.001452,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 16.840604,
+        "bound": "dma",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 253.878534,
+    "dram_busy_ms": 246.428002,
+    "both_busy_ms": 239.320376,
+    "compute_only_ms": 14.558157999999992,
+    "dram_only_ms": 7.107625999999982,
+    "dram_read_bytes": 15299595800.0,
+    "dram_write_bytes": 20141836.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_bf16_n60",
+    "kind": "target",
+    "precision": "bf16",
+    "tokens": 60,
+    "layers": 1,
+    "layout": "binary",
+    "total_ms": 283.796921,
+    "components_ms": {
+      "Quantize / layout / cache": 0.900874,
+      "Norm / rotary / other": 4.9418299999999995,
+      "Attention projections": 45.817983999999996,
+      "Attention products + softmax": 26.459392,
+      "FFN projections + fused tails": 188.607008,
+      "Vocabulary head": 17.069833
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.015668,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.00046,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00092,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 1.127808,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 18.067296,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.745056,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.745056,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.25216,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.25216,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.25856,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.50112,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.5152,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.76736,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.07424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.13248,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.14656,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.2144,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.009472,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.132736,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.132736,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 7.317312,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax",
+        "component": "Attention products + softmax",
+        "ms": 12.245248,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 6.896832,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 18.260576,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 1.127808,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 61.391232,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 62.968192,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 64.247584,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.035244,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 17.069833,
+        "bound": "dma",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 146.060666,
+    "dram_busy_ms": 276.40371000000005,
+    "both_busy_ms": 138.66745500000002,
+    "compute_only_ms": 7.393210999999951,
+    "dram_only_ms": 137.736255,
+    "dram_read_bytes": 16373179336.0,
+    "dram_write_bytes": 828628216.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_bf16_n7",
+    "kind": "target",
+    "precision": "bf16",
+    "tokens": 7,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 257.100847,
+    "components_ms": {
+      "Quantize / layout / cache": 0.13955800000000002,
+      "Norm / rotary / other": 0.826686,
+      "Attention projections": 43.812864,
+      "Attention products + softmax": 13.544256,
+      "FFN projections + fused tails": 181.926752,
+      "Vocabulary head": 16.850731
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.002093,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000284,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 0.19392,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 17.415616,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.47328,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.47328,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.035072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.035072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.041472,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.066944,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.07424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.109312,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.013568,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.013568,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.0192,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.023936,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.031232,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.044416,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.009024,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.023968,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.023968,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 6.116544,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax",
+        "component": "Attention products + softmax",
+        "ms": 1.538304,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 5.889408,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 17.450688,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm",
+        "component": "Norm / rotary / other",
+        "ms": 0.19392,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 60.63008,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 60.736448,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 60.560224,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm",
+        "component": "Norm / rotary / other",
+        "ms": 0.00606,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 16.850731,
+        "bound": "dma",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 133.20213800000002,
+    "dram_busy_ms": 248.97977799999998,
+    "both_busy_ms": 125.08106900000001,
+    "compute_only_ms": 8.121069000000006,
+    "dram_only_ms": 123.89870899999997,
+    "dram_read_bytes": 15417061496.0,
+    "dram_write_bytes": 96702244.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n1",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 1,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 77.42855800000001,
+    "components_ms": {
+      "Quantize / layout / cache": 3.191738,
+      "Norm / rotary / other": 0.255331,
+      "Attention projections": 12.150656,
+      "Attention products + softmax": 9.01728,
+      "FFN projections + fused tails": 48.418400000000005,
+      "Vocabulary head": 4.395153
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.000557,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000288,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000288,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000288,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000288,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.046624,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.751264,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.296416,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.296416,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.010496,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.010496,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.014592,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.017792,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.024064,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.032032,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.007424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.007424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.009984,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.011648,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.014848,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "full_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.003232,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.021664,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.0104,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.009696,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.01168,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 3.130112,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.383584,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.25344,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.380256,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.80656,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.046624,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 15.958944,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 16.31968,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 16.139776,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.001473,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 4.395153,
+        "bound": "dma",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 70.051206,
+    "dram_busy_ms": 69.342876,
+    "both_busy_ms": 61.96552399999999,
+    "compute_only_ms": 8.085682000000006,
+    "dram_only_ms": 7.377352000000016,
+    "dram_read_bytes": 4117721432.0,
+    "dram_write_bytes": 61121356.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n24",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 24,
+    "layers": 1,
+    "layout": "binary",
+    "total_ms": 142.663239,
+    "components_ms": {
+      "Quantize / layout / cache": 3.49321,
+      "Norm / rotary / other": 2.073925,
+      "Attention projections": 22.171328000000003,
+      "Attention products + softmax": 14.530432,
+      "FFN projections + fused tails": 91.914144,
+      "Vocabulary head": 8.4802
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.006447,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000204,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000458,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000392,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000392,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000488,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000784,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000784,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000784,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000784,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000392,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000392,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.473792,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.837504,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.245024,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.245024,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.104704,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.104704,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.111104,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.206208,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.21568,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.292096,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.030976,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.030976,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.037376,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.058752,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.068224,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.009152,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.093664,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.028128,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.01008,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.058848,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 3.130112,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.924256,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.962432,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.643744,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.843776,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.473792,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.606208,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.614208,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.693728,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.014902,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 8.4802,
+        "bound": "compute",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 138.18259400000002,
+    "dram_busy_ms": 77.924511,
+    "both_busy_ms": 73.44386600000001,
+    "compute_only_ms": 64.73872800000001,
+    "dram_only_ms": 4.480644999999981,
+    "dram_read_bytes": 4366946184.0,
+    "dram_write_bytes": 284425832.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n60",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 60,
+    "layers": 1,
+    "layout": "binary",
+    "total_ms": 154.38665,
+    "components_ms": {
+      "Quantize / layout / cache": 3.965002,
+      "Norm / rotary / other": 4.783732,
+      "Attention projections": 22.349568,
+      "Attention products + softmax": 22.832704,
+      "FFN projections + fused tails": 91.973248,
+      "Vocabulary head": 8.482396
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.015668,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.00046,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00092,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 1.100608,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.8832,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.286144,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.286144,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.25216,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.25216,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.25856,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.50112,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.5152,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.681248,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.07424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.13248,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.14656,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.009472,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.197504,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.055936,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.010816,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.132736,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 3.130112,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 5.687488,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 12.172608,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.972608,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.89408,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 1.100608,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.657024,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.667392,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.648832,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.034554,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 8.482396,
+        "bound": "compute",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 147.38029,
+    "dram_busy_ms": 90.867386,
+    "both_busy_ms": 83.86102600000001,
+    "compute_only_ms": 63.51926400000001,
+    "dram_only_ms": 7.006360000000001,
+    "dram_read_bytes": 4785051336.0,
+    "dram_write_bytes": 633945080.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n60_bw256",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 60,
+    "layers": 1,
+    "layout": "binary",
+    "total_ms": 136.578877,
+    "components_ms": {
+      "Quantize / layout / cache": 1.083078,
+      "Norm / rotary / other": 1.377812,
+      "Attention projections": 22.023168,
+      "Attention products + softmax": 12.39792,
+      "FFN projections + fused tails": 91.226752,
+      "Vocabulary head": 8.470147
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.004142,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000265,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000942,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.00032,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00032,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00038,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000624,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000624,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000624,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000624,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.00032,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.00032,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.30992,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.76784,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.240224,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.240224,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.07424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.13248,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.1408,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.191744,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.02176,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.02176,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.02816,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.04032,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.04864,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.008704,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.067712,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.021184,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00992,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.040384,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 0.837888,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.640512,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 3.141984,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.615424,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.77488,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.30992,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.395232,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.402624,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.428896,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.009765,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 8.470147,
+        "bound": "compute",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 134.549182,
+    "dram_busy_ms": 29.288545,
+    "both_busy_ms": 27.258849999999995,
+    "compute_only_ms": 107.290332,
+    "dram_only_ms": 2.029695000000004,
+    "dram_read_bytes": 5308741320.0,
+    "dram_write_bytes": 633945080.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 256.0,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n60_chain",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 60,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 154.38665,
+    "components_ms": {
+      "Quantize / layout / cache": 3.965002,
+      "Norm / rotary / other": 4.783732,
+      "Attention projections": 22.349568,
+      "Attention products + softmax": 22.832704,
+      "FFN projections + fused tails": 91.973248,
+      "Vocabulary head": 8.482396
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.015668,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.00046,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00092,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 1.100608,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.8832,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.286144,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.286144,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.25216,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.25216,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.25856,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.50112,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.5152,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.681248,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.07424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.13248,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.14656,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.009472,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.197504,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.055936,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.010816,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.132736,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 3.130112,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 5.687488,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 12.172608,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.972608,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.89408,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 1.100608,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.657024,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.667392,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.648832,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.034554,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 8.482396,
+        "bound": "compute",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 147.38029,
+    "dram_busy_ms": 90.867386,
+    "both_busy_ms": 83.86102600000001,
+    "compute_only_ms": 63.51926400000001,
+    "dram_only_ms": 7.006360000000001,
+    "dram_read_bytes": 4785051336.0,
+    "dram_write_bytes": 633945080.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n60_vu256",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 60,
+    "layers": 1,
+    "layout": "binary",
+    "total_ms": 163.245978,
+    "components_ms": {
+      "Quantize / layout / cache": 8.81329,
+      "Norm / rotary / other": 8.774804,
+      "Attention projections": 22.349568,
+      "Attention products + softmax": 22.852672,
+      "FFN projections + fused tails": 91.973248,
+      "Vocabulary head": 8.482396
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.015668,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000208,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.00046,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00092,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.00136,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.00068,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 1.100608,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.8832,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.286144,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.286144,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "pad_default_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.19072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.25216,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.25216,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.25856,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.50112,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.5152,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.76736,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "pad_default_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.74368,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.789568,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_tensor_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.01024,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_tensor_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.19072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.06784,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.07424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.13248,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.14656,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.2144,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "pad_default_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.19072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.009984,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_12",
+        "component": "Quantize / layout / cache",
+        "ms": 0.222688,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_tensor_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.05248,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.055936,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_tensor_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.00736,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.010816,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.255616,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 6.110976,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_tensor_5",
+        "component": "Norm / rotary / other",
+        "ms": 1.579264,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_tensor_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.039168,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 5.687488,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 12.172608,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.992576,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "pad_default_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.74368,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_11",
+        "component": "Quantize / layout / cache",
+        "ms": 0.732288,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_tensor_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.12928,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_tensor_8",
+        "component": "Norm / rotary / other",
+        "ms": 0.01024,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.89408,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 1.100608,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.657024,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.667392,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.648832,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.034554,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 8.482396,
+        "bound": "compute",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 150.604354,
+    "dram_busy_ms": 99.591866,
+    "both_busy_ms": 86.95024199999997,
+    "compute_only_ms": 63.65411200000001,
+    "dram_only_ms": 12.641624000000007,
+    "dram_read_bytes": 5096263368.0,
+    "dram_write_bytes": 877833208.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 256,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n7",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 7,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 137.23882799999998,
+    "components_ms": {
+      "Quantize / layout / cache": 3.27047,
+      "Norm / rotary / other": 0.7820730000000002,
+      "Attention projections": 22.088896000000002,
+      "Attention products + softmax": 10.81888,
+      "FFN projections + fused tails": 91.79968,
+      "Vocabulary head": 8.478829
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.002093,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000284,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.17584,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.816352,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.226048,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.226048,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.035072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.035072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.041472,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.066944,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.07424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.102528,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.013568,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.013568,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.0192,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.023936,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.031232,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.009024,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.0432,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.015008,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00976,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.023968,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 3.130112,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.660352,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 1.514304,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 4.644224,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 8.820448,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.17584,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.58032,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.5872,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 30.63216,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.005607,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 8.478829,
+        "bound": "compute",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 133.92034,
+    "dram_busy_ms": 72.28688,
+    "both_busy_ms": 68.96839200000002,
+    "compute_only_ms": 64.95194799999999,
+    "dram_only_ms": 3.3184879999999737,
+    "dram_read_bytes": 4181255992.0,
+    "dram_write_bytes": 119375076.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n7_array8x64",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 7,
+    "layers": 1,
+    "layout": "chain",
+    "total_ms": 164.43541299999998,
+    "components_ms": {
+      "Quantize / layout / cache": 3.27047,
+      "Norm / rotary / other": 0.7813140000000002,
+      "Attention projections": 26.666176,
+      "Attention products + softmax": 12.384736,
+      "FFN projections + fused tails": 111.05830399999999,
+      "Vocabulary head": 10.274413
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.002093,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000233,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000827,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000284,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.17584,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 10.648288,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.682752,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 2.682752,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.035072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.035072,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.041472,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.066944,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.07424,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.102528,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.013568,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.013568,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.0192,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.023936,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.031232,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.009024,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.0432,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.015008,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00976,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.023968,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "quantize_mx_default_9",
+        "component": "Quantize / layout / cache",
+        "ms": 3.130112,
+        "bound": "dma",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 5.46096,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 1.514304,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 5.409472,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 10.652384,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.17584,
+        "bound": "",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 36.999264,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 37.006144,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 37.052896,
+        "bound": "compute",
+        "layer_multiplier": 32.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.005607,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 10.274413,
+        "bound": "compute",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 161.22986000000003,
+    "dram_busy_ms": 78.77312,
+    "both_busy_ms": 75.56756700000005,
+    "compute_only_ms": 85.66229299999998,
+    "dram_only_ms": 3.205552999999952,
+    "dram_read_bytes": 4517951288.0,
+    "dram_write_bytes": 119360740.0,
+    "hardware": {
+      "pe_array_size": [
+        8,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  },
+  {
+    "name": "target_nf4_n7_layers2",
+    "kind": "target",
+    "precision": "nf4",
+    "tokens": 7,
+    "layers": 2,
+    "layout": "chain",
+    "total_ms": 137.23902999999999,
+    "components_ms": {
+      "Quantize / layout / cache": 3.270672,
+      "Norm / rotary / other": 0.782073,
+      "Attention projections": 22.088896,
+      "Attention products + softmax": 10.81888,
+      "FFN projections + fused tails": 91.79968,
+      "Vocabulary head": 8.478829
+    },
+    "kernels": [
+      {
+        "kernel": "copy_",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "embedding",
+        "component": "Norm / rotary / other",
+        "ms": 0.002093,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.000202,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "pad_default",
+        "component": "Norm / rotary / other",
+        "ms": 0.000457,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "matmul",
+        "component": "Norm / rotary / other",
+        "ms": 0.001362,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "slice_tensor",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "transpose",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cat",
+        "component": "Quantize / layout / cache",
+        "ms": 0.000284,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "cos",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "sin",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "mul_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.000432,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "to_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.000256,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_model_layers_0_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.08792,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.408176,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.113024,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.113024,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.017536,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.017536,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "neg",
+        "component": "Norm / rotary / other",
+        "ms": 0.020736,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "cat_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.033472,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.03712,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_4_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.051264,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.006784,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_4",
+        "component": "Norm / rotary / other",
+        "ms": 0.006784,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "neg_1",
+        "component": "Norm / rotary / other",
+        "ms": 0.0096,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "cat_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.011968,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.015616,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "add_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.004512,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_6_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.0216,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__default",
+        "component": "Quantize / layout / cache",
+        "ms": 0.007504,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__default_1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00488,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__1",
+        "component": "Quantize / layout / cache",
+        "ms": 0.011984,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "quantize_mx_default_17",
+        "component": "Quantize / layout / cache",
+        "ms": 1.565056,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "matmul_mx_default_fused",
+        "component": "Attention products + softmax",
+        "ms": 2.330176,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "softmax_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.757152,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "matmul_mx_default_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 2.322112,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.410224,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.08792,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 15.29016,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 15.2936,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_0_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 15.31608,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_input_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.08792,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_self_attn_q_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.408176,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_self_attn_k_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.113024,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_self_attn_v_proj_fused",
+        "component": "Attention projections",
+        "ms": 1.113024,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_5",
+        "component": "Norm / rotary / other",
+        "ms": 0.017536,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_6",
+        "component": "Norm / rotary / other",
+        "ms": 0.017536,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "neg_2",
+        "component": "Norm / rotary / other",
+        "ms": 0.020736,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "cat_3",
+        "component": "Quantize / layout / cache",
+        "ms": 0.033472,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_15",
+        "component": "Norm / rotary / other",
+        "ms": 0.03712,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_14_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.051264,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_7",
+        "component": "Norm / rotary / other",
+        "ms": 0.006784,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "slice_8",
+        "component": "Norm / rotary / other",
+        "ms": 0.006784,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "neg_3",
+        "component": "Norm / rotary / other",
+        "ms": 0.0096,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "cat_4",
+        "component": "Quantize / layout / cache",
+        "ms": 0.011968,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_17",
+        "component": "Norm / rotary / other",
+        "ms": 0.015616,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "add_11",
+        "component": "Norm / rotary / other",
+        "ms": 0.004512,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "mul_16_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.0216,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__default_2",
+        "component": "Quantize / layout / cache",
+        "ms": 0.007504,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__default_3",
+        "component": "Quantize / layout / cache",
+        "ms": 0.00488,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "index_copy__3",
+        "component": "Quantize / layout / cache",
+        "ms": 0.011984,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "quantize_mx_default_20",
+        "component": "Quantize / layout / cache",
+        "ms": 1.565056,
+        "bound": "dma",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "matmul_mx_default_2_fused",
+        "component": "Attention products + softmax",
+        "ms": 2.330176,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "softmax_1_fused",
+        "component": "Attention products + softmax",
+        "ms": 0.757152,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "matmul_mx_default_3_fused",
+        "component": "Attention products + softmax",
+        "ms": 2.322112,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_self_attn_o_proj_fused",
+        "component": "Attention projections",
+        "ms": 4.410224,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_post_attention_layernorm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.08792,
+        "bound": "",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_mlp_gate_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 15.29016,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_mlp_up_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 15.2936,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_layers_1_mlp_down_proj_fused",
+        "component": "FFN projections + fused tails",
+        "ms": 15.31608,
+        "bound": "compute",
+        "layer_multiplier": 16.0
+      },
+      {
+        "kernel": "model_model_norm_fused",
+        "component": "Norm / rotary / other",
+        "ms": 0.005607,
+        "bound": "",
+        "layer_multiplier": 1
+      },
+      {
+        "kernel": "model_lm_head",
+        "component": "Vocabulary head",
+        "ms": 8.478829,
+        "bound": "compute",
+        "layer_multiplier": 1
+      }
+    ],
+    "compute_busy_ms": 133.92033999999998,
+    "dram_busy_ms": 72.28708200000001,
+    "both_busy_ms": 68.96839200000002,
+    "compute_only_ms": 64.95194799999997,
+    "dram_only_ms": 3.3186900000000037,
+    "dram_read_bytes": 4181256000.0,
+    "dram_write_bytes": 119375084.0,
+    "hardware": {
+      "pe_array_size": [
+        64,
+        64
+      ],
+      "vector_unit_width": 128,
+      "frequency": 1.0,
+      "input_buffer_size": 512,
+      "weight_buffer_size": 1152,
+      "accum_buffer_size": 512,
+      "double_buffered_accum_buffer": true,
+      "scratchpad_size": 2097152,
+      "scratchpad_offset": 0,
+      "num_banks": 16,
+      "bank_width": 128,
+      "double_buffered_l2": true,
+      "dram_size": 16.0,
+      "dram_bandwidth": 64,
+      "dram_access_latency": 100.0
+    }
+  }
+]

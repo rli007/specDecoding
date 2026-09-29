@@ -1,0 +1,9 @@
+{
+  "source_snapshot": "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler",
+  "comparison_repository": "/Users/rli7/Desktop/voyager/voyager-compiler",
+  "comparison_commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+  "matching_tracked_files": 150,
+  "missing_files": [],
+  "different_files": [],
+  "git_note": "Snapshot has no .git; git rev-parse inside it resolves to parent specDecoding project, not compiler revision."
+}

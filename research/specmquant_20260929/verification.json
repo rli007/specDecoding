@@ -1,0 +1,12 @@
+{
+  "successful_profiles": 18,
+  "failed_diagnostics": 1,
+  "component_attribution_and_folded_loop_accounting": "passed for all successful profiles",
+  "matched_hardware_assertions": "passed",
+  "compiler_tracked_files_verified": 150,
+  "chain_tree_same_N60_delta_ms": 0.0,
+  "two_layer_extrapolation_delta_ms": 0.0002020000000015898,
+  "acceptance_measured": false,
+  "GPU_or_silicon_timing_measured": false,
+  "MXINT8_status": "failed: invalid None dtype in compiler tiling"
+}

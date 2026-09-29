@@ -1,0 +1,45 @@
+{
+  "kind": "target",
+  "tokens": 7,
+  "precision": "nf4",
+  "layout": "chain",
+  "layers": 1,
+  "bandwidth": 64,
+  "vector_width": 128,
+  "array": "64,64",
+  "output": "/Users/rli7/Desktop/assignments/research/specmquant_20260929/runs/target_nf4_n7",
+  "status": "complete",
+  "argv": [
+    "/Users/rli7/Desktop/assignments/research/specmquant_20260929/run_profile.py",
+    "--kind",
+    "target",
+    "--tokens",
+    "7",
+    "--precision",
+    "nf4",
+    "--output",
+    "/Users/rli7/Desktop/assignments/research/specmquant_20260929/runs/target_nf4_n7"
+  ],
+  "source_project": "/Users/rli7/Desktop/specDecoding",
+  "precision_note": "BF16 or Sphinx NF4/INT6; MXINT8 is a diagnostic, not GPU SmoothQuant",
+  "weights": "seeded random architecture matched; no acceptance measurement",
+  "exclusions": [
+    "prefill",
+    "sampling/topk",
+    "tree construction",
+    "accepted-path commit/gather",
+    "host launch overhead",
+    "target feature export"
+  ],
+  "cache": "BF16, 2048 static slots, 1024 prefix; attention quantized only in NF4/MXINT8",
+  "elapsed_seconds": 55.04626754199853,
+  "compiler_commit_original_parent_repository": "f2e0cc6f62e2b38dcdcabdc7f4fd0e381a22f5e7",
+  "compiler_identity": {
+    "path": "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler",
+    "commit": "67a0e907f02c8af29ec4061187e786fb89b97d23",
+    "identity_method": "post-run comparison of all 150 tracked file contents against commit; no mismatches",
+    "source_audit": "compiler_source_audit.json",
+    "metadata_correction": "Original rev-parse resolved parent project; corrected using full source-content audit."
+  },
+  "environment_provenance": "../../provenance.json"
+}

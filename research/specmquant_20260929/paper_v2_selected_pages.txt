@@ -1,0 +1,282 @@
+--- PAGE 4 OF 12 ---
+Speedup
+3
+2
+1
+0
+FP16 W8A8 W4A16-g128 W4A8-QoQ W4A8-QoQ-g128 W4A8-QQQ W4A8-QQQ-g128
++EAGLE-2 ↑ Relative Speedup
+↑2
+↑2.3
+1.4
+↑1.8
+↑1.3
+↑1.3
+↑1.3
+↑1.7
+↑1.4
+↑1.7
+↑1.3
+0.7
+0.8
+↑1.2
+↑1.2
+0.6
+0.5
+↑1.9
+↑1
+↑2.7
+0.8
+0.5 1.5
+1.1
+0.6
+↑2.2
+1.4
+1.1
+↑2.1
+1.8
+1.7
+1.3 1.2
+2.6
+2.5
+2.8
+2.4
+2.6
+2.1
+2.1
+2
+1.6
+1.6
+1.4 1.7
+1 1
+1.7
+1.5
+1
+↑2
+1.3
+1.3
+↑1.8
+↑1.8
+1.5
+1.4
+1.8
+1.7
+(a) Llama-3-8B(A100) (b) Llama-3-8B(3090) (c) Llama-3-70B(A100)
+Figure 1: Comparison of speedup ratios for Llama-3-8B (relative to FP16) and Llama-3-70B (relative to W8A8)
+under various quantization methods and with EAGLE-2 integration. Solid bars show speedup from quantization
+alone, dashed bars represent the additional speedup from EAGLE-2, and red arrows indicate the relative speedup
+achieved by EAGLE-2 across different quantized models.
+use advanced Marlin kernels (Frantar et al., 2025)
+adapted by vLLM (Kwon et al., 2023). For W8A8,
+W4A8-QoQ, and W4A8-QoQ-g128, we adopt the
+implementation from QServe (Lin et al., 2024b).
+For W4A8-QQQ and W4A8-QQQ-g128, we em-
+ploy novel kernels from QQQ (Zhang et al., 2024).
+Hardware. Experiments are conducted on a sin-
+gle NVIDIA 80G A100 and a single RTX 3090, rep-
+resenting high-performance and consumer-grade
+GPUs, respectively.
+3.2 Experimental Observation
+Figure 1 presents the speedup performance of spec-
+ulative decoding EAGLE-2, various quantization
+methods, and their integration. It also includes
+the relative speedup improvement contributed by
+EAGLE-2 while integrating.
+EAGLE-2 vs. quantization. We compare the
+speedup achieved by applying EAGLE-2 to FP16
+models with the speedup obtained through vari-
+ous quantization methods across different hard-
+ware platforms. EAGLE-2 achieves a higher
+speedup on the high-performance device A100 due
+to its computation-intensive design as shown in
+Figure 1(a), while quantization of 4-bit weights
+(W4A16 and W4A8) yields higher gains on the
+customer-grad GPU RTX 3090 for its high re-
+duction of memory demands demonstrated in Fig-
+ure 1(b). Notably, EAGLE-2 is a lossless accel-
+eration method, while quantization may introduce
+performance degradation, though W4A16 is con-
+sidered to be nearly lossless.
+Integration and compatibility. The dashed bars
+in Figure 1 show that integrating EAGLE-2 with
+quantization yields additional speedup compared to
+using either technique alone, except when EAGLE-
+2 is applied to W4A16 8B model on the RTX 3090.
+To evaluate the compatibility between EAGLE-2
+and different quantization precisions, we present
+the relative speedup brought by EAGLE-2 across
+models with different precisions in Figure 1. We
+observe that, for models with 4-bit weight quantiza-
+tion (W4A16 and W4A8), the relative speedup pro-
+vided by EAGLE-2 drops significantly compared
+to FP16 and W8A8, indicating lower compatibil-
+ity, with W4A16 exhibiting the lowest compatibil-
+ity. This limited compatibility suggests a poten-
+tial conflict between 4-bit weight quantization and
+the EAGLE-2 method. A plausible hypothesis is
+that the increased computational overhead from
+EAGLE-2 diminishes the memory benefits of 4-bit
+weight optimization, resulting in limited speedup.
+3.3 Factors behind Integration Conflict
+As indicated in Equation 1, the speedup of specu-
+lative decoding depends on three key factors: the
+average accepted length τ(n,d), the draft to target
+decoding time ratio Td/Tt, and the target verifi-
+cation to decoding time ratio Tv (n)/Tt. To fur-
+ther understand the conflict underlying the limited
+compatibility between EAGLE-2 and 4-bit weight
+quantized models, we analyze the impact of three
+factors on overall speedup when applying EAGLE-
+2 to various quantization schemes.
+We perform experiments by varying the draft
+tree size nand corresponding draft forward passes
+d, the only variables in Equation 1 that are strongly
+correlated with the three factors. For Llama-3-8B
+and Llama-3-70B, we use n ∈ {30,40,50,60}
+and n ∈{24,32,40,48}respectively, with corre-
+sponding draft forward passes d∈{3,4,5,6}. For
+W4A8, we use the symmetric quantization method
+QQQ, as it offers higher decoding speedup.
+Experimental results are shown in Figures 2
+and 3, with speedup in Figures 2c, 2f, and 3c.
+We find that the size of drafts significantly affects
+the overall speedup, with fewer drafts yielding a
+higher speedup in 4-bit weight models.
+4
+--- PAGE 5 OF 12 ---
+Avg. accepted length
+4
+3.5
+3
+FP16 W8A8 W4A16 W4A8-QQQ W4A8-QQQ-g128
+Verification/decoding
+2
+1.8
+1.6
+1.4
+1.2
+1
+Speedup
+3.5
+3
+2.5
+2
+30 40 50 60
+Draft tree size
+(a) Accepted Length (8B, A100)
+Avg. accepted length
+4
+3.5
+3
+Verification/decoding
+30 40 50 60
+Draft tree size
+(b) Verification Ratio (8B, A100)
+2.5
+2
+1.5
+1
+30 40 50 60
+Draft tree size
+(c) Speedup (8B, A100)
+Speedup
+4.5
+4
+3.5
+3
+2.5
+2
+30 40 50 60
+30 40 50 60
+30 40 50 60
+Draft tree size
+Draft tree size
+Draft tree size
+(d) Accepted Length (8B, 3090)
+(e) Verification Ratio (8B, A100)
+(f) Speedup (8B, 3090)
+Figure 2: Comparison of average accepted length, verification-to-decoding ratio, and speedup for various quantiza-
+tion precisions (FP16, W8A8, W4A16, W4A8-QQQ, W4A8-QQQ-g128) on Llama-3-8B with EAGLE-2, evaluated
+on A100 and RTX 3090. Panels (a–c) show A100 results; (d–f) show RTX 3090 results.
+Quantization has minimal impact on average
+accepted length. For different quantization preci-
+sions in Figure 2a, 2d, and 3a, the decrease in the
+average accepted length τ caused by quantization
+is minimal compared to FP16, with W4A16 and
+W8A8 exhibiting nearly no degradation. However,
+although the average accepted length τ increases
+with draft tree size, this increase does not result
+in improved speedup for 4-bit weight models. It
+suggests that changes in average accepted length
+are not the primary factor affecting the integrated
+speedup for 4-bit weight models.
+Higher draft-to-target decoding time ratio from
+quantization partly contributes to the higher
+speedup of fewer drafts. The ratio of draft to tar-
+get decoding time Td/Tt is another factor affect-
+ing the speedup. The decoding speed of the 4-bit
+weight quantized model is improved compared to
+the FP16 model as shown in Figure 1, which in turn
+increases the ratio of draft to target decoding time
+Td/Tt. According to Leviathan et al. (2023), if the
+acceptance rate remains almost unchanged while
+this ratio increases, the optimal speedup is achieved
+with fewer draft forward passes. This indicates that
+the increased draft-to-target decoding ratio is one
+reason why fewer drafts yield higher speedup.
+Verification-to-decoding time ratio of 4-bit
+weight models favors fewer drafts and under-
+mines EAGLE-2 compatibility. As shown in Fig-
+ures 2b, 2e, and 3b, 4-bit weight quantized models
+exhibit a significantly greater increase trend in the
+verification-to-decoding time ratio Tv (n)/Tt with
+draft tree size compared to FP16 and W8A8 mod-
+els. For example, the 8B model on the A100 with
+a draft tree size of 60 shows a ratio below 1.2 for
+FP16 and W8A8, while W4A16 reaches 1.8, signif-
+icantly exceeding the ideal value of 1. As a conse-
+quence, the increase in the verification-to-decoding
+ratio for 4-bit quantized models with growing draft
+tree size drives the decline in integrated speedup,
+despite gains from longer average accepted length.
+This clearly indicates the incompatibility between
+4-bit weight models and the EAGLE-2 method,
+where the heavy computation time Tv (n) required
+during draft verification undermines the memory
+efficiency gained by the 4-bit weight quantization.
+To confirm that the verification-to-decoding ratio
+and draft-to-decoding ratio contribute to the nega-
+tive correlation between speedup and draft-tree size
+in 4-bit quantized models, we compare the speedup
+of FP16 and W4A16 models with EAGLE-2 un-
+der three draft configurations : (1) full-sized tree
+with 6 forward passes, (2) half-sized tree with 6
+forward passes, and (3) half-sized tree with 3 for-
+ward passes. Figure 4 shows that reducing tree
+size decreases speedup for FP16 but improves it
+for W4A16, indicating that smaller trees better pre-
+serve memory efficiency under W4A16’s higher
+verification-to-decoding ratio. Further W4A16
+speedup from fewer draft forward passes also con-
+5
+--- PAGE 12 OF 12 ---
+Method d MT. Conv. RAG Math QA Summ. Avg.
+τ Tok/s τ Tok/s τ Tok/s τ Tok/s τ Tok/s τ Tok/s τ Tok/s
+Vanilla AR - 1.00 36.11 1.00 34.90 1.00 34.82 1.00 35.41 1.00 35.57 1.00 34.41 1.00 35.20 (1.0 ×)
+Vanilla SP 6 4.23 77.31 4.60 76.40 4.44 77.05 5.39 91.87 4.23 72.84 4.26 68.30 4.54 77.30 (2.20×)
+7 4.48 75.11 4.95 75.82 4.72 75.98 5.90 92.76 4.49 71.54 4.55 67.14 4.87 76.39 (2.17×)
+EAGLE-3
+3 3.30 87.63 3.54 88.72 3.47 87.42 3.69 94.98 3.31 86.00 3.35 83.75 4 3.74 95.90 4.12 98.86 4.04 98.55 4.31 108.02 3.75 93.55 3.83 91.05 5 4.05 85.30 4.60 90.78 4.48 90.73 4.95 101.47 4.13 84.96 4.17 82.47 6 4.20 85.60 4.95 95.49 4.81 95.09 5.39 107.50 4.39 87.41 4.44 85.09 3.48 88.08 (2.50×)
+4.02 97.65 (2.77×)
+4.47 89.28 (2.54×)
+4.79 92.70 (2.63×)
+HierSpec
+6(3) 6(4) 7(3) 7(4) 4.60 94.16 5.23 101.86 4.92 99.65 6.41 126.64 4.65 91.29 4.71 87.12 4.59 90.22 5.03 94.91 4.83 94.30 6.01 118.47 4.61 86.21 4.68 82.45 4.66 92.08 5.30 100.92 5.04 99.60 6.55 127.05 4.76 90.43 4.83 85.97 4.81 88.50 5.59 100.28 5.25 100.49 7.00 127.76 4.90 86.57 4.98 82.58 5.11 100.12 (2.84×)
+4.97 94.43 (2.68×)
+5.21 99.34 (2.82×)
+5.45 97.69 (2.78×)
+Table 4: Average accepted length τ and decoding speed Tok/s of different methods on W4A16 Llama-3.3-70B
+with different draft lengths d. The numbers in draft length parentheses (e.g., 3 in 6(3)) denote the draft length of
+EAGLE-3 for the small model W4A16 Llama-3.1-8B in the first hierarchy. And the numbers in decoding speed
+parentheses (2.84×) represent the speedup compared to the W4A16 vanilla auto-regressive approach.
+12

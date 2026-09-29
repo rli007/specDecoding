@@ -1,0 +1,88 @@
+[
+  {
+    "precision": "bf16",
+    "method": "AR",
+    "round_ms": 260.98616,
+    "break_even_committed_tokens": 1.0,
+    "components_ms": {
+      "Quantize / layout / cache": 0.05320999999999999,
+      "Norm / rotary / other": 0.550202,
+      "Attention projections": 44.018176,
+      "Attention products + softmax": 17.852672,
+      "FFN projections + fused tails": 181.671296,
+      "Vocabulary head": 16.840604
+    }
+  },
+  {
+    "precision": "bf16",
+    "method": "Standard SD, k=6",
+    "round_ms": 546.137863,
+    "break_even_committed_tokens": 2.0925931972791205,
+    "components_ms": {
+      "Quantize / layout / cache": 0.27889,
+      "Norm / rotary / other": 2.1702660000000003,
+      "Attention projections": 96.077568,
+      "Attention products + softmax": 41.146944000000005,
+      "FFN projections + fused tails": 339.086816,
+      "Vocabulary head": 67.377379
+    }
+  },
+  {
+    "precision": "bf16",
+    "method": "EAGLE-3, N=60",
+    "round_ms": 360.968524,
+    "break_even_committed_tokens": 1.383094505854257,
+    "components_ms": {
+      "Quantize / layout / cache": 0.966428,
+      "Norm / rotary / other": 5.224622,
+      "Attention projections": 58.908389,
+      "Attention products + softmax": 29.081602000000004,
+      "FFN projections + fused tails": 222.770506,
+      "Vocabulary head": 42.408193999999995,
+      "Feature fusion": 1.608783
+    }
+  },
+  {
+    "precision": "nf4",
+    "method": "AR",
+    "round_ms": 77.42855800000001,
+    "break_even_committed_tokens": 1.0,
+    "components_ms": {
+      "Quantize / layout / cache": 3.191738,
+      "Norm / rotary / other": 0.255331,
+      "Attention projections": 12.150656,
+      "Attention products + softmax": 9.01728,
+      "FFN projections + fused tails": 48.418400000000005,
+      "Vocabulary head": 4.395153
+    }
+  },
+  {
+    "precision": "nf4",
+    "method": "Standard SD, k=6",
+    "round_ms": 231.198264,
+    "break_even_committed_tokens": 2.985955956973911,
+    "components_ms": {
+      "Quantize / layout / cache": 12.999626,
+      "Norm / rotary / other": 4.087611,
+      "Attention projections": 32.235328,
+      "Attention products + softmax": 24.991840000000003,
+      "FFN projections + fused tails": 135.044512,
+      "Vocabulary head": 21.839346999999997
+    }
+  },
+  {
+    "precision": "nf4",
+    "method": "EAGLE-3, N=60",
+    "round_ms": 193.920812,
+    "break_even_committed_tokens": 2.5045127664653135,
+    "components_ms": {
+      "Quantize / layout / cache": 4.662965000000001,
+      "Norm / rotary / other": 5.064144,
+      "Attention projections": 28.930068000000002,
+      "Attention products + softmax": 24.947048,
+      "FFN projections + fused tails": 109.187623,
+      "Vocabulary head": 20.308242999999997,
+      "Feature fusion": 0.820721
+    }
+  }
+]
