@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voyager / Sphinx briefing</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#243147;background:#f6f8fb;margin:0}nav{position:fixed;left:0;top:0;bottom:0;width:245px;padding:28px 22px;border-right:1px solid #d9e0eb;background:white;overflow:auto}nav a{display:block;padding:9px 0;font-size:14px}nav strong{font-size:19px}main{margin-left:245px;padding:38px 45px 90px;max-width:1550px}p,li{max-width:100ch}h1{font-size:32px;line-height:1.25;max-width:35ch}h2{margin-top:64px;padding-top:20px;border-top:2px solid #ccd8ed;font-size:26px}h3{margin-top:35px;font-size:19px}a{color:#3654a0;text-underline-offset:3px}pre{overflow:auto;background:#eaf0f8;border:1px solid #d6e0ee;border-radius:8px;padding:17px;font-size:13px;line-height:1.6}code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;white-space:pre;overflow-wrap:normal}.tablewrap{overflow:auto;margin:24px 0;border:1px solid #dce3ed;border-radius:8px;background:white}table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:800px;width:100%}th,td{padding:11px 13px;border-bottom:1px solid #dce3ed;text-align:left;vertical-align:top}th{background:#e7edf7;font-weight:650}tr:nth-child(even){background:#f7f9fc}td:first-child{font-weight:550}img{max-width:100%;height:auto;background:white;border:1px solid #e1e6ee;border-radius:6px}blockquote{border-left:4px solid #7795c3;margin:20px 0;padding:1px 20px;background:#ecf2fb}details{background:white;border:1px solid #dce3ed;padding:16px;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:650}.small{font-size:13px;color:#5d6d82}@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid #d9e0eb}nav a{display:inline-block;margin-right:15px}main{margin:0;padding:22px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0;padding:0}pre{white-space:pre-wrap}h2{break-before:page}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}a{color:inherit}img{max-height:90vh;object-fit:contain}}</style><nav><strong>Voyager / Sphinx</strong><p class="small">Llama-3.1-8B target<br>Saved schedule briefing</p><a href="part1_cost_model.html">1 · Cost model</a><a href="part2_schedule.html">2 · Kernel schedules</a><a href="part3_open_questions.html">3 · Open questions</a><a href="part4_consequences.html">4 · Consequences</a><a href="part5_figures_viewer.html">5 · Figures and viewer</a><a href="part6_related_work.html">6 · Related work</a><a href="decisions_hidden_in_code.html">Decisions hidden in code</a><hr><a href="briefing.html">Complete briefing</a><a href="part2_all_kernels.html">Every kernel ranked</a><a href="trace_viewer.html">Interactive trace viewer</a><a href="briefing.md">Markdown source</a></nav><main><h2 id="part-4-consequences">Part 4 — Consequences</h2>
+<h3 id="sd-break-even">SD break-even</h3>
+<p>For mean committed output tokens τ, including a correction/bonus token where the algorithm emits one, speedup is <code>τ × T_AR / T_round</code>. Thus τ must exceed <code>T_round/T_AR</code>; any omitted control work raises the threshold. The saved <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/rounds.json">rounds.json</a>, <code>break_even_committed_tokens</code>, gives:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Saved scenario</th>
+<th style="text-align: right;">BF16 threshold</th>
+<th style="text-align: right;">NF4 threshold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standard SD, k=6</td>
+<td style="text-align: right;">2.092593</td>
+<td style="text-align: right;">2.985956</td>
+</tr>
+<tr>
+<td>EAGLE-3, N=60</td>
+<td style="text-align: right;">1.383095</td>
+<td style="text-align: right;">2.504513</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are break-even requirements, <strong>not measured acceptance</strong>. The target-only reason they become harder is visible without analyzing drafters: N60/AR changes from <code>283.796921/260.986160 = 1.087402</code> to <code>154.386650/77.428558 = 1.993924</code>. The quantization gains are <strong>3.37× for AR</strong> (<code>260.986160/77.428558</code>) and <strong>1.84× for N60 verification</strong> (<code>283.796921/154.386650</code>). Source: <code>analysis.json</code> entries <code>target_bf16_n1/n60</code> and <code>target_nf4_n1/n60</code>, <code>total_ms</code>.</p>
+<h3 id="short-pointers-toward-lower-verification-cost">Short pointers toward lower verification cost</h3>
+<p>All budgets below use the existing N60 schedule. They overlap and must not be added. They are estimates of removable work/service ceilings, not promised achieved speedups.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Data-based budget / practical implication</th>
+<th>Compiler change?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep legally reusable V codes/scales, or fold conversion into a consuming attention tile</td>
+<td>The standalone full-V-cache quantizer costs <strong>3.130112 ms</strong> across layers. That is the maximum saving from deleting its entire present span; required updates, scale maintenance and consumers still cost time.</td>
+<td>Yes; graph/cache representation and fusion, with quantization-group equivalence checks.</td>
+</tr>
+<tr>
+<td>Stream attention tiles through softmax and AV, avoiding full score materialization</td>
+<td>QKᵀ writes and softmax reads <strong>7,864,320 BF16 score bytes each per layer</strong>. Eliminating those transfers removes <strong>7.864320 ms of payload DRAM service</strong> across 32 layers at 64 GB/s, before startup costs; elapsed saving can be smaller because of overlap. Softmax itself costs <strong>12.172608 ms</strong>, so faster reductions also have a material budget.</td>
+<td>Yes; attention tiling, fusion, online normalization and legal quantization semantics.</td>
+</tr>
+<tr>
+<td>Restrict attention to the live cache extent, with legal quantization blocks</td>
+<td>A hypothetical halving of N60 softmax's extent would target about half its <strong>12.172608 ms</strong> span; halving cache conversion targets about half <strong>3.130112 ms</strong>. These proportional estimates omit fixed costs and retile effects; prefix-plus-candidate extent is not exactly 1024.</td>
+<td>Yes for dynamic/live bounds or specialized shapes; preserve masks and scale groups.</td>
+</tr>
+<tr>
+<td>Model and schedule fused tails as stages rather than reserving the MVU for the entire MU event</td>
+<td>N7 reserves <strong>120.860160 ms</strong> in fused events, but deleting a reservation alone saves <strong>zero</strong> elapsed cycles. Dependent operations cannot run early; a real benefit requires independent work and available ports. No positive achieved latency estimate is identifiable from this export.</td>
+<td>Yes; resource model, dependencies and generated schedule.</td>
+</tr>
+<tr>
+<td>Remove unnecessary 256-lane padding or pack compatible 128-wide rows</td>
+<td>The saved wider-lane control loses <strong>8.859328 ms</strong>; this is a recoverable-regression ceiling, not an extra saving from the 128-lane baseline.</td>
+<td>Yes; masked lanes/layout/quantizer tiling, possibly hardware support.</td>
+</tr>
+<tr>
+<td>Improve internal weight delivery/reuse for projection tiles</td>
+<td>At fixed traffic, projection/head spans exceed their DRAM service by <strong>52.974800 ms</strong> at N60. Closing that entire gap would take total time to <strong>101.411850 ms</strong> (about <strong>1.52×</strong>); this is an optimistic category ceiling. The 66-cycle ingress is already overlapped with row processing by a max rule, so adding ordinary DRAM double buffering cannot remove it.</td>
+<td>A compiler-only solution is <strong>unproven</strong>. It needs a demonstrably better legal mapping or exposed delivery capability; if 66 cycles is a physical throughput limit, hardware changes or amortization across independent requests are necessary.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources: <code>O(target_nf4_n60).kernels[quantize_mx_default_9/softmax_fused].span</code> and score transfer <code>records.bytes</code>; folded per-category DRAM service in Part 2; <code>analysis.json</code> matched 128/256-lane <code>total_ms</code>. The 52.974800-ms budget sums <code>(kernel span − DRAM busy) × layer multiplier</code> only over FFN, attention projections and head.</p>
+<p>The full fixed-traffic DRAM-service floor is <strong>90.867386 ms</strong>, versus <strong>154.386650 ms</strong> elapsed; the payload-only floor is <strong>84.671819 ms</strong> (<code>5,418,996,416 bytes / 64 GB/s</code>). Reaching either requires removing other limits and exposed dependencies, and the lower number additionally ignores access startup. Source: <code>A(target_nf4_n60).dram_busy_ms,dram_read_bytes,dram_write_bytes</code>. The saved bandwidth control still takes <strong>136.578877 ms</strong>, reinforcing that external bandwidth alone does not eliminate the projection floor.</p></main></html>

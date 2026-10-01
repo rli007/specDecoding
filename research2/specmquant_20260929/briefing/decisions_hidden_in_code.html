@@ -1,0 +1,214 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voyager / Sphinx briefing</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#243147;background:#f6f8fb;margin:0}nav{position:fixed;left:0;top:0;bottom:0;width:245px;padding:28px 22px;border-right:1px solid #d9e0eb;background:white;overflow:auto}nav a{display:block;padding:9px 0;font-size:14px}nav strong{font-size:19px}main{margin-left:245px;padding:38px 45px 90px;max-width:1550px}p,li{max-width:100ch}h1{font-size:32px;line-height:1.25;max-width:35ch}h2{margin-top:64px;padding-top:20px;border-top:2px solid #ccd8ed;font-size:26px}h3{margin-top:35px;font-size:19px}a{color:#3654a0;text-underline-offset:3px}pre{overflow:auto;background:#eaf0f8;border:1px solid #d6e0ee;border-radius:8px;padding:17px;font-size:13px;line-height:1.6}code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;white-space:pre;overflow-wrap:normal}.tablewrap{overflow:auto;margin:24px 0;border:1px solid #dce3ed;border-radius:8px;background:white}table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:800px;width:100%}th,td{padding:11px 13px;border-bottom:1px solid #dce3ed;text-align:left;vertical-align:top}th{background:#e7edf7;font-weight:650}tr:nth-child(even){background:#f7f9fc}td:first-child{font-weight:550}img{max-width:100%;height:auto;background:white;border:1px solid #e1e6ee;border-radius:6px}blockquote{border-left:4px solid #7795c3;margin:20px 0;padding:1px 20px;background:#ecf2fb}details{background:white;border:1px solid #dce3ed;padding:16px;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:650}.small{font-size:13px;color:#5d6d82}@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid #d9e0eb}nav a{display:inline-block;margin-right:15px}main{margin:0;padding:22px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0;padding:0}pre{white-space:pre-wrap}h2{break-before:page}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}a{color:inherit}img{max-height:90vh;object-fit:contain}}</style><nav><strong>Voyager / Sphinx</strong><p class="small">Llama-3.1-8B target<br>Saved schedule briefing</p><a href="part1_cost_model.html">1 · Cost model</a><a href="part2_schedule.html">2 · Kernel schedules</a><a href="part3_open_questions.html">3 · Open questions</a><a href="part4_consequences.html">4 · Consequences</a><a href="part5_figures_viewer.html">5 · Figures and viewer</a><a href="part6_related_work.html">6 · Related work</a><a href="decisions_hidden_in_code.html">Decisions hidden in code</a><hr><a href="briefing.html">Complete briefing</a><a href="part2_all_kernels.html">Every kernel ranked</a><a href="trace_viewer.html">Interactive trace viewer</a><a href="briefing.md">Markdown source</a></nav><main><h2 id="decisions-hidden-in-the-code">Decisions hidden in the code</h2>
+<p>One line per decision below. Paths are relative to the compiler's <code>src/voyager_compiler/</code> and link to the inspected source snapshot. Configuration fields are distinguished from formulas/constants that require source changes. This is the set of decisions used in this explanation, including inactive nearby hardware constants that could otherwise be mistaken for calibrated Sphinx facts. Source comments describing measurements do not constitute validation performed by this briefing.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Where</th>
+<th>Hardware or scheduling assumption / how to change</th>
+<th>Numbers that depend on it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tile ingestion = IC partition + 2</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1107"><code>codegen/transform/tiling/tiler.py:1107</code></a></td>
+<td>Two startup cycles plus one cycle per reduction-partition position, irrespective of stored precision; +2 needs source edit.</td>
+<td>66-cycle limit; gate plateau; NF4 verification penalty; 8×64 prediction.</td>
+</tr>
+<tr>
+<td>Weight reuse costs max(ingestion, reused rows)</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1109"><code>codegen/transform/tiling/tiler.py:1109</code></a></td>
+<td>Spatial loops inside the first non-spatial loop reuse weights; ingestion and useful rows overlap fully; source rule/sentinel 6.</td>
+<td>N7 versus N60 near-flat projection service.</td>
+</tr>
+<tr>
+<td>On-chip pass multiplication and bank max</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1124"><code>codegen/transform/tiling/tiler.py:1124</code></a></td>
+<td>Count non-reused L1 and outer reduction passes, then max with the busiest bank; mapping changes through tiling, formula through source.</td>
+<td>16,896-cycle reconstructed steady chunk; attention and bank-limited variants.</td>
+</tr>
+<tr>
+<td>Array skew and overhead amortization</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1264"><code>codegen/transform/tiling/tiler.py:1264</code></a></td>
+<td>Skew = IC+OC−2; fill/drain overhead divided across outer/reduction chunks under L2 double buffering; −2 and amortization are source rules.</td>
+<td>Charged 16,900 / 16,904 cycles rather than only 16,896; exact subterms unavailable.</td>
+</tr>
+<tr>
+<td>Single-buffer output slack = 24 vectors</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 69"><code>codegen/transform/tiling/tiler.py:69</code></a></td>
+<td>Fixed output buffering before tail backpressure; buffering flag configurable, 24 not.</td>
+<td>Inactive in the double-buffered-accumulator branch used here; matters to future buffering changes.</td>
+</tr>
+<tr>
+<td>Partial sums fixed at 16 bits</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 61"><code>codegen/transform/tiling/tiler.py:61</code></a></td>
+<td>PSUM_BITS prices storage and traffic; source comment says accumulate_fp32 is not enabled.</td>
+<td>Split-reduction BF16/NF4 mappings, scratch demand and vector tails.</td>
+</tr>
+<tr>
+<td>Bank transition costs 8 cycles</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 76"><code>codegen/transform/tiling/tiler.py:76</code></a></td>
+<td>Single ordered read streams pay a round-trip on bank changes; source constant.</td>
+<td>Matrix bank-service terms and potential tiling/loop-order costs.</td>
+</tr>
+<tr>
+<td>Sparse row turnaround 8; sparse scale rows 32</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 81"><code>codegen/transform/tiling/tiler.py:81</code></a></td>
+<td>Fixed SpMM turnaround and scale-buffer capacity; source constants.</td>
+<td>No observed sparse/outlier compute path in these saved target records; not evidence for their dense gap.</td>
+</tr>
+<tr>
+<td>Input scales consume a whole bus word each</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 928"><code>codegen/transform/tiling/tiler.py:928</code></a></td>
+<td>Scale count is not packed into bank words like payload; corresponding output-scale rule at 943–944.</td>
+<td>Bank-service floors and fill costs of quantized MU kernels.</td>
+</tr>
+<tr>
+<td>One-row shape dispatch</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/node_info.py" title="Source line 212"><code>codegen/node_info.py:212</code></a></td>
+<td>Linear leading dimensions all one; BMM row dimension one; not a runtime cost comparison or request-batch-only test.</td>
+<td>N1 MVU versus N7/N60 MU discontinuity.</td>
+</tr>
+<tr>
+<td>Dispatch chooses a different search</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 2198"><code>codegen/transform/tiling/tiler.py:2198</code></a></td>
+<td>Fully connected anchors go to gemv_op_tiling; remaining eligible matrices to Interstellar; source policy.</td>
+<td>Different chunk shapes and internal compute laws at N1 versus N&gt;1.</td>
+</tr>
+<tr>
+<td>Ideal GEMM throughput uses lane count or PE product</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/cost.py" title="Source line 145"><code>codegen/reporting/cost.py:145</code></a></td>
+<td>One MAC per lane/PE per cycle, no automatic precision multiplier; counts rounded up.</td>
+<td>128/4096 denominators; BF16/NF4 ideal cycles and all utilization ratios.</td>
+</tr>
+<tr>
+<td>GEMV feed priced from weight width only</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/cost.py" title="Source line 127"><code>codegen/transform/tiling/cost.py:127</code></a></td>
+<td>Resolve the anchor and bound weight; one lane group uses lanes×weight bits/8; source rule.</td>
+<td>NF4 gate 8192+64 versus BF16 4×1792+64; other fused operands not separately represented in this utilization denominator.</td>
+</tr>
+<tr>
+<td>Vector local feed reuses external bandwidth setting</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/cost.py" title="Source line 140"><code>codegen/transform/tiling/cost.py:140</code></a></td>
+<td>ceil(lane bytes / config.bytes_per_cycle); hardware_config.py:109–110 derives it from DRAM GB/s / GHz; decoupling needs source/config changes.</td>
+<td>99.2% NF4 versus 24.8% BF16 GEMV; INT6 two-beat rule; bandwidth-control confound.</td>
+</tr>
+<tr>
+<td>Softmax 3 passes; layer norm 4; others default 1</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/cost.py" title="Source line 40"><code>codegen/transform/tiling/cost.py:40</code></a></td>
+<td>Hard-coded per-anchor pass count, not a measured instruction sequence.</td>
+<td>Softmax growth and norm/quantization utilization.</td>
+</tr>
+<tr>
+<td>Fixed 64-cycle launch per vector pass</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/cost.py" title="Source line 49"><code>codegen/transform/tiling/cost.py:49</code></a></td>
+<td>Instruction/pipeline startup is constant across tile sizes; source edit required.</td>
+<td>8256-cycle NF4 GEMV chunk; short-vector penalties.</td>
+</tr>
+<tr>
+<td>Vector width fallback and dtype fallback</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/hardware_config.py" title="Source line 102"><code>hardware_config.py:102</code></a></td>
+<td>Absent vector_unit_width uses array columns; vector cost defaults to 16-bit width if the width list is empty (tiling/cost.py:140).</td>
+<td>Explicit 128-lane/typed runs avoid these fallbacks; missing settings could silently change results.</td>
+</tr>
+<tr>
+<td>Matrix vector tails also use DRAM-derived rate</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1297"><code>codegen/transform/tiling/tiler.py:1297</code></a></td>
+<td>Widest touched type, including accumulator, sets lane bytes; max against bank service.</td>
+<td>Split-reduction tails and wider-bandwidth control; vector_cycles is not the main GEMV path.</td>
+</tr>
+<tr>
+<td>Fused matrix wrapper claims both resources</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/cost.py" title="Source line 149"><code>codegen/reporting/cost.py:149</code></a></td>
+<td>Any GraphModule wrapper, even reshape-only, reserves MU and MVU for the entire event; scheduler.py:189–190 enforces it.</td>
+<td>111.829504 ms fused projection reservation, 120.860160 ms all fused at NF4 N7; cannot infer true MVU arithmetic duty.</td>
+</tr>
+<tr>
+<td>Utilization = ideal / modeled event cost, capped at one</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/cost.py" title="Source line 117"><code>codegen/reporting/cost.py:117</code></a></td>
+<td>Mapped MU uses matrix_cycles; other paths vector_op_utilization; model.py:70–73 rounds ideal/util to charged cycles.</td>
+<td>All utilization percentages; high utilization does not prove low latency.</td>
+</tr>
+<tr>
+<td>Printed bound is a periodic service comparison</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/summary.py" title="Source line 50"><code>codegen/reporting/summary.py:50</code></a></td>
+<td>Blank without period; compute wins ties; largest folded-iteration template supplies service counts.</td>
+<td>Compute/dma labels; blank attention bounds are not overhead classifications.</td>
+</tr>
+<tr>
+<td>Busy time is an interval union, including folds</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/busy.py" title="Source line 197"><code>codegen/reporting/busy.py:197</code></a></td>
+<td>Compute event counted once even if fused; DRAM separately; any excludes Control waits.</td>
+<td>Busy/idle tables and figures; adding MU+MVU+DRAM is invalid.</td>
+</tr>
+<tr>
+<td>DRAM event = ceil((latency + bytes/bandwidth)×frequency)</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/cost.py" title="Source line 85"><code>codegen/reporting/cost.py:85</code></a></td>
+<td>Bandwidth, latency and frequency are settings; fixed startup per event and linear transfer law are source assumptions.</td>
+<td>8292+356=8648 weight+scale cycles; BF16 transfer floors and small-copy costs.</td>
+</tr>
+<tr>
+<td>Scale tensors incur distinct DRAM startups</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1393"><code>codegen/transform/tiling/tiler.py:1393</code></a></td>
+<td>Every nonzero payload/scale operand is a separate transfer in the search cost.</td>
+<td>NF4 compression is not exactly fourfold in time; extra small-transfer latency.</td>
+</tr>
+<tr>
+<td>One serialized DRAM lane for reads and writes</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/scheduler.py" title="Source line 216"><code>codegen/reporting/scheduler.py:216</code></a></td>
+<td>All DRAM events start after dram_free and advance that same resource; no independent read/write channel.</td>
+<td>8756/8804-cycle gate recurring DRAM service, including previous output store.</td>
+</tr>
+<tr>
+<td>Bank port width is independent of element precision</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1754"><code>codegen/transform/tiling/tiler.py:1754</code></a></td>
+<td>Configured bank_width bytes becomes bits/cycle; fallback is array-row bits. _bus_words rounds; _bank_cycles serializes roles sharing a port.</td>
+<td>Local feed/bank bounds; bank_width does not enter the external dram_cycles formula directly.</td>
+</tr>
+<tr>
+<td>Whole-bank allocation and least-sharing retry</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/search.py" title="Source line 318"><code>codegen/transform/tiling/search.py:318</code></a></td>
+<td>Double buffering divides usable capacity; operand groups consume banks; search tries progressively more sharing.</td>
+<td>Which NF4/BF16 outer tiles fit and why width changes retile.</td>
+</tr>
+<tr>
+<td>Near-best-runtime tie preference</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/search.py" title="Source line 49"><code>codegen/transform/tiling/search.py:49</code></a></td>
+<td>Default 1% tolerance; prefer less traffic within it (:349–353). Matrix tiler exposes runtime_tolerance in its API; not a recorded hardware field.</td>
+<td>A selected tile need not be the strict minimum-cycle candidate; no saved runner-up proof.</td>
+</tr>
+<tr>
+<td>GEMV output alignment and search order</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/search.py" title="Source line 610"><code>codegen/transform/tiling/search.py:610</code></a></td>
+<td>Reduction aligns to scale blocks; output to lcm(lanes,head_dim); output-only search precedes reduction split (:651).</td>
+<td>Different gate chunking at BF16 N1 and NF4 N1; not an unconstrained global optimum.</td>
+</tr>
+<tr>
+<td>Batch outermost, reduction innermost at DRAM level</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 97"><code>codegen/transform/tiling/tiler.py:97</code></a></td>
+<td>Default non-reduction order M,N; batch/reduction positions are builder rules.</td>
+<td>Weight/KV reuse and refetches, especially retiled attention.</td>
+</tr>
+<tr>
+<td>Quantizer dimension padding to lane/block multiples</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/padding.py" title="Source line 602"><code>codegen/transform/padding.py:602</code></a></td>
+<td>Last dimension rounds to unroll and quantization axes to block-size lcm; pads can be folded into cache then outputs sliced.</td>
+<td>128→256 value-cache dimension and 256-lane regression.</td>
+</tr>
+<tr>
+<td>Root-based traffic tags</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/interpret.py" title="Source line 211"><code>codegen/reporting/interpret.py:211</code></a></td>
+<td>Trace through layout and quantization to cache get_attr, other get_attr, or activation; role is provenance, not exact semantic type.</td>
+<td>Nonzero KV tags; embedding/residual bytes labeled weight; aggregate traffic labels need interpretation.</td>
+</tr>
+<tr>
+<td>Raw Perfetto timestamps are cycles; folds omit templates</td>
+<td><a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/perfetto.py" title="Source line 29"><code>codegen/reporting/perfetto.py:29</code></a></td>
+<td>ts=start and dur=end−start; Control fold bars store period/repeats but not template IDs.</td>
+<td>Viewer uses hardware frequency and companion operations.json, not a presumed Perfetto microsecond scale.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Outside the compiler, full-target extrapolation is another explicit rule: <code>analyze.py:one</code> multiplies decoder-block kernel spans and services by <code>extrapolated_layers/probe_layers</code>, leaving setup/head once. The <code>32</code> comes from target architecture metadata, not the MU scheduler. Static cache extent and quantization choice come from the saved run configuration; changing them is a different workload, not a plot correction.</p>
+<p>Source provenance: <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/compiler_source_audit.json">compiler_source_audit.json</a> identifies compiler commit <code>67a0e907f02c8af29ec4061187e786fb89b97d23</code>, with all 150 tracked source files matching the inspected snapshot. The snapshot has no own <code>.git</code>; asking Git for its revision from inside that directory can return the parent project's revision instead. The existing runs and source files were not modified.</p></main></html>

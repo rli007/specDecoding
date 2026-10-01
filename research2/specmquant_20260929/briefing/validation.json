@@ -1,0 +1,183 @@
+{
+  "runs": {
+    "target_nf4_n1": {
+      "stored_records": 1138,
+      "expanded_records": 4478,
+      "busy_union_matches_saved": true,
+      "kernel_span_and_byte_sums_match": true,
+      "perfetto_events_match_records": true,
+      "full_busy_ms": {
+        "mma": 0.00055,
+        "vector": 70.050656,
+        "dram": 69.342876,
+        "compute": 70.051206,
+        "fused": 0.0
+      }
+    },
+    "target_nf4_n7": {
+      "stored_records": 1181,
+      "expanded_records": 4177,
+      "busy_union_matches_saved": true,
+      "kernel_span_and_byte_sums_match": true,
+      "perfetto_events_match_records": true,
+      "full_busy_ms": {
+        "mma": 130.002292,
+        "vector": 124.778208,
+        "dram": 72.28688,
+        "compute": 133.92034,
+        "fused": 120.86016
+      }
+    },
+    "target_nf4_n24": {
+      "stored_records": 1415,
+      "expanded_records": 4333,
+      "busy_union_matches_saved": true,
+      "kernel_span_and_byte_sums_match": true,
+      "perfetto_events_match_records": true,
+      "full_busy_ms": {
+        "mma": 130.034882,
+        "vector": 128.498624,
+        "dram": 77.924511,
+        "compute": 138.182594,
+        "fused": 120.350912
+      }
+    },
+    "target_nf4_n60": {
+      "stored_records": 1863,
+      "expanded_records": 4845,
+      "busy_union_matches_saved": true,
+      "kernel_span_and_byte_sums_match": true,
+      "perfetto_events_match_records": true,
+      "full_busy_ms": {
+        "mma": 130.358978,
+        "vector": 137.693952,
+        "dram": 90.867386,
+        "compute": 147.38029,
+        "fused": 120.67264
+      }
+    },
+    "target_bf16_n1": {
+      "stored_records": 805,
+      "expanded_records": 12389,
+      "busy_union_matches_saved": true,
+      "kernel_span_and_byte_sums_match": true,
+      "perfetto_events_match_records": true,
+      "full_busy_ms": {
+        "mma": 0.00055,
+        "vector": 253.877984,
+        "dram": 246.428002,
+        "compute": 253.878534,
+        "fused": 0.0
+      }
+    },
+    "target_bf16_n7": {
+      "stored_records": 2518,
+      "expanded_records": 11916,
+      "busy_union_matches_saved": true,
+      "kernel_span_and_byte_sums_match": true,
+      "perfetto_events_match_records": true,
+      "full_busy_ms": {
+        "mma": 131.25017,
+        "vector": 121.733664,
+        "dram": 248.979778,
+        "compute": 133.202138,
+        "fused": 119.781696
+      }
+    },
+    "target_bf16_n60": {
+      "stored_records": 1408,
+      "expanded_records": 12366,
+      "busy_union_matches_saved": true,
+      "kernel_span_and_byte_sums_match": true,
+      "perfetto_events_match_records": true,
+      "full_busy_ms": {
+        "mma": 131.17337,
+        "vector": 136.49984,
+        "dram": 276.40371,
+        "compute": 146.060666,
+        "fused": 121.612544
+      }
+    }
+  },
+  "no_new_compiler_runs": true,
+  "browser_tests": {
+    "passed": 50,
+    "tests": [
+      "target_nf4_n1 expanded",
+      "target_nf4_n1 idle invariant when folds hidden",
+      "target_nf4_n1 repeats drawn",
+      "target_nf4_n1 gate navigation",
+      "target_nf4_n1 zoom",
+      "target_nf4_n1 pan",
+      "target_nf4_n1 reset",
+      "target_nf4_n7 expanded",
+      "target_nf4_n7 idle invariant when folds hidden",
+      "target_nf4_n7 repeats drawn",
+      "target_nf4_n7 gate navigation",
+      "target_nf4_n7 zoom",
+      "target_nf4_n7 pan",
+      "target_nf4_n7 reset",
+      "target_nf4_n24 expanded",
+      "target_nf4_n24 idle invariant when folds hidden",
+      "target_nf4_n24 repeats drawn",
+      "target_nf4_n24 gate navigation",
+      "target_nf4_n24 zoom",
+      "target_nf4_n24 pan",
+      "target_nf4_n24 reset",
+      "target_nf4_n60 expanded",
+      "target_nf4_n60 idle invariant when folds hidden",
+      "target_nf4_n60 repeats drawn",
+      "target_nf4_n60 gate navigation",
+      "target_nf4_n60 zoom",
+      "target_nf4_n60 pan",
+      "target_nf4_n60 reset",
+      "target_bf16_n1 expanded",
+      "target_bf16_n1 idle invariant when folds hidden",
+      "target_bf16_n1 repeats drawn",
+      "target_bf16_n1 gate navigation",
+      "target_bf16_n1 zoom",
+      "target_bf16_n1 pan",
+      "target_bf16_n1 reset",
+      "target_bf16_n7 expanded",
+      "target_bf16_n7 idle invariant when folds hidden",
+      "target_bf16_n7 repeats drawn",
+      "target_bf16_n7 gate navigation",
+      "target_bf16_n7 zoom",
+      "target_bf16_n7 pan",
+      "target_bf16_n7 reset",
+      "target_bf16_n60 expanded",
+      "target_bf16_n60 idle invariant when folds hidden",
+      "target_bf16_n60 repeats drawn",
+      "target_bf16_n60 gate navigation",
+      "target_bf16_n60 zoom",
+      "target_bf16_n60 pan",
+      "target_bf16_n60 reset",
+      "hover bytes and cycles"
+    ]
+  },
+  "source_hashes": {
+    "profile_report.md": "cca50d08606400da6c7665095e3f3023a0bfafc938b37fcdff6ad6b604c33b3e",
+    "research_notes.md": "61f523f4aaf0a9cdeee348be56eccb5d3003b43efda3f2be0272d5c0b2105d43",
+    "analysis.json": "5444711ba8b15cc00505f68e8f4e656d7bd86e5ca0afdb0778cde8cce518c4db",
+    "components.csv": "2cc83b560d81861c090272df61d6bf472f71d2356b9090d47123629a74f5f2c4",
+    "rounds.json": "565a764abb26ae8ffef986315ab9c435dff2d520e13c28cda05f52f2641d7ecb",
+    "analyze.py": "5bd42ce0458f38c29cb8972843e14551e1b073ca8f2b87d8928adb891bd9f489",
+    "runs/target_nf4_n1/operations.json": "ec9e488a774d611ab0c082cea6047256d5b534094fac157d1a2488cbdd594bfd",
+    "runs/target_nf4_n7/operations.json": "e42fe14eba8074237e3858638039b4c7928c0df12bb53d4e0be6f69e762811fd",
+    "runs/target_nf4_n24/operations.json": "5a980add9eaf0309207e72330409168b1d034b8a1a7f86e5cfc458ee4ab4269e",
+    "runs/target_nf4_n60/operations.json": "bd2b1abab9d465d2b380406ae4172c7b538b8eac3220e7d47764ec52913c44a7",
+    "runs/target_bf16_n1/operations.json": "ef51125b0c98ad2d5f00f780d636fb714e162df2e30bc87f734538a5342c9368",
+    "runs/target_bf16_n7/operations.json": "7912995a485343dfebe516a86f77b7500ba3c1982a98c140e5a45258c85c910e",
+    "runs/target_bf16_n60/operations.json": "d01a89cd3daedd0c26757ba5225ba24e7a25fc3db0adbbb0e215ce016042e320"
+  },
+  "unavailable_evidence": [
+    "Internal mapping loop_partitionings, loop_blockings, loop_orders, bank_groups are absent from saved JSON/workbooks/logs.",
+    "TransKV full text could not be retrieved."
+  ],
+  "document_checks": {
+    "relative_source_links_resolve_at_destination": true,
+    "quoted_source_lines_exact": 194,
+    "ranked_kernels": 312,
+    "all_main_aggregate_claims_checked": true
+  }
+}

@@ -1,0 +1,3256 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voyager / Sphinx briefing</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#243147;background:#f6f8fb;margin:0}nav{position:fixed;left:0;top:0;bottom:0;width:245px;padding:28px 22px;border-right:1px solid #d9e0eb;background:white;overflow:auto}nav a{display:block;padding:9px 0;font-size:14px}nav strong{font-size:19px}main{margin-left:245px;padding:38px 45px 90px;max-width:1550px}p,li{max-width:100ch}h1{font-size:32px;line-height:1.25;max-width:35ch}h2{margin-top:64px;padding-top:20px;border-top:2px solid #ccd8ed;font-size:26px}h3{margin-top:35px;font-size:19px}a{color:#3654a0;text-underline-offset:3px}pre{overflow:auto;background:#eaf0f8;border:1px solid #d6e0ee;border-radius:8px;padding:17px;font-size:13px;line-height:1.6}code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;white-space:pre;overflow-wrap:normal}.tablewrap{overflow:auto;margin:24px 0;border:1px solid #dce3ed;border-radius:8px;background:white}table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:800px;width:100%}th,td{padding:11px 13px;border-bottom:1px solid #dce3ed;text-align:left;vertical-align:top}th{background:#e7edf7;font-weight:650}tr:nth-child(even){background:#f7f9fc}td:first-child{font-weight:550}img{max-width:100%;height:auto;background:white;border:1px solid #e1e6ee;border-radius:6px}blockquote{border-left:4px solid #7795c3;margin:20px 0;padding:1px 20px;background:#ecf2fb}details{background:white;border:1px solid #dce3ed;padding:16px;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:650}.small{font-size:13px;color:#5d6d82}@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid #d9e0eb}nav a{display:inline-block;margin-right:15px}main{margin:0;padding:22px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0;padding:0}pre{white-space:pre-wrap}h2{break-before:page}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}a{color:inherit}img{max-height:90vh;object-fit:contain}}</style><nav><strong>Voyager / Sphinx</strong><p class="small">Llama-3.1-8B target<br>Saved schedule briefing</p><a href="part1_cost_model.html">1 · Cost model</a><a href="part2_schedule.html">2 · Kernel schedules</a><a href="part3_open_questions.html">3 · Open questions</a><a href="part4_consequences.html">4 · Consequences</a><a href="part5_figures_viewer.html">5 · Figures and viewer</a><a href="part6_related_work.html">6 · Related work</a><a href="decisions_hidden_in_code.html">Decisions hidden in code</a><hr><a href="briefing.html">Complete briefing</a><a href="part2_all_kernels.html">Every kernel ranked</a><a href="trace_viewer.html">Interactive trace viewer</a><a href="briefing.md">Markdown source</a></nav><main><h1 id="part-2-supplement-every-kernel-all-seven-target-schedules">Part 2 supplement — every kernel, all seven target schedules</h1>
+<p>This is an integral supplement to Part 2. Rank is by full-target contribution: layer kernels ×32; setup/head ×1. Kernel aliases only remove <code>model_model_layers_0_</code> / <code>model_model_</code>; <code>lm_head</code> is <code>model_lm_head</code>. Source for each table is its linked <code>operations.json</code>: <code>kernels[].{kernel,span,bound}</code>; compute counts and per-op utilization come from <code>operations[].{key,count,units,utilization}</code>. Service-demand explanations use <code>records[].{start,end,kind,resource}</code> expanded by <code>skips[].{template,repeats}</code>. Full-model multipliers are <code>analysis.json[name].kernels[].layer_multiplier</code>.</p>
+<p><code>unclassified</code> is an empty saved bound, not an invented bottleneck label. C and D denote compute-union and DRAM service, not an additional elapsed-time sum. Utilization lists each distinct compute op; shapes and counts are retained in the source JSON. Copy-only kernels have no arithmetic denominator.</p>
+<h2 id="target_nf4_n1">target_nf4_n1</h2>
+<p>Source: <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n1/operations.json">operations.json</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Kernel</th>
+<th>Probe span cycles</th>
+<th>Factor</th>
+<th>Full target ms</th>
+<th>Saved bound</th>
+<th>Why / evidence</th>
+<th>Per-op utilization × invocation count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mlp_up_proj_fused</td>
+<td>509,990</td>
+<td>32</td>
+<td>16.319680</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_up_proj_fused</code>: 99.225% ×56 (MVU)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mlp_down_proj_fused</td>
+<td>504,368</td>
+<td>32</td>
+<td>16.139776</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_down_proj</code>: 99.225% ×1 (MVU); <code>mlp_down_proj_fused_1</code>: 99.225% ×54 (MVU); <code>mlp_down_proj_fused</code>: 99.225% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mlp_gate_proj_fused</td>
+<td>498,717</td>
+<td>32</td>
+<td>15.958944</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_gate_proj_fused</code>: 99.225% ×56 (MVU)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>self_attn_o_proj_fused</td>
+<td>150,205</td>
+<td>32</td>
+<td>4.806560</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_o_proj_fused</code>: 99.225% ×16 (MVU)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>self_attn_q_proj_fused</td>
+<td>148,477</td>
+<td>32</td>
+<td>4.751264</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_q_proj_fused</code>: 99.225% ×16 (MVU)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>lm_head</td>
+<td>4,395,153</td>
+<td>1</td>
+<td>4.395153</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>lm_head</code>: 99.225% ×501 (MVU)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>matmul_mx_default_fused</td>
+<td>136,987</td>
+<td>32</td>
+<td>4.383584</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (133,120/38,596 cycles)</td>
+<td><code>matmul_mx_default_fused</code>: 49.231% ×32 (MVU)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>matmul_mx_default_1_fused</td>
+<td>136,883</td>
+<td>32</td>
+<td>4.380256</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (133,120/40,352 cycles)</td>
+<td><code>matmul_mx_default_1_fused</code>: 49.231% ×32 (MVU)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>quantize_mx_default_9</td>
+<td>97,816</td>
+<td>32</td>
+<td>3.130112</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>quantize_mx_default_9</code>: 24.615% ×16 (MVU)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>self_attn_k_proj_fused</td>
+<td>40,513</td>
+<td>32</td>
+<td>1.296416</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (33,280/36,457 cycles)</td>
+<td><code>self_attn_k_proj_fused</code>: 98.462% ×8 (MVU)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>self_attn_v_proj_fused</td>
+<td>40,513</td>
+<td>32</td>
+<td>1.296416</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (33,280/36,457 cycles)</td>
+<td><code>self_attn_v_proj_fused</code>: 98.462% ×8 (MVU)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>softmax_fused</td>
+<td>7,920</td>
+<td>32</td>
+<td>0.253440</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (6,912/4,032 cycles)</td>
+<td><code>softmax_softmax_fused</code>: 7.407% ×4 (MVU)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>input_layernorm_fused</td>
+<td>1,457</td>
+<td>32</td>
+<td>0.046624</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (768/689 cycles)</td>
+<td><code>input_layernorm_layer_norm_fused</code>: 4.167% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>post_attention_layernorm_fused</td>
+<td>1,457</td>
+<td>32</td>
+<td>0.046624</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (768/689 cycles)</td>
+<td><code>post_attention_layernorm_layer_norm_fused</code>: 4.167% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>mul_4_fused</td>
+<td>1,001</td>
+<td>32</td>
+<td>0.032032</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (192/809 cycles)</td>
+<td><code>mul_4_fused</code>: 16.667% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>mul_5</td>
+<td>752</td>
+<td>32</td>
+<td>0.024064</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (192/560 cycles)</td>
+<td><code>mul_5</code>: 16.667% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>mul_6_fused</td>
+<td>677</td>
+<td>32</td>
+<td>0.021664</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (96/581 cycles)</td>
+<td><code>mul_6_fused</code>: 8.333% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>cat_1</td>
+<td>556</td>
+<td>32</td>
+<td>0.017792</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>19</td>
+<td>mul_7</td>
+<td>464</td>
+<td>32</td>
+<td>0.014848</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (96/368 cycles)</td>
+<td><code>mul_7</code>: 8.333% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>neg</td>
+<td>456</td>
+<td>32</td>
+<td>0.014592</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (128/328 cycles)</td>
+<td><code>neg</code>: 12.500% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>index_copy__1</td>
+<td>365</td>
+<td>32</td>
+<td>0.011680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>22</td>
+<td>cat_2</td>
+<td>364</td>
+<td>32</td>
+<td>0.011648</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>23</td>
+<td>slice_1</td>
+<td>328</td>
+<td>32</td>
+<td>0.010496</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>24</td>
+<td>slice_2</td>
+<td>328</td>
+<td>32</td>
+<td>0.010496</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>25</td>
+<td>index_copy__default</td>
+<td>325</td>
+<td>32</td>
+<td>0.010400</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>26</td>
+<td>neg_1</td>
+<td>312</td>
+<td>32</td>
+<td>0.009984</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (80/232 cycles)</td>
+<td><code>neg_1</code>: 5.000% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>27</td>
+<td>index_copy__default_1</td>
+<td>303</td>
+<td>32</td>
+<td>0.009696</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>28</td>
+<td>slice_3</td>
+<td>232</td>
+<td>32</td>
+<td>0.007424</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>29</td>
+<td>slice_4</td>
+<td>232</td>
+<td>32</td>
+<td>0.007424</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>30</td>
+<td>full_default</td>
+<td>101</td>
+<td>32</td>
+<td>0.003232</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>31</td>
+<td>norm_fused</td>
+<td>1,473</td>
+<td>1</td>
+<td>0.001473</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (768/705 cycles)</td>
+<td><code>norm_layer_norm_fused</code>: 4.167% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>matmul</td>
+<td>1,362</td>
+<td>1</td>
+<td>0.001362</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (550/1,268 cycles)</td>
+<td><code>matmul</code>: 11.636% ×2 (MU)</td>
+</tr>
+<tr>
+<td>33</td>
+<td>embedding</td>
+<td>557</td>
+<td>1</td>
+<td>0.000557</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>34</td>
+<td>pad_default</td>
+<td>457</td>
+<td>1</td>
+<td>0.000457</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>35</td>
+<td>cos</td>
+<td>288</td>
+<td>1</td>
+<td>0.000288</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (72/216 cycles)</td>
+<td><code>cos</code>: 1.389% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>mul</td>
+<td>288</td>
+<td>1</td>
+<td>0.000288</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (72/216 cycles)</td>
+<td><code>mul</code>: 1.389% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>sin</td>
+<td>288</td>
+<td>1</td>
+<td>0.000288</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (72/216 cycles)</td>
+<td><code>sin</code>: 1.389% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>38</td>
+<td>mul_1</td>
+<td>288</td>
+<td>1</td>
+<td>0.000288</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (72/216 cycles)</td>
+<td><code>mul_1</code>: 1.389% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>39</td>
+<td>slice_tensor</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>40</td>
+<td>transpose</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>41</td>
+<td>to_5</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>42</td>
+<td>to_6</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>43</td>
+<td>copy_</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>44</td>
+<td>to_2</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: <strong>77.428558 ms</strong> (<code>analysis.json:total_ms</code>); all kernel spans partition the probe exactly.</p>
+<h2 id="target_nf4_n7">target_nf4_n7</h2>
+<p>Source: <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n7/operations.json">operations.json</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Kernel</th>
+<th>Probe span cycles</th>
+<th>Factor</th>
+<th>Full target ms</th>
+<th>Saved bound</th>
+<th>Why / evidence</th>
+<th>Per-op utilization × invocation count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mlp_down_proj_fused</td>
+<td>957,255</td>
+<td>32</td>
+<td>30.632160</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_down_proj</code>: 10.604% ×1 (MU); <code>mlp_down_proj_fused_1</code>: 10.604% ×54 (MU+MVU); <code>mlp_down_proj_fused</code>: 10.604% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mlp_up_proj_fused</td>
+<td>955,850</td>
+<td>32</td>
+<td>30.587200</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_up_proj_fused</code>: 10.604% ×56 (MU+MVU)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mlp_gate_proj_fused</td>
+<td>955,635</td>
+<td>32</td>
+<td>30.580320</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_gate_proj_fused</code>: 10.604% ×56 (MU+MVU)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>self_attn_o_proj_fused</td>
+<td>275,639</td>
+<td>32</td>
+<td>8.820448</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_o_proj_fused</code>: 10.599% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>self_attn_q_proj_fused</td>
+<td>275,511</td>
+<td>32</td>
+<td>8.816352</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_q_proj_fused</code>: 10.599% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>lm_head</td>
+<td>8,478,829</td>
+<td>1</td>
+<td>8.478829</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>lm_head</code>: 10.606% ×334 (MU)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>matmul_mx_default_fused</td>
+<td>145,636</td>
+<td>32</td>
+<td>4.660352</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (140,992/51,556 cycles)</td>
+<td><code>matmul_mx_default_fused</code>: 10.168% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>matmul_mx_default_1_fused</td>
+<td>145,132</td>
+<td>32</td>
+<td>4.644224</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (141,216/45,248 cycles)</td>
+<td><code>matmul_mx_default_1_fused</code>: 10.152% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>quantize_mx_default_9</td>
+<td>97,816</td>
+<td>32</td>
+<td>3.130112</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>quantize_mx_default_9</code>: 24.615% ×16 (MVU)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>self_attn_k_proj_fused</td>
+<td>69,564</td>
+<td>32</td>
+<td>2.226048</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_k_proj</code>: 10.580% ×1 (MU); <code>self_attn_k_proj_fused_1</code>: 10.580% ×30 (MU+MVU); <code>self_attn_k_proj_fused</code>: 10.580% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>self_attn_v_proj_fused</td>
+<td>69,564</td>
+<td>32</td>
+<td>2.226048</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_v_proj</code>: 10.580% ×1 (MU); <code>self_attn_v_proj_fused_1</code>: 10.580% ×30 (MU+MVU); <code>self_attn_v_proj_fused</code>: 10.580% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>softmax_fused</td>
+<td>47,322</td>
+<td>32</td>
+<td>1.514304</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (44,544/22,224 cycles)</td>
+<td><code>softmax_softmax_fused</code>: 8.046% ×8 (MVU)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>input_layernorm_fused</td>
+<td>5,495</td>
+<td>32</td>
+<td>0.175840</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (3,840/1,655 cycles)</td>
+<td><code>input_layernorm_layer_norm_fused</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>post_attention_layernorm_fused</td>
+<td>5,495</td>
+<td>32</td>
+<td>0.175840</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (3,840/1,655 cycles)</td>
+<td><code>post_attention_layernorm_layer_norm_fused</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>mul_4_fused</td>
+<td>3,204</td>
+<td>32</td>
+<td>0.102528</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (1,024/3,064 cycles)</td>
+<td><code>mul_4_fused</code>: 21.875% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>mul_5</td>
+<td>2,320</td>
+<td>32</td>
+<td>0.074240</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (1,024/2,320 cycles)</td>
+<td><code>mul_5</code>: 21.875% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>cat_1</td>
+<td>2,092</td>
+<td>32</td>
+<td>0.066944</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>18</td>
+<td>mul_6_fused</td>
+<td>1,350</td>
+<td>32</td>
+<td>0.043200</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (288/1,062 cycles)</td>
+<td><code>mul_6_fused</code>: 19.444% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>neg</td>
+<td>1,296</td>
+<td>32</td>
+<td>0.041472</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (576/1,296 cycles)</td>
+<td><code>neg</code>: 19.444% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>slice_1</td>
+<td>1,096</td>
+<td>32</td>
+<td>0.035072</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>21</td>
+<td>slice_2</td>
+<td>1,096</td>
+<td>32</td>
+<td>0.035072</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>22</td>
+<td>mul_7</td>
+<td>976</td>
+<td>32</td>
+<td>0.031232</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (352/976 cycles)</td>
+<td><code>mul_7</code>: 15.909% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>index_copy__1</td>
+<td>749</td>
+<td>32</td>
+<td>0.023968</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>24</td>
+<td>cat_2</td>
+<td>748</td>
+<td>32</td>
+<td>0.023936</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>25</td>
+<td>neg_1</td>
+<td>600</td>
+<td>32</td>
+<td>0.019200</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (176/424 cycles)</td>
+<td><code>neg_1</code>: 15.909% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>index_copy__default</td>
+<td>469</td>
+<td>32</td>
+<td>0.015008</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>27</td>
+<td>slice_3</td>
+<td>424</td>
+<td>32</td>
+<td>0.013568</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>28</td>
+<td>slice_4</td>
+<td>424</td>
+<td>32</td>
+<td>0.013568</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>29</td>
+<td>index_copy__default_1</td>
+<td>305</td>
+<td>32</td>
+<td>0.009760</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>30</td>
+<td>add_3</td>
+<td>282</td>
+<td>32</td>
+<td>0.009024</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (80/202 cycles)</td>
+<td><code>add_49</code>: 1.250% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>norm_fused</td>
+<td>5,607</td>
+<td>1</td>
+<td>0.005607</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (3,840/1,767 cycles)</td>
+<td><code>norm_layer_norm_fused</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>embedding</td>
+<td>2,093</td>
+<td>1</td>
+<td>0.002093</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>33</td>
+<td>matmul</td>
+<td>1,362</td>
+<td>1</td>
+<td>0.001362</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (550/1,268 cycles)</td>
+<td><code>matmul</code>: 11.636% ×2 (MU)</td>
+</tr>
+<tr>
+<td>34</td>
+<td>pad_default</td>
+<td>457</td>
+<td>1</td>
+<td>0.000457</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>35</td>
+<td>cos</td>
+<td>432</td>
+<td>1</td>
+<td>0.000432</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (120/312 cycles)</td>
+<td><code>cos</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>mul</td>
+<td>432</td>
+<td>1</td>
+<td>0.000432</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (120/312 cycles)</td>
+<td><code>mul</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>sin</td>
+<td>432</td>
+<td>1</td>
+<td>0.000432</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (120/312 cycles)</td>
+<td><code>sin</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>38</td>
+<td>mul_1</td>
+<td>432</td>
+<td>1</td>
+<td>0.000432</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (120/312 cycles)</td>
+<td><code>mul_1</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>39</td>
+<td>cat</td>
+<td>284</td>
+<td>1</td>
+<td>0.000284</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>40</td>
+<td>slice_tensor</td>
+<td>256</td>
+<td>1</td>
+<td>0.000256</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>41</td>
+<td>transpose</td>
+<td>256</td>
+<td>1</td>
+<td>0.000256</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>42</td>
+<td>to_5</td>
+<td>256</td>
+<td>1</td>
+<td>0.000256</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>43</td>
+<td>to_6</td>
+<td>256</td>
+<td>1</td>
+<td>0.000256</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>44</td>
+<td>copy_</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>45</td>
+<td>to_2</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: <strong>137.238828 ms</strong> (<code>analysis.json:total_ms</code>); all kernel spans partition the probe exactly.</p>
+<h2 id="target_nf4_n24">target_nf4_n24</h2>
+<p>Source: <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n24/operations.json">operations.json</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Kernel</th>
+<th>Probe span cycles</th>
+<th>Factor</th>
+<th>Full target ms</th>
+<th>Saved bound</th>
+<th>Why / evidence</th>
+<th>Per-op utilization × invocation count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mlp_down_proj_fused</td>
+<td>959,179</td>
+<td>32</td>
+<td>30.693728</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_down_proj</code>: 36.334% ×2 (MU); <code>mlp_down_proj_fused_1</code>: 36.334% ×52 (MU+MVU); <code>mlp_down_proj_fused</code>: 36.334% ×2 (MU+MVU)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mlp_up_proj_fused</td>
+<td>956,694</td>
+<td>32</td>
+<td>30.614208</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_up_proj_fused</code>: 36.353% ×56 (MU+MVU)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mlp_gate_proj_fused</td>
+<td>956,444</td>
+<td>32</td>
+<td>30.606208</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_gate_proj_fused</code>: 36.353% ×56 (MU+MVU)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>self_attn_o_proj_fused</td>
+<td>276,368</td>
+<td>32</td>
+<td>8.843776</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_o_proj_fused</code>: 36.336% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>self_attn_q_proj_fused</td>
+<td>276,172</td>
+<td>32</td>
+<td>8.837504</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_q_proj_fused</code>: 36.336% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>lm_head</td>
+<td>8,480,200</td>
+<td>1</td>
+<td>8.480200</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>lm_head</code>: 36.362% ×334 (MU)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>softmax_fused</td>
+<td>155,076</td>
+<td>32</td>
+<td>4.962432</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>softmax_softmax_fused</code>: 8.163% ×16 (MVU)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>matmul_mx_default_fused</td>
+<td>153,883</td>
+<td>32</td>
+<td>4.924256</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (141,536/88,260 cycles)</td>
+<td><code>matmul_mx_default_fused</code>: 34.728% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>matmul_mx_default_1_fused</td>
+<td>145,117</td>
+<td>32</td>
+<td>4.643744</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (140,768/59,104 cycles)</td>
+<td><code>matmul_mx_default_1_fused</code>: 34.917% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>quantize_mx_default_9</td>
+<td>97,816</td>
+<td>32</td>
+<td>3.130112</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>quantize_mx_default_9</code>: 24.615% ×16 (MVU)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>self_attn_k_proj_fused</td>
+<td>70,157</td>
+<td>32</td>
+<td>2.245024</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_k_proj</code>: 36.257% ×1 (MU); <code>self_attn_k_proj_fused_1</code>: 36.257% ×30 (MU+MVU); <code>self_attn_k_proj_fused</code>: 36.257% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>self_attn_v_proj_fused</td>
+<td>70,157</td>
+<td>32</td>
+<td>2.245024</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_v_proj</code>: 36.257% ×1 (MU); <code>self_attn_v_proj_fused_1</code>: 36.257% ×30 (MU+MVU); <code>self_attn_v_proj_fused</code>: 36.257% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>input_layernorm_fused</td>
+<td>14,806</td>
+<td>32</td>
+<td>0.473792</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (13,312/5,292 cycles)</td>
+<td><code>input_layernorm_layer_norm_fused</code>: 5.769% ×4 (MVU)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>post_attention_layernorm_fused</td>
+<td>14,806</td>
+<td>32</td>
+<td>0.473792</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (13,312/5,292 cycles)</td>
+<td><code>post_attention_layernorm_layer_norm_fused</code>: 5.769% ×4 (MVU)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>mul_4_fused</td>
+<td>9,128</td>
+<td>32</td>
+<td>0.292096</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (3,200/8,316 cycles)</td>
+<td><code>mul_4_fused</code>: 24.000% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>mul_5</td>
+<td>6,740</td>
+<td>32</td>
+<td>0.215680</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (3,200/6,740 cycles)</td>
+<td><code>mul_5</code>: 24.000% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>cat_1</td>
+<td>6,444</td>
+<td>32</td>
+<td>0.206208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>18</td>
+<td>neg</td>
+<td>3,472</td>
+<td>32</td>
+<td>0.111104</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (1,664/3,472 cycles)</td>
+<td><code>neg</code>: 23.077% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>slice_1</td>
+<td>3,272</td>
+<td>32</td>
+<td>0.104704</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>20</td>
+<td>slice_2</td>
+<td>3,272</td>
+<td>32</td>
+<td>0.104704</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>21</td>
+<td>mul_6_fused</td>
+<td>2,927</td>
+<td>32</td>
+<td>0.093664</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (896/2,826 cycles)</td>
+<td><code>mul_6_fused</code>: 21.429% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>mul_7</td>
+<td>2,132</td>
+<td>32</td>
+<td>0.068224</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (896/2,132 cycles)</td>
+<td><code>mul_7</code>: 21.429% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>index_copy__1</td>
+<td>1,839</td>
+<td>32</td>
+<td>0.058848</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>24</td>
+<td>cat_2</td>
+<td>1,836</td>
+<td>32</td>
+<td>0.058752</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>25</td>
+<td>neg_1</td>
+<td>1,168</td>
+<td>32</td>
+<td>0.037376</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (512/1,168 cycles)</td>
+<td><code>neg_1</code>: 18.750% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>slice_3</td>
+<td>968</td>
+<td>32</td>
+<td>0.030976</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>27</td>
+<td>slice_4</td>
+<td>968</td>
+<td>32</td>
+<td>0.030976</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>28</td>
+<td>index_copy__default</td>
+<td>879</td>
+<td>32</td>
+<td>0.028128</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>29</td>
+<td>norm_fused</td>
+<td>14,902</td>
+<td>1</td>
+<td>0.014902</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (13,312/5,676 cycles)</td>
+<td><code>norm_layer_norm_fused</code>: 5.769% ×4 (MVU)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>index_copy__default_1</td>
+<td>315</td>
+<td>32</td>
+<td>0.010080</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>31</td>
+<td>add_3</td>
+<td>286</td>
+<td>32</td>
+<td>0.009152</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (80/206 cycles)</td>
+<td><code>add_43</code>: 1.250% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>embedding</td>
+<td>6,447</td>
+<td>1</td>
+<td>0.006447</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>33</td>
+<td>matmul</td>
+<td>1,362</td>
+<td>1</td>
+<td>0.001362</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (550/1,268 cycles)</td>
+<td><code>matmul</code>: 11.636% ×2 (MU)</td>
+</tr>
+<tr>
+<td>34</td>
+<td>cos</td>
+<td>784</td>
+<td>1</td>
+<td>0.000784</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (320/784 cycles)</td>
+<td><code>cos</code>: 7.500% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>mul</td>
+<td>784</td>
+<td>1</td>
+<td>0.000784</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (320/784 cycles)</td>
+<td><code>mul</code>: 7.500% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>sin</td>
+<td>784</td>
+<td>1</td>
+<td>0.000784</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (320/784 cycles)</td>
+<td><code>sin</code>: 7.500% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>mul_1</td>
+<td>784</td>
+<td>1</td>
+<td>0.000784</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (320/784 cycles)</td>
+<td><code>mul_1</code>: 7.500% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>38</td>
+<td>cat</td>
+<td>488</td>
+<td>1</td>
+<td>0.000488</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>39</td>
+<td>pad_default</td>
+<td>458</td>
+<td>1</td>
+<td>0.000458</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>40</td>
+<td>slice_tensor</td>
+<td>392</td>
+<td>1</td>
+<td>0.000392</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>41</td>
+<td>transpose</td>
+<td>392</td>
+<td>1</td>
+<td>0.000392</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>42</td>
+<td>to_5</td>
+<td>392</td>
+<td>1</td>
+<td>0.000392</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>43</td>
+<td>to_6</td>
+<td>392</td>
+<td>1</td>
+<td>0.000392</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>44</td>
+<td>to_2</td>
+<td>204</td>
+<td>1</td>
+<td>0.000204</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>45</td>
+<td>copy_</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: <strong>142.663239 ms</strong> (<code>analysis.json:total_ms</code>); all kernel spans partition the probe exactly.</p>
+<h2 id="target_nf4_n60">target_nf4_n60</h2>
+<p>Source: <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60/operations.json">operations.json</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Kernel</th>
+<th>Probe span cycles</th>
+<th>Factor</th>
+<th>Full target ms</th>
+<th>Saved bound</th>
+<th>Why / evidence</th>
+<th>Per-op utilization × invocation count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mlp_up_proj_fused</td>
+<td>958,356</td>
+<td>32</td>
+<td>30.667392</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_up_proj_fused</code>: 90.868% ×56 (MU+MVU)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mlp_gate_proj_fused</td>
+<td>958,032</td>
+<td>32</td>
+<td>30.657024</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_gate_proj_fused</code>: 90.868% ×56 (MU+MVU)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mlp_down_proj_fused</td>
+<td>957,776</td>
+<td>32</td>
+<td>30.648832</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>mlp_down_proj</code>: 90.654% ×4 (MU); <code>mlp_down_proj_fused_1</code>: 90.654% ×104 (MU+MVU); <code>mlp_down_proj_fused</code>: 90.654% ×4 (MU+MVU)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>softmax_fused</td>
+<td>380,394</td>
+<td>32</td>
+<td>12.172608</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>softmax_softmax_fused</code>: 8.197% ×32 (MVU)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>self_attn_o_proj_fused</td>
+<td>277,940</td>
+<td>32</td>
+<td>8.894080</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_o_proj_fused</code>: 90.806% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>self_attn_q_proj_fused</td>
+<td>277,600</td>
+<td>32</td>
+<td>8.883200</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_q_proj_fused</code>: 90.806% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>lm_head</td>
+<td>8,482,396</td>
+<td>1</td>
+<td>8.482396</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>lm_head</code>: 90.902% ×334 (MU)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>matmul_mx_default_fused</td>
+<td>177,734</td>
+<td>32</td>
+<td>5.687488</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (144,960/166,052 cycles)</td>
+<td><code>matmul_mx_default_fused</code>: 84.768% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>matmul_mx_default_1_fused</td>
+<td>155,394</td>
+<td>32</td>
+<td>4.972608</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (144,960/88,512 cycles)</td>
+<td><code>matmul_mx_default_1_fused</code>: 84.768% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>quantize_mx_default_9</td>
+<td>97,816</td>
+<td>32</td>
+<td>3.130112</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>quantize_mx_default_9</code>: 24.615% ×16 (MVU)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>self_attn_k_proj_fused</td>
+<td>71,442</td>
+<td>32</td>
+<td>2.286144</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_k_proj</code>: 90.499% ×1 (MU); <code>self_attn_k_proj_fused_1</code>: 90.499% ×30 (MU+MVU); <code>self_attn_k_proj_fused</code>: 90.499% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>self_attn_v_proj_fused</td>
+<td>71,442</td>
+<td>32</td>
+<td>2.286144</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>self_attn_v_proj</code>: 90.499% ×1 (MU); <code>self_attn_v_proj_fused_1</code>: 90.499% ×30 (MU+MVU); <code>self_attn_v_proj_fused</code>: 90.499% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>input_layernorm_fused</td>
+<td>34,394</td>
+<td>32</td>
+<td>1.100608</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (32,256/11,688 cycles)</td>
+<td><code>input_layernorm_layer_norm_fused</code>: 5.952% ×6 (MVU)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>post_attention_layernorm_fused</td>
+<td>34,394</td>
+<td>32</td>
+<td>1.100608</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (32,256/11,688 cycles)</td>
+<td><code>post_attention_layernorm_layer_norm_fused</code>: 5.952% ×6 (MVU)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>mul_4_fused</td>
+<td>21,289</td>
+<td>32</td>
+<td>0.681248</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (7,936/20,240 cycles)</td>
+<td><code>mul_4_fused</code>: 24.194% ×4 (MVU)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>mul_5</td>
+<td>16,100</td>
+<td>32</td>
+<td>0.515200</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (7,808/16,100 cycles)</td>
+<td><code>mul_5</code>: 24.590% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>cat_1</td>
+<td>15,660</td>
+<td>32</td>
+<td>0.501120</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>18</td>
+<td>neg</td>
+<td>8,080</td>
+<td>32</td>
+<td>0.258560</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (3,968/8,080 cycles)</td>
+<td><code>neg</code>: 24.194% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>slice_1</td>
+<td>7,880</td>
+<td>32</td>
+<td>0.252160</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>20</td>
+<td>slice_2</td>
+<td>7,880</td>
+<td>32</td>
+<td>0.252160</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>21</td>
+<td>mul_6_fused</td>
+<td>6,172</td>
+<td>32</td>
+<td>0.197504</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (2,048/5,716 cycles)</td>
+<td><code>mul_6_fused</code>: 23.438% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>mul_7</td>
+<td>4,580</td>
+<td>32</td>
+<td>0.146560</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (2,048/4,580 cycles)</td>
+<td><code>mul_7</code>: 23.438% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>index_copy__1</td>
+<td>4,148</td>
+<td>32</td>
+<td>0.132736</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>24</td>
+<td>cat_2</td>
+<td>4,140</td>
+<td>32</td>
+<td>0.132480</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>25</td>
+<td>neg_1</td>
+<td>2,320</td>
+<td>32</td>
+<td>0.074240</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (1,088/2,320 cycles)</td>
+<td><code>neg_1</code>: 22.059% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>slice_3</td>
+<td>2,120</td>
+<td>32</td>
+<td>0.067840</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>27</td>
+<td>slice_4</td>
+<td>2,120</td>
+<td>32</td>
+<td>0.067840</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>28</td>
+<td>index_copy__default</td>
+<td>1,748</td>
+<td>32</td>
+<td>0.055936</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>29</td>
+<td>norm_fused</td>
+<td>34,554</td>
+<td>1</td>
+<td>0.034554</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (32,256/12,648 cycles)</td>
+<td><code>norm_layer_norm_fused</code>: 5.952% ×6 (MVU)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>embedding</td>
+<td>15,668</td>
+<td>1</td>
+<td>0.015668</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>31</td>
+<td>index_copy__default_1</td>
+<td>338</td>
+<td>32</td>
+<td>0.010816</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>32</td>
+<td>add_3</td>
+<td>296</td>
+<td>32</td>
+<td>0.009472</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (80/216 cycles)</td>
+<td><code>add_43</code>: 1.250% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>33</td>
+<td>matmul</td>
+<td>1,362</td>
+<td>1</td>
+<td>0.001362</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (550/1,268 cycles)</td>
+<td><code>matmul</code>: 11.636% ×2 (MU)</td>
+</tr>
+<tr>
+<td>34</td>
+<td>cos</td>
+<td>1,360</td>
+<td>1</td>
+<td>0.001360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (608/1,360 cycles)</td>
+<td><code>cos</code>: 9.868% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>mul</td>
+<td>1,360</td>
+<td>1</td>
+<td>0.001360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (608/1,360 cycles)</td>
+<td><code>mul</code>: 9.868% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>sin</td>
+<td>1,360</td>
+<td>1</td>
+<td>0.001360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (608/1,360 cycles)</td>
+<td><code>sin</code>: 9.868% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>mul_1</td>
+<td>1,360</td>
+<td>1</td>
+<td>0.001360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (608/1,360 cycles)</td>
+<td><code>mul_1</code>: 9.868% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>38</td>
+<td>cat</td>
+<td>920</td>
+<td>1</td>
+<td>0.000920</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>39</td>
+<td>slice_tensor</td>
+<td>680</td>
+<td>1</td>
+<td>0.000680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>40</td>
+<td>transpose</td>
+<td>680</td>
+<td>1</td>
+<td>0.000680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>41</td>
+<td>to_5</td>
+<td>680</td>
+<td>1</td>
+<td>0.000680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>42</td>
+<td>to_6</td>
+<td>680</td>
+<td>1</td>
+<td>0.000680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>43</td>
+<td>pad_default</td>
+<td>460</td>
+<td>1</td>
+<td>0.000460</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>44</td>
+<td>to_2</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>45</td>
+<td>copy_</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: <strong>154.386650 ms</strong> (<code>analysis.json:total_ms</code>); all kernel spans partition the probe exactly.</p>
+<h2 id="target_bf16_n1">target_bf16_n1</h2>
+<p>Source: <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n1/operations.json">operations.json</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Kernel</th>
+<th>Probe span cycles</th>
+<th>Factor</th>
+<th>Full target ms</th>
+<th>Saved bound</th>
+<th>Why / evidence</th>
+<th>Per-op utilization × invocation count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mlp_gate_proj</td>
+<td>1,894,244</td>
+<td>32</td>
+<td>60.615808</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_gate_proj</code>: 24.779% ×1 (MVU); <code>mlp_gate_proj_fused</code>: 24.779% ×255 (MVU)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mlp_up_proj</td>
+<td>1,894,244</td>
+<td>32</td>
+<td>60.615808</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_up_proj</code>: 24.779% ×1 (MVU); <code>mlp_up_proj_fused</code>: 24.779% ×255 (MVU)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mlp_down_proj</td>
+<td>1,888,740</td>
+<td>32</td>
+<td>60.439680</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_down_proj</code>: 24.806% ×1 (MVU); <code>mlp_down_proj_fused</code>: 24.806% ×223 (MVU)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>self_attn_q_proj_fused</td>
+<td>545,892</td>
+<td>32</td>
+<td>17.468544</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_q_proj</code>: 24.806% ×1 (MVU); <code>self_attn_q_proj_fused_1</code>: 24.806% ×62 (MVU); <code>self_attn_q_proj_fused</code>: 24.806% ×1 (MVU); <code>transpose_1</code>: 16.667% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>self_attn_o_proj</td>
+<td>545,700</td>
+<td>32</td>
+<td>17.462400</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_o_proj</code>: 24.806% ×1 (MVU); <code>self_attn_o_proj_fused</code>: 24.806% ×63 (MVU)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>lm_head</td>
+<td>16,840,604</td>
+<td>1</td>
+<td>16.840604</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>lm_head</code>: 24.802% ×1 (MVU); <code>lm_head_fused</code>: 24.802% ×2047 (MVU)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>matmul_1_fused</td>
+<td>274,880</td>
+<td>32</td>
+<td>8.796160</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (264,192/74,912 cycles)</td>
+<td><code>matmul_1</code>: 24.806% ×32 (MVU)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>matmul_2_fused</td>
+<td>274,880</td>
+<td>32</td>
+<td>8.796160</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (264,192/74,912 cycles)</td>
+<td><code>matmul_2</code>: 24.806% ×32 (MVU)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>self_attn_k_proj_fused</td>
+<td>141,988</td>
+<td>32</td>
+<td>4.543616</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_k_proj</code>: 24.615% ×1 (MVU); <code>self_attn_k_proj_fused_1</code>: 24.615% ×30 (MVU); <code>self_attn_k_proj_fused</code>: 24.615% ×1 (MVU); <code>transpose_2</code>: 8.333% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>self_attn_v_proj_fused</td>
+<td>141,988</td>
+<td>32</td>
+<td>4.543616</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_v_proj</code>: 24.615% ×1 (MVU); <code>self_attn_v_proj_fused_1</code>: 24.615% ×30 (MVU); <code>self_attn_v_proj_fused</code>: 24.615% ×1 (MVU); <code>transpose_3</code>: 8.333% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>softmax</td>
+<td>8,136</td>
+<td>32</td>
+<td>0.260352</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (6,912/4,896 cycles)</td>
+<td><code>softmax_softmax</code>: 7.407% ×4 (MVU)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>mul_8_fused</td>
+<td>4,660</td>
+<td>32</td>
+<td>0.149120</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (2,176/4,660 cycles)</td>
+<td><code>mul_8_fused</code>: 23.529% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>mul_11</td>
+<td>2,156</td>
+<td>32</td>
+<td>0.068992</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (512/1,644 cycles)</td>
+<td><code>mul_11</code>: 21.875% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>silu</td>
+<td>1,608</td>
+<td>32</td>
+<td>0.051456</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (512/1,096 cycles)</td>
+<td><code>silu</code>: 21.875% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>input_layernorm</td>
+<td>1,452</td>
+<td>32</td>
+<td>0.046464</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (768/684 cycles)</td>
+<td><code>input_layernorm_layer_norm</code>: 4.167% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>post_attention_layernorm</td>
+<td>1,452</td>
+<td>32</td>
+<td>0.046464</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (768/684 cycles)</td>
+<td><code>post_attention_layernorm_layer_norm</code>: 4.167% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>mul_4_fused</td>
+<td>980</td>
+<td>32</td>
+<td>0.031360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (192/788 cycles)</td>
+<td><code>mul_4_fused</code>: 16.667% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>add_5</td>
+<td>876</td>
+<td>32</td>
+<td>0.028032</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (192/684 cycles)</td>
+<td><code>add_76</code>: 16.667% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>mul_5</td>
+<td>752</td>
+<td>32</td>
+<td>0.024064</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (192/560 cycles)</td>
+<td><code>mul_5</code>: 16.667% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>20</td>
+<td>mul_6_fused</td>
+<td>596</td>
+<td>32</td>
+<td>0.019072</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (96/500 cycles)</td>
+<td><code>mul_6_fused</code>: 8.333% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>cat_1</td>
+<td>556</td>
+<td>32</td>
+<td>0.017792</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>22</td>
+<td>mul_7</td>
+<td>464</td>
+<td>32</td>
+<td>0.014848</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (96/368 cycles)</td>
+<td><code>mul_7</code>: 8.333% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>23</td>
+<td>neg</td>
+<td>456</td>
+<td>32</td>
+<td>0.014592</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (128/328 cycles)</td>
+<td><code>neg</code>: 12.500% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>24</td>
+<td>index_copy_</td>
+<td>365</td>
+<td>32</td>
+<td>0.011680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>25</td>
+<td>index_copy__1</td>
+<td>365</td>
+<td>32</td>
+<td>0.011680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>26</td>
+<td>cat_2</td>
+<td>364</td>
+<td>32</td>
+<td>0.011648</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>27</td>
+<td>slice_1</td>
+<td>328</td>
+<td>32</td>
+<td>0.010496</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>28</td>
+<td>slice_2</td>
+<td>328</td>
+<td>32</td>
+<td>0.010496</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>29</td>
+<td>neg_1</td>
+<td>312</td>
+<td>32</td>
+<td>0.009984</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (80/232 cycles)</td>
+<td><code>neg_1</code>: 5.000% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>slice_3</td>
+<td>232</td>
+<td>32</td>
+<td>0.007424</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>31</td>
+<td>slice_4</td>
+<td>232</td>
+<td>32</td>
+<td>0.007424</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>32</td>
+<td>full_default</td>
+<td>101</td>
+<td>32</td>
+<td>0.003232</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>33</td>
+<td>norm</td>
+<td>1,452</td>
+<td>1</td>
+<td>0.001452</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (768/684 cycles)</td>
+<td><code>norm_layer_norm</code>: 4.167% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>34</td>
+<td>matmul</td>
+<td>1,362</td>
+<td>1</td>
+<td>0.001362</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (550/1,268 cycles)</td>
+<td><code>matmul</code>: 11.636% ×2 (MU)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>add_7</td>
+<td>876</td>
+<td>1</td>
+<td>0.000876</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (192/684 cycles)</td>
+<td><code>add_101</code>: 16.667% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>embedding</td>
+<td>557</td>
+<td>1</td>
+<td>0.000557</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>37</td>
+<td>pad_default</td>
+<td>457</td>
+<td>1</td>
+<td>0.000457</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>38</td>
+<td>cos</td>
+<td>288</td>
+<td>1</td>
+<td>0.000288</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (72/216 cycles)</td>
+<td><code>cos</code>: 1.389% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>39</td>
+<td>mul</td>
+<td>288</td>
+<td>1</td>
+<td>0.000288</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (72/216 cycles)</td>
+<td><code>mul</code>: 1.389% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>sin</td>
+<td>288</td>
+<td>1</td>
+<td>0.000288</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (72/216 cycles)</td>
+<td><code>sin</code>: 1.389% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>41</td>
+<td>mul_1</td>
+<td>288</td>
+<td>1</td>
+<td>0.000288</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (72/216 cycles)</td>
+<td><code>mul_1</code>: 1.389% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>42</td>
+<td>slice_tensor</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>43</td>
+<td>transpose</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>44</td>
+<td>to_5</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>45</td>
+<td>to_6</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>46</td>
+<td>copy_</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>47</td>
+<td>to_2</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: <strong>260.986160 ms</strong> (<code>analysis.json:total_ms</code>); all kernel spans partition the probe exactly.</p>
+<h2 id="target_bf16_n7">target_bf16_n7</h2>
+<p>Source: <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n7/operations.json">operations.json</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Kernel</th>
+<th>Probe span cycles</th>
+<th>Factor</th>
+<th>Full target ms</th>
+<th>Saved bound</th>
+<th>Why / evidence</th>
+<th>Per-op utilization × invocation count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mlp_up_proj_fused</td>
+<td>1,898,014</td>
+<td>32</td>
+<td>60.736448</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_up_proj</code>: 10.512% ×7 (MU); <code>mlp_up_proj_fused_1</code>: 10.512% ×210 (MU+MVU); <code>mlp_up_proj_fused</code>: 10.512% ×7 (MU+MVU)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mlp_gate_proj_fused</td>
+<td>1,894,690</td>
+<td>32</td>
+<td>60.630080</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_gate_proj</code>: 10.512% ×7 (MU); <code>mlp_gate_proj_fused_1</code>: 10.512% ×210 (MU+MVU); <code>mlp_gate_proj_fused</code>: 10.512% ×7 (MU+MVU); <code>mlp_gate_proj_silu</code>: 21.875% ×7 (MVU)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mlp_down_proj_fused</td>
+<td>1,892,507</td>
+<td>32</td>
+<td>60.560224</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_down_proj</code>: 10.579% ×2 (MU); <code>mlp_down_proj_fused_1</code>: 10.579% ×220 (MU+MVU); <code>mlp_down_proj_fused</code>: 10.579% ×2 (MU+MVU)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>self_attn_o_proj_fused</td>
+<td>545,334</td>
+<td>32</td>
+<td>17.450688</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_o_proj</code>: 10.512% ×2 (MU); <code>self_attn_o_proj_fused_1</code>: 10.512% ×60 (MU+MVU); <code>self_attn_o_proj_fused</code>: 10.512% ×2 (MU+MVU)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>self_attn_q_proj_fused</td>
+<td>544,238</td>
+<td>32</td>
+<td>17.415616</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_q_proj</code>: 10.512% ×2 (MU); <code>self_attn_q_proj_fused_1</code>: 10.512% ×60 (MU+MVU); <code>self_attn_q_proj_fused</code>: 10.512% ×2 (MU+MVU)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>lm_head</td>
+<td>16,850,731</td>
+<td>1</td>
+<td>16.850731</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>lm_head</code>: 10.606% ×2004 (MU)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>matmul_1_fused</td>
+<td>191,142</td>
+<td>32</td>
+<td>6.116544</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (152,128/88,516 cycles)</td>
+<td><code>matmul_1_fused</code>: 9.424% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>matmul_2_fused</td>
+<td>184,044</td>
+<td>32</td>
+<td>5.889408</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (143,744/87,968 cycles)</td>
+<td><code>matmul_2_fused</code>: 9.973% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>self_attn_k_proj_fused</td>
+<td>139,790</td>
+<td>32</td>
+<td>4.473280</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_k_proj</code>: 10.424% ×1 (MU); <code>self_attn_k_proj_fused_1</code>: 10.424% ×14 (MU+MVU); <code>self_attn_k_proj_fused</code>: 10.424% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>self_attn_v_proj_fused</td>
+<td>139,790</td>
+<td>32</td>
+<td>4.473280</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_v_proj</code>: 10.424% ×1 (MU); <code>self_attn_v_proj_fused_1</code>: 10.424% ×14 (MU+MVU); <code>self_attn_v_proj_fused</code>: 10.424% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>softmax</td>
+<td>48,072</td>
+<td>32</td>
+<td>1.538304</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>softmax_softmax</code>: 7.778% ×16 (MVU)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>input_layernorm</td>
+<td>6,060</td>
+<td>32</td>
+<td>0.193920</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (3,840/2,220 cycles)</td>
+<td><code>input_layernorm_layer_norm</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>post_attention_layernorm</td>
+<td>6,060</td>
+<td>32</td>
+<td>0.193920</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (3,840/2,220 cycles)</td>
+<td><code>post_attention_layernorm_layer_norm</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>mul_4_fused</td>
+<td>3,416</td>
+<td>32</td>
+<td>0.109312</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (1,024/3,416 cycles)</td>
+<td><code>mul_4_fused</code>: 21.875% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>mul_5</td>
+<td>2,320</td>
+<td>32</td>
+<td>0.074240</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (1,024/2,320 cycles)</td>
+<td><code>mul_5</code>: 21.875% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>cat_1</td>
+<td>2,092</td>
+<td>32</td>
+<td>0.066944</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>17</td>
+<td>mul_6_fused</td>
+<td>1,388</td>
+<td>32</td>
+<td>0.044416</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (288/1,100 cycles)</td>
+<td><code>mul_6_fused</code>: 19.444% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>neg</td>
+<td>1,296</td>
+<td>32</td>
+<td>0.041472</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (576/1,296 cycles)</td>
+<td><code>neg</code>: 19.444% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>slice_1</td>
+<td>1,096</td>
+<td>32</td>
+<td>0.035072</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>20</td>
+<td>slice_2</td>
+<td>1,096</td>
+<td>32</td>
+<td>0.035072</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>21</td>
+<td>mul_7</td>
+<td>976</td>
+<td>32</td>
+<td>0.031232</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (352/976 cycles)</td>
+<td><code>mul_7</code>: 15.909% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>index_copy_</td>
+<td>749</td>
+<td>32</td>
+<td>0.023968</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>23</td>
+<td>index_copy__1</td>
+<td>749</td>
+<td>32</td>
+<td>0.023968</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>24</td>
+<td>cat_2</td>
+<td>748</td>
+<td>32</td>
+<td>0.023936</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>25</td>
+<td>neg_1</td>
+<td>600</td>
+<td>32</td>
+<td>0.019200</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (176/424 cycles)</td>
+<td><code>neg_1</code>: 15.909% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>slice_3</td>
+<td>424</td>
+<td>32</td>
+<td>0.013568</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>27</td>
+<td>slice_4</td>
+<td>424</td>
+<td>32</td>
+<td>0.013568</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>28</td>
+<td>add_3</td>
+<td>282</td>
+<td>32</td>
+<td>0.009024</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (80/202 cycles)</td>
+<td><code>add_53</code>: 1.250% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>29</td>
+<td>norm</td>
+<td>6,060</td>
+<td>1</td>
+<td>0.006060</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (3,840/2,220 cycles)</td>
+<td><code>norm_layer_norm</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>embedding</td>
+<td>2,093</td>
+<td>1</td>
+<td>0.002093</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>31</td>
+<td>matmul</td>
+<td>1,362</td>
+<td>1</td>
+<td>0.001362</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (550/1,268 cycles)</td>
+<td><code>matmul</code>: 11.636% ×2 (MU)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>pad_default</td>
+<td>457</td>
+<td>1</td>
+<td>0.000457</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>33</td>
+<td>cos</td>
+<td>432</td>
+<td>1</td>
+<td>0.000432</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (120/312 cycles)</td>
+<td><code>cos</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>34</td>
+<td>mul</td>
+<td>432</td>
+<td>1</td>
+<td>0.000432</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (120/312 cycles)</td>
+<td><code>mul</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>sin</td>
+<td>432</td>
+<td>1</td>
+<td>0.000432</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (120/312 cycles)</td>
+<td><code>sin</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>mul_1</td>
+<td>432</td>
+<td>1</td>
+<td>0.000432</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (120/312 cycles)</td>
+<td><code>mul_1</code>: 5.833% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>cat</td>
+<td>284</td>
+<td>1</td>
+<td>0.000284</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>38</td>
+<td>slice_tensor</td>
+<td>256</td>
+<td>1</td>
+<td>0.000256</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>39</td>
+<td>transpose</td>
+<td>256</td>
+<td>1</td>
+<td>0.000256</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>40</td>
+<td>to_5</td>
+<td>256</td>
+<td>1</td>
+<td>0.000256</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>41</td>
+<td>to_6</td>
+<td>256</td>
+<td>1</td>
+<td>0.000256</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>42</td>
+<td>copy_</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>43</td>
+<td>to_2</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: <strong>257.100847 ms</strong> (<code>analysis.json:total_ms</code>); all kernel spans partition the probe exactly.</p>
+<h2 id="target_bf16_n60">target_bf16_n60</h2>
+<p>Source: <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n60/operations.json">operations.json</a>.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Kernel</th>
+<th>Probe span cycles</th>
+<th>Factor</th>
+<th>Full target ms</th>
+<th>Saved bound</th>
+<th>Why / evidence</th>
+<th>Per-op utilization × invocation count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mlp_down_proj_fused</td>
+<td>2,007,737</td>
+<td>32</td>
+<td>64.247584</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_down_proj</code>: 90.378% ×4 (MU); <code>mlp_down_proj_fused_1</code>: 90.378% ×216 (MU+MVU); <code>mlp_down_proj_fused</code>: 90.378% ×4 (MU+MVU)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>mlp_up_proj_fused</td>
+<td>1,967,756</td>
+<td>32</td>
+<td>62.968192</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_up_proj_fused</code>: 90.842% ×224 (MU+MVU)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mlp_gate_proj_fused</td>
+<td>1,918,476</td>
+<td>32</td>
+<td>61.391232</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>mlp_gate_proj_fused</code>: 90.842% ×224 (MU+MVU)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>self_attn_o_proj_fused</td>
+<td>570,643</td>
+<td>32</td>
+<td>18.260576</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_o_proj_fused</code>: 90.675% ×64 (MU+MVU)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>self_attn_q_proj_fused</td>
+<td>564,603</td>
+<td>32</td>
+<td>18.067296</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_q_proj</code>: 89.826% ×2 (MU); <code>self_attn_q_proj_fused_1</code>: 89.826% ×60 (MU+MVU); <code>self_attn_q_proj_fused</code>: 89.826% ×2 (MU+MVU)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>lm_head</td>
+<td>17,069,833</td>
+<td>1</td>
+<td>17.069833</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>lm_head</code>: 90.902% ×2004 (MU)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>softmax</td>
+<td>382,664</td>
+<td>32</td>
+<td>12.245248</td>
+<td>compute</td>
+<td>repeated compute service ≥ DRAM; MU ingestion/banks for matrix ops</td>
+<td><code>softmax_softmax</code>: 8.197% ×32 (MVU)</td>
+</tr>
+<tr>
+<td>8</td>
+<td>matmul_1_fused</td>
+<td>228,666</td>
+<td>32</td>
+<td>7.317312</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (158,912/207,236 cycles)</td>
+<td><code>matmul_1_fused</code>: 77.326% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>9</td>
+<td>matmul_2_fused</td>
+<td>215,526</td>
+<td>32</td>
+<td>6.896832</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (147,136/203,296 cycles)</td>
+<td><code>matmul_2_fused</code>: 83.515% ×32 (MU+MVU)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>self_attn_k_proj_fused</td>
+<td>148,283</td>
+<td>32</td>
+<td>4.745056</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_k_proj</code>: 89.077% ×1 (MU); <code>self_attn_k_proj_fused_1</code>: 89.077% ×14 (MU+MVU); <code>self_attn_k_proj_fused</code>: 89.077% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>self_attn_v_proj_fused</td>
+<td>148,283</td>
+<td>32</td>
+<td>4.745056</td>
+<td>dma</td>
+<td>repeated DRAM service &gt; compute</td>
+<td><code>self_attn_v_proj</code>: 89.077% ×1 (MU); <code>self_attn_v_proj_fused_1</code>: 89.077% ×14 (MU+MVU); <code>self_attn_v_proj_fused</code>: 89.077% ×1 (MU+MVU)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>input_layernorm</td>
+<td>35,244</td>
+<td>32</td>
+<td>1.127808</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (32,256/16,788 cycles)</td>
+<td><code>input_layernorm_layer_norm</code>: 5.952% ×6 (MVU)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>post_attention_layernorm</td>
+<td>35,244</td>
+<td>32</td>
+<td>1.127808</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (32,256/16,788 cycles)</td>
+<td><code>post_attention_layernorm_layer_norm</code>: 5.952% ×6 (MVU)</td>
+</tr>
+<tr>
+<td>14</td>
+<td>mul_4_fused</td>
+<td>23,980</td>
+<td>32</td>
+<td>0.767360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (7,808/23,980 cycles)</td>
+<td><code>mul_4_fused</code>: 24.590% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>15</td>
+<td>mul_5</td>
+<td>16,100</td>
+<td>32</td>
+<td>0.515200</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (7,808/16,100 cycles)</td>
+<td><code>mul_5</code>: 24.590% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>cat_1</td>
+<td>15,660</td>
+<td>32</td>
+<td>0.501120</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>17</td>
+<td>neg</td>
+<td>8,080</td>
+<td>32</td>
+<td>0.258560</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (3,968/8,080 cycles)</td>
+<td><code>neg</code>: 24.194% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>slice_1</td>
+<td>7,880</td>
+<td>32</td>
+<td>0.252160</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>19</td>
+<td>slice_2</td>
+<td>7,880</td>
+<td>32</td>
+<td>0.252160</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>20</td>
+<td>mul_6_fused</td>
+<td>6,700</td>
+<td>32</td>
+<td>0.214400</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (2,048/6,700 cycles)</td>
+<td><code>mul_6_fused</code>: 23.438% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>mul_7</td>
+<td>4,580</td>
+<td>32</td>
+<td>0.146560</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (2,048/4,580 cycles)</td>
+<td><code>mul_7</code>: 23.438% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>index_copy_</td>
+<td>4,148</td>
+<td>32</td>
+<td>0.132736</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>23</td>
+<td>index_copy__1</td>
+<td>4,148</td>
+<td>32</td>
+<td>0.132736</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>24</td>
+<td>cat_2</td>
+<td>4,140</td>
+<td>32</td>
+<td>0.132480</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>25</td>
+<td>neg_1</td>
+<td>2,320</td>
+<td>32</td>
+<td>0.074240</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (1,088/2,320 cycles)</td>
+<td><code>neg_1</code>: 22.059% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>slice_3</td>
+<td>2,120</td>
+<td>32</td>
+<td>0.067840</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>27</td>
+<td>slice_4</td>
+<td>2,120</td>
+<td>32</td>
+<td>0.067840</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>28</td>
+<td>norm</td>
+<td>35,244</td>
+<td>1</td>
+<td>0.035244</td>
+<td>unclassified</td>
+<td>no classified period; C ≥ D (32,256/16,788 cycles)</td>
+<td><code>norm_layer_norm</code>: 5.952% ×6 (MVU)</td>
+</tr>
+<tr>
+<td>29</td>
+<td>embedding</td>
+<td>15,668</td>
+<td>1</td>
+<td>0.015668</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>30</td>
+<td>add_3</td>
+<td>296</td>
+<td>32</td>
+<td>0.009472</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (80/216 cycles)</td>
+<td><code>add_45</code>: 1.250% ×1 (MVU)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>matmul</td>
+<td>1,362</td>
+<td>1</td>
+<td>0.001362</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (550/1,268 cycles)</td>
+<td><code>matmul</code>: 11.636% ×2 (MU)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>cos</td>
+<td>1,360</td>
+<td>1</td>
+<td>0.001360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (608/1,360 cycles)</td>
+<td><code>cos</code>: 9.868% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>33</td>
+<td>mul</td>
+<td>1,360</td>
+<td>1</td>
+<td>0.001360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (608/1,360 cycles)</td>
+<td><code>mul</code>: 9.868% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>34</td>
+<td>sin</td>
+<td>1,360</td>
+<td>1</td>
+<td>0.001360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (608/1,360 cycles)</td>
+<td><code>sin</code>: 9.868% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>35</td>
+<td>mul_1</td>
+<td>1,360</td>
+<td>1</td>
+<td>0.001360</td>
+<td>unclassified</td>
+<td>no classified period; C &lt; D (608/1,360 cycles)</td>
+<td><code>mul_1</code>: 9.868% ×2 (MVU)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>cat</td>
+<td>920</td>
+<td>1</td>
+<td>0.000920</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>37</td>
+<td>slice_tensor</td>
+<td>680</td>
+<td>1</td>
+<td>0.000680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>38</td>
+<td>transpose</td>
+<td>680</td>
+<td>1</td>
+<td>0.000680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>39</td>
+<td>to_5</td>
+<td>680</td>
+<td>1</td>
+<td>0.000680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>40</td>
+<td>to_6</td>
+<td>680</td>
+<td>1</td>
+<td>0.000680</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>41</td>
+<td>pad_default</td>
+<td>460</td>
+<td>1</td>
+<td>0.000460</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>42</td>
+<td>to_2</td>
+<td>208</td>
+<td>1</td>
+<td>0.000208</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+<tr>
+<td>43</td>
+<td>copy_</td>
+<td>202</td>
+<td>1</td>
+<td>0.000202</td>
+<td>unclassified</td>
+<td>copy service; no compute event</td>
+<td>no compute event</td>
+</tr>
+</tbody>
+</table></div>
+<p>Total: <strong>283.796921 ms</strong> (<code>analysis.json:total_ms</code>); all kernel spans partition the probe exactly.</p></main></html>

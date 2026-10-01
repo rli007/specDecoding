@@ -1,0 +1,96 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voyager / Sphinx briefing</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#243147;background:#f6f8fb;margin:0}nav{position:fixed;left:0;top:0;bottom:0;width:245px;padding:28px 22px;border-right:1px solid #d9e0eb;background:white;overflow:auto}nav a{display:block;padding:9px 0;font-size:14px}nav strong{font-size:19px}main{margin-left:245px;padding:38px 45px 90px;max-width:1550px}p,li{max-width:100ch}h1{font-size:32px;line-height:1.25;max-width:35ch}h2{margin-top:64px;padding-top:20px;border-top:2px solid #ccd8ed;font-size:26px}h3{margin-top:35px;font-size:19px}a{color:#3654a0;text-underline-offset:3px}pre{overflow:auto;background:#eaf0f8;border:1px solid #d6e0ee;border-radius:8px;padding:17px;font-size:13px;line-height:1.6}code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;white-space:pre;overflow-wrap:normal}.tablewrap{overflow:auto;margin:24px 0;border:1px solid #dce3ed;border-radius:8px;background:white}table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:800px;width:100%}th,td{padding:11px 13px;border-bottom:1px solid #dce3ed;text-align:left;vertical-align:top}th{background:#e7edf7;font-weight:650}tr:nth-child(even){background:#f7f9fc}td:first-child{font-weight:550}img{max-width:100%;height:auto;background:white;border:1px solid #e1e6ee;border-radius:6px}blockquote{border-left:4px solid #7795c3;margin:20px 0;padding:1px 20px;background:#ecf2fb}details{background:white;border:1px solid #dce3ed;padding:16px;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:650}.small{font-size:13px;color:#5d6d82}@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid #d9e0eb}nav a{display:inline-block;margin-right:15px}main{margin:0;padding:22px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0;padding:0}pre{white-space:pre-wrap}h2{break-before:page}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}a{color:inherit}img{max-height:90vh;object-fit:contain}}</style><nav><strong>Voyager / Sphinx</strong><p class="small">Llama-3.1-8B target<br>Saved schedule briefing</p><a href="part1_cost_model.html">1 · Cost model</a><a href="part2_schedule.html">2 · Kernel schedules</a><a href="part3_open_questions.html">3 · Open questions</a><a href="part4_consequences.html">4 · Consequences</a><a href="part5_figures_viewer.html">5 · Figures and viewer</a><a href="part6_related_work.html">6 · Related work</a><a href="decisions_hidden_in_code.html">Decisions hidden in code</a><hr><a href="briefing.html">Complete briefing</a><a href="part2_all_kernels.html">Every kernel ranked</a><a href="trace_viewer.html">Interactive trace viewer</a><a href="briefing.md">Markdown source</a></nav><main><h2 id="part-6-related-work-already-cited-in-the-project">Part 6 — Related work already cited in the project</h2>
+<p>This comparison is restricted to works explicitly linked in <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/research_notes.md">research_notes.md</a> and the <a href="/Users/rli7/Desktop/specDecoding/docs/sd_quant_hardware_novelty_followup_2026-09-23.md">September 23 follow-up</a>. The linked primary pages were checked; TransKV's full text remains unavailable. “What this profile adds” means a specific observation about these saved Voyager schedules, not proof that the wider literature lacks the idea.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Work</th>
+<th>What it established</th>
+<th>What applies to this gap</th>
+<th>What this profile adds / what the work does not settle here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/html/2505.22179v2">SpecMQuant / HierSpec</a></td>
+<td>Quantization and speculation need not yield multiplicative gains; broad verification becomes relatively expensive for low-bit weight models. A hierarchy reduces the large target's verification breadth.</td>
+<td>Verification/AR is an essential ratio; reducing bytes can expose a different limiting stage. Its GPU W8A8 case remains distinct from this NF4/INT6 Sphinx comparison.</td>
+<td>Here the projection cost is traced to shape dispatch, a fixed internal ingestion law, and bank/vector formulas. The paper's aggregate GPU curves do not validate those Sphinx rules or prove that W8A8 changes the target's bottleneck.</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2025.emnlp-main.240/">QSpec</a></td>
+<td>Combines low-precision weight/activation drafting with higher-precision activation verification, sharing weights and KV state.</td>
+<td>Precision must be specified by operation and phase; a nominal weight format is not enough to predict service demand.</td>
+<td>Shared weights do not remove the target's internal weight-tile delivery cost. This profile quantifies that target-side limit, rather than establishing a new complementary-precision algorithm.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.10424">QuantSpec</a></td>
+<td>Self-speculation with quantized weights and a hierarchical quantized KV cache, directed at long-context inference.</td>
+<td>Persistent cache representation and conversion frequency can control attention traffic.</td>
+<td>These saved runs reveal full V-cache conversion and asymmetric transferred K/V representations at a fixed allocated extent. They do not implement or evaluate QuantSpec's hierarchy, and QuantSpec's results do not calibrate this MU's ingestion time.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.18525">SPEQ</a></td>
+<td>Uses a subset of full-model weight bits for a quantized draft and a reconfigurable PE array for the two phases.</td>
+<td>Precision savings depend on delivery and execution hardware, not merely tensor storage size.</td>
+<td>The saved Sphinx model has no automatic dtype-dependent MU peak increase. The profile exposes its fixed-feed floor; it does not establish a novel bit-sharing or reconfigurable-array concept.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.24847">SPECTRA</a></td>
+<td>Per-kernel systolic/vector execution modes and runtime adaptation of tile count, partitioning and communication.</td>
+<td>This is the closest prior art to shape-aware execution. Verification spans intermediate shapes between GEMV and large GEMM.</td>
+<td>Voyager here hard-dispatches one-row work to MVU. Its narrow-array control shows why improving utilization alone can still worsen latency. The specific NF4/BF16 ingestion and local-feed assumptions need their own validation; adaptive execution itself is already established.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2608.30135">Verification-Aware Training</a></td>
+<td>Uses simulated verification outcomes, a survival-prediction head, and first-rejection-aware weighting during training.</td>
+<td>Better committed-token yield can compensate for costly target verification; the optimization objective must respect sequential rejection.</td>
+<td>This profile supplies a non-smooth cost side of that objective. It contains no acceptance measurements and cannot show that a training improvement pays for a larger verification shape.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.24150">Acceptance-Aware Draft Model Training</a></td>
+<td>Direct acceptance-length objectives tailored to greedy versus sampling verification, rather than only token-level distribution matching.</td>
+<td>Expected useful tokens must be paired with the actual cost of the chosen verification width.</td>
+<td>A tile plateau makes an extra position's cost depend on shape and dispatch. Generic acceptance-aware training is not new, and these profiles neither train nor evaluate a policy.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.17768">LLM-42</a></td>
+<td>Uses shape-consistent verification and rollback to address floating-point nondeterminism under changing execution shapes.</td>
+<td>A cheaper tile/layout choice must preserve the selected target's numerical contract.</td>
+<td>Quantization-group visibility is an additional issue: a masked sibling can influence a scale before masking. Timing-only traces cannot distinguish that from reduction-order changes or establish correctness.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.24698">DeepSeek-V4 tree adaptation</a></td>
+<td>Branch-aware verification, temporary compressed-state isolation, and accepted-path refresh for tree speculation with compressed attention.</td>
+<td>“Masking the scores” is not enough if branches have already altered shared compressed state.</td>
+<td>These Llama profiles expose conversion/cache costs but contain no branch-state correctness proof or accepted-path refresh timing. They do not justify claiming compressed-state isolation as new.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2609.24197">H-Spec</a></td>
+<td>A parallel drafter reuses target context without a separate drafter KV cache.</td>
+<td>Architectural changes outside the target can reduce round overhead, but cannot by themselves erase target verification service.</td>
+<td>The target's fixed-ingestion floor survives any choice of proposal mechanism at the same verified shape. No H-Spec drafter or end-to-end comparison is performed here.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2502.14856">FR-Spec</a></td>
+<td>Compresses the draft vocabulary using token-frequency ranking to reduce draft output-projection work while retaining target verification.</td>
+<td>Vocabulary projection deserves separate accounting instead of being hidden in “other.”</td>
+<td>The full target head remains part of exact verification and contributes 8.482396 ms at NF4 N60 (<code>A(target_nf4_n60).components_ms["Vocabulary head"]</code>). Reducing a draft shortlist is not a valid way to delete target logits.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2510.13847">DynaSpec</a></td>
+<td>Selects a context-dependent draft vocabulary shortlist, with the target still checking the full vocabulary.</td>
+<td>Adaptive proposal cost and target-head cost are separate quantities.</td>
+<td>The target head's MU service plateau is visible here; dynamic shortlisting does not explain or remove its fixed precision-independent ingestion rule.</td>
+</tr>
+<tr>
+<td><a href="https://d197for5662m48.cloudfront.net/documents/publicationstatus/307056/preprint_pdf/197af17fbcff12ca9844d78e933bd197.pdf">TransKV — previously linked preprint</a></td>
+<td><strong>Unconfirmed from full text.</strong> The project follow-up records an indexed abstract about committed/pending KV separation under paged memory; full-text retrieval failed then and again here.</td>
+<td>Transactional cache management is a possible overlap for state-handling proposals.</td>
+<td>No defensible claim about its detailed implementation, novelty boundary, or Sphinx timing can be made from the available evidence. Keep this an unresolved comparison.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://images.nvidia.com/aem-dam/en-zz/Solutions/data-center/nvidia-ampere-architecture-whitepaper.pdf">NVIDIA A100 whitepaper</a>, also linked in <code>research_notes.md</code>, serves as hardware background for that document's ideal FP16/INT8 roofline example, not as a speculative-decoding method. GPU peak-throughput ratios are not parameters of the saved Sphinx schedule. No A100 peak is used to explain the numbers in this briefing.</p>
+<h3 id="a-research-claim-these-profiles-can-support">A research claim these profiles can support</h3>
+<p>A defensible observation is: <strong>low-bit verification can be limited by internal tile delivery and shape-specific compiler rules even when an external-memory/peak-MAC roofline predicts headroom.</strong> The evidence is the projection plateau, exact event accounting, the gate geometry-control prediction, and the limited gain from the bandwidth control. Parts 1–3 identify the model assumptions that must be validated before calling that a hardware result.</p>
+<p>A narrower underexplored combination worth testing is a compiler that preserves quantization-group semantics while selecting internal delivery layouts and staged MU/MVU overlap using a verified cost model. Neither “adaptive speculation,” “mixed precision,” “matrix/vector switching,” nor “cache isolation” alone is a new contribution. These profiles identify an optimization target and a validation burden; they do not yet prove a novel scheduling method or an achieved speedup.</p></main></html>

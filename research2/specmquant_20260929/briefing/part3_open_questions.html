@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voyager / Sphinx briefing</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#243147;background:#f6f8fb;margin:0}nav{position:fixed;left:0;top:0;bottom:0;width:245px;padding:28px 22px;border-right:1px solid #d9e0eb;background:white;overflow:auto}nav a{display:block;padding:9px 0;font-size:14px}nav strong{font-size:19px}main{margin-left:245px;padding:38px 45px 90px;max-width:1550px}p,li{max-width:100ch}h1{font-size:32px;line-height:1.25;max-width:35ch}h2{margin-top:64px;padding-top:20px;border-top:2px solid #ccd8ed;font-size:26px}h3{margin-top:35px;font-size:19px}a{color:#3654a0;text-underline-offset:3px}pre{overflow:auto;background:#eaf0f8;border:1px solid #d6e0ee;border-radius:8px;padding:17px;font-size:13px;line-height:1.6}code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;white-space:pre;overflow-wrap:normal}.tablewrap{overflow:auto;margin:24px 0;border:1px solid #dce3ed;border-radius:8px;background:white}table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:800px;width:100%}th,td{padding:11px 13px;border-bottom:1px solid #dce3ed;text-align:left;vertical-align:top}th{background:#e7edf7;font-weight:650}tr:nth-child(even){background:#f7f9fc}td:first-child{font-weight:550}img{max-width:100%;height:auto;background:white;border:1px solid #e1e6ee;border-radius:6px}blockquote{border-left:4px solid #7795c3;margin:20px 0;padding:1px 20px;background:#ecf2fb}details{background:white;border:1px solid #dce3ed;padding:16px;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:650}.small{font-size:13px;color:#5d6d82}@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid #d9e0eb}nav a{display:inline-block;margin-right:15px}main{margin:0;padding:22px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0;padding:0}pre{white-space:pre-wrap}h2{break-before:page}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}a{color:inherit}img{max-height:90vh;object-fit:contain}}</style><nav><strong>Voyager / Sphinx</strong><p class="small">Llama-3.1-8B target<br>Saved schedule briefing</p><a href="part1_cost_model.html">1 · Cost model</a><a href="part2_schedule.html">2 · Kernel schedules</a><a href="part3_open_questions.html">3 · Open questions</a><a href="part4_consequences.html">4 · Consequences</a><a href="part5_figures_viewer.html">5 · Figures and viewer</a><a href="part6_related_work.html">6 · Related work</a><a href="decisions_hidden_in_code.html">Decisions hidden in code</a><hr><a href="briefing.html">Complete briefing</a><a href="part2_all_kernels.html">Every kernel ranked</a><a href="trace_viewer.html">Interactive trace viewer</a><a href="briefing.md">Markdown source</a></nav><main><h2 id="part-3-open-questions-and-assumptions">Part 3 — Open questions and assumptions</h2>
+<h3 id="taking-the-model-at-face-value">Taking the model at face value</h3>
+<p>Within this model, the explanation is internally consistent: NF4 reduces external transfer service, the N1 MVU formula benefits strongly from narrower weights, and N&gt;1 projections retain a precision-independent MU ingestion floor. The 8×64 gate result follows the predicted tile-count × startup relationship; higher bandwidth leaves most projection time intact. Those statements describe the model as written. The following questions determine how far the interpretation transfers to a real implementation.</p>
+<h3 id="what-remains-unconfirmed-what-would-settle-it-and-what-changes">What remains unconfirmed, what would settle it, and what changes</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Assumption / unresolved question</th>
+<th>Evidence currently available</th>
+<th>Evidence needed to settle it</th>
+<th>Which conclusions change if wrong?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A weight tile takes <code>IC_partition+2</code> cycles to ingest, independent of precision.</strong></td>
+<td><code>tiler.py:1107</code>; N7 gate reconstructed steady 16,896 cycles versus charged 16,900; 8×64 control reconstructed 20,480 versus charged 20,482.</td>
+<td>MU RTL/cycle traces showing weight-port width, serialization, scale decoding, handshake overhead, and whether packed values load in parallel. Sweep actual precision and tile geometry in a hardware microbenchmark.</td>
+<td>The principal quantized-verification floor and most projection/head opportunity estimates. If packed NF4 loads faster, the modeled NF4 gap can be substantially overstated.</td>
+</tr>
+<tr>
+<td><strong>Internal load and row processing overlap as <code>max(load,reuse)</code>.</strong></td>
+<td><code>tiler.py:1120–1122</code>.</td>
+<td>A timing diagram for the weight registers/buffers and valid/ready flow showing which tile can ingest while which tile computes.</td>
+<td>Plateau width and the predicted 8×64 result. If overlap is impossible the model underestimates cost; if more overlap/parallel ingest exists it may overestimate it.</td>
+</tr>
+<tr>
+<td><strong>The actual saved gate mapping uses the reconstructed full-array ingestion pattern.</strong></td>
+<td>Outer shapes, counts and duration support it, but no saved partition/order/bank-group objects.</td>
+<td>A mapping dump captured during the original compilation, if one exists elsewhere; otherwise a future instrumented run, outside this briefing's no-new-run constraint.</td>
+<td>Exact internal subterm attribution, the allocation of the extra four cycles, and claims about why one internal mapping won. Exact exported 946,400-cycle service remains intact.</td>
+</tr>
+<tr>
+<td><strong>Buffer capacities and ping-pong interpretation match Sphinx.</strong></td>
+<td><code>hardware</code> fields and hardware document's explicitly provisional conversion to 512/1152/512 elements.</td>
+<td>Confirmation whether presentation capacities include both halves, operand/accumulator bit widths, and how capacity distributes across array dimensions.</td>
+<td>Tile feasibility, selected chunk sizes, spills, re-reads, and possibly all latency ratios.</td>
+</tr>
+<tr>
+<td><strong>Bank geometry/rate is correct.</strong></td>
+<td>16 banks, 128-byte port width, 2 MiB total in run config; <code>_bank_cycles</code> models shared single ports.</td>
+<td>SRAM organization, ports, bank conflicts, arbitration, and achievable simultaneous accesses.</td>
+<td>Whether ingestion or bank movement sets each matrix event; bounds and retile behavior.</td>
+</tr>
+<tr>
+<td><strong>64 GB/s and 100 ns are the appropriate external memory model.</strong></td>
+<td>Hardware document labels DRAM parameters assumptions; <code>reporting/cost.py:85–89</code> charges every transfer.</td>
+<td>Memory-controller traces for transaction granularity, outstanding requests, burst length, contention, and overlap of access startup.</td>
+<td>DRAM floor, exposed small-copy overhead, BF16 spans, and the precision ratio. The 66-cycle source rule itself is unchanged.</td>
+</tr>
+<tr>
+<td><strong>BF16 GEMV should achieve only 24.8% modeled utilization.</strong></td>
+<td>Weight-sized lane group consumes four <code>bytes_per_cycle</code> beats; <code>tiling/cost.py:127–148</code>; BF16 gate <code>ideal=1792</code>, charge 7232.</td>
+<td>Independently documented MVU local feed bandwidth, precision throughput, and BF16 support. Price local feed separately from external DRAM, then validate a GEMV microbenchmark.</td>
+<td>AR's 3.37× quantization benefit, hence the verification/AR ratios and SD break-even denominator. Low utilization here is baked into the formula; it is not evidence of a measured BF16 pipeline inefficiency.</td>
+</tr>
+<tr>
+<td><strong>One Voyager vector resource represents the physical MVU and general Vector Unit correctly.</strong></td>
+<td>Hardware document lists them separately; reporting uses a single <code>vector</code> lane/resource.</td>
+<td>A compiler-resource-to-RTL-unit map and whether MAC, nonlinear, reduction and conversion paths can operate independently.</td>
+<td>All MVU occupancy and overlap claims; potential to run vector work while matrix tails proceed.</td>
+</tr>
+<tr>
+<td><strong>Fused kernels occupy the MVU for their entire MU duration.</strong></td>
+<td><code>reporting/cost.py:149–152</code>; <code>scheduler.py:164–191</code>. Fold-expanded NF4 N7 reservations: <strong>111.829504 ms fused projection work</strong>, <strong>9.030656 ms fused attention products</strong>, <strong>120.860160 ms all fused work</strong>, <strong>124.778208 ms total MVU busy</strong>, within <strong>137.238828 ms</strong> elapsed.</td>
+<td>Tail-stage start/end traces and resource hazards, plus a dependence schedule showing which independent work can use idle physical MVU slots.</td>
+<td>Occupancy and overlap opportunities. Merely correcting the accounting need not reduce elapsed time: dependencies may still serialize work. The requested “~112 of 137 ms” applies to fused projections, not total MVU reservation.</td>
+</tr>
+<tr>
+<td><strong>KV traffic is absent (<code>dram_kv_bytes=0</code>).</strong></td>
+<td><strong>False for these runs.</strong> Probe values are <strong>5,802,768 / 5,819,760 / 5,969,856 bytes</strong> at NF4 N1/N7/N60 and <strong>8,392,704 / 8,417,280 / 8,634,368</strong> at BF16 N1/N7/N60. Sources: <code>O(run).dram_kv_bytes</code>.</td>
+<td>No experiment is needed to reject the zero premise. To validate semantic attribution, reconcile root-buffer tags with transformed graph allocations and transfer addresses.</td>
+<td>Conclusions premised on “attention ignores KV traffic” do not apply. Imperfect tagging can change category counts without changing recorded transfer times.</td>
+</tr>
+<tr>
+<td><strong>All persistent KV remains BF16 after transformation.</strong></td>
+<td>Packed K code/scale writes and smaller QKᵀ reads contradict that blanket characterization; full BF16 V read remains. <code>quant_folding.py:10–13</code> supports quantization folded into cache writes.</td>
+<td>The transformed graph / allocation map, scale axes, mutable buffer dtypes, and write/read aliases.</td>
+<td>Cache-byte floors, conversion-elimination proposals, numerical equivalence. “No KIVI” remains distinct from “no quantized cache representation.”</td>
+</tr>
+<tr>
+<td><strong>The 256-lane result describes an intrinsically slower wider MVU.</strong></td>
+<td>It does not. Saved N60 control adds <strong>8.859328 ms</strong> total. Quantize/layout/cache rises <strong>4.848288 ms</strong>, norm/rotary/other <strong>3.991072 ms</strong>, attention <strong>0.019968 ms</strong>; projection/head costs are identical. V quantizer input doubles <strong>4,194,304→8,388,608 bytes</strong>; its input last dimension changes <strong>128→256</strong>. <code>padding.py:595–629</code> rounds that dimension to hardware unroll and later slices it back.</td>
+<td>A mapping that masks unused lanes or packs two independent 128-wide rows without changing quantization groups, followed by physical throughput verification.</td>
+<td>The wider-lane architecture conclusion. Current evidence supports a padding/mapping regression. Avoiding padding may recover an overhead budget; it does not establish a new speedup over the 128-lane baseline.</td>
+</tr>
+<tr>
+<td><strong>Vector pass counts and launch charges are realistic.</strong></td>
+<td><code>OP_PASSES</code>: softmax 3, norm 4; fixed 64 cycles/pass, default one pass for other vector anchors (<code>tiling/cost.py:40–49</code>). Fused tails priced mainly through anchors.</td>
+<td>Microcode/RTL instruction counts, pipelining of reductions/nonlinear operations, and quantize scale-estimation latency.</td>
+<td>Attention/softmax growth, small-kernel overhead, and the residual beyond projections. Some fused work may be undercounted even while occupancy is over-reserved.</td>
+</tr>
+<tr>
+<td><strong>The bandwidth control isolates external DRAM.</strong></td>
+<td>False as an isolation claim: the same config rate enters <code>vector_op_utilization</code> and <code>vector_cycles</code>. It also triggers a new mapping.</td>
+<td>Separate external-DRAM and local-vector-feed settings and fixed-mapping replay in future controls.</td>
+<td>Attribution of the control's 17.807773 ms gain. It remains a valid result for the existing combined config change.</td>
+</tr>
+<tr>
+<td><strong>Layout copies, constant folding, and traffic-root labels reflect actual execution.</strong></td>
+<td>Some setup/copy kernels contain only DRAM events; embedding-derived intermediates inherit weight tags. <code>interpret.py:191–228</code>.</td>
+<td>Instruction stream / address trace with tensor provenance, including whether views can be free and where constants reside.</td>
+<td>Traffic category labels and small-kernel overhead; potentially larger savings if removable transfers are currently materialized.</td>
+</tr>
+<tr>
+<td><strong>Static allocation length is the work length.</strong></td>
+<td>Attention shapes use 2048 slots despite 1024 prefix; masks do not reduce dense tensor dimensions.</td>
+<td>Live-prefix-aware kernel bounds and masking/grouping correctness at each cache length.</td>
+<td>Attention/softmax and V-quantization costs; projection ingestion floor stays.</td>
+</tr>
+<tr>
+<td><strong>The constrained search finds the relevant optimum.</strong></td>
+<td><code>search.py:318–360,645–653</code>; 1% runtime tolerance at <code>:49</code>; shape/alignment/bank constraints. No rejected candidates saved.</td>
+<td>Search candidates, chosen mapping, objective components, and a wider legal search at fixed hardware.</td>
+<td>Claims that the measured schedule is the best possible software use of the existing hardware; not the accounting of the schedule that was exported.</td>
+</tr>
+<tr>
+<td><strong>One decoder layer scales linearly to the whole target.</strong></td>
+<td>The campaign's saved two-layer check is reported in <code>profile_report.md</code>; current calculations reproduce <code>analysis.json</code> exactly.</td>
+<td>Full-network instruction schedule, cross-layer buffering/persistence, memory capacity, and controller costs.</td>
+<td>Absolute full-target latency and any opportunity relying on overlap across kernels/layers.</td>
+</tr>
+<tr>
+<td><strong>BF16 reference throughput is a physically available Sphinx mode, and precision changes no other peak.</strong></td>
+<td><code>op_info</code> uses the same MU PE count regardless of dtype; hardware source describes an MXINT6 array.</td>
+<td>Supported precision modes and operations/cycle per mode on the actual datapath.</td>
+<td>Interpretation of the BF16/NF4 speedup as a hardware performance prediction. The cost-model comparison itself remains reproducible.</td>
+</tr>
+<tr>
+<td><strong>Quantized packed verification computes the intended target distributions.</strong></td>
+<td>These are seeded-weight schedule exports, not trained-model sequential-versus-tree equivalence tests. Existing project research notes record a masked-sibling scale issue elsewhere.</td>
+<td>Matched trained-model AR/chain/tree distributions, fixed masks and candidates, scale axes/group boundaries, and live committed-token traces for each numerical target.</td>
+<td>Whether any fast verification schedule can be used for exact SD; acceptance and practical end-to-end benefit. A cost-only profile cannot establish it.</td>
+</tr>
+<tr>
+<td><strong>The omitted decoder/controller work is negligible.</strong></td>
+<td>Profile scope excludes sampling, acceptance, compaction and host work.</td>
+<td>End-to-end traces on the same target, quantization and cache policy.</td>
+<td>SD break-even thresholds are lower bounds; the target kernel explanation remains applicable to the included work.</td>
+</tr>
+</tbody>
+</table></div>
+<p>No acceptance rate is inferred in this briefing. The saved cost schedules and the round thresholds in Part 4 do not measure how many tokens a trained model commits.</p></main></html>

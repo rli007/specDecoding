@@ -1,0 +1,354 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voyager / Sphinx briefing</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#243147;background:#f6f8fb;margin:0}nav{position:fixed;left:0;top:0;bottom:0;width:245px;padding:28px 22px;border-right:1px solid #d9e0eb;background:white;overflow:auto}nav a{display:block;padding:9px 0;font-size:14px}nav strong{font-size:19px}main{margin-left:245px;padding:38px 45px 90px;max-width:1550px}p,li{max-width:100ch}h1{font-size:32px;line-height:1.25;max-width:35ch}h2{margin-top:64px;padding-top:20px;border-top:2px solid #ccd8ed;font-size:26px}h3{margin-top:35px;font-size:19px}a{color:#3654a0;text-underline-offset:3px}pre{overflow:auto;background:#eaf0f8;border:1px solid #d6e0ee;border-radius:8px;padding:17px;font-size:13px;line-height:1.6}code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;white-space:pre;overflow-wrap:normal}.tablewrap{overflow:auto;margin:24px 0;border:1px solid #dce3ed;border-radius:8px;background:white}table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:800px;width:100%}th,td{padding:11px 13px;border-bottom:1px solid #dce3ed;text-align:left;vertical-align:top}th{background:#e7edf7;font-weight:650}tr:nth-child(even){background:#f7f9fc}td:first-child{font-weight:550}img{max-width:100%;height:auto;background:white;border:1px solid #e1e6ee;border-radius:6px}blockquote{border-left:4px solid #7795c3;margin:20px 0;padding:1px 20px;background:#ecf2fb}details{background:white;border:1px solid #dce3ed;padding:16px;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:650}.small{font-size:13px;color:#5d6d82}@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid #d9e0eb}nav a{display:inline-block;margin-right:15px}main{margin:0;padding:22px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0;padding:0}pre{white-space:pre-wrap}h2{break-before:page}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}a{color:inherit}img{max-height:90vh;object-fit:contain}}</style><nav><strong>Voyager / Sphinx</strong><p class="small">Llama-3.1-8B target<br>Saved schedule briefing</p><a href="part1_cost_model.html">1 · Cost model</a><a href="part2_schedule.html">2 · Kernel schedules</a><a href="part3_open_questions.html">3 · Open questions</a><a href="part4_consequences.html">4 · Consequences</a><a href="part5_figures_viewer.html">5 · Figures and viewer</a><a href="part6_related_work.html">6 · Related work</a><a href="decisions_hidden_in_code.html">Decisions hidden in code</a><hr><a href="briefing.html">Complete briefing</a><a href="part2_all_kernels.html">Every kernel ranked</a><a href="trace_viewer.html">Interactive trace viewer</a><a href="briefing.md">Markdown source</a></nav><main><h1 id="voyager-sphinx-why-quantization-helps-decode-more-than-verification">Voyager / Sphinx: why quantization helps decode more than verification</h1>
+<p><strong>All timing, traffic, occupancy, and utilization numbers here are compiler estimates, not silicon or GPU measurements.</strong> No new compiler runs were launched. Scope: the Llama-3.1-8B target in the saved September 29 campaign. The numbered parts follow your requested order.</p>
+<h2 id="reading-conventions-and-hardware-vocabulary">Reading conventions and hardware vocabulary</h2>
+<p>I call Voyager's <code>mma</code> resource the <strong>MU</strong>: Sphinx's 64×64 <strong>systolic array</strong>, a grid that passes operands between neighboring arithmetic cells in a regular, staggered rhythm. A <strong>PE</strong>, or processing element, is one such cell; here its peak is one multiply–accumulate per cycle. I call Voyager's <code>vector</code> resource the <strong>MVU</strong>, using the requested equivalence to Sphinx's 128-lane matrix–vector unit. The hardware document also lists a separate general Vector Unit; whether Voyager's single <code>vector</code> resource correctly represents both physical functions is an open question in Part 3. <a href="/Users/rli7/Desktop/specDecoding/docs/sphinx_hardware_parameters.md">Hardware source</a>, “Presentation-stated hardware” and “Voyager mapping”; run <code>hardware.pe_array_size</code>, <code>hardware.vector_unit_width</code>.</p>
+<p>A <strong>tile</strong> is a rectangular subset of a tensor computed or transferred together. A <strong>chunk</strong> here is one outer DRAM tile, potentially containing many smaller MU tiles. The <strong>scratchpad</strong> is explicitly managed on-chip storage: the compiler chooses what to keep there. A <strong>bank</strong> is a separately addressed part of that storage with a limited-width access port. <strong>Double buffering</strong> reserves two storage slots so one holds current work while the other receives the next chunk. These runs set <code>scratchpad_size=2097152</code>, <code>num_banks=16</code>, <code>bank_width=128</code> bytes, and both buffering flags true. The bank capacity is consequently 131072 bytes. These are run configuration values, not all presentation-stated specifications. <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n7/operations.json">NF4 N7 operations</a>, <code>hardware</code>; <a href="/Users/rli7/Desktop/specDecoding/docs/sphinx_hardware_parameters.md">hardware source</a>, “Unknowns”.</p>
+<p>A <strong>loop partition</strong> assigns a dimension across physical PEs. <strong>Loop blocking</strong> divides its remaining iterations into groups that fit each storage level. <strong>Loop order</strong> says which group varies fastest: this determines which operands can stay put and be reused. In this source, <code>IC</code> is the reduction/input-feature dimension, <code>OC</code> the output-feature dimension, and <code>OX</code> represents token rows for a linear operation. Level 0 is the PE partition; levels 1 and 2 organize on-chip reuse; level 3 counts outer DRAM chunks. An order rank of 0 means innermost. See <code>tiler.py:_extent</code>, <code>_l3_blocks</code>, <code>_l3_loads</code>.</p>
+<p>A resource is <strong>bound</strong> when its service demand limits the rate at which repeated work can finish. Voyager's printed <code>bound</code> is a particular period-based comparison, explained below; <code>compute</code> includes local operand movement and cannot be read as “all multipliers saturated.”</p>
+<p><strong>Source notation.</strong> <code>O(run)</code> means <code>runs/run/operations.json</code> under the source root <code>/Users/rli7/Desktop/specDecoding/research/specmquant_20260929</code>; <code>A(run)</code> means the entry with that <code>name</code> in <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/analysis.json">analysis.json</a>. Each table states its source fields once for all cells. A kernel name in a table is the exact lookup key unless a stated prefix is shortened. Times use the recorded 1 GHz frequency: 1,000,000 cycles = 1 ms. Full-target values multiply only decoder-block spans by 32; head and setup run once. Source: each run's <code>summary.json:probe_layers,extrapolated_layers,extrapolation</code>; <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/analyze.py">analyze.py</a>:<code>one</code>.</p>
+<h2 id="part-1-read-the-cost-model">Part 1 — Read the cost model</h2>
+<h3 id="what-is-and-is-not-saved">What is, and is not, saved</h3>
+<p>The requested exports save <code>operations[].detail</code> tile shapes, <code>ideal_cycles</code>, <code>utilization</code>, <code>count</code>, and <code>total_compute_cycles</code>; they also save events and folds. <strong>They do not save <code>mapping.loop_partitionings</code>, <code>mapping.loop_blockings</code>, <code>mapping.loop_orders</code>, or <code>bank_groups</code>.</strong> The N7 workbook has Summary, Kernels, Operations, Events, and Architecture sheets; none contains those mapping objects. The log contains no mapping dump. <code>signature_text</code> even prints <code>grid=()</code>, so it is not a substitute for the lost mapping.</p>
+<p>Consequently I can reproduce the exact 946,400-cycle charge, identify its dominant 66-cycle mechanism, and give the dimensions the hidden mapping must satisfy. I cannot truthfully quote the <em>actual</em> full internal blocking/order arrays or independently assign the final few cycles among fill/skew/drain/bank sharing. Those details are <strong>unknown from the existing runs</strong>. I will not manufacture them or run the compiler to recover them. This is the one missing input to the fully literal mapping reconstruction you requested.</p>
+<h3 id="11-what-sets-the-minimum-mu-weight-tile-time">1.1 What sets the minimum MU weight-tile time?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1107"><code>codegen/transform/tiling/tiler.py</code>, lines 1107–1107, 1109–1114, 1116–1122</a>.</p>
+<pre><code class="language-python">1107          sa_weight_loading_time = partitionings[le.IC][0] + 2
+...
+1109          first_non_ox_oy_index = 6
+1110          for i in range(le.NUM):
+1111              if i == le.OX or i == le.OY:
+1112                  continue
+1113              if orders[i][1] &lt; first_non_ox_oy_index:
+1114                  first_non_ox_oy_index = orders[i][1]
+...
+1116          weight_reuse_tile_size = 1
+1117          for i in range(le.NUM):
+1118              if orders[i][1] &lt; first_non_ox_oy_index:
+1119                  weight_reuse_tile_size *= blockings[i][1]
+1120          weight_reuse_tile_time = max(
+1121              sa_weight_loading_time, weight_reuse_tile_size
+1122          )
+</code></pre>
+<p><code>blockings</code>, <code>orders</code>, and <code>partitionings</code> are the selected mapping, not tensor values. <code>partitionings[IC][0] + 2</code> charges the input-feature partition plus two cycles to ingest a weight tile. With a 64-row reduction partition, this is 66 cycles. The <strong>+2 is hard-coded</strong>, and no dtype appears in this expression.</p>
+<p><code>first_non_ox_oy_index</code> finds the first non-spatial loop at level 1. Only spatial loops inside that boundary can reuse the same weight tile without changing its weights. The product of their blocking factors is <code>weight_reuse_tile_size</code>, physically the number of token/spatial rows served while those weights stay resident. <code>max(load, reuse)</code> assumes internal loading and row processing overlap: it charges whichever takes longer. At a reuse length below 66, adding rows need not increase this term. The sentinel <code>6</code> and the order rule are source decisions; mappings can change through tiling constraints/configuration, but changing the timing law requires source changes.</p>
+<h3 id="12-how-are-internal-passes-accumulated">1.2 How are internal passes accumulated?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1124"><code>codegen/transform/tiling/tiler.py</code>, lines 1124–1129, 1176–1179, 1227–1229</a>.</p>
+<pre><code class="language-python">1124          num_remaining_l1_tiles = 1
+1125          for i in range(le.NUM):
+1126              if orders[i][1] &gt;= first_non_ox_oy_index:
+1127                  num_remaining_l1_tiles *= blockings[i][1]
+1128          num_remaining_l1_tiles *= blockings[le.IC][2]
+1129          computation_l1_time = weight_reuse_tile_time * num_remaining_l1_tiles
+...
+1176          l2_blocks = 1
+1177          for i in range(le.NUM):
+1178              if i != le.IC:
+1179                  l2_blocks *= blockings[i][2]
+...
+1227          block_time = max(
+1228              computation_l1_time, self._bank_cycles(words, bank_groups)
+1229          )
+</code></pre>
+<p>The first product counts level-1 loops that cannot share one weight tile; multiplying by <code>blockings[IC][2]</code> adds the outer on-chip reduction passes. Their count times <code>weight_reuse_tile_time</code> is <code>computation_l1_time</code>.</p>
+<p><code>l2_blocks</code> multiplies outer on-chip loops except the reduction, already counted above. <code>block_time</code> compares the MU's service against the busiest scratchpad bank's service. Thus an MU event can be long because of <strong>bank traffic</strong>, even when 66-cycle weight ingestion is not the limiting subterm. The <code>max</code> rules are hard-coded; buffer sizes, bank width/count, and array shape can change the chosen operands of the max.</p>
+<h3 id="13-what-are-the-extra-cycles-around-the-steady-passes">1.3 What are the extra cycles around the steady passes?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1264"><code>codegen/transform/tiling/tiler.py</code>, lines 1264–1278</a>.</p>
+<pre><code class="language-python">1264          buffer_fill = self._bank_cycles(loads, bank_groups)
+1265          skew = partitionings[le.IC][0] + partitionings[le.OC][0] - 2
+1266          drain = (
+1267              output_size * vector_beats
+1268              if self.double_buffered_accum_buffer
+1269              else 0
+1270          )
+1271          overhead = buffer_fill + skew + drain
+1272          steady = l2_blocks * block_time
+1273  
+1274          if not self.double_buffered_l2:
+1275              return steady + overhead
+1276  
+1277          normalize_factor = self._l3_blocks(mapping) if num_k == 1 else num_k
+1278          return steady + overhead / normalize_factor
+</code></pre>
+<p><code>buffer_fill</code> prices the first L1 operand loads, which have no previous computation to overlap. <code>skew = IC_partition + OC_partition - 2</code> models propagation across the array; its <code>-2</code> is hard-coded. <code>drain</code> counts finished-output vectors times bus beats when the accumulator is double buffered. <code>steady</code> is the repeated block work.</p>
+<p>With single-buffered L2, every priced step pays the overhead directly. With double-buffered L2, the model spreads it over all outer chunks when the reduction is whole (<code>num_k == 1</code>), or over the reduction chunks otherwise. This amortization is a model rule, not a separately observed event. Buffering is configurable; the amortization rule is source code. The later reporting ceil converts fractional amortized cycles to whole cycles.</p>
+<h3 id="exact-gate-projection-accounting-with-the-missing-mapping-made-explicit">Exact gate-projection accounting, with the missing mapping made explicit</h3>
+<p>Source for this table: <code>O(target_nf4_n7).operations[key="model_model_layers_0_mlp_gate_proj_fused"]</code>, and the matching <code>kernels[]</code> row.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th style="text-align: right;">Value</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input / weight / output shapes</td>
+<td style="text-align: right;"><code>[1,7,4096]</code> / <code>[4096,256]</code> / <code>[1,7,256]</code></td>
+<td>One outer compute invocation</td>
+</tr>
+<tr>
+<td>Weights per chunk</td>
+<td style="text-align: right;">4096×256 = 1,048,576</td>
+<td>Derived from <code>detail.weight</code></td>
+</tr>
+<tr>
+<td>Outer chunks</td>
+<td style="text-align: right;">56</td>
+<td><code>count</code>, also <code>trip_count</code></td>
+</tr>
+<tr>
+<td>MACs per chunk</td>
+<td style="text-align: right;">7,340,032</td>
+<td><code>detail.macs</code></td>
+</tr>
+<tr>
+<td>Ideal MU cycles</td>
+<td style="text-align: right;">1,792</td>
+<td><code>ideal_cycles</code> = MACs / 4096 PEs</td>
+</tr>
+<tr>
+<td>Charged cycles per chunk</td>
+<td style="text-align: right;">16,900</td>
+<td><code>kernels.analytic_per_iteration</code>; <code>records.end-start</code></td>
+</tr>
+<tr>
+<td>Utilization</td>
+<td style="text-align: right;">10.603595%</td>
+<td><code>utilization</code> = 1792 / 16900</td>
+</tr>
+<tr>
+<td>Compute service across chunks</td>
+<td style="text-align: right;"><strong>946,400 cycles</strong></td>
+<td><code>total_compute_cycles</code> = <strong>56×16,900</strong></td>
+</tr>
+<tr>
+<td>Whole kernel span</td>
+<td style="text-align: right;">955,635 cycles</td>
+<td><code>kernels.span</code>, including exposed transfers</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 4096×256 chunk contains <code>(4096/64)×(256/64) = 256</code> full 64×64 weight tiles. If their row reuse fits under the ingestion limit, the steady term is <strong>256×66 = 16,896 cycles</strong>. The saved charged result is <strong>4 cycles higher per chunk</strong>. This agrees with the source's amortized fill/skew/drain and ceiling structure. It is <strong>not enough evidence to uniquely identify those subterms</strong>: the missing bank partition and L1/L2 split determine them. The full gate service is equivalently <code>56×16896 + 224 = 946400</code> cycles. Treat 224 as the difference from this reconstructed ingestion baseline, not as a directly recorded “drain” event.</p>
+<p>The recoverable constraints on the hidden mapping are <code>p_IC×b_IC1×b_IC2=4096</code>, <code>p_OC×b_OC1×b_OC2=256</code>, and row extent 7, with 56 outer output chunks and a whole reduction in each chunk. The 64×64 partition interpretation explains the observed dominant term. <strong>Which factors sit at level 1 versus level 2, and their exact order, remain unknown.</strong> For example, putting four output-column passes at level 1 or splitting them across levels can preserve these outer shapes while changing fill/drain accounting.</p>
+<p>At N=60 the saved charge is <strong>16,904</strong>, not exactly 16,900: <code>O(target_nf4_n60).operations[gate].total_compute_cycles=946624</code>, <code>count=56</code>, <code>ideal_cycles=15360</code>, <code>utilization=0.9086760306272501</code>. Its 90.867603% utilization rises because more useful rows occupy almost the same charged time. This is a step-shaped tile cost, not an eightfold increase in MU service.</p>
+<h3 id="14-does-vector_cycles-price-the-n1-gemv">1.4 Does vector_cycles price the N=1 GEMV?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1292"><code>codegen/transform/tiling/tiler.py</code>, lines 1292–1306</a>.</p>
+<pre><code class="language-python">1292          blockings = mapping.loop_blockings
+1293          output_size = 1
+1294          for loop in [le.OC, le.OY, le.OX]:
+1295              output_size *= blockings[loop][1] * blockings[loop][2]
+1296          oc_dim = mapping.loop_partitionings[le.OC][0]
+1297          widths = [self.output_dtype_width, self.accum_dtype_width]
+1298          widths += [bits for _, bits in self.tail_specs]
+1299          lane_bytes = max(widths) / 8 * oc_dim
+1300          lanes = output_size * math.ceil(lane_bytes / self.dram_bandwidth)
+1301          words = self._tail_words(mapping, 2)
+1302          if blockings[le.IC][3] &gt; 1 or self.staged_tail:
+1303              words[&quot;scratch&quot;] = self._bus_words(
+1304                  output_size * oc_dim, self.accum_dtype_width
+1305              )
+1306          return max(lanes, self._bank_cycles(words, bank_groups))
+</code></pre>
+<p><strong>No: this function prices the vector tail of a matrix mapping</strong>, particularly a split-reduction or staged tail. <code>output_size</code> counts output vectors in an outer tile; <code>oc_dim</code> is the mapped output-column partition. <code>max(widths)</code> uses the widest value touched, including partial sums and fused operands. <code>lane_bytes</code> is bytes per such vector. <code>ceil(lane_bytes / dram_bandwidth)</code> limits its rate using the DRAM-bandwidth-derived number even though the text describes local vector traffic. <code>_tail_words</code> and optional <code>scratch</code> add bank-port demand; the final max charges the slower path.</p>
+<p>Here <code>dram_bandwidth</code> is already bytes/cycle, whereas <code>sram_bandwidth</code> elsewhere is bits/cycle. Changing the external bandwidth config therefore also changes this vector-tail cost. Decoupling those rates requires source/config-model changes. The N=1 GEMV instead uses the next two snippets.</p>
+<h3 id="15-how-does-gemv-become-a-per-tile-compute-charge">1.5 How does GEMV become a per-tile compute charge?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/cost.py" title="Source line 499"><code>codegen/transform/tiling/cost.py</code>, lines 499–510</a>.</p>
+<pre><code class="language-python"> 499      lanes = config.vector_lanes
+ 500      ideal = math.ceil(math.prod(tile_sizes) / lanes)
+ 501      util = vector_op_utilization(node, lanes, bpc, ideal)
+ 502      compute = math.ceil(ideal / util)
+ 503  
+ 504      steps = math.prod(grid)
+ 505      if config.double_buffered_l2:
+ 506          latency = _sweep_cycles(dmas, steps, compute)
+ 507      else:
+ 508          latency = sum(count * cycles for cycles, count in dmas)
+ 509          latency += steps * compute
+ 510      return latency, traffic
+</code></pre>
+<p><code>lanes</code> is the configured MVU width. <code>prod(tile_sizes)</code> counts this GEMV tile's MACs; divide by lanes and ceil for ideal arithmetic cycles. <code>vector_op_utilization</code> reduces that ideal rate. A second ceil creates the actual compute charge. <code>steps</code> includes batch and tile-loop counts. With double buffering the sweep overlaps DRAM with compute, including exposed ends; otherwise it adds all transfer and compute services. <code>gemv_op_tiling</code> chooses a tile using this same formula, so agreement between search and report is consistency, not independent validation.</p>
+<h3 id="16-why-is-bf16-gemv-utilization-about-one-quarter">1.6 Why is BF16 GEMV utilization about one quarter?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/cost.py" title="Source line 127"><code>codegen/transform/tiling/cost.py</code>, lines 127–132, 138–148</a>.</p>
+<pre><code class="language-python"> 127      anchor = get_anchor_node(node) or node
+ 128      if is_fully_connected(anchor):
+ 129          bound = bound_operands(node, node.meta.get(&quot;submodule&quot;))
+ 130          weight = anchor.args[1]
+ 131          widths = [_node_dtype_bits(bound.get(weight, weight))]
+ 132      else:
+...
+ 138      # A multi-output node contributes one width per output.
+ 139      bits = [b for w in widths for b in (w if isinstance(w, list) else [w])]
+ 140      total_bytes = vector_lanes * max(bits, default=16) / 8
+ 141      num_passes = OP_PASSES.get(anchor.target, 1)
+ 142      fetch_cycles = num_passes * math.ceil(total_bytes / bytes_per_cycle)
+ 143      util = min(1.0, 1.0 / fetch_cycles)
+ 144      if not ideal_cycles:
+ 145          return util
+ 146      return ideal_cycles / (
+ 147          ideal_cycles / util + num_passes * KERNEL_LAUNCH_OVERHEAD
+ 148      )
+</code></pre>
+<p>For a fully connected operation the formula inspects <strong>weight width only</strong>, after resolving the fused anchor to its real operand. Other vector operations use the widest allocated input/output. <code>total_bytes</code> is bytes in one lane group. <code>num_passes</code> is a hard-coded operation lookup; ordinary GEMV defaults to one. <code>fetch_cycles</code> is the number of cycles needed for that group at <code>bytes_per_cycle</code>. The reciprocal limits utilization, capped at one. Finally each pass adds 64 fixed cycles (<code>KERNEL_LAUNCH_OVERHEAD</code>, line 49), so small tiles have lower utilization.</p>
+<p>NF4 gate N1: <code>128×4/8=64</code> bytes per group and 64 bytes/cycle give one fetch cycle. Its ideal 8192 cycles become <code>8192+64=8256</code>, giving <strong>99.224806%</strong>. BF16 gate N1 uses a different tile: <code>[1,1,16]×[14336,16]</code>, 229376 MACs, ideal 1792 cycles. A group contains <code>128×16/8=256</code> bytes, hence four fetch cycles. Charge <code>4×1792+64=7232</code>; utilization <code>1792/7232=24.778761%</code>. Sources: respective <code>operations[gate].detail,ideal_cycles,utilization</code>; BF16 has one bare and 255 fused reduction invocations, each at that rate.</p>
+<p>The bandwidth is <strong>the DRAM config reused as a local vector-feed bandwidth</strong>. Bank width is 128 bytes but does not set this denominator. This is why a precision-independent peak of 128 MACs/cycle does not imply precision-independent achieved compute service. The dtype, lane width and DRAM bandwidth are settings; using this rate for all vector feeding, weight-only sizing for GEMV, and the 64-cycle overhead are hard-coded rules.</p>
+<h3 id="16a-which-vector-pass-counts-are-fixed-in-source">1.6a Which vector pass counts are fixed in source?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/cost.py" title="Source line 40"><code>codegen/transform/tiling/cost.py</code>, lines 40–49</a>.</p>
+<pre><code class="language-python">  40      torch.ops.aten.layer_norm.default: 4,
+  41      torch.ops.aten.softmax.int: 3,
+  42      torch.ops.quantized_ops.layer_norm.default: 4,
+  43      torch.ops.quantized_ops.softmax.default: 3,
+  44  }
+  45  
+  46  # Cycles a tile costs the vector unit whatever it holds: instruction issue and
+  47  # pipeline fill/drain.  Fixed per tile, so a tile too small to amortise it is
+  48  # dominated by overhead.
+  49  KERNEL_LAUNCH_OVERHEAD = 64
+</code></pre>
+<p>The lookup assigns four passes to both layer-norm spellings and three to both softmax spellings. Other anchors use the default one-pass rule in line 141, including the standalone quantizer. <code>KERNEL_LAUNCH_OVERHEAD = 64</code> is charged per pass per invocation, not once per entire layer. These values encode assumed instruction/pipeline behavior and need source edits to change; increasing MVU lanes does not remove them. The <code>max(bits, default=16)</code> fallback in the preceding snippet assumes 16 bits if no widths are available; the saved typed kernels do not rely on that fallback.</p>
+<h3 id="17-which-shapes-dispatch-to-the-mvu">1.7 Which shapes dispatch to the MVU?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/node_info.py" title="Source line 212"><code>codegen/node_info.py</code>, lines 212–224</a>.</p>
+<pre><code class="language-python"> 212  def is_fully_connected(node: Node) -&gt; bool:
+ 213      if is_linear(node):
+ 214          input_shape = node.args[0].shape
+ 215          return all(s == 1 for s in input_shape[:-1])
+ 216  
+ 217      if is_matmul(node):
+ 218          input_shape = node.args[0].shape
+ 219          if is_bmm(node):
+ 220              return input_shape[-2] == 1
+ 221          else:
+ 222              return all(s == 1 for s in input_shape[:-1])
+ 223  
+ 224      return False
+</code></pre>
+<p>For a linear, all input dimensions before the feature dimension must be one. For a batched attention matmul, only the row dimension <code>[-2]</code> must equal one, so many heads can still take the GEMV path. A non-batched matmul again requires every leading dimension to equal one. This is a shape test, <strong>not simply the request batch size</strong>: our request batch remains one at N7 and N60, but their token-row dimension is greater than one. Some setup kernels are exceptions to a blanket “all N1 work is GEMV” statement because their actual padded shapes have multiple rows.</p>
+<h3 id="18-where-does-that-shape-test-choose-the-tiler">1.8 Where does that shape test choose the tiler?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 2196"><code>codegen/transform/tiling/tiler.py</code>, lines 2196–2202</a>.</p>
+<pre><code class="language-python">2196      # on the vector unit and has a search of its own.
+2197      constraint = tiler.constraints.get(anchor)
+2198      if is_fully_connected(anchor):
+2199          counts = gemv_op_tiling(node, tiler.config, constraint)
+2200          return gemm_batch + counts, None
+2201  
+2202      key, search = _prepare_search(node, tiler, constraint)
+</code></pre>
+<p>A fully connected anchor goes directly to <code>gemv_op_tiling</code> and returns its tile counts. Everything else eligible for matrix tiling continues into the Interstellar search. There is no cost-based MU-versus-MVU comparison here and no dispatch threshold flag. A shape-sensitive dispatch policy needs a compiler change, plus compatible builders and hardware support.</p>
+<h3 id="19-where-do-bandwidth-access-latency-and-bank-width-enter">1.9 Where do bandwidth, access latency, and bank width enter?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/cost.py" title="Source line 85"><code>codegen/reporting/cost.py</code>, lines 85–89</a>.</p>
+<pre><code class="language-python">  85  def dram_cycles(n_bytes: int, cost: AcceleratorConfig) -&gt; int:
+  86      # GB/s == bytes/ns, so n_bytes / dram_bandwidth is the transfer time in ns;
+  87      # add the access latency (ns) and convert to cycles with frequency (GHz).
+  88      time_ns = cost.dram_access_latency + n_bytes / cost.dram_bandwidth
+  89      return math.ceil(time_ns * cost.frequency)
+</code></pre>
+<p>Each DRAM event pays <code>dram_access_latency</code> in ns plus bytes divided by GB/s (numerically bytes/ns), then multiplies by GHz and rounds up. These three inputs are configuration fields. <strong>Bank width does not enter this external-DRAM formula.</strong> It enters scratchpad word counts, bank allocation/padding, and mapping feasibility. <code>hardware_config.py:109–114</code> defines <code>bytes_per_cycle = dram_bandwidth/frequency</code> and <code>access_latency_cycles = dram_access_latency*frequency</code>.</p>
+<h3 id="110-how-are-scale-transfers-and-bank-words-charged">1.10 How are scale transfers and bank words charged?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py" title="Source line 1393"><code>codegen/transform/tiling/tiler.py</code>, lines 1393–1401, 1754–1758</a>.</p>
+<pre><code class="language-python">1393          lat = self.dram_access_latency_cycles
+1394  
+1395          def transfer(*sizes):
+1396              &quot;&quot;&quot;Cycles to move each of ``sizes`` as its own DMA: one fixed
+1397              access latency apiece plus the bytes.  A microscaling operand's
+1398              block scales are such a DMA -- a few hundred bytes, a whole
+1399              latency.&quot;&quot;&quot;
+1400              sizes = [s for s in sizes if s]
+1401              return len(sizes) * lat + sum(sizes) / self.dram_bandwidth
+...
+1754      sram_bandwidth = (
+1755          tiler.config.bank_width * 8
+1756          if tiler.config.bank_width
+1757          else min(tiler.config.pe_array_size) * if_bits
+1758      )
+</code></pre>
+<p>The search's <code>transfer</code> charges a fixed latency for each nonzero operand, including scales as a separate transfer. A packed NF4 weight chunk is 524288 payload bytes plus 16384 scale bytes. At the saved 64 GB/s and 100 ns latency the two costs are <code>100+524288/64=8292</code> and <code>100+16384/64=356</code>, totaling <strong>8648 cycles</strong>. These values are directly visible in N7 gate records 927–928. The full layer's gate weights contain 58720256 values, so the scale count is consistent with one byte per 64 weights; the scale format is specified in the hardware document and quantization setup, while event categories do not separately label scales.</p>
+<p>The bank path converts configured bytes/port/cycle to bits/port/cycle with <code>bank_width*8</code>; absent that setting it falls back to an array-row-width rule. <code>_bus_words</code> (<code>tiler.py:888–895</code>) rounds operand bits to these bank words; <code>_bank_cycles</code> (<code>:873–886</code>) sums roles sharing a bank and takes the busiest bank. Thus 16 banks do not imply that one operand can consume all 16 ports simultaneously.</p>
+<p>Your 33-cycle NF4 tile number is the <strong>payload+scale bandwidth component</strong>: <code>(2048+64)/64=33</code>. BF16's is <code>8192/64=128</code>. These exclude transfer startup. The actual DRAM operates on large chunks here; applying a separate 100-cycle startup to every internal 64×64 tile would be wrong.</p>
+<h3 id="111-how-does-reporting-turn-the-mapping-into-utilization">1.11 How does reporting turn the mapping into utilization?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/cost.py" title="Source line 117"><code>codegen/reporting/cost.py</code>, lines 117–125, 181–183, 186–189</a>.</p>
+<pre><code class="language-python"> 117      tiling = node.meta.get(&quot;interstellar_tiling&quot;)
+ 118      if &quot;mma&quot; in units and tiling is not None and ideal_cycles &gt; 0:
+ 119          per_tile = node.meta[&quot;runtime_calculator&quot;].matrix_cycles(
+ 120              tiling[0], node.meta.get(&quot;bank_groups&quot;)
+ 121          )
+ 122          return min(1.0, ideal_cycles / per_tile)
+ 123      return vector_op_utilization(
+ 124          node, cost.vector_lanes, cost.bytes_per_cycle, ideal_cycles
+ 125      )
+...
+ 181          # (folds batch dims; works for linear / matmul / bmm).
+ 182          inp = _shape(anchor.args[0])
+ 183          macs = math.prod(out) * inp[-1]
+...
+ 186          fc = is_fully_connected(anchor)
+ 187          divisor = vec_lanes if fc else mma_macs
+ 188          ideal = math.ceil(macs / divisor)
+ 189          units = (&quot;vector&quot;,) if fc else matrix_units
+</code></pre>
+<p>For a mapped MU op, call <code>matrix_cycles</code> on the selected mapping and divide ideal cycles by that cost, capped at one. Otherwise use the vector formula. MAC count is output elements times reduction depth; ideal throughput is MVU lanes for the shape-selected GEMV and MU PE count otherwise. <code>OpInfo.analytic_cycles</code> then does <code>ceil(ideal_cycles/utilization)</code> (<code>reporting/model.py:70–73</code>). Utilization is a model-derived efficiency <strong>within the compute event</strong>, not compute-busy/whole-kernel-span and not measured PE activity. Comparisons across MU and MVU use different ideal denominators.</p>
+<h3 id="112-what-does-fused-mean-for-occupancy">1.12 What does fused mean for occupancy?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/cost.py" title="Source line 149"><code>codegen/reporting/cost.py</code>, lines 149–152</a>.</p>
+<pre><code class="language-python"> 149      # A fused submodule drives the vector unit too (its tail runs on the VU,
+ 150      # even a bare reshape); a bare matrix op occupies only the matrix unit.
+ 151      fused = isinstance(node.meta.get(&quot;submodule&quot;), GraphModule)
+ 152      matrix_units = (&quot;mma&quot;, &quot;vector&quot;) if fused else (&quot;mma&quot;,)
+</code></pre>
+<p>A fused kernel wraps an anchor operation and its surrounding tail in an FX <code>GraphModule</code>. The report reserves <strong>both MU and MVU for the entire charged matrix event</strong>, even when the tail is just a reshape, as the source comment explicitly states. It does not time every internal tail instruction separately or expose a fine-grained MVU release point. GEMV still chooses MVU only via the shape branch. This makes the summed MU+MVU busy time double-count simultaneous intervals; use the union for elapsed comparisons.</p>
+<h3 id="113-how-is-that-reservation-enforced">1.13 How is that reservation enforced?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/scheduler.py" title="Source line 165"><code>codegen/reporting/scheduler.py</code>, lines 165–167, 172–175, 188–190</a>.</p>
+<pre><code class="language-python"> 165          op = self.get_op(node)
+ 166          units_free = [self._unit_free(u) for u in op.units]
+ 167          if self.in_commit:
+...
+ 172              start = max(self.commit_now, *units_free)
+ 173          else:
+ 174              start = max(self.now, *units_free)
+ 175          end = start + op.effective_cycles
+...
+ 188          self.records.append(rec)
+ 189          for u in op.units:
+ 190              self._occupy(u, end)
+</code></pre>
+<p>A committed asynchronous compute starts once dependencies and every claimed unit are free. Ordinary compute additionally waits for the program clock. <code>end</code> adds the op's whole charged duration. <code>_occupy</code> sets each claimed unit's availability to the same end. Therefore a fused tail need not actually perform MVU arithmetic throughout the interval for that interval to be reported MVU-busy. Changing this requires resource/stage modeling, not merely changing plot labels.</p>
+<h3 id="114-what-does-the-printed-bound-actually-compare">1.14 What does the printed bound actually compare?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/summary.py" title="Source line 49"><code>codegen/reporting/summary.py</code>, lines 49–55, 117–122</a>.</p>
+<pre><code class="language-python">  49      @property
+  50      def bound(self) -&gt; str:
+  51          if not self.period_cycles:
+  52              return &quot;&quot;
+  53          if self.compute_per_period &gt;= self.dram_per_period:
+  54              return &quot;compute&quot;
+  55          return &quot;dma&quot;
+...
+ 117              row.compute_per_period = sum(
+ 118                  r.end - r.start for r in template if r.kind == &quot;compute&quot;
+ 119              )
+ 120              row.dram_per_period = sum(
+ 121                  r.end - r.start for r in template if r.resource == (&quot;dram&quot;,)
+ 122              )
+</code></pre>
+<p>No periodic loop evidence means an empty string: <strong>unknown/unclassified</strong>, not “overhead-bound.” Otherwise compare summed compute-event durations with summed DRAM-event durations in the chosen folded template. A tie is <code>compute</code>; the other label is <code>dma</code>. <code>_main_skip</code> (<code>:65–69</code>) chooses the fold covering most iterations. This is a steady-period service comparison; it does not classify fill/drain, distinguish arithmetic from local ingestion, or prove the bottleneck of every sub-operation. Different nested loops can also make displayed <code>period_cycles</code> and template service totals refer to different summaries.</p>
+<h3 id="115-how-are-busy_compute-and-busy_dram-counted">1.15 How are busy_compute and busy_dram counted?</h3>
+<p>Source: <a href="file:///Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/reporting/busy.py" title="Source line 24"><code>codegen/reporting/busy.py</code>, lines 24–28, 203–213</a>.</p>
+<pre><code class="language-python">  24  _LANES = {
+  25      &quot;compute&quot;: lambda r: r.kind == &quot;compute&quot;,
+  26      &quot;dram&quot;: lambda r: r.resource == (&quot;dram&quot;,),
+  27      &quot;any&quot;: lambda r: r.kind == &quot;compute&quot; or r.resource == (&quot;dram&quot;,),
+  28  }
+...
+ 203      out = []
+ 204      for lane, picks in _LANES.items():
+ 205          walked = [
+ 206              (r.start, r.end) for r in records if picks(r) and r.end &gt; r.start
+ 207          ]
+ 208          families = [
+ 209              fam
+ 210              for i, fam in _families(records, skips, lane).items()
+ 211              if i not in nested
+ 212          ]
+ 213          out.append(_lane_union(walked, families))
+</code></pre>
+<p>The compute predicate selects compute events once, regardless of how many units they claim. DRAM selects its own resource events. <code>any</code> selects either. Walked intervals are combined with folded repeat families, nested folds are excluded as independent top-level families, and <code>_lane_union</code> measures their union. <code>interpret.py:830</code> invokes this and stores the three totals. A Control wait bar is not another physical resource busy interval and is not extra latency to add.</p>
+<p>For these saved schedules, the additive expansion used by <code>analyze.py</code> also matches the union totals exactly: compute events do not overlap other compute events. Its repeat accounting adds every template event <code>skip.repeats</code> times. The viewer additionally reconstructs timestamps as <code>template.start/end + j*skip.shift</code> for <code>j=1..repeats</code>; no interpolation is needed. The raw Perfetto file lacks template IDs, so the companion <code>operations.json</code> supplies them. This also avoids interpreting long folded Control bars as idle compute.</p>
+<h3 id="part-1-takeaway">Part 1 takeaway</h3>
+<p>The two precisions do not uniformly scale every stage. BF16 GEMV's local-feed model spends four cycles per lane group; NF4 spends one. Multirow verification switches to a different engine, whose 66-cycle weight-ingestion law does not shrink with weight precision. DRAM compression therefore uncovers a service limit that the ideal external-memory/arithmetic roofline omits. This is separate from the FP16/W8A8 thought experiment: these profiles compare BF16 with NF4/INT6, and do not model an automatic doubling of peak MU MACs/cycle.</p></main></html>

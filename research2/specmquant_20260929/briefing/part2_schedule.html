@@ -1,0 +1,1597 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voyager / Sphinx briefing</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:system-ui,-apple-system,sans-serif;line-height:1.65;color:#243147;background:#f6f8fb;margin:0}nav{position:fixed;left:0;top:0;bottom:0;width:245px;padding:28px 22px;border-right:1px solid #d9e0eb;background:white;overflow:auto}nav a{display:block;padding:9px 0;font-size:14px}nav strong{font-size:19px}main{margin-left:245px;padding:38px 45px 90px;max-width:1550px}p,li{max-width:100ch}h1{font-size:32px;line-height:1.25;max-width:35ch}h2{margin-top:64px;padding-top:20px;border-top:2px solid #ccd8ed;font-size:26px}h3{margin-top:35px;font-size:19px}a{color:#3654a0;text-underline-offset:3px}pre{overflow:auto;background:#eaf0f8;border:1px solid #d6e0ee;border-radius:8px;padding:17px;font-size:13px;line-height:1.6}code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.88em;overflow-wrap:anywhere}pre code{font-size:inherit;white-space:pre;overflow-wrap:normal}.tablewrap{overflow:auto;margin:24px 0;border:1px solid #dce3ed;border-radius:8px;background:white}table{border-collapse:collapse;font-size:13px;line-height:1.5;min-width:800px;width:100%}th,td{padding:11px 13px;border-bottom:1px solid #dce3ed;text-align:left;vertical-align:top}th{background:#e7edf7;font-weight:650}tr:nth-child(even){background:#f7f9fc}td:first-child{font-weight:550}img{max-width:100%;height:auto;background:white;border:1px solid #e1e6ee;border-radius:6px}blockquote{border-left:4px solid #7795c3;margin:20px 0;padding:1px 20px;background:#ecf2fb}details{background:white;border:1px solid #dce3ed;padding:16px;border-radius:8px;margin:20px 0}summary{cursor:pointer;font-weight:650}.small{font-size:13px;color:#5d6d82}@media(max-width:900px){nav{position:static;width:auto;border-right:0;border-bottom:1px solid #d9e0eb}nav a{display:inline-block;margin-right:15px}main{margin:0;padding:22px}h1{font-size:27px}}@media print{nav{display:none}main{margin:0;padding:0}pre{white-space:pre-wrap}h2{break-before:page}.tablewrap{overflow:visible}table{min-width:0;font-size:9px}a{color:inherit}img{max-height:90vh;object-fit:contain}}</style><nav><strong>Voyager / Sphinx</strong><p class="small">Llama-3.1-8B target<br>Saved schedule briefing</p><a href="part1_cost_model.html">1 · Cost model</a><a href="part2_schedule.html">2 · Kernel schedules</a><a href="part3_open_questions.html">3 · Open questions</a><a href="part4_consequences.html">4 · Consequences</a><a href="part5_figures_viewer.html">5 · Figures and viewer</a><a href="part6_related_work.html">6 · Related work</a><a href="decisions_hidden_in_code.html">Decisions hidden in code</a><hr><a href="briefing.html">Complete briefing</a><a href="part2_all_kernels.html">Every kernel ranked</a><a href="trace_viewer.html">Interactive trace viewer</a><a href="briefing.md">Markdown source</a></nav><main><h2 id="part-2-the-schedule-kernel-by-kernel">Part 2 — The schedule, kernel by kernel</h2>
+<h3 id="21-read-the-trace-in-execution-order">2.1 Read the trace in execution order</h3>
+<p>The saved probe contains setup, one decoder layer, then final normalization and vocabulary projection. All events inside the decoder block repeat across the target's layers in the full-model estimate. A kernel here is a scheduled group of transfers and compute calls; it can include many chunk iterations. Its <code>span</code> includes overlap, so do not add compute and DRAM service to it.</p>
+<p>The following table gives <strong>every NF4 N7 kernel in time order</strong>, including setup so no time disappears. <code>L</code> repeats across layers; <code>once</code> does not. Short names drop <code>model_model_layers_0_</code> or <code>model_model_</code>; <code>lm_head</code> denotes <code>model_lm_head</code>.</p>
+<p>Sources for every cell: <code>O(target_nf4_n7).kernels[]:{start,end,span,bound,trip_count,walked,skipped,period,repeats}</code>; folded <code>records[]:{resource,start,end,bytes,is_read,category}</code> plus <code>skips[]:{template,repeats,shift}</code>; <code>operations[]:{ideal_cycles,count,total_compute_cycles,units}</code>. Utilization below is Σ(ideal×count)/Σ(compute cycles) for the kernel's compute calls; a dash means no compute call. Per-op values, including fused/bare distinctions, are retained in <a href="part2_all_kernels.html">the detailed kernel tables</a>.</p>
+<p>Traffic columns are exact <strong>recorded role labels</strong>: W = <code>weight</code>, A = <code>activation</code>, K = <code>kv</code>; entries are read/write bytes, including scales. They are not perfect semantic classifications. For example, the input norm's 65,536 weight-labeled read bytes comprise 57,344 bytes of embedding-derived hidden state plus 8,192 bytes of norm weights; the O projection's weight-labeled bytes include its 57,344-byte residual input. <code>reporting/interpret.py:191–228</code> follows a tensor to its root and calls any non-cache <code>get_attr</code> a weight. That also explains “weight writes” on setup copies. <strong>Do not interpret those as modifying model parameters.</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Kernel</th>
+<th>Scope</th>
+<th>What it moves / computes</th>
+<th>Unit</th>
+<th>Span cycles</th>
+<th>Bound</th>
+<th>Util.</th>
+<th>W read/write B</th>
+<th>A read/write B</th>
+<th>K read/write B</th>
+<th>Loop trips (walked+folded)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>copy_</td>
+<td>once</td>
+<td>position/state scalar copy; exact semantic root not exported</td>
+<td>DRAM only</td>
+<td>202</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/8</td>
+<td>8/0</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>2</td>
+<td>embedding</td>
+<td>once</td>
+<td>token IDs → BF16 hidden vectors; selected embedding rows</td>
+<td>DRAM only</td>
+<td>2,093</td>
+<td>unclassified</td>
+<td>—</td>
+<td>57,344/57,344</td>
+<td>56/0</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>3</td>
+<td>to_2</td>
+<td>once</td>
+<td>position dtype conversion, represented as a transfer</td>
+<td>DRAM only</td>
+<td>202</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>28/28</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>4</td>
+<td>pad_default</td>
+<td>once</td>
+<td>pad position work to the mapped physical shape</td>
+<td>DRAM only</td>
+<td>457</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>28/16,384</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>5</td>
+<td>matmul</td>
+<td>once</td>
+<td>rotary phase construction, FP32 operands; MU even in N1</td>
+<td>MU</td>
+<td>1,362</td>
+<td>unclassified</td>
+<td>11.64%</td>
+<td>16,384/0</td>
+<td>16,384/16,384</td>
+<td>0/0</td>
+<td>2 (2+0)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>slice_tensor</td>
+<td>once</td>
+<td>crop padded rotary phase</td>
+<td>DRAM only</td>
+<td>256</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>1,792/1,792</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>7</td>
+<td>transpose</td>
+<td>once</td>
+<td>rotary phase layout copy</td>
+<td>DRAM only</td>
+<td>256</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>1,792/1,792</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>8</td>
+<td>cat</td>
+<td>once</td>
+<td>concatenate phase halves</td>
+<td>DRAM only</td>
+<td>284</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>1,792/3,584</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>9</td>
+<td>cos</td>
+<td>once</td>
+<td>cosine phase values</td>
+<td>MVU</td>
+<td>432</td>
+<td>unclassified</td>
+<td>5.83%</td>
+<td>0/0</td>
+<td>3,584/3,584</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>mul</td>
+<td>once</td>
+<td>scale cosine values</td>
+<td>MVU</td>
+<td>432</td>
+<td>unclassified</td>
+<td>5.83%</td>
+<td>0/0</td>
+<td>3,584/3,584</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>11</td>
+<td>sin</td>
+<td>once</td>
+<td>sine phase values</td>
+<td>MVU</td>
+<td>432</td>
+<td>unclassified</td>
+<td>5.83%</td>
+<td>0/0</td>
+<td>3,584/3,584</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>12</td>
+<td>mul_1</td>
+<td>once</td>
+<td>scale sine values</td>
+<td>MVU</td>
+<td>432</td>
+<td>unclassified</td>
+<td>5.83%</td>
+<td>0/0</td>
+<td>3,584/3,584</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>13</td>
+<td>to_5</td>
+<td>once</td>
+<td>cast cosine values to BF16</td>
+<td>DRAM only</td>
+<td>256</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>1,792/1,792</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>14</td>
+<td>to_6</td>
+<td>once</td>
+<td>cast sine values to BF16</td>
+<td>DRAM only</td>
+<td>256</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>1,792/1,792</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>15</td>
+<td>input_layernorm_fused</td>
+<td>L</td>
+<td>normalize hidden state; norm weight; emit NF4 activations + scales</td>
+<td>MVU</td>
+<td>5,495</td>
+<td>unclassified</td>
+<td>5.83%</td>
+<td>65,536/0</td>
+<td>0/14,784</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>16</td>
+<td>self_attn_q_proj_fused</td>
+<td>L</td>
+<td>NF4 Q weights + scales, NF4 input + scales; BF16 Q output/layout tail</td>
+<td>MU+MVU</td>
+<td>275,511</td>
+<td>compute</td>
+<td>10.60%</td>
+<td>8,650,752/0</td>
+<td>14,784/57,344</td>
+<td>0/0</td>
+<td>32 (10+22)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>self_attn_k_proj_fused</td>
+<td>L</td>
+<td>NF4 K weights + scales; reduction split, BF16 K output</td>
+<td>MU+MVU</td>
+<td>69,564</td>
+<td>compute</td>
+<td>10.58%</td>
+<td>2,162,688/0</td>
+<td>14,784/14,336</td>
+<td>0/0</td>
+<td>32 (10+22)</td>
+</tr>
+<tr>
+<td>18</td>
+<td>self_attn_v_proj_fused</td>
+<td>L</td>
+<td>NF4 V weights + scales; reduction split, BF16 V output</td>
+<td>MU+MVU</td>
+<td>69,564</td>
+<td>compute</td>
+<td>10.58%</td>
+<td>2,162,688/0</td>
+<td>14,784/14,336</td>
+<td>0/0</td>
+<td>32 (10+22)</td>
+</tr>
+<tr>
+<td>19</td>
+<td>slice_1</td>
+<td>L</td>
+<td>Q first half for rotary rotation</td>
+<td>DRAM only</td>
+<td>1,096</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>28,672/28,672</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>20</td>
+<td>slice_2</td>
+<td>L</td>
+<td>Q second half for rotary rotation</td>
+<td>DRAM only</td>
+<td>1,096</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>28,672/28,672</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>21</td>
+<td>neg</td>
+<td>L</td>
+<td>negate one Q half</td>
+<td>MVU</td>
+<td>1,296</td>
+<td>unclassified</td>
+<td>19.44%</td>
+<td>0/0</td>
+<td>28,672/28,672</td>
+<td>0/0</td>
+<td>2 (2+0)</td>
+</tr>
+<tr>
+<td>22</td>
+<td>cat_1</td>
+<td>L</td>
+<td>join Q halves in rotated order</td>
+<td>DRAM only</td>
+<td>2,092</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>57,344/57,344</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>23</td>
+<td>mul_5</td>
+<td>L</td>
+<td>multiply rotated Q by sine</td>
+<td>MVU</td>
+<td>2,320</td>
+<td>unclassified</td>
+<td>21.88%</td>
+<td>0/0</td>
+<td>59,136/57,344</td>
+<td>0/0</td>
+<td>2 (2+0)</td>
+</tr>
+<tr>
+<td>24</td>
+<td>mul_4_fused</td>
+<td>L</td>
+<td>combine Q rotary terms; emit INT6 Q + scales</td>
+<td>MVU</td>
+<td>3,204</td>
+<td>unclassified</td>
+<td>21.88%</td>
+<td>0/0</td>
+<td>116,480/21,952</td>
+<td>0/0</td>
+<td>2 (2+0)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>slice_3</td>
+<td>L</td>
+<td>K first half for rotary rotation</td>
+<td>DRAM only</td>
+<td>424</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>7,168/7,168</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>26</td>
+<td>slice_4</td>
+<td>L</td>
+<td>K second half for rotary rotation</td>
+<td>DRAM only</td>
+<td>424</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>7,168/7,168</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>27</td>
+<td>neg_1</td>
+<td>L</td>
+<td>negate one K half</td>
+<td>MVU</td>
+<td>600</td>
+<td>unclassified</td>
+<td>15.91%</td>
+<td>0/0</td>
+<td>7,168/7,168</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>28</td>
+<td>cat_2</td>
+<td>L</td>
+<td>join K halves in rotated order</td>
+<td>DRAM only</td>
+<td>748</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>14,336/14,336</td>
+<td>0/0</td>
+<td>none</td>
+</tr>
+<tr>
+<td>29</td>
+<td>mul_7</td>
+<td>L</td>
+<td>multiply rotated K by sine</td>
+<td>MVU</td>
+<td>976</td>
+<td>unclassified</td>
+<td>15.91%</td>
+<td>0/0</td>
+<td>16,128/14,336</td>
+<td>0/0</td>
+<td>2 (2+0)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>add_3</td>
+<td>L</td>
+<td>cache slot/index arithmetic</td>
+<td>MVU</td>
+<td>282</td>
+<td>unclassified</td>
+<td>1.25%</td>
+<td>56/0</td>
+<td>0/56</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>31</td>
+<td>mul_6_fused</td>
+<td>L</td>
+<td>combine K rotary terms; emit INT6 K + scales</td>
+<td>MVU</td>
+<td>1,350</td>
+<td>unclassified</td>
+<td>19.44%</td>
+<td>0/0</td>
+<td>30,464/5,488</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>32</td>
+<td>index_copy__default</td>
+<td>L</td>
+<td>write new K codes (INT6-sized)</td>
+<td>DRAM only</td>
+<td>469</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>5,432/0</td>
+<td>0/5,376</td>
+<td>none</td>
+</tr>
+<tr>
+<td>33</td>
+<td>index_copy__default_1</td>
+<td>L</td>
+<td>write corresponding K scales</td>
+<td>DRAM only</td>
+<td>305</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>168/0</td>
+<td>0/112</td>
+<td>none</td>
+</tr>
+<tr>
+<td>34</td>
+<td>index_copy__1</td>
+<td>L</td>
+<td>write new BF16 V vectors</td>
+<td>DRAM only</td>
+<td>749</td>
+<td>unclassified</td>
+<td>—</td>
+<td>0/0</td>
+<td>14,392/0</td>
+<td>0/14,336</td>
+<td>none</td>
+</tr>
+<tr>
+<td>35</td>
+<td>quantize_mx_default_9</td>
+<td>L</td>
+<td>read full BF16 V cache; emit INT6 values + scales</td>
+<td>MVU</td>
+<td>97,816</td>
+<td>dma</td>
+<td>24.62%</td>
+<td>0/0</td>
+<td>0/1,605,632</td>
+<td>4,194,304/0</td>
+<td>16 (10+6)</td>
+</tr>
+<tr>
+<td>36</td>
+<td>matmul_mx_default_fused</td>
+<td>L</td>
+<td>QKᵀ, then score scaling/mask tail; BF16 scores</td>
+<td>MU+MVU</td>
+<td>145,636</td>
+<td>unclassified</td>
+<td>10.17%</td>
+<td>0/0</td>
+<td>50,624/917,504</td>
+<td>1,605,632/0</td>
+<td>32 (32+0)</td>
+</tr>
+<tr>
+<td>37</td>
+<td>softmax_fused</td>
+<td>L</td>
+<td>normalize scores; emit INT6 probabilities + scales</td>
+<td>MVU</td>
+<td>47,322</td>
+<td>unclassified</td>
+<td>8.05%</td>
+<td>0/0</td>
+<td>917,504/351,232</td>
+<td>0/0</td>
+<td>8 (8+0)</td>
+</tr>
+<tr>
+<td>38</td>
+<td>matmul_mx_default_1_fused</td>
+<td>L</td>
+<td>probabilities × V; emit NF4 attention output + scales</td>
+<td>MU+MVU</td>
+<td>145,132</td>
+<td>unclassified</td>
+<td>10.15%</td>
+<td>0/0</td>
+<td>1,956,864/14,784</td>
+<td>0/0</td>
+<td>32 (32+0)</td>
+</tr>
+<tr>
+<td>39</td>
+<td>self_attn_o_proj_fused</td>
+<td>L</td>
+<td>NF4 O weights + scales; output plus residual tail</td>
+<td>MU+MVU</td>
+<td>275,639</td>
+<td>compute</td>
+<td>10.60%</td>
+<td>8,708,096/0</td>
+<td>14,784/57,344</td>
+<td>0/0</td>
+<td>32 (10+22)</td>
+</tr>
+<tr>
+<td>40</td>
+<td>post_attention_layernorm_fused</td>
+<td>L</td>
+<td>normalize residual state; emit NF4 + scales</td>
+<td>MVU</td>
+<td>5,495</td>
+<td>unclassified</td>
+<td>5.83%</td>
+<td>8,192/0</td>
+<td>57,344/14,784</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>41</td>
+<td>mlp_gate_proj_fused</td>
+<td>L</td>
+<td>NF4 gate weights + scales; BF16 SiLU gate</td>
+<td>MU+MVU</td>
+<td>955,635</td>
+<td>compute</td>
+<td>10.60%</td>
+<td>30,277,632/0</td>
+<td>14,784/200,704</td>
+<td>0/0</td>
+<td>56 (10+46)</td>
+</tr>
+<tr>
+<td>42</td>
+<td>mlp_up_proj_fused</td>
+<td>L</td>
+<td>NF4 up weights + scales; multiply by gate and quantize output</td>
+<td>MU+MVU</td>
+<td>955,850</td>
+<td>compute</td>
+<td>10.60%</td>
+<td>30,277,632/0</td>
+<td>215,488/51,744</td>
+<td>0/0</td>
+<td>56 (10+46)</td>
+</tr>
+<tr>
+<td>43</td>
+<td>mlp_down_proj_fused</td>
+<td>L</td>
+<td>NF4 down weights + scales; reduction and residual output</td>
+<td>MU+MVU</td>
+<td>957,255</td>
+<td>compute</td>
+<td>10.60%</td>
+<td>30,277,632/0</td>
+<td>109,088/57,344</td>
+<td>0/0</td>
+<td>56 (10+46)</td>
+</tr>
+<tr>
+<td>44</td>
+<td>norm_fused</td>
+<td>once</td>
+<td>final norm; emit INT6 head input + scales</td>
+<td>MVU</td>
+<td>5,607</td>
+<td>unclassified</td>
+<td>5.83%</td>
+<td>8,192/0</td>
+<td>57,344/21,952</td>
+<td>0/0</td>
+<td>1 (1+0)</td>
+</tr>
+<tr>
+<td>45</td>
+<td>lm_head</td>
+<td>once</td>
+<td>NF4 vocabulary weights + scales; INT6 input, BF16 logits</td>
+<td>MU</td>
+<td>8,478,829</td>
+<td>compute</td>
+<td>10.61%</td>
+<td>270,876,672/0</td>
+<td>21,952/1,795,584</td>
+<td>0/0</td>
+<td>334 (10+324)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A folded loop does not omit work from the totals. For gate, <code>trip_count=56</code>, <code>walked=10</code>, <code>skipped=46</code>, <code>period=2</code>, <code>repeats=23</code>: the omitted work is 23 copies of a two-iteration template. Its period is 33,800 cycles with 33,800 compute-service cycles and 17,608 DRAM-service cycles. The visible bars alone would miss most of this kernel. Source: <code>O(target_nf4_n7).kernels[gate]</code> and the matching <code>skips[]</code>.</p>
+<p>For traffic semantics, the linears' weights are NF4 payload plus one-byte microscaling metadata per 64 weights. One gate/up/down projection reads <strong>29,360,128 payload + 917,504 scale = 30,277,632 weight bytes</strong>. Q reads <strong>8,388,608+262,144</strong>, K and V each <strong>2,097,152+65,536</strong>; the head reads <strong>262,668,288+8,208,384</strong>. These sums come from the distinct recurring load <code>records[].bytes</code>, expanded with folds. The O projection adds a residual-root read to its weight-labeled total. Activation scales similarly contribute 448 bytes beside a 14,336-byte NF4 input at N7. Thus “4-bit weights” do not mean precisely one quarter of BF16 DRAM bytes.</p>
+<h3 id="exact-n7-loop-summary-fields">Exact N7 loop-summary fields</h3>
+<p>Source: <code>O(target_nf4_n7).kernels[].{trip_count,walked,skipped,period,repeats,period_cycles}</code>. The trip/walk counts summarize the main loop; repeats sum saved fold groups and need not multiply the displayed period to the total skipped count when nested loop summaries differ. Zero repeats means all work is represented by walked records, not that the kernel runs zero times.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th>Trips</th>
+<th>Walked</th>
+<th>Skipped iterations</th>
+<th>Period iterations</th>
+<th>Folded periods</th>
+<th>Cycles/period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>matmul</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>cos</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mul</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>sin</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mul_1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>input_layernorm_fused</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>self_attn_q_proj_fused</td>
+<td>32</td>
+<td>10</td>
+<td>22</td>
+<td>2</td>
+<td>11</td>
+<td>16908</td>
+</tr>
+<tr>
+<td>self_attn_k_proj_fused</td>
+<td>32</td>
+<td>10</td>
+<td>22</td>
+<td>2</td>
+<td>11</td>
+<td>4236</td>
+</tr>
+<tr>
+<td>self_attn_v_proj_fused</td>
+<td>32</td>
+<td>10</td>
+<td>22</td>
+<td>2</td>
+<td>11</td>
+<td>4236</td>
+</tr>
+<tr>
+<td>neg</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mul_5</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mul_4_fused</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>neg_1</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mul_7</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>add_3</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mul_6_fused</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>quantize_mx_default_9</td>
+<td>16</td>
+<td>10</td>
+<td>6</td>
+<td>2</td>
+<td>3</td>
+<td>11928</td>
+</tr>
+<tr>
+<td>matmul_mx_default_fused</td>
+<td>32</td>
+<td>32</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>softmax_fused</td>
+<td>8</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>matmul_mx_default_1_fused</td>
+<td>32</td>
+<td>32</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>self_attn_o_proj_fused</td>
+<td>32</td>
+<td>10</td>
+<td>22</td>
+<td>2</td>
+<td>11</td>
+<td>16908</td>
+</tr>
+<tr>
+<td>post_attention_layernorm_fused</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>mlp_gate_proj_fused</td>
+<td>56</td>
+<td>10</td>
+<td>46</td>
+<td>2</td>
+<td>23</td>
+<td>33800</td>
+</tr>
+<tr>
+<td>mlp_up_proj_fused</td>
+<td>56</td>
+<td>10</td>
+<td>46</td>
+<td>2</td>
+<td>23</td>
+<td>33800</td>
+</tr>
+<tr>
+<td>mlp_down_proj_fused</td>
+<td>56</td>
+<td>10</td>
+<td>46</td>
+<td>2</td>
+<td>23</td>
+<td>33800</td>
+</tr>
+<tr>
+<td>norm_fused</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>lm_head</td>
+<td>334</td>
+<td>10</td>
+<td>324</td>
+<td>2</td>
+<td>162</td>
+<td>50690</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="22-the-three-way-comparison-that-explains-the-gap">2.2 The three-way comparison that explains the gap</h3>
+<p>The kernel names and fusions differ between precisions. The following uses semantic matches; each time is a <strong>single layer/kernel span in microseconds</strong>, except the head which runs once. Source: the named runs' <code>kernels[].span / 1000</code>. The comparison includes the dominant compute changes and the vector/cache work that does not share the same speedup.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th>NF4 N1 µs</th>
+<th>NF4 N7 µs</th>
+<th>BF16 N7 µs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q projection</td>
+<td>148.477</td>
+<td>275.511</td>
+<td>544.238</td>
+</tr>
+<tr>
+<td>K projection</td>
+<td>40.513</td>
+<td>69.564</td>
+<td>139.790</td>
+</tr>
+<tr>
+<td>V projection</td>
+<td>40.513</td>
+<td>69.564</td>
+<td>139.790</td>
+</tr>
+<tr>
+<td>O projection</td>
+<td>150.205</td>
+<td>275.639</td>
+<td>545.334</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>498.717</td>
+<td>955.635</td>
+<td>1894.690</td>
+</tr>
+<tr>
+<td>Up</td>
+<td>509.990</td>
+<td>955.850</td>
+<td>1898.014</td>
+</tr>
+<tr>
+<td>Down</td>
+<td>504.368</td>
+<td>957.255</td>
+<td>1892.507</td>
+</tr>
+<tr>
+<td>QKᵀ</td>
+<td>136.987</td>
+<td>145.636</td>
+<td>191.142</td>
+</tr>
+<tr>
+<td>Softmax</td>
+<td>7.920</td>
+<td>47.322</td>
+<td>48.072</td>
+</tr>
+<tr>
+<td>AV</td>
+<td>136.883</td>
+<td>145.132</td>
+<td>184.044</td>
+</tr>
+<tr>
+<td>V-cache quantization</td>
+<td>97.816</td>
+<td>97.816</td>
+<td>absent</td>
+</tr>
+<tr>
+<td>Final norm</td>
+<td>1.473</td>
+<td>5.607</td>
+<td>6.060</td>
+</tr>
+<tr>
+<td>Head</td>
+<td>4395.153</td>
+<td>8478.829</td>
+<td>16850.731</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NF4 N1:</strong> projection weights fit the MVU feed rate closely, so DRAM is usually slightly slower than compute. Gate's recurring service is <strong>8,756 cycles</strong>, not just 8,648: it includes the 108-cycle previous-output store. Its compute needs 8,256, leaving a <strong>500-cycle MVU gap</strong> per steady iteration. The first chunk has no previous store, and the last chunk has no next load. Source: <code>O(target_nf4_n1).kernels[gate].{period_cycles,compute_per_period,dram_per_period}</code> and gate <code>records</code>.</p>
+<p><strong>NF4 N7:</strong> the same gate payload and scales are transferred, but the MU invocation needs 16,900 cycles. Its output grows to 3,584 bytes, so the recurring DRAM service is <strong>8,804 cycles</strong> (8,648+156). Compute now exceeds DRAM by <strong>8,096 cycles</strong>. Those are DRAM-idle cycles, not arithmetic instructions. At whole-kernel scale: span 955,635; compute 946,400; DRAM 493,455 cycles. The MVU is reserved together with the MU throughout fused gate work. Source: <code>O(target_nf4_n7).records</code>, fold expansion; <code>kernels[gate]</code>.</p>
+<p><strong>BF16 N7:</strong> the selected chunk is smaller in weights and splits the reduction: <code>[1,7,128] × [128,2048]</code>, <strong>224 chunks</strong>. Each chunk has 262,144 BF16 weights / 524,288 bytes, so its weight load is <strong>8,292 cycles</strong>, input load <strong>128</strong>, and MU charge <strong>4,262</strong>. Typical reduction steps therefore leave the MU waiting <strong>4,158 cycles</strong> (8,420−4,262); boundaries additionally finish SiLU and store output. NF4's compute chunk contains four times as many weights, so directly comparing 16,900 with 4,262 without chunk counts is misleading. Across the gate kernel the BF16 MU service is <strong>954,688 cycles</strong>, close to NF4's 946,400; BF16 whole span is <strong>1,894,690</strong>, versus NF4 955,635. Source: <code>O(target_bf16_n7).operations[gate variants]</code>, counts 7+210+7 and <code>total_compute_cycles</code>; gate records and <code>kernels.span</code>.</p>
+<p>The difference between N1 and N7 at NF4 is therefore mainly a dispatch/internal-feed transition. At BF16 the higher DRAM demand hides much of the MU service. This explains why BF16 N7 can even be slightly faster than BF16 N1: the matrix path reduces attention/vector service enough to offset small projection changes. It is not evidence that doing more arithmetic is inherently faster.</p>
+<h3 id="23-attention-softmax-quantization-and-layout-from-first-principles">2.3 Attention, softmax, quantization, and layout from first principles</h3>
+<p><strong>QKᵀ asks how strongly each new query matches every cached key.</strong> Each of the target's query heads forms an N×2048 score matrix from N×128 queries and 128×2048 keys. There are 32 query heads and 8 KV heads; grouped-query attention lets four query heads share a KV head. The saved schedule processes all 2048 allocated slots, even though the prefix is 1024. The mask changes allowed values, not this dense work extent. Sources: <code>summary.json:{context,cache_slots}</code> and <code>operations[matmul_mx_default_fused].detail</code>; configuration in <code>target_nf4_n7.log</code>.</p>
+<p><strong>AV mixes the values using those scores after softmax.</strong> Its dimensions reverse the reduction: N×2048 probabilities times 2048×128 values. Both products have the same logical MAC count, but different layouts, reuse, bank streams, scales, and tail operands. Thus equal FLOPs need not imply identical spans. At NF4 N7, QKᵀ is 145,636 cycles and AV 145,132. Their compute services are 140,992 and 141,216 respectively; DRAM service is 51,556 and 45,248. Both are compute-service-dominated by inspection, but both have <strong>blank printed bounds</strong>, because no qualifying folded steady period was exported for these head loops. Source: each kernel's <code>records</code> expanded and <code>kernels.bound</code>.</p>
+<p>At NF4 N1 both products use the MVU. Their INT6 lane group is <code>128×6/8=96</code> bytes, which the vector formula rounds to <strong>two</strong> 64-byte/cycle fetches. This discrete ceiling is another reason precision scaling is not smooth. At N7 the MU has sparse row use (around 10% useful/charged cycles), while at N60 most rows fit the same ingestion plateau. The score output traffic nevertheless increases with N, and eventually exposes more transfers.</p>
+<p><strong>Softmax has a different scaling law.</strong> It must normalize all score entries, involving reductions over each row. The source assigns it three full data passes and 64 launch cycles per pass (<code>tiling/cost.py:40–49,140–148</code>). NF4 does not change its BF16 input: 128 lanes × 2 bytes requires four feed cycles per lane group, times three passes. At N7, a tile has 57,344 elements and ideal 448 cycles; its charge is <code>448×12+192=5568</code>, repeated 8 times = <strong>44,544 compute cycles</strong>, in a <strong>47,322-cycle span</strong>. Output probabilities are quantized by the fused tail: <strong>351,232 bytes</strong>, versus <strong>917,504 BF16 input bytes</strong>. At N60 its span is <strong>380,394 cycles/layer</strong>, or <strong>12.172608 ms across the target</strong>. This grows even while projection time is nearly flat. Source: NF4 N7/N60 softmax <code>operations.{detail,ideal_cycles,count,total_compute_cycles}</code>; <code>kernels.{span,read_bytes,write_bytes}</code>.</p>
+<p><strong>The large standalone quantizer is V-cache conversion.</strong> It reads <strong>4,194,304 BF16 bytes</strong> and writes <strong>1,605,632 INT6+scale bytes</strong>, in <strong>16 invocations</strong>. Each invocation has <strong>131,072 elements</strong>, ideal <strong>1024</strong> cycles, and charge <code>4×1024+64=4160</code>. Total compute service <strong>66,560</strong>, DRAM service <strong>95,424</strong>, span <strong>97,816 cycles/layer</strong>. It is explicitly <code>dma</code>-bound, and its span is unchanged at N1, N7 and N60 because the cache allocation is unchanged. Across 32 layers it costs <strong>3.130112 ms</strong>, overwhelmingly the baseline quantize/layout/cache category. Source: respective <code>operations[quantize_mx_default_9]</code>, <code>records</code>, and <code>kernels</code>.</p>
+<p>The quantizer's output decomposition is <strong>1,572,864 packed value bytes + 32,768 scale bytes</strong>, observed as distinct store events. Unlike a linear weight, this is data-dependent working state. Avoiding its repeated full-cache read may help, but only if changing where scales are formed preserves the intended quantized computation.</p>
+<p><strong>The cache representation is more subtle than the profile prose suggests.</strong> NF4 N7 writes <strong>5,376 bytes of K codes and 112 bytes of K scales</strong>, plus <strong>14,336 bytes of BF16 V</strong>. The QKᵀ read is <strong>1,605,632 KV-labeled bytes</strong>, while V is read in BF16 by the quantizer. These sizes and the code's quantization-folding pass support a packed K cache path and a BF16 V cache path. The blanket statement “persistent KV is BF16” in <code>profile_report.md</code> describes the starting export too broadly for the transformed schedule. <code>transform/quant_folding.py:10–13</code> explicitly folds quantization into a KV-cache write. The missing transformed graph prevents assigning every original storage alias, so the briefing relies on the observed transferred representations, not that blanket label.</p>
+<p><strong>Layout/cache kernels do real transfers even without multiplications.</strong> <code>slice</code>, <code>cat</code>, <code>transpose</code>, and <code>index_copy</code> produce the arrangement the next operation expects. Many are modeled entirely as DRAM events, so compute utilization is undefined, rather than zero efficiency. Small copies can spend more on the fixed 100-cycle access cost than on payload bytes. A Control wait indicates a dependency; its duration overlaps the activity being waited for and is not an extra kernel to add. Source: <code>records.kind,resource,bytes</code>, <code>reporting/cost.py:85–89</code>.</p>
+<p><strong>Some quantization disappears into fused kernels.</strong> Norms emit packed projection inputs; rotary tails emit INT6 Q/K; softmax emits packed probabilities; AV and the up projection emit packed downstream inputs. Their work is charged to the anchor/kernel rather than to a separately named quantizer. The source does not provide independent measured costs for every fused arithmetic step. “Only one large standalone quantize kernel” therefore does not mean “only one quantization operation.”</p>
+<h3 id="24-every-kernel-ranked-and-what-the-bounds-mean">2.4 Every kernel ranked, and what the bounds mean</h3>
+<p><a href="part2_all_kernels.html">Complete seven-schedule kernel rankings and per-op utilization</a> are part of this briefing. They include <strong>every kernel</strong>, rank by its contribution to the full target, retain raw per-probe span, show printed <code>bound</code>, and distinguish empty classifications from service-demand evidence. Separate sections cover NF4 N1/N7/N24/N60 and BF16 N1/N7/N60. Short setup/copy kernels remain in the table.</p>
+<p>Why bounds differ: projections reuse a large fixed weight set; attention additionally moves N-dependent scores and shared KV; softmax pays three BF16 passes; the V quantizer is a large read/convert/write stream; small copies pay access latency with no compute event. A single “memory-bound” label for the entire model conceals these different resources and reuse patterns.</p>
+<h3 id="25-what-the-selected-tilings-reveal">2.5 What the selected tilings reveal</h3>
+<p>Table sources: each listed run's <code>operations[].detail.{input,weight,output},count</code> and <code>kernels.trip_count</code>. The entries are the <strong>actual saved outer compute shapes</strong>. Internal L1/L2 partition/order arrays are unavailable, as explained in Part 1. Where several variants implement a split reduction, the table lists the unique tile shape and total GEMM invocation count, excluding separate vector tails.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Kernel</th>
+<th>(Input, weight, output), or vector input</th>
+<th>Invocations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nf4_n1</td>
+<td>mlp_gate_proj_fused</td>
+<td>([1, 1, 4096], [256, 4096], [1, 1, 256])</td>
+<td>56</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>mlp_up_proj_fused</td>
+<td>([1, 1, 4096], [256, 4096], [1, 1, 256])</td>
+<td>56</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>mlp_down_proj_fused</td>
+<td>([1, 1, 256], [4096, 256], [1, 1, 4096])</td>
+<td>56</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>self_attn_q_proj_fused</td>
+<td>([1, 1, 4096], [256, 4096], [1, 1, 256])</td>
+<td>16</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>self_attn_k_proj_fused</td>
+<td>([1, 1, 4096], [128, 4096], [1, 1, 128])</td>
+<td>8</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>lm_head</td>
+<td>([1, 1, 4096], [256, 4096], [1, 1, 256])</td>
+<td>501</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>matmul_mx_default_fused</td>
+<td>([1, 1, 1, 128], [1, 1, 2048, 128], [1, 1, 1, 2048])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>matmul_mx_default_1_fused</td>
+<td>([1, 1, 1, 2048], [1, 1, 128, 2048], [1, 1, 1, 128])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>softmax_fused</td>
+<td>[1, 8, 1, 2048]</td>
+<td>4</td>
+</tr>
+<tr>
+<td>nf4_n1</td>
+<td>quantize_mx_default_9</td>
+<td>[1, 1, 1024, 128]</td>
+<td>16</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>mlp_gate_proj_fused</td>
+<td>([1, 7, 4096], [4096, 256], [1, 7, 256])</td>
+<td>56</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>mlp_up_proj_fused</td>
+<td>([1, 7, 4096], [4096, 256], [1, 7, 256])</td>
+<td>56</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>mlp_down_proj_fused</td>
+<td>([1, 7, 256], [256, 4096], [1, 7, 4096])</td>
+<td>56</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>self_attn_q_proj_fused</td>
+<td>([1, 7, 4096], [4096, 128], [1, 7, 128])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>self_attn_k_proj_fused</td>
+<td>([1, 7, 128], [128, 1024], [1, 7, 1024])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>lm_head</td>
+<td>([1, 7, 4096], [4096, 384], [1, 7, 384])</td>
+<td>334</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>matmul_mx_default_fused</td>
+<td>([1, 1, 7, 128], [1, 1, 128, 2048], [1, 1, 7, 2048])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>matmul_mx_default_1_fused</td>
+<td>([1, 1, 7, 2048], [1, 1, 2048, 128], [1, 1, 7, 128])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>softmax_fused</td>
+<td>[1, 4, 7, 2048]</td>
+<td>8</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>quantize_mx_default_9</td>
+<td>[1, 1, 1024, 128]</td>
+<td>16</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>mlp_gate_proj_fused</td>
+<td>([1, 60, 4096], [4096, 256], [1, 60, 256])</td>
+<td>56</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>mlp_up_proj_fused</td>
+<td>([1, 60, 4096], [4096, 256], [1, 60, 256])</td>
+<td>56</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>mlp_down_proj_fused</td>
+<td>([1, 60, 512], [512, 1024], [1, 60, 1024])</td>
+<td>112</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>self_attn_q_proj_fused</td>
+<td>([1, 60, 4096], [4096, 128], [1, 60, 128])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>self_attn_k_proj_fused</td>
+<td>([1, 60, 128], [128, 1024], [1, 60, 1024])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>lm_head</td>
+<td>([1, 60, 4096], [4096, 384], [1, 60, 384])</td>
+<td>334</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>matmul_mx_default_fused</td>
+<td>([1, 1, 60, 128], [1, 1, 128, 2048], [1, 1, 60, 2048])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>matmul_mx_default_1_fused</td>
+<td>([1, 1, 60, 2048], [1, 1, 2048, 128], [1, 1, 60, 128])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>softmax_fused</td>
+<td>[1, 1, 60, 2048]</td>
+<td>32</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>quantize_mx_default_9</td>
+<td>[1, 1, 1024, 128]</td>
+<td>16</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>mlp_gate_proj</td>
+<td>([1, 1, 16], [14336, 16], [1, 1, 14336])</td>
+<td>256</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>mlp_up_proj</td>
+<td>([1, 1, 16], [14336, 16], [1, 1, 14336])</td>
+<td>256</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>mlp_down_proj</td>
+<td>([1, 1, 64], [4096, 64], [1, 1, 4096])</td>
+<td>224</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>self_attn_q_proj_fused</td>
+<td>([1, 1, 64], [4096, 64], [1, 1, 4096])</td>
+<td>64</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>self_attn_k_proj_fused</td>
+<td>([1, 1, 128], [1024, 128], [1, 1, 1024])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>lm_head</td>
+<td>([1, 1, 2], [128256, 2], [1, 1, 128256])</td>
+<td>2048</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>matmul_1_fused</td>
+<td>([1, 1, 1, 128], [1, 1, 2048, 128], [1, 1, 1, 2048])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>matmul_2_fused</td>
+<td>([1, 1, 1, 2048], [1, 1, 128, 2048], [1, 1, 1, 128])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>softmax</td>
+<td>[1, 8, 1, 2048]</td>
+<td>4</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>mlp_gate_proj_fused</td>
+<td>([1, 7, 128], [128, 2048], [1, 7, 2048])</td>
+<td>224</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>mlp_up_proj_fused</td>
+<td>([1, 7, 128], [128, 2048], [1, 7, 2048])</td>
+<td>224</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>mlp_down_proj_fused</td>
+<td>([1, 7, 128], [128, 2048], [1, 7, 2048])</td>
+<td>224</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>self_attn_q_proj_fused</td>
+<td>([1, 7, 128], [128, 2048], [1, 7, 2048])</td>
+<td>64</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>self_attn_k_proj_fused</td>
+<td>([1, 7, 256], [256, 1024], [1, 7, 1024])</td>
+<td>16</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>lm_head</td>
+<td>([1, 7, 4096], [4096, 64], [1, 7, 64])</td>
+<td>2004</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>matmul_1_fused</td>
+<td>([1, 1, 7, 128], [1, 1, 128, 2048], [1, 1, 7, 2048])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>matmul_2_fused</td>
+<td>([1, 1, 7, 2048], [1, 1, 2048, 128], [1, 1, 7, 128])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>softmax</td>
+<td>[1, 2, 7, 2048]</td>
+<td>16</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>mlp_gate_proj_fused</td>
+<td>([1, 60, 4096], [4096, 64], [1, 60, 64])</td>
+<td>224</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>mlp_up_proj_fused</td>
+<td>([1, 60, 4096], [4096, 64], [1, 60, 64])</td>
+<td>224</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>mlp_down_proj_fused</td>
+<td>([1, 60, 256], [256, 1024], [1, 60, 1024])</td>
+<td>224</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>self_attn_q_proj_fused</td>
+<td>([1, 60, 128], [128, 2048], [1, 60, 2048])</td>
+<td>64</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>self_attn_k_proj_fused</td>
+<td>([1, 60, 256], [256, 1024], [1, 60, 1024])</td>
+<td>16</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>lm_head</td>
+<td>([1, 60, 4096], [4096, 64], [1, 60, 64])</td>
+<td>2004</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>matmul_1_fused</td>
+<td>([1, 1, 60, 128], [1, 1, 128, 2048], [1, 1, 60, 2048])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>matmul_2_fused</td>
+<td>([1, 1, 60, 2048], [1, 1, 2048, 128], [1, 1, 60, 128])</td>
+<td>32</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>softmax</td>
+<td>[1, 1, 60, 2048]</td>
+<td>32</td>
+</tr>
+</tbody>
+</table></div>
+<p>The search is constrained by operand storage, double-buffer slots, bank-group sharing, alignment, and local MU buffer capacity. NF4 can keep the gate's full 4096-feature reduction in each chunk while tiling output columns into 256. BF16 gate N7 instead uses 128 reduction features and 2048 output columns; its larger values and bank allocations change feasibility. BF16 N1 takes a very different shape again: 16 reduction features and all 14,336 outputs. A good-looking rectangular GEMM is not necessarily the winner once output accumulation and bank allocation are included.</p>
+<p>For GEMV, <code>search.py:610–612</code> aligns reduction tiles to quantization block size and output tiles to the least common multiple of MVU lanes and head dimension. <code>:645–653</code> first tries output-only tiling, then reduction+output tiling if needed. <code>:318–360</code> tests scratchpad capacity, scores latency, and prefers less traffic among candidates within a tolerance of the best score. It is a constrained search with preferences, not proof of a global hardware optimum. The matrix search uses Interstellar mappings and a similar near-best-runtime preference; the saved runs do not retain rejected candidates. Therefore “it chose this because it minimizes this cost among admitted mappings” is supported; an exact winner-versus-runner-up explanation is <strong>unknown</strong>.</p>
+<p>Between NF4 N7 and N60 the major projection outer weight shapes mostly remain the same. Their row dimension grows, raising useful MACs and output traffic, but the 66-cycle MU ingestion floor remains. Attention score and softmax tensors grow directly with N. This explains the distinction between the large N1→N7 step and the much smaller N7→N60 growth. See <a href="a_category_time.svg">Figure A</a>, <a href="b_utilization.svg">Figure B</a>, and the shape table above.</p>
+<h3 id="26-account-for-all-59810270-ms-of-the-nf4-n1n7-increase">2.6 Account for all 59.810270 ms of the NF4 N1→N7 increase</h3>
+<p>Source: <code>A(target_nf4_n1/target_nf4_n7).components_ms</code>, also <a href="/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/components.csv">components.csv</a>. No overlap is double-counted: category sums use kernel spans, not resource service sums.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>N1 ms</th>
+<th>N7 ms</th>
+<th>Increase ms</th>
+<th>Share of increase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantize / layout / cache</td>
+<td>3.191738</td>
+<td>3.270470</td>
+<td>+0.078732</td>
+<td>0.13%</td>
+</tr>
+<tr>
+<td>Norm / rotary / other</td>
+<td>0.255331</td>
+<td>0.782073</td>
+<td>+0.526742</td>
+<td>0.88%</td>
+</tr>
+<tr>
+<td>Attention projections</td>
+<td>12.150656</td>
+<td>22.088896</td>
+<td>+9.938240</td>
+<td>16.62%</td>
+</tr>
+<tr>
+<td>Attention products + softmax</td>
+<td>9.017280</td>
+<td>10.818880</td>
+<td>+1.801600</td>
+<td>3.01%</td>
+</tr>
+<tr>
+<td>FFN projections + fused tails</td>
+<td>48.418400</td>
+<td>91.799680</td>
+<td>+43.381280</td>
+<td>72.53%</td>
+</tr>
+<tr>
+<td>Vocabulary head</td>
+<td>4.395153</td>
+<td>8.478829</td>
+<td>+4.083676</td>
+<td>6.83%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The projection/head categories contribute <strong>57.403196 ms (95.98%)</strong> of the increase; everything else contributes <strong>2.407074 ms</strong>. Their compute-service demand rises from <strong>59.104576 to 120.971086 ms</strong>, an increase of <strong>61.866510 ms</strong>. Exposed transfer time in those kernels correspondingly falls, so the service increase is larger than the elapsed increase. Source: folded <code>records</code> for those categories, multiplied by <code>A(run).kernels.layer_multiplier</code>.</p>
+<p><strong>How much is tile loading?</strong> The gate reconstruction identifies 16,896/16,900 = <strong>99.976%</strong> of its N7 compute charge with the ingestion-limited steady term. But loading overlaps useful arithmetic and bank traffic, and N1 uses a different engine. It would be wrong to label all 946,176 steady cycles “wasted,” or claim an exact causal whole-model tile-loading penalty from an export that never records internal tile-load events. The defensible attribution is: the 95.98% projection/head portion is where this mechanism operates; the exact tile-ingestion-only counterfactual for all kernels is <strong>not identifiable</strong> from these runs. Removing the ingestion floor can expose bank traffic, DRAM, or arithmetic instead.</p>
+<p>An upper opportunity budget at fixed traffic comes from each kernel's <strong>span minus its DRAM service</strong>. At NF4 N7 that sums to <strong>64.951948 ms</strong>; at N60, <strong>63.519264 ms</strong>. These are all compute-only intervals, including useful computation and non-projection work, not guaranteed removable ingestion stalls. Ideal payload transfer alone gives an even looser floor because it drops access startup and dependency gaps. Part 4 uses these only as ceilings, not projected achieved speedups.</p>
+<h3 id="27-where-each-resource-is-idle">2.7 Where each resource is idle</h3>
+<p>The whole-target figures below expand repeats and apply the layer factors. <code>MU busy</code> and <code>MVU busy</code> overlap for fused events; <code>compute union</code> counts those intervals once. Idle = elapsed − that resource's busy union. Because <code>busy_any=total_cycles</code> in every saved probe, compute-idle means DRAM is active, and DRAM-idle means some compute resource is active. It does <strong>not</strong> mean both engines are free. Source: each <code>O(run).records,skips</code>, unioned and weighted using <code>A(run).kernels.layer_multiplier</code>; cross-checked with <code>A(run).compute_busy_ms,dram_busy_ms</code>. <a href="c_resource_busy.svg">Figure C</a> shows the same data.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Elapsed ms</th>
+<th>MU busy</th>
+<th>MU idle</th>
+<th>MVU busy</th>
+<th>MVU idle</th>
+<th>Compute union</th>
+<th>DRAM busy</th>
+<th>DRAM idle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>nf4_n1</td>
+<td>77.428558</td>
+<td>0.000550</td>
+<td>77.428008</td>
+<td>70.050656</td>
+<td>7.377902</td>
+<td>70.051206</td>
+<td>69.342876</td>
+<td>8.085682</td>
+</tr>
+<tr>
+<td>nf4_n7</td>
+<td>137.238828</td>
+<td>130.002292</td>
+<td>7.236536</td>
+<td>124.778208</td>
+<td>12.460620</td>
+<td>133.920340</td>
+<td>72.286880</td>
+<td>64.951948</td>
+</tr>
+<tr>
+<td>nf4_n24</td>
+<td>142.663239</td>
+<td>130.034882</td>
+<td>12.628357</td>
+<td>128.498624</td>
+<td>14.164615</td>
+<td>138.182594</td>
+<td>77.924511</td>
+<td>64.738728</td>
+</tr>
+<tr>
+<td>nf4_n60</td>
+<td>154.386650</td>
+<td>130.358978</td>
+<td>24.027672</td>
+<td>137.693952</td>
+<td>16.692698</td>
+<td>147.380290</td>
+<td>90.867386</td>
+<td>63.519264</td>
+</tr>
+<tr>
+<td>bf16_n1</td>
+<td>260.986160</td>
+<td>0.000550</td>
+<td>260.985610</td>
+<td>253.877984</td>
+<td>7.108176</td>
+<td>253.878534</td>
+<td>246.428002</td>
+<td>14.558158</td>
+</tr>
+<tr>
+<td>bf16_n7</td>
+<td>257.100847</td>
+<td>131.250170</td>
+<td>125.850677</td>
+<td>121.733664</td>
+<td>135.367183</td>
+<td>133.202138</td>
+<td>248.979778</td>
+<td>8.121069</td>
+</tr>
+<tr>
+<td>bf16_n60</td>
+<td>283.796921</td>
+<td>131.173370</td>
+<td>152.623551</td>
+<td>136.499840</td>
+<td>147.297081</td>
+<td>146.060666</td>
+<td>276.403710</td>
+<td>7.393211</td>
+</tr>
+</tbody>
+</table></div>
+<p>At NF4 N1 the MU is idle almost throughout; its small activity is the rotary-setup matmul. The MVU frequently waits for the next projection chunk. At NF4 N7, MU-idle intervals cluster in standalone vector work (softmax, norms, rotary, quantization), transfer-only layout/cache work, and projection fill/drain. The MVU is reported idle during the bare head and bare matrix stages, plus transfer-only intervals. At BF16 N7, both compute paths spend much more time waiting for DRAM-fed chunks. <a href="d_gate_timeline.svg">Figure D</a> shows these three cases at chunk resolution.</p>
+<p>NF4 N7 idle-time attribution by category follows. Entries add exactly to each resource's idle total. This is a location-based accounting: an MU-idle interval within a norm is expected, not an MU stall to optimize independently. Source: per-kernel span minus per-kernel resource union, weighted by layer count.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>MU idle ms</th>
+<th>MVU idle ms</th>
+<th>DRAM idle ms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quantize / layout / cache</td>
+<td>3.270470</td>
+<td>1.140550</td>
+<td>0.076544</td>
+</tr>
+<tr>
+<td>Norm / rotary / other</td>
+<td>0.781523</td>
+<td>0.419353</td>
+<td>0.272062</td>
+</tr>
+<tr>
+<td>Attention projections</td>
+<td>0.437440</td>
+<td>0.572992</td>
+<td>9.588736</td>
+</tr>
+<tr>
+<td>Attention products + softmax</td>
+<td>1.788224</td>
+<td>0.362816</td>
+<td>7.009984</td>
+</tr>
+<tr>
+<td>FFN projections + fused tails</td>
+<td>0.945280</td>
+<td>1.486080</td>
+<td>43.887040</td>
+</tr>
+<tr>
+<td>Vocabulary head</td>
+<td>0.013599</td>
+<td>8.478829</td>
+<td>4.117582</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="28-predict-the-controls-then-inspect-them">2.8 Predict the controls, then inspect them</h3>
+<p><strong>Prediction for 256 GB/s:</strong> the gate's internal MU ingestion law has no DRAM-bandwidth variable, so its plateau should remain. Its smaller exposed transfers can improve slightly. Bandwidth-sensitive cache conversion, vector work, and attention traffic should improve more. A fourfold whole-target improvement is therefore inconsistent with this model. There is a confound: the vector utilization formula also consumes <code>bytes_per_cycle</code>, so this control changes modeled local vector feed as well as external DRAM.</p>
+<p><strong>Observed:</strong> N60 becomes <strong>136.578877 ms</strong>, from <strong>154.386650</strong>, a reduction of <strong>17.807773 ms (11.5345%)</strong>. FFN becomes <strong>91.226752</strong> from <strong>91.973248 ms</strong>, whereas attention products+softmax become <strong>12.397920</strong> from <strong>22.832704 ms</strong>. DRAM busy falls to <strong>29.288545 ms</strong>, yet compute union remains <strong>134.549182 ms</strong>. Source: <code>A(target_nf4_n60_bw256/target_nf4_n60).{total_ms,components_ms,dram_busy_ms,compute_busy_ms}</code>. The control supports an internal service limit; it does not isolate DRAM bandwidth cleanly.</p>
+<p><strong>Prediction for 8×64:</strong> reducing the input-feature partition from 64 to 8 changes one tile's ingestion from <code>64+2=66</code> to <code>8+2=10</code>, but a fixed 4096×256 chunk now needs <code>(4096/8)×(256/64)=2048</code> tiles, eight times as many. With N7 fitting below both ingestion limits, the predicted steady charge rises from <code>256×66=16896</code> to <code>2048×10=20480</code> cycles, <strong>1.212121×</strong>. More useful occupancy per tile does not compensate for more tile startups. The MU peak also falls from 4096 to 512 MACs/cycle; this is not an equal-area redesign.</p>
+<p><strong>Observed:</strong> gate charges <strong>20,482 cycles/chunk</strong>, or <strong>1,146,992 cycles over 56 chunks</strong>, very close to the 20,480 steady prediction. Its reported utilization rises to <strong>69.99347%</strong>, yet its span worsens to <strong>1,156,227 cycles</strong> from 955,635. Whole target becomes <strong>164.435413 ms</strong>, up from 137.238828; the exact whole-target value is in <code>A(target_nf4_n7_array8x64).total_ms</code>. Attention also loses reuse: QKᵀ's KV-labeled reads increase from <strong>1,605,632 to 6,422,528 bytes/layer</strong>. Source: the control's gate <code>operations.{ideal_cycles,utilization,count,total_compute_cycles}</code>, <code>kernels.span</code>, and expanded attention <code>records.bytes</code>. The array control therefore confirms the predicted gate mechanism while adding retiling/traffic effects elsewhere.</p></main></html>
