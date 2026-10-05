@@ -1,6 +1,8 @@
 # Voyager / Sphinx target briefing
 
-Start with [briefing.html](briefing.html), or read [briefing.md](briefing.md). The six parts follow the requested order. [Every-kernel rankings](part2_all_kernels.html) supplement Part 2.
+For the short version, read [roofline_progress_summary.md](roofline_progress_summary.md): what the roofline analysis established stage by stage (July to October), the bottlenecks, the unconfirmed assumptions, and the candidate solutions, each with pointers to data and code.
+
+For the full source-level walk-through, start with [briefing.html](briefing.html), or read [briefing.md](briefing.md). The six parts follow the requested order. [Every-kernel rankings](part2_all_kernels.html) supplement Part 2.
 
 Open [trace_viewer.html](trace_viewer.html) directly in a modern browser. It embeds the seven original Perfetto traces and companion fold metadata; it works offline. Select a schedule, focus a kernel, toggle fold expansion, and hover events for bytes/cycles. Timeline values describe the one-layer probe; full-target totals are shown separately.
 

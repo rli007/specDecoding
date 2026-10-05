@@ -1,0 +1,157 @@
+{
+  "scope": "Saved 2026-09-07 oracle-replay acceptance; compiler-projected 32 GB/s, 64 vector lanes, 1.75 MiB. Not validated exact quantized tree performance.",
+  "source_summary": "voyager_out/eagle3_search_20260907/quant_final_summary.json",
+  "candidates": [
+    {
+      "name": "N28_D5_K6",
+      "source_trace": "run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_final/N28_D5_K6.json",
+      "rounds": 416,
+      "committed_tokens_histogram": {
+        "1": 45,
+        "2": 37,
+        "3": 81,
+        "4": 59,
+        "5": 49,
+        "6": 38,
+        "7": 107
+      },
+      "max_committed_tokens": 7,
+      "hits_at_seven": 107,
+      "fraction_at_seven": 0.25721153846153844,
+      "fraction_at_seven_excluding_final_rounds": 0.2623762376237624,
+      "ms_per_token": 49.201879473214284,
+      "mean_round_ms": 215.25822269531247,
+      "tokens_per_round": 4.375,
+      "tokens_per_second": 20.324426845206276
+    },
+    {
+      "name": "N24_D5_K6",
+      "source_trace": "run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_final/N24_D5_K6.json",
+      "rounds": 424,
+      "committed_tokens_histogram": {
+        "1": 47,
+        "2": 44,
+        "3": 82,
+        "4": 61,
+        "5": 49,
+        "6": 37,
+        "7": 104
+      },
+      "max_committed_tokens": 7,
+      "hits_at_seven": 104,
+      "fraction_at_seven": 0.24528301886792453,
+      "fraction_at_seven_excluding_final_rounds": 0.2524271844660194,
+      "ms_per_token": 49.418778537225265,
+      "mean_round_ms": 212.12777579658015,
+      "tokens_per_round": 4.2924528301886795,
+      "tokens_per_second": 20.23522291727098
+    },
+    {
+      "name": "N60_D5_K10",
+      "source_trace": "run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_final/N60_D5_K10.json",
+      "rounds": 378,
+      "committed_tokens_histogram": {
+        "1": 26,
+        "2": 39,
+        "3": 50,
+        "4": 49,
+        "5": 40,
+        "6": 48,
+        "7": 126
+      },
+      "max_committed_tokens": 7,
+      "hits_at_seven": 126,
+      "fraction_at_seven": 0.3333333333333333,
+      "fraction_at_seven_excluding_final_rounds": 0.3360655737704918,
+      "ms_per_token": 51.199598147115395,
+      "mean_round_ms": 246.51658367129633,
+      "tokens_per_round": 4.814814814814815,
+      "tokens_per_second": 19.53140329591318
+    }
+  ],
+  "twofold_target": {
+    "reference": "N24_D5_K6",
+    "max_ms_per_committed_token": 24.709389268612632,
+    "min_tokens_per_second": 40.47044583454196,
+    "required_mean_tokens_by_assumed_complete_round_ms": {
+      "180": 7.284680250217553,
+      "200": 8.094089166908393,
+      "220": 8.903498083599231,
+      "240": 9.712907000290071,
+      "250": 10.11761145863549
+    },
+    "these_round_times_are_hypothetical": true
+  },
+  "illustrative_constant_survival_chain": {
+    "formula": "tau=sum(p**i for i in range(K+1)); includes one guaranteed/correction token; p is constant conditional prefix survival, not measured marginal token accuracy",
+    "values": [
+      {
+        "K": 10,
+        "p": 0.8,
+        "tau": 4.570503270400001
+      },
+      {
+        "K": 10,
+        "p": 0.9,
+        "tau": 6.861894039100001
+      },
+      {
+        "K": 10,
+        "p": 0.94,
+        "tau": 8.228363212513235
+      },
+      {
+        "K": 10,
+        "p": 0.95,
+        "tau": 8.623998154470799
+      },
+      {
+        "K": 12,
+        "p": 0.8,
+        "tau": 4.725122093056001
+      },
+      {
+        "K": 12,
+        "p": 0.9,
+        "tau": 7.458134171671001
+      },
+      {
+        "K": 12,
+        "p": 0.94,
+        "tau": 9.210581734576694
+      },
+      {
+        "K": 12,
+        "p": 0.95,
+        "tau": 9.733158334409895
+      },
+      {
+        "K": 16,
+        "p": 0.8,
+        "tau": 4.887410009315738
+      },
+      {
+        "K": 16,
+        "p": 0.9,
+        "tau": 8.332281830033343
+      },
+      {
+        "K": 16,
+        "p": 0.94,
+        "tau": 10.845336110265748
+      },
+      {
+        "K": 16,
+        "p": 0.95,
+        "tau": 11.637593295616448
+      }
+    ]
+  },
+  "long_span_scenario": {
+    "assumed_round_ms": 250,
+    "success_committed_tokens": 32,
+    "failure_committed_tokens": 4.2924528301886795,
+    "required_success_fraction_for_2x": 0.21023725386971806,
+    "assumptions": "Hypothetical complete round time; failure preserves old acceptance; no general-workload hit rate is inferred."
+  }
+}
