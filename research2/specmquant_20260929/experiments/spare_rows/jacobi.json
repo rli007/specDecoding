@@ -1,0 +1,90 @@
+{
+  "status": "complete",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "precision": "BF16",
+  "source_sha256": "630a39910cae29950567d48b49e42ddaeef8d6adee9238924413915dc01ea2b1",
+  "reference_sha256": "64bb34e467062fb7cdc4368764b6544d9ab4acc8ea89042ef51aaa27d3135d71",
+  "method": "persistent single-chain Jacobi, repeated-token initialization",
+  "elapsed_seconds": 92.233111087,
+  "candidates": [
+    {
+      "horizon": 8,
+      "training": {
+        "tokens": 532,
+        "rounds": 510,
+        "tokens_per_round": 1.0431372549019609,
+        "greedy_equal_turns": 5,
+        "turns": 6
+      },
+      "heldout": {
+        "tokens": 489,
+        "rounds": 480,
+        "tokens_per_round": 1.01875,
+        "greedy_equal_turns": 4,
+        "turns": 6
+      },
+      "all": {
+        "tokens": 1021,
+        "rounds": 990,
+        "tokens_per_round": 1.0313131313131314,
+        "greedy_equal_turns": 9,
+        "turns": 12
+      }
+    },
+    {
+      "horizon": 16,
+      "training": {
+        "tokens": 522,
+        "rounds": 499,
+        "tokens_per_round": 1.0460921843687374,
+        "greedy_equal_turns": 3,
+        "turns": 6
+      },
+      "heldout": {
+        "tokens": 489,
+        "rounds": 477,
+        "tokens_per_round": 1.0251572327044025,
+        "greedy_equal_turns": 5,
+        "turns": 6
+      },
+      "all": {
+        "tokens": 1011,
+        "rounds": 976,
+        "tokens_per_round": 1.035860655737705,
+        "greedy_equal_turns": 8,
+        "turns": 12
+      }
+    },
+    {
+      "horizon": 32,
+      "training": {
+        "tokens": 522,
+        "rounds": 505,
+        "tokens_per_round": 1.0336633663366337,
+        "greedy_equal_turns": 2,
+        "turns": 6
+      },
+      "heldout": {
+        "tokens": 489,
+        "rounds": 480,
+        "tokens_per_round": 1.01875,
+        "greedy_equal_turns": 4,
+        "turns": 6
+      },
+      "all": {
+        "tokens": 1011,
+        "rounds": 985,
+        "tokens_per_round": 1.0263959390862945,
+        "greedy_equal_turns": 6,
+        "turns": 12
+      }
+    }
+  ],
+  "raw_source_file": "specdecoding_jacobi_20261004.json",
+  "raw_sha256": "0abfca46cd8ecfb289a0ae2a35ca3cb07e37635b6d233e421648585e45593a66",
+  "limitations": [
+    "Some outputs differ from sequential BF16: do not claim exact acceleration.",
+    "Reported tokens/round describes actual emitted sequences, including divergent ones.",
+    "This single-chain baseline does not implement a Lookahead n-gram pool."
+  ]
+}

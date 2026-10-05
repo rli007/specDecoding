@@ -1,12 +1,29 @@
 # Roofline findings: progress summary and options
 
-Last updated 2026-10-04. This is the short entry point. It records what the
+Last updated 2026-10-05. This is the short entry point. It records what the
 compute/memory roofline analysis has established, in the order we learned it,
 with pointers to the data and code behind each step. The full source-level
 walk-through is [briefing.md](briefing.md).
 
 **All timings are Voyager cost-model estimates, not silicon or GPU
 measurements.** Model: Llama-3.1-8B unless a stage says otherwise.
+
+**October 4 experimental follow-up:** [spare-row search results](../experiments/spare_rows/README.md)
+now cover deeper/reserved-path EAGLE, lookup augmentation, a small frozen-backbone
+forecasting pilot, and persistent Jacobi. None established the requested 2×
+gain; the original 24-node EAGLE remains best on the matched comparison.
+
+**October 5 DPara/future-feature follow-up:** [implementation and results](../experiments/future_features/README.md)
+cover five training campaigns and 26 trained configurations. On a new BF16
+sequential-reference evaluation, ordinary DFlash reaches 3.567 useful tokens per
+round, the best all-endpoint grid 2.200, and the broader shared-target forecast
+bank 1.326. Forecast isolation works, but conditional proposal quality remains
+the bottleneck. These are proposal-replay results, not live throughput or a
+matched replacement for the older NF4 EAGLE comparison.
+
+**Research directions:** [useful compute beyond larger EAGLE trees](useful_compute_directions.md)
+connects recent conditional parallel drafting, rejected-state reuse, and endpoint
+forecasting to concrete Sphinx row budgets and the measured requirements for 2×.
 
 Vocabulary: **MU** = the 64×64 matrix array (`mma` in the compiler).
 **MVU** = the vector unit (`vector`). **N** = token rows processed in one

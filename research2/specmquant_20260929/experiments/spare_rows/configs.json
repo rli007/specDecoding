@@ -1,0 +1,90 @@
+[
+  {
+    "name": "N24_D5_K6_control",
+    "nodes": 24,
+    "depth": 5,
+    "width": 6
+  },
+  {
+    "name": "N24_D9_K4",
+    "nodes": 24,
+    "depth": 9,
+    "width": 4,
+    "spine": false
+  },
+  {
+    "name": "N24_D9_K4_spine",
+    "nodes": 24,
+    "depth": 9,
+    "width": 4,
+    "spine": true
+  },
+  {
+    "name": "N24_D13_K2",
+    "nodes": 24,
+    "depth": 13,
+    "width": 2,
+    "spine": false
+  },
+  {
+    "name": "N24_D13_K2_spine",
+    "nodes": 24,
+    "depth": 13,
+    "width": 2,
+    "spine": true
+  },
+  {
+    "name": "N24_D13_K4",
+    "nodes": 24,
+    "depth": 13,
+    "width": 4,
+    "spine": false
+  },
+  {
+    "name": "N24_D13_K4_spine",
+    "nodes": 24,
+    "depth": 13,
+    "width": 4,
+    "spine": true
+  },
+  {
+    "name": "N24_D5_K6_lookup60",
+    "nodes": 24,
+    "depth": 5,
+    "width": 6,
+    "lookup": {
+      "span": 8,
+      "branches": 2,
+      "min_match": 1,
+      "max_match": 8
+    },
+    "row_budget": 60
+  },
+  {
+    "name": "N24_D5_K6_longcopy60",
+    "nodes": 24,
+    "depth": 5,
+    "width": 6,
+    "lookup": {
+      "span": 32,
+      "branches": 2,
+      "min_match": 2,
+      "max_match": 8
+    },
+    "row_budget": 60
+  },
+  {
+    "name": "N24_D9_K4_spine_lookup60",
+    "nodes": 24,
+    "depth": 9,
+    "width": 4,
+    "spine": true,
+    "lookup": {
+      "span": 8,
+      "branches": 2,
+      "min_match": 1,
+      "max_match": 8
+    },
+    "row_budget": 60
+  }
+]

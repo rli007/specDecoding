@@ -1,0 +1,284 @@
+{
+  "status": "complete",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "precision": "BF16, eager attention, floating KV",
+  "seed": 0,
+  "steps": 120,
+  "horizon": 12,
+  "rank": 8,
+  "train_ids": [
+    81,
+    91,
+    101,
+    111,
+    121,
+    131
+  ],
+  "heldout_ids": [
+    82,
+    92,
+    102,
+    112,
+    122,
+    132
+  ],
+  "trainable_parameters": 3457024,
+  "source_sha256": "630a39910cae29950567d48b49e42ddaeef8d6adee9238924413915dc01ea2b1",
+  "limitations": [
+    "Tiny six-prompt clean-endpoint training pilot; no endpoint recovery training.",
+    "Acceptance assumes an available forecast at the correct endpoint.",
+    "No NF4, mixed-mask compiler cost, or end-to-end speed measurement."
+  ],
+  "losses": [
+    {
+      "step": 1,
+      "loss": 9.134544372558594
+    },
+    {
+      "step": 21,
+      "loss": 5.288033962249756
+    },
+    {
+      "step": 41,
+      "loss": 2.5702691078186035
+    },
+    {
+      "step": 61,
+      "loss": 5.233882427215576
+    },
+    {
+      "step": 81,
+      "loss": 3.5844626426696777
+    },
+    {
+      "step": 101,
+      "loss": 1.872442603111267
+    },
+    {
+      "step": 120,
+      "loss": 4.152434349060059
+    }
+  ],
+  "training": {
+    "4": {
+      "tokens": 532,
+      "rounds": 268,
+      "tokens_per_round": 1.9850746268656716,
+      "prefix_survival": [
+        0.7126865671641791,
+        0.23880597014925373,
+        0.033582089552238806,
+        0.0
+      ],
+      "turns": [
+        {
+          "question_id": 81,
+          "tokens": 96,
+          "rounds": 50,
+          "tokens_per_round": 1.92
+        },
+        {
+          "question_id": 91,
+          "tokens": 96,
+          "rounds": 49,
+          "tokens_per_round": 1.9591836734693877
+        },
+        {
+          "question_id": 101,
+          "tokens": 52,
+          "rounds": 28,
+          "tokens_per_round": 1.8571428571428572
+        },
+        {
+          "question_id": 111,
+          "tokens": 96,
+          "rounds": 42,
+          "tokens_per_round": 2.2857142857142856
+        },
+        {
+          "question_id": 121,
+          "tokens": 96,
+          "rounds": 51,
+          "tokens_per_round": 1.8823529411764706
+        },
+        {
+          "question_id": 131,
+          "tokens": 96,
+          "rounds": 48,
+          "tokens_per_round": 2.0
+        }
+      ]
+    },
+    "8": {
+      "tokens": 532,
+      "rounds": 268,
+      "tokens_per_round": 1.9850746268656716,
+      "prefix_survival": [
+        0.7126865671641791,
+        0.23880597014925373,
+        0.033582089552238806,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "turns": [
+        {
+          "question_id": 81,
+          "tokens": 96,
+          "rounds": 50,
+          "tokens_per_round": 1.92
+        },
+        {
+          "question_id": 91,
+          "tokens": 96,
+          "rounds": 49,
+          "tokens_per_round": 1.9591836734693877
+        },
+        {
+          "question_id": 101,
+          "tokens": 52,
+          "rounds": 28,
+          "tokens_per_round": 1.8571428571428572
+        },
+        {
+          "question_id": 111,
+          "tokens": 96,
+          "rounds": 42,
+          "tokens_per_round": 2.2857142857142856
+        },
+        {
+          "question_id": 121,
+          "tokens": 96,
+          "rounds": 51,
+          "tokens_per_round": 1.8823529411764706
+        },
+        {
+          "question_id": 131,
+          "tokens": 96,
+          "rounds": 48,
+          "tokens_per_round": 2.0
+        }
+      ]
+    },
+    "12": {
+      "tokens": 532,
+      "rounds": 268,
+      "tokens_per_round": 1.9850746268656716,
+      "prefix_survival": [
+        0.7126865671641791,
+        0.23880597014925373,
+        0.033582089552238806,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "turns": [
+        {
+          "question_id": 81,
+          "tokens": 96,
+          "rounds": 50,
+          "tokens_per_round": 1.92
+        },
+        {
+          "question_id": 91,
+          "tokens": 96,
+          "rounds": 49,
+          "tokens_per_round": 1.9591836734693877
+        },
+        {
+          "question_id": 101,
+          "tokens": 52,
+          "rounds": 28,
+          "tokens_per_round": 1.8571428571428572
+        },
+        {
+          "question_id": 111,
+          "tokens": 96,
+          "rounds": 42,
+          "tokens_per_round": 2.2857142857142856
+        },
+        {
+          "question_id": 121,
+          "tokens": 96,
+          "rounds": 51,
+          "tokens_per_round": 1.8823529411764706
+        },
+        {
+          "question_id": 131,
+          "tokens": 96,
+          "rounds": 48,
+          "tokens_per_round": 2.0
+        }
+      ]
+    }
+  },
+  "selected_horizon": 4,
+  "heldout": {
+    "4": {
+      "tokens": 489,
+      "rounds": 255,
+      "tokens_per_round": 1.9176470588235295,
+      "prefix_survival": [
+        0.6941176470588235,
+        0.21176470588235294,
+        0.011764705882352941,
+        0.0
+      ],
+      "turns": [
+        {
+          "question_id": 82,
+          "tokens": 96,
+          "rounds": 49,
+          "tokens_per_round": 1.9591836734693877
+        },
+        {
+          "question_id": 92,
+          "tokens": 96,
+          "rounds": 55,
+          "tokens_per_round": 1.7454545454545454
+        },
+        {
+          "question_id": 102,
+          "tokens": 96,
+          "rounds": 45,
+          "tokens_per_round": 2.1333333333333333
+        },
+        {
+          "question_id": 112,
+          "tokens": 96,
+          "rounds": 45,
+          "tokens_per_round": 2.1333333333333333
+        },
+        {
+          "question_id": 122,
+          "tokens": 96,
+          "rounds": 56,
+          "tokens_per_round": 1.7142857142857142
+        },
+        {
+          "question_id": 132,
+          "tokens": 9,
+          "rounds": 5,
+          "tokens_per_round": 1.8
+        }
+      ]
+    }
+  },
+  "verification_isolation": {
+    "max_abs_logit_difference": 1.03125,
+    "causal_vs_packed_argmax_equal": false,
+    "causal_vs_packed_argmax_mismatches": 1,
+    "forecast_perturbation_bitwise_equal": true,
+    "verify_rows": 24,
+    "forecast_rows": 36
+  },
+  "elapsed_seconds": 123.232139227
+}

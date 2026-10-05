@@ -40,7 +40,17 @@ def install(layer):
                    "        self._search_expansions += 1\n")
     namespace = dict(inspect.unwrap(original).__globals__)
     namespace['_search_should_stop'] = should_stop
-    exec(compile(source.replace(needle,replacement),'<eagle3-exact-bound>','exec'),namespace)
+    source_patched = source.replace(needle,replacement)
+    selection = '    top_scores_index = top_scores.indices\n'
+    if source_patched.count(selection) != 1:
+        raise RuntimeError('Pinned EAGLE tree selection changed')
+    from tools.spare_rows_search import select_spine
+    namespace['_search_select_spine'] = select_spine
+    source_patched = source_patched.replace(selection, selection +
+        "    if getattr(self, '_search_spine', False):\n"
+        "        pool_parents = torch.cat(parents_list, dim=0).repeat_interleave(top_k).long()\n"
+        "        top_scores_index = _search_select_spine(scores_list, pool_parents, total_tokens, top_k)\n")
+    exec(compile(source_patched,'<eagle3-exact-bound>','exec'),namespace)
     layer.topK_genrate = types.MethodType(namespace['topK_genrate'],layer)
     return {'upstream_function_sha256':hashlib.sha256(source.encode()).hexdigest(),
             'rule':'max future score < top-N cutoff, with strict cutoff gap'}

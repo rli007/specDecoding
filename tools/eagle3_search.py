@@ -55,6 +55,10 @@ def validate_config(config):
     n,d,k = (config[key] for key in ("nodes", "depth", "width"))
     if min(n,k) < 1 or d < 0 or n - 1 > k + d*k*k:
         raise ValueError(f"Invalid candidate-pool capacity: {config}")
+    if config.get('spine') and config.get('early_stop'):
+        raise ValueError('A reserved deep spine requires full expansion')
+    if config.get('lookup') and config.get('row_budget', n) < n:
+        raise ValueError('Lookup row budget must preserve the base tree')
 
 
 def set_config(model, config):
@@ -64,6 +68,7 @@ def set_config(model, config):
     layer.depth = config["depth"]
     layer.top_k = config["width"]
     layer._search_early_stop = config.get('early_stop',False)
+    layer._search_spine = config.get('spine',False)
     layer.init_tree()
 
 
@@ -227,12 +232,24 @@ def generate_from_reference(model, prompt, tokens, all_features, config, verify_
         draft_ids = draft[0].tolist()
         best_path,best_count = longest_match(retrieve.tolist(),draft_ids,tokens,offset)
         assert best_count >= 1 and draft_ids[0] == tokens[offset]
-        rows.append({'prefix':prefix+offset,'nodes':draft.shape[1],'depth':actual_depth,
+        extra = {}
+        nodes = draft.shape[1]
+        if chosen.get('lookup'):
+            from tools.spare_rows_search import lookup_paths, extend_paths, matched_prefix
+            known = all_ids[0,:prefix+offset+1].tolist()
+            proposals = [[draft_ids[0]] + path for path in lookup_paths(known, **chosen['lookup'])]
+            base_paths = [[draft_ids[i] for i in path if i >= 0] for path in retrieve.tolist()]
+            paths, nodes = extend_paths(base_paths, proposals, chosen['row_budget'])
+            combined_count = matched_prefix(paths, tokens, offset)
+            extra = {'base_appended': best_count, 'lookup_added_tokens': combined_count-best_count,
+                     'lookup_proposals': len(proposals), 'base_nodes': draft.shape[1]}
+            best_count = combined_count
+        rows.append({'prefix':prefix+offset,'nodes':nodes,'depth':actual_depth,
                      'configured_depth':chosen['depth'],'bound_checks':bound_checks,'bound_tree_verified':compared,
                      'width':chosen['width'],'carry_width':carry,'initial_carry':offset==0,
                      'appended':best_count,'raw_appended':best_count,'tree_max_depth':int(positions.max()),
                      'candidate_pool':chosen['width']+actual_depth*chosen['width']**2,
-                     'draft_speculative_slots':actual_depth*chosen['width'],'recent_before':recent})
+                     'draft_speculative_slots':actual_depth*chosen['width'],'recent_before':recent, **extra})
         features = all_features[:,prefix+offset:prefix+offset+best_count].to(device)
         offset += best_count
         recent = .75*recent + .25*best_count
@@ -273,6 +290,8 @@ def main():
         configs = configs[:1] + [configurations()[6]]
     for config in configs:
         validate_config(config)
+        if config.get('lookup') and not args.oracle:
+            raise ValueError('Lookup augmentation currently supports proposal oracle replay only')
     model = EaModel.from_pretrained(base_model_path=TARGET, ea_model_path=DRAFT,
         torch_dtype=torch.bfloat16, low_cpu_mem_usage=True, device_map="auto",
         use_eagle3=True, total_token=60, depth=5, top_k=10).eval()
@@ -282,7 +301,8 @@ def main():
     provenance = {'model_config_cache_paths':{
         key:str(try_to_load_from_cache(key,'config.json')) for key in (TARGET,DRAFT)},
         'source_sha256':{name:hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest()
-                         for name in ('eagle3_search.py','eagle3_quantization.py','eagle3_early_stop.py')},
+                         for name in ('eagle3_search.py','eagle3_quantization.py','eagle3_early_stop.py',
+                                      'spare_rows_search.py')},
                   'early_stop':bound_provenance}
     if args.precision != 'bf16':
         from tools.eagle3_quantization import Quantizer,install
