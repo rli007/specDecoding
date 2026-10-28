@@ -1,0 +1,105 @@
+{
+  "jack160": {
+    "fixed": {
+      "steps": 696,
+      "mean_accepted": 6.35632183908046,
+      "proposed_nodes": 8587,
+      "utilization": 0.5151973914056132,
+      "guard_only_rounds": 47,
+      "tokens_per_second": 33.38914690581234
+    },
+    "chain": {
+      "steps": 706,
+      "mean_accepted": 6.252124645892351,
+      "proposed_nodes": 7086,
+      "utilization": 0.6229184307084392,
+      "guard_only_rounds": 46,
+      "tokens_per_second": 35.31670332891414
+    },
+    "hybrid": {
+      "steps": 680,
+      "mean_accepted": 6.529411764705882,
+      "proposed_nodes": 9103,
+      "utilization": 0.48775129078325824,
+      "guard_only_rounds": 46,
+      "tokens_per_second": 34.14505338737408
+    },
+    "tree": {
+      "steps": 651,
+      "mean_accepted": 6.864823348694316,
+      "proposed_nodes": 12191,
+      "utilization": 0.3665819046837831,
+      "guard_only_rounds": 45,
+      "tokens_per_second": 33.285692836964714
+    }
+  },
+  "jack68": {
+    "fixed": {
+      "steps": 956,
+      "mean_accepted": 4.355648535564853,
+      "proposed_nodes": 12056,
+      "utilization": 0.34538818845388186,
+      "guard_only_rounds": 48,
+      "tokens_per_second": 30.488615523180002
+    },
+    "chain": {
+      "steps": 948,
+      "mean_accepted": 4.40084388185654,
+      "proposed_nodes": 11367,
+      "utilization": 0.3670273599014692,
+      "guard_only_rounds": 46,
+      "tokens_per_second": 31.046496479199405
+    },
+    "hybrid": {
+      "steps": 920,
+      "mean_accepted": 4.565217391304348,
+      "proposed_nodes": 13840,
+      "utilization": 0.30346820809248554,
+      "guard_only_rounds": 47,
+      "tokens_per_second": 31.047356520829947
+    },
+    "tree": {
+      "steps": 921,
+      "mean_accepted": 4.559174809989142,
+      "proposed_nodes": 14678,
+      "utilization": 0.28607439705681975,
+      "guard_only_rounds": 47,
+      "tokens_per_second": 30.7837713940169
+    }
+  },
+  "llama1b": {
+    "fixed": {
+      "steps": 1001,
+      "mean_accepted": 4.114885114885115,
+      "proposed_nodes": 6472,
+      "utilization": 0.636433868974042,
+      "guard_only_rounds": 50,
+      "tokens_per_second": 15.095026560653013
+    },
+    "chain": {
+      "steps": 960,
+      "mean_accepted": 4.333333333333333,
+      "proposed_nodes": 5656,
+      "utilization": 0.7355021216407355,
+      "guard_only_rounds": 51,
+      "tokens_per_second": 16.559577045155855
+    },
+    "hybrid": {
+      "steps": 899,
+      "mean_accepted": 4.695216907675195,
+      "proposed_nodes": 9555,
+      "utilization": 0.44175824175824174,
+      "guard_only_rounds": 51,
+      "tokens_per_second": 17.324040815156977
+    },
+    "tree": {
+      "steps": 1223,
+      "mean_accepted": 3.1864268192968113,
+      "proposed_nodes": 16378,
+      "utilization": 0.23794114055440224,
+      "guard_only_rounds": 51,
+      "tokens_per_second": 15.184527157492374
+    }
+  }
+}
+Artifacts written to /private/tmp/sd_acceptance_20261013

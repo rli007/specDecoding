@@ -266,7 +266,7 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=128)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--oracle", action="store_true")
-    parser.add_argument("--precision", choices=('bf16','draft_int6','target_mixed','sphinx_mixed'),default='bf16')
+    parser.add_argument("--precision", choices=('bf16','draft_int6','target_mixed','sphinx_mixed','weights_nf4'),default='bf16')
     parser.add_argument("--quantization-maps", type=Path)
     parser.add_argument("--reference-source", type=Path)
     parser.add_argument("--verify-bound", type=int,default=0)
@@ -307,10 +307,16 @@ def main():
     if args.precision != 'bf16':
         from tools.eagle3_quantization import Quantizer,install
         quantizer = Quantizer(args.quantization_maps,model.ea_layer.lm_head.weight.device,compile_kernel=True)
-        if args.precision in ('target_mixed','sphinx_mixed') and not (args.oracle and args.reference_source):
-            print('QUANTIZE TARGET',install(model.base_model,quantizer,'nf4_6'),flush=True)
-        if args.precision != 'target_mixed':
-            print('QUANTIZE DRAFT',install(model.ea_layer,quantizer,'int6'),flush=True)
+        if args.precision == 'weights_nf4':
+            # NF4 weights only; activations, attention and KV stay BF16, so
+            # the weight-quantized target's own sequential output is the reference.
+            print('QUANTIZE TARGET',install(model.base_model,quantizer,None),flush=True)
+            print('QUANTIZE DRAFT',install(model.ea_layer,quantizer,None),flush=True)
+        else:
+            if args.precision in ('target_mixed','sphinx_mixed') and not (args.oracle and args.reference_source):
+                print('QUANTIZE TARGET',install(model.base_model,quantizer,'nf4_6'),flush=True)
+            if args.precision != 'target_mixed':
+                print('QUANTIZE DRAFT',install(model.ea_layer,quantizer,'int6'),flush=True)
     tokenizer = model.get_tokenizer()
     stops = {tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids("<|eot_id|>")}
     prompts, saved_features = {}, {}
@@ -321,8 +327,8 @@ def main():
         source_evidence = next(args.reference_source.glob('N*.json'))
         evidence = json.loads(source_evidence.read_text())
         assert evidence['max_tokens'] == args.max_tokens
-        source_quant = evidence['precision'] in ('target_mixed','sphinx_mixed')
-        assert source_quant == (args.precision in ('target_mixed','sphinx_mixed'))
+        target_kind = lambda p: 'mixed' if p in ('target_mixed','sphinx_mixed') else 'nf4_weights' if p == 'weights_nf4' else 'bf16'
+        assert target_kind(evidence['precision']) == target_kind(args.precision)
         references = json.loads((args.reference_source/'baselines.json').read_text())
         write_json(baseline_file,references)
     for question in questions:

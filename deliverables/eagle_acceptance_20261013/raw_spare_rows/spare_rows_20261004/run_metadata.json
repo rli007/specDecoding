@@ -1,0 +1,27 @@
+{
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "elapsed_seconds": 362.304693452,
+  "exit_code": 0,
+  "command": [
+    "python",
+    "/repo/tools/eagle3_search.py",
+    "--output",
+    "/results/eagle3_search_20260907/spare_rows_20261004",
+    "--question-ids",
+    "81,91,101,111,121,131,82,92,102,112,122,132",
+    "--max-tokens",
+    "256",
+    "--configs",
+    "/results/eagle3_search_20260907/spare_rows_20261004/configs.json",
+    "--oracle",
+    "--precision",
+    "sphinx_mixed",
+    "--quantization-maps",
+    "/repo/quantization_maps.json",
+    "--verify-bound",
+    "0",
+    "--reference-source",
+    "/results/eagle3_search_20260907/quant_final"
+  ],
+  "estimated_resource_usd": 0.2961623486154028
+}

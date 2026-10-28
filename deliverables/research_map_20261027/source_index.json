@@ -1,0 +1,5644 @@
+[
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/__init__.py",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "symbols": []
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/account_standard_sd_spend.py",
+    "sha256": "9526bdda471963bbabe0aaeb078b4325a307b8a9cbb6d1821963d0422ee38d41",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 14,
+        "end": 66,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/analyze_sd_output_position.py",
+    "sha256": "f31c4b10c5e12cc088e8edfef137e29ee404319e36211c9764978a21c801490b",
+    "symbols": [
+      {
+        "name": "tail_cap",
+        "start": 12,
+        "end": 31,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 34,
+        "end": 67,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/check_eagle3_quantized_mask.py",
+    "sha256": "2264415a72b1f12e503d08a2ccf47c082bb8084c412d99a13ba26534695c0b1f",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 14,
+        "end": 30,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/check_sd_stopping_controller.py",
+    "sha256": "c43157aebbe2f702c515b006b22201100e985ea37b62397b4ba6df0382f0ba3b",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 17,
+        "end": 66,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/check_standard_sd_codegen.py",
+    "sha256": "e99aa6a0f54fdf2d3d36340e6a8adb5a1dc959ee18fee5fa7e855f1a541df576",
+    "symbols": [
+      {
+        "name": "report",
+        "start": 21,
+        "end": 36,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/compare_hf_vs_stripped_assisted_steps.py",
+    "sha256": "593548dfca2c4f7c6a143bb6f96555643b83cdd83c5fe1a1cf977c6dfb455e04",
+    "symbols": [
+      {
+        "name": "HfStepTrace",
+        "start": 54,
+        "end": 67,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TeeStream",
+        "start": 70,
+        "end": 90,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "log_path_for_run",
+        "start": 93,
+        "end": 95,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "current_logging_handlers",
+        "start": 98,
+        "end": 103,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "tee_run_output",
+        "start": 107,
+        "end": 154,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "capture_hf_assisted_steps",
+        "start": 158,
+        "end": 278,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 281,
+        "end": 300,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "make_model_kwargs",
+        "start": 303,
+        "end": 312,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "configure_sampling_config",
+        "start": 315,
+        "end": 327,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "configure_assistant_for_comparison",
+        "start": 330,
+        "end": 334,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "model_vocab_size",
+        "start": 337,
+        "end": 343,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_same_vocab",
+        "start": 346,
+        "end": 358,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "decode_token_list",
+        "start": 361,
+        "end": 364,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "fmt_budget",
+        "start": 367,
+        "end": 372,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_top_probs",
+        "start": 375,
+        "end": 379,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_top_prob_block",
+        "start": 382,
+        "end": 386,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_sampling_decisions",
+        "start": 389,
+        "end": 402,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_single_step",
+        "start": 405,
+        "end": 420,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_step_pair",
+        "start": 423,
+        "end": 480,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_step_count_note",
+        "start": 483,
+        "end": 495,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_comparison",
+        "start": 498,
+        "end": 589,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 592,
+        "end": 600,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 73,
+        "end": 75,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write",
+        "start": 77,
+        "end": 80,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "flush",
+        "start": 82,
+        "end": 84,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "isatty",
+        "start": 86,
+        "end": 87,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__getattr__",
+        "start": 89,
+        "end": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "replace",
+        "start": 168,
+        "end": 170,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "traced_get_candidates",
+        "start": 176,
+        "end": 190,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "traced_speculative_sampling",
+        "start": 192,
+        "end": 245,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "traced_update_candidate_strategy",
+        "start": 247,
+        "end": 268,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/eagle3_early_stop.py",
+    "sha256": "9de947711f58ea490633955a08d0291512dd53c8c23d52ad781204b27ee4bde3",
+    "symbols": [
+      {
+        "name": "safe_bound",
+        "start": 15,
+        "end": 16,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "should_stop",
+        "start": 19,
+        "end": 26,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "install",
+        "start": 29,
+        "end": 56,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/eagle3_quantization.py",
+    "sha256": "b3989a9841df5cfa5ebb73093600ec98e1898fb5fceb4181424ed3d883ed8249",
+    "symbols": [
+      {
+        "name": "lookup",
+        "start": 17,
+        "end": 19,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "quantize_last",
+        "start": 22,
+        "end": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "Quantizer",
+        "start": 32,
+        "end": 60,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AttentionTorch",
+        "start": 63,
+        "end": 72,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "install",
+        "start": 75,
+        "end": 98,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "prepare_maps",
+        "start": 101,
+        "end": 130,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 33,
+        "end": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__call__",
+        "start": 57,
+        "end": 60,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 65,
+        "end": 66,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__getattr__",
+        "start": 68,
+        "end": 69,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "matmul",
+        "start": 71,
+        "end": 72,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/eagle3_search.py",
+    "sha256": "dcff2e29c62b3c42afb53ef32903a906e6c1ef96b905737ce985d4e1294de6a0",
+    "symbols": [
+      {
+        "name": "write_json",
+        "start": 25,
+        "end": 30,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "configurations",
+        "start": 33,
+        "end": 40,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "choose_config",
+        "start": 43,
+        "end": 47,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_config",
+        "start": 50,
+        "end": 61,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "set_config",
+        "start": 64,
+        "end": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "allocate_cache",
+        "start": 75,
+        "end": 83,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate",
+        "start": 86,
+        "end": 149,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "baseline",
+        "start": 152,
+        "end": 164,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "reference_features",
+        "start": 167,
+        "end": 180,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "longest_match",
+        "start": 183,
+        "end": 193,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_from_reference",
+        "start": 196,
+        "end": 258,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 261,
+        "end": 382,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/eagle3_tree_replay.py",
+    "sha256": "c64d40dc9fc3e98e809f78bfc98d0a1f321061f03c0d46eafa2f14714beb6ba7",
+    "symbols": [
+      {
+        "name": "write_json",
+        "start": 58,
+        "end": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "raw_to_safetensors",
+        "start": 66,
+        "end": 74,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "fetch_embed",
+        "start": 77,
+        "end": 105,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_drafter",
+        "start": 108,
+        "end": 145,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "longest_match",
+        "start": 148,
+        "end": 158,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "replay_question",
+        "start": 161,
+        "end": 197,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "replay",
+        "start": 200,
+        "end": 239,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 242,
+        "end": 259,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_range",
+        "start": 85,
+        "end": 89,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/export_component_log.py",
+    "sha256": "bcba80c0ccefaf328dd14e3b41a43dcaaf8e8471247cf7b31ffd331d24f718e1",
+    "symbols": [
+      {
+        "name": "detect_format",
+        "start": 72,
+        "end": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "medusa_turn_events",
+        "start": 80,
+        "end": 103,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "baseline_turn_events",
+        "start": 106,
+        "end": 113,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "step_summary_rows",
+        "start": 116,
+        "end": 162,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "export",
+        "start": 165,
+        "end": 225,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 228,
+        "end": 238,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/future_feature_probe.py",
+    "sha256": "9a556284d95b839eabf88ff7315e5b490155ce5f37134d483bd3ff8499cc7ce9",
+    "symbols": [
+      {
+        "name": "split",
+        "start": 31,
+        "end": 32,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "prefix_match",
+        "start": 35,
+        "end": 41,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "grid_layout",
+        "start": 44,
+        "end": 66,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "LateHead",
+        "start": 69,
+        "end": 91,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "install_adapters",
+        "start": 94,
+        "end": 108,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "EndpointGrid",
+        "start": 111,
+        "end": 130,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "FutureBank",
+        "start": 133,
+        "end": 195,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "parameters",
+        "start": 198,
+        "end": 199,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "save_trainable",
+        "start": 202,
+        "end": 203,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_trainable",
+        "start": 206,
+        "end": 214,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "native",
+        "start": 218,
+        "end": 231,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "feature_prefix",
+        "start": 234,
+        "end": 236,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "prepare",
+        "start": 239,
+        "end": 277,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_records",
+        "start": 280,
+        "end": 282,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "diagnostics",
+        "start": 286,
+        "end": 321,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "make_cases",
+        "start": 325,
+        "end": 342,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "corrected_logits",
+        "start": 345,
+        "end": 347,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "next_policy_case",
+        "start": 351,
+        "end": 371,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "choose",
+        "start": 375,
+        "end": 389,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "train",
+        "start": 392,
+        "end": 456,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "replay",
+        "start": 460,
+        "end": 521,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 524,
+        "end": 622,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 75,
+        "end": 81,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 83,
+        "end": 91,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 112,
+        "end": 119,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 121,
+        "end": 130,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 140,
+        "end": 151,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 153,
+        "end": 187,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "mixture",
+        "start": 189,
+        "end": 191,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "select",
+        "start": 193,
+        "end": 195,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/generate_latency_breakdown_plots.py",
+    "sha256": "adde490db5cfca3c40695bc49321f2f6531b96aea006bc7d1fdc272986d2d761",
+    "symbols": [
+      {
+        "name": "read_json",
+        "start": 24,
+        "end": 25,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "coords",
+        "start": 28,
+        "end": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "tex_labels",
+        "start": 32,
+        "end": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "stacked_two_panel",
+        "start": 36,
+        "end": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "acceptance_figure",
+        "start": 97,
+        "end": 171,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "medusa1_acceptance_figure",
+        "start": 174,
+        "end": 220,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "overall_acceptance_runtime_figure",
+        "start": 223,
+        "end": 335,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 338,
+        "end": 460,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "plots",
+        "start": 47,
+        "end": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "metric",
+        "start": 252,
+        "end": 264,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/judge_openrouter_mtbench.py",
+    "sha256": "1573038cb43b980c5bd938b55ddf588cd2609eea5abdd38381a82102017e67dd",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 33,
+        "end": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "default_judgment_path",
+        "start": 57,
+        "end": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_answer_rows",
+        "start": 61,
+        "end": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "question_map",
+        "start": 75,
+        "end": 76,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "iter_answer_turns",
+        "start": 79,
+        "end": 111,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_judge_prompt",
+        "start": 114,
+        "end": 126,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "call_openrouter",
+        "start": 129,
+        "end": 173,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_judgment",
+        "start": 176,
+        "end": 189,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 192,
+        "end": 266,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/plot_accept_length_distribution.py",
+    "sha256": "99204f6c6e966b990501b7a8af97d108d1f6cb899926b48e3ef6511f482ebe5e",
+    "symbols": [
+      {
+        "name": "distribution",
+        "start": 33,
+        "end": 37,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 40,
+        "end": 97,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "coords",
+        "start": 55,
+        "end": 57,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/plot_headline_leaderboard.py",
+    "sha256": "a267e1772ae01fb99cd1427a81328a33a571fb573962f2391e3c3c00c84b7387",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 33,
+        "end": 115,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "coords",
+        "start": 60,
+        "end": 61,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/plot_medusa_tokens_per_step.py",
+    "sha256": "1037d56001f046da00b5c422052f8775c82299c434434c74d5f41647da13625d",
+    "symbols": [
+      {
+        "name": "medusa1_tokens_per_step",
+        "start": 36,
+        "end": 40,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 43,
+        "end": 107,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/plot_output_fidelity.py",
+    "sha256": "65cb29ee9c07b69e9e19feff9546a105b12fceaab0903fd2d21c688f65f3be11",
+    "symbols": [
+      {
+        "name": "load_scores",
+        "start": 44,
+        "end": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "mean_ci",
+        "start": 53,
+        "end": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 61,
+        "end": 130,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "render_png",
+        "start": 133,
+        "end": 158,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/plot_quant_sd_interaction.py",
+    "sha256": "641a47663634a7b7f0723520725a1365488f37f1917f41c0bf930fc3b9d9f26b",
+    "symbols": [
+      {
+        "name": "load_bars",
+        "start": 66,
+        "end": 114,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_latency_curve",
+        "start": 117,
+        "end": 126,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "style_axes",
+        "start": 129,
+        "end": 137,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_bars",
+        "start": 140,
+        "end": 176,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draw_curve",
+        "start": 179,
+        "end": 203,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 206,
+        "end": 264,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ar_ms",
+        "start": 74,
+        "end": 75,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/prepare_standard_sd_tree_costs.py",
+    "sha256": "a49e1e44525939046477854a033f48ac29e60b46eb2b62e52207d6bc0dbab7df",
+    "symbols": [
+      {
+        "name": "anchors",
+        "start": 10,
+        "end": 15,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 17,
+        "end": 33,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_eagle3_cost.py",
+    "sha256": "2f5f6220cda28e8583e3d3df7a43535a166747b8d06137adf38c4fe08025187b",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 29,
+        "end": 125,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "Step",
+        "start": 66,
+        "end": 85,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "start": 67,
+        "end": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 79,
+        "end": 85,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_eagle3_target_cost.py",
+    "sha256": "81a30cd5cb81ce8f0c0a0def52f389e3916be4cc21537c646675a6ec4498d139",
+    "symbols": []
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_repo_efficiency.py",
+    "sha256": "4f09aa99767d326bea72c2155964d40fa2e993b307bf76a02be88a4868d61e45",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 18,
+        "end": 87,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_parser",
+        "start": 38,
+        "end": 52,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load",
+        "start": 56,
+        "end": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "capture",
+        "start": 72,
+        "end": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 41,
+        "end": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_decode",
+        "start": 59,
+        "end": 66,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_spec_verify.py",
+    "sha256": "b3ec2f33fed51acfdac660e577cc097d9abe5e94b6a08e89eecd44c41bdc5f2e",
+    "symbols": [
+      {
+        "name": "_ParserCaptured",
+        "start": 30,
+        "end": 31,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_load_test_modules",
+        "start": 34,
+        "end": 40,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_test_codegen_parser",
+        "start": 43,
+        "end": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_profile_point",
+        "start": 59,
+        "end": 114,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_git_revision",
+        "start": 117,
+        "end": 126,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 129,
+        "end": 242,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "capture",
+        "start": 46,
+        "end": 47,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "milliseconds",
+        "start": 196,
+        "end": 197,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_cost.py",
+    "sha256": "088648464adeb1eb3a099f536c2fb17b9f470197701d0e13c9553ca8f1d0e1fc",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 33,
+        "end": 143,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_tree_cost.py",
+    "sha256": "610c20e5fe06d5cf18faae6b25301b498a12713470497b4cd22b89ba1fa6137a",
+    "symbols": [
+      {
+        "name": "TreeWrapper",
+        "start": 19,
+        "end": 24,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "main",
+        "start": 26,
+        "end": 75,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 20,
+        "end": 24,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load",
+        "start": 32,
+        "end": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build",
+        "start": 35,
+        "end": 66,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/render_research_novelty_brief.py",
+    "sha256": "f4a3b5cc97729e894f425207866d3bf13b056dfeb830d320b79ff13b04c31555",
+    "symbols": []
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/render_sd_research_statement.py",
+    "sha256": "24e8fdefe071b54f6f9c8f81984c2cb21a5f6762aca0023b7cfed95e0856e7c1",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 16,
+        "end": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "link",
+        "start": 20,
+        "end": 24,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/report_eagle3_search.py",
+    "sha256": "9a92a142a86f1fa5ae8cf1e9289359072efce644534efb4b8e332887e4666e31",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 19,
+        "end": 222,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/report_repo_efficiency.py",
+    "sha256": "7b2037badeb76dfbd43e5cdc14fab951488b8e04f2eddb6b001ebdea37983eb4",
+    "symbols": [
+      {
+        "name": "read",
+        "start": 15,
+        "end": 16,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "schedule_metrics",
+        "start": 19,
+        "end": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "policy_metrics",
+        "start": 75,
+        "end": 118,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 121,
+        "end": 140,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/report_research_novelty.py",
+    "sha256": "fc22cc0f44dc5dfff0c84b17978d71505daf605b4c7b9bbbbc38b26fd8a861b1",
+    "symbols": [
+      {
+        "name": "bootstrap",
+        "start": 14,
+        "end": 17,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "sum_field",
+        "start": 20,
+        "end": 21,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 24,
+        "end": 173,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "cost",
+        "start": 93,
+        "end": 98,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "by_question",
+        "start": 119,
+        "end": 123,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/report_sd_research_probes.py",
+    "sha256": "53cc9a7f09b1c4a15ab6e2ab1801a23148318c9fc43d0ab7916df71a1e5ddad6",
+    "symbols": [
+      {
+        "name": "stats",
+        "start": 13,
+        "end": 21,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 24,
+        "end": 69,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/report_standard_sd_search.py",
+    "sha256": "37557c44f1decc4cc4a154f63f6deea401f38cdf4711ddb34b5f57a0a7f788eb",
+    "symbols": [
+      {
+        "name": "records",
+        "start": 19,
+        "end": 25,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "brief",
+        "start": 28,
+        "end": 35,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 38,
+        "end": 156,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/report_standard_sd_tree_search.py",
+    "sha256": "18e45eb9e39f037baa5e60b29b9c04815167c71abd96129faa57fa19a3e8bbac",
+    "symbols": [
+      {
+        "name": "tree_figure",
+        "start": 20,
+        "end": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "confirmed_costs",
+        "start": 52,
+        "end": 64,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validation_records",
+        "start": 66,
+        "end": 71,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 73,
+        "end": 233,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "locate",
+        "start": 29,
+        "end": 35,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/repro_voyager_multilayer_export_bug.py",
+    "sha256": "77b94a18a98e1203426c8abc85e2c48aa9cae1673907a874f1f43bd4f90be69e",
+    "symbols": [
+      {
+        "name": "build_case",
+        "start": 44,
+        "end": 82,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 85,
+        "end": 105,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "DecodeStepWrapper",
+        "start": 65,
+        "end": 80,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "start": 66,
+        "end": 69,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 71,
+        "end": 80,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_commit_refinement_sd.py",
+    "sha256": "64dc63cd26e52e4cfbcaa19a66efd04f4eca0079d8b05b45b66de517079b429d",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 23,
+        "end": 140,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "hook",
+        "start": 54,
+        "end": 63,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_compiler_sensitivity.py",
+    "sha256": "ba15c39c02acd1a4f4d92228f86460aa78575befabbf82e41cc6c2f15756eecf",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 13,
+        "end": 57,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_layer_precision_probe.py",
+    "sha256": "c767e497d30f53b21496d27d8d5653b7dc123c6893b4929c770904616ca1deb3",
+    "symbols": [
+      {
+        "name": "quant",
+        "start": 22,
+        "end": 31,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 34,
+        "end": 97,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "hook",
+        "start": 59,
+        "end": 63,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_precision_branches.py",
+    "sha256": "cacca655ed4cf35e8732e86e59104fef7e5738f8ce1f3c7090f2ce10365c4fc5",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 21,
+        "end": 89,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_precision_memory.py",
+    "sha256": "c97a2771ce1ed063e63f296365ec43bc61cde9a6ffb655415aca2af6cb0d9220",
+    "symbols": [
+      {
+        "name": "refine_cache",
+        "start": 23,
+        "end": 51,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 54,
+        "end": 170,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "hook",
+        "start": 85,
+        "end": 94,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_scale_state_sharing.py",
+    "sha256": "07dc067de6efb95535dccad31c74e685b04112d79d27fa5ac39c527c1898929f",
+    "symbols": [
+      {
+        "name": "factor_values",
+        "start": 24,
+        "end": 117,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "AttentionProbe",
+        "start": 120,
+        "end": 167,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "tree_input",
+        "start": 170,
+        "end": 193,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "reduce_stats",
+        "start": 196,
+        "end": 201,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 204,
+        "end": 280,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 121,
+        "end": 128,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__call__",
+        "start": 130,
+        "end": 167,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 225,
+        "end": 229,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_sd_quant_hardware.py",
+    "sha256": "5b4419781f6493c22af51000319604ec4ef8fade903c81c5a8a32229db8acabd",
+    "symbols": [
+      {
+        "name": "read",
+        "start": 22,
+        "end": 25,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "fixed",
+        "start": 28,
+        "end": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compact",
+        "start": 32,
+        "end": 33,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "pair_data",
+        "start": 36,
+        "end": 42,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "boundary_experiment",
+        "start": 45,
+        "end": 75,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "precision_pair_experiment",
+        "start": 78,
+        "end": 99,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "scale_isolation_experiment",
+        "start": 102,
+        "end": 156,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "roofline_experiment",
+        "start": 159,
+        "end": 183,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 186,
+        "end": 196,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append",
+        "start": 129,
+        "end": 138,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "latency",
+        "start": 169,
+        "end": 170,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_assisted_mtbench.py",
+    "sha256": "87b84321c7e6866c8773d1de4d14f28c60b7882f6ab206fa0030288b1682b126",
+    "symbols": [
+      {
+        "name": "ComponentEvent",
+        "start": 107,
+        "end": 112,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ComponentLog",
+        "start": 116,
+        "end": 138,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "cache_length",
+        "start": 141,
+        "end": 147,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "LoggedModel",
+        "start": 150,
+        "end": 180,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "summarize_components",
+        "start": 183,
+        "end": 192,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "component_totals",
+        "start": 195,
+        "end": 201,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_csv_rows",
+        "start": 204,
+        "end": 211,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 214,
+        "end": 265,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 268,
+        "end": 539,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "record",
+        "start": 122,
+        "end": 130,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "assign_step",
+        "start": 132,
+        "end": 138,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 159,
+        "end": 162,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "device",
+        "start": 165,
+        "end": 166,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "config",
+        "start": 169,
+        "end": 170,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__call__",
+        "start": 172,
+        "end": 180,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "on_step",
+        "start": 396,
+        "end": 424,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_eagle3_cost_sweep.py",
+    "sha256": "076b07c033da8e7a3df3f067e11e02a70de20a73b638ec3121724316bcfce15c",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 12,
+        "end": 53,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_eagle_mtbench.py",
+    "sha256": "66a8c386b509cce5ea1023c4e16a3ffcc003821b56d5181b02981a48716a961c",
+    "symbols": [
+      {
+        "name": "step_component_events",
+        "start": 73,
+        "end": 84,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 87,
+        "end": 116,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 119,
+        "end": 340,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_llama_assisted_k_sweep.py",
+    "sha256": "1360ebe0c331c95b327f55a1f1a06adcb1e16137e7dd66fd45a9aff5971af627",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 76,
+        "end": 83,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_rows",
+        "start": 86,
+        "end": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "first_question_ids",
+        "start": 91,
+        "end": 99,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "acceptance_for",
+        "start": 102,
+        "end": 144,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "interpolate",
+        "start": 147,
+        "end": 154,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 157,
+        "end": 325,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_llama_assisted_sphinx_comparison.py",
+    "sha256": "d6fee292d77c794e4c84bf9527ef51f5f23268e1fad31c2e79c752ed45e411e4",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 60,
+        "end": 92,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_one_csv",
+        "start": 95,
+        "end": 106,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "affine",
+        "start": 109,
+        "end": 119,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_probe",
+        "start": 122,
+        "end": 183,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "acceptance_summary",
+        "start": 186,
+        "end": 263,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 266,
+        "end": 473,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_local_medusa.py",
+    "sha256": "1c23a3bb4589e773003a6e66b299cda825cedc1dfc4ee9e6c461605689d2b00f",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 41,
+        "end": 91,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "model_kwargs_from_args",
+        "start": 94,
+        "end": 103,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "medusa_choices_for",
+        "start": 106,
+        "end": 126,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "resolve_max_new_tokens",
+        "start": 129,
+        "end": 132,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_log",
+        "start": 135,
+        "end": 137,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 140,
+        "end": 268,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "on_step",
+        "start": 215,
+        "end": 226,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_medusa_mtbench.py",
+    "sha256": "d0b1987701d9aaaf6e38a2b42cd82a3bdad0ed2bbf98ce37834b9a4d38aab21f",
+    "symbols": [
+      {
+        "name": "Question",
+        "start": 60,
+        "end": 64,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 67,
+        "end": 137,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "default_trace_path",
+        "start": 140,
+        "end": 141,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_questions",
+        "start": 144,
+        "end": 171,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_prompt",
+        "start": 174,
+        "end": 206,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "trim_answer",
+        "start": 209,
+        "end": 215,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "trace_to_json",
+        "start": 218,
+        "end": 250,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "timing_totals",
+        "start": 253,
+        "end": 258,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_timing_summary",
+        "start": 261,
+        "end": 279,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "summarize_trace",
+        "start": 282,
+        "end": 298,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_run_config",
+        "start": 301,
+        "end": 307,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_jsonl",
+        "start": 310,
+        "end": 313,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "truncate_file",
+        "start": 316,
+        "end": 318,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 321,
+        "end": 539,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "on_step",
+        "start": 433,
+        "end": 448,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_ngram_mtbench.py",
+    "sha256": "1c74f71ab1ea9cf6dfdfac044fff6a2ff08dcf21ea068e3427ecba22c7b1b905",
+    "symbols": [
+      {
+        "name": "append_csv",
+        "start": 54,
+        "end": 61,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 64,
+        "end": 83,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 86,
+        "end": 216,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_official_eagle_mtbench.py",
+    "sha256": "284b3ed547d953e1e29f028c8e868bf34a9deb990a2f087d37d45a23392424c4",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 54,
+        "end": 68,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_jsonl",
+        "start": 71,
+        "end": 74,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "prompt_and_input_ids",
+        "start": 77,
+        "end": 89,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "stop_ids",
+        "start": 92,
+        "end": 96,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "official_eagle_generate",
+        "start": 99,
+        "end": 146,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "official_naive_generate",
+        "start": 149,
+        "end": 178,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_method",
+        "start": 181,
+        "end": 266,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 269,
+        "end": 335,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_official_medusa2_mtbench.py",
+    "sha256": "1bbcad30bb4e4a5cc3992c1f357f6bd1ec9d369805abc67294ebe83e36fbbe33",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 30,
+        "end": 38,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_jsonl",
+        "start": 41,
+        "end": 44,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "medusa_generate",
+        "start": 47,
+        "end": 82,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "greedy_generate",
+        "start": 85,
+        "end": 117,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_method",
+        "start": 120,
+        "end": 189,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 192,
+        "end": 217,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_quantized_assisted_mtbench.py",
+    "sha256": "86b6b9a27c061ba2e793692d4f6b5996f17f52d22c13f7c8866c8c41836961b0",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 51,
+        "end": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "import_voyager_common",
+        "start": 80,
+        "end": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_eos_ids",
+        "start": 93,
+        "end": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "initialize_generator",
+        "start": 97,
+        "end": 108,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_step_row",
+        "start": 111,
+        "end": 118,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "greedy_token",
+        "start": 121,
+        "end": 122,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_quantized_speculative",
+        "start": 125,
+        "end": 269,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 273,
+        "end": 443,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_quantized_sd_two_phase.py",
+    "sha256": "51a9c7755465d506772aa3eec1d3fb0b4f26189e79292e9128fec5c58196337b",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 58,
+        "end": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "require",
+        "start": 93,
+        "end": 96,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_pad_token_id",
+        "start": 99,
+        "end": 112,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "move_graph_to",
+        "start": 115,
+        "end": 138,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_one",
+        "start": 141,
+        "end": 229,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "initialize_decode_only",
+        "start": 232,
+        "end": 248,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "initialize_one",
+        "start": 251,
+        "end": 254,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_target_tokens",
+        "start": 257,
+        "end": 274,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_target",
+        "start": 278,
+        "end": 367,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_step",
+        "start": 370,
+        "end": 377,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "replay_turn",
+        "start": 380,
+        "end": 482,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_draft",
+        "start": 486,
+        "end": 600,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 603,
+        "end": 612,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "moved_buffer",
+        "start": 193,
+        "end": 199,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_sphinx_quantized_selected_comparison.py",
+    "sha256": "4c666ec5ee6234da7929e385d8db50b34fb62c58825e65d58e9fc8f572b9e04d",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 51,
+        "end": 58,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_one_csv",
+        "start": 61,
+        "end": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_child",
+        "start": 75,
+        "end": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "affine_full_model",
+        "start": 93,
+        "end": 101,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_bf16_point",
+        "start": 104,
+        "end": 109,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_json",
+        "start": 112,
+        "end": 113,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_summary",
+        "start": 116,
+        "end": 154,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 157,
+        "end": 292,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_standard_sd_cost_sweep.py",
+    "sha256": "91512388ba76ce4546547d3b2e1f2c2dc0907794b92e051f41423110f9ec011a",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 16,
+        "end": 51,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_vicuna_mtbench_baseline.py",
+    "sha256": "56813adc214b76ebb161526c9022a2f6fdc2087a1edb4f13d3843beb98579c87",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 44,
+        "end": 65,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "append_jsonl",
+        "start": 68,
+        "end": 71,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "truncate_file",
+        "start": 74,
+        "end": 76,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "select_next_token",
+        "start": 79,
+        "end": 80,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "greedy_generate_cached",
+        "start": 83,
+        "end": 125,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 128,
+        "end": 252,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_voyager_medusa_p1_latency.py",
+    "sha256": "f3ef9e556ee825ffd097c1ab9da98bd55fb4f960c1941ec6e23aeda1aae8bc4e",
+    "symbols": [
+      {
+        "name": "positive_float",
+        "start": 86,
+        "end": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_tree_nodes",
+        "start": 93,
+        "end": 119,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 122,
+        "end": 202,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_args",
+        "start": 205,
+        "end": 211,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "make_target_builder",
+        "start": 214,
+        "end": 247,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_target_point",
+        "start": 250,
+        "end": 264,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_heads",
+        "start": 267,
+        "end": 287,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "compile_heads_p1",
+        "start": 290,
+        "end": 319,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "metrics_dict",
+        "start": 322,
+        "end": 336,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "head_metrics_dict",
+        "start": 339,
+        "end": 352,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "csv_row",
+        "start": 380,
+        "end": 423,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_csv",
+        "start": 426,
+        "end": 431,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_summary",
+        "start": 434,
+        "end": 475,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 478,
+        "end": 679,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_target",
+        "start": 220,
+        "end": 245,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_voyager_medusa_p1_modal.py",
+    "sha256": "a343cff33182b5fa7fcbeff3880fbcba47f2c7687335752e2c570aa232b52c64",
+    "symbols": [
+      {
+        "name": "run_full_model",
+        "start": 124,
+        "end": 175,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_download_run",
+        "start": 178,
+        "end": 197,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 201,
+        "end": 263,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_voyager_vicuna_bf16_decode.py",
+    "sha256": "d8c0adaf4f3580b62c50bd627ce8f43272fcb0c0537e08fe145af3a18e06a9d0",
+    "symbols": [
+      {
+        "name": "positive_int",
+        "start": 50,
+        "end": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "pe_size",
+        "start": 57,
+        "end": 64,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 67,
+        "end": 144,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_args",
+        "start": 147,
+        "end": 156,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "import_voyager_benchmark",
+        "start": 159,
+        "end": 176,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "make_config_class",
+        "start": 179,
+        "end": 216,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "git_metadata",
+        "start": 219,
+        "end": 245,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "package_versions",
+        "start": 248,
+        "end": 261,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "jsonable",
+        "start": 264,
+        "end": 269,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_json",
+        "start": 272,
+        "end": 273,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "find_quantization_nodes",
+        "start": 276,
+        "end": 282,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "result_payload",
+        "start": 285,
+        "end": 304,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_csv_result",
+        "start": 307,
+        "end": 316,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_summary",
+        "start": 319,
+        "end": 347,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 350,
+        "end": 492,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "SphinxBF16DecodeConfig",
+        "start": 181,
+        "end": 214,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "run",
+        "start": 220,
+        "end": 231,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "acc_config",
+        "start": 193,
+        "end": 214,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/shared_backbone_probe.py",
+    "sha256": "f4a751b1070a54afa4118f6b56e0f062d136c3659841a720724146f349c99dfc",
+    "symbols": [
+      {
+        "name": "packed_layout",
+        "start": 26,
+        "end": 48,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "DraftLinear",
+        "start": 51,
+        "end": 66,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SharedForecaster",
+        "start": 69,
+        "end": 108,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "evaluate",
+        "start": 112,
+        "end": 139,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "jacobi_decode",
+        "start": 143,
+        "end": 180,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 183,
+        "end": 302,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 53,
+        "end": 59,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 61,
+        "end": 66,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 70,
+        "end": 87,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 89,
+        "end": 108,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/smoke_algorithm_decoders.py",
+    "sha256": "71e25a7cd57dcb5a0d9fa8e7184d1e094e8460c77ede602d374c3a56333ff869",
+    "symbols": [
+      {
+        "name": "ToyCacheLayer",
+        "start": 22,
+        "end": 27,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "ToyCache",
+        "start": 30,
+        "end": 36,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "IncrementToyLM",
+        "start": 39,
+        "end": 86,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "IncrementMedusaHeads",
+        "start": 89,
+        "end": 109,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "assert_ids",
+        "start": 112,
+        "end": 116,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 119,
+        "end": 168,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 25,
+        "end": 27,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 31,
+        "end": 32,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_seq_length",
+        "start": 34,
+        "end": 36,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 42,
+        "end": 48,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 50,
+        "end": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 92,
+        "end": 96,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 98,
+        "end": 109,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/smoke_eagle_drafter.py",
+    "sha256": "4f194fadca7739018786ab2726cc3e120865a861ee64fed4460a61bdfafa26ce",
+    "symbols": [
+      {
+        "name": "tiny_config",
+        "start": 41,
+        "end": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "plain_greedy",
+        "start": 53,
+        "end": 59,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "mechanism_test",
+        "start": 62,
+        "end": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "real_load_test",
+        "start": 97,
+        "end": 101,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 104,
+        "end": 111,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/spare_rows_search.py",
+    "sha256": "5c98b9c9dcfcbaf0493dbe4565f94ea642c08613dbba5113b71b36e65e4ea1b0",
+    "symbols": [
+      {
+        "name": "lookup_paths",
+        "start": 23,
+        "end": 44,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "extend_paths",
+        "start": 47,
+        "end": 70,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "matched_prefix",
+        "start": 73,
+        "end": 83,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "select_spine",
+        "start": 86,
+        "end": 119,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "offline_lookup",
+        "start": 122,
+        "end": 151,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "neural_configs",
+        "start": 154,
+        "end": 167,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "endpoint_bounds",
+        "start": 170,
+        "end": 194,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "summarize_neural",
+        "start": 197,
+        "end": 231,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "summarize_jacobi",
+        "start": 234,
+        "end": 254,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 257,
+        "end": 307,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ancestors",
+        "start": 100,
+        "end": 105,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "aggregate",
+        "start": 143,
+        "end": 149,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_search.py",
+    "sha256": "93228583dccde216ab2140414e7402c6244c05e8375917ccd09e089a251fc9de",
+    "symbols": [
+      {
+        "name": "write_json",
+        "start": 24,
+        "end": 29,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "cap_budget",
+        "start": 32,
+        "end": 43,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "choose_budget",
+        "start": 46,
+        "end": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "update_state",
+        "start": 59,
+        "end": 64,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "simulate_turn",
+        "start": 67,
+        "end": 101,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "policies",
+        "start": 104,
+        "end": 121,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "interpolate",
+        "start": 124,
+        "end": 130,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "evaluate",
+        "start": 133,
+        "end": 173,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generator_args",
+        "start": 176,
+        "end": 181,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draft_logit_statistics",
+        "start": 184,
+        "end": 192,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "collect",
+        "start": 195,
+        "end": 263,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "collect_raw",
+        "start": 266,
+        "end": 338,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_rollouts",
+        "start": 341,
+        "end": 403,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_existing",
+        "start": 406,
+        "end": 427,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "analyze",
+        "start": 430,
+        "end": 466,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 469,
+        "end": 499,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "step_checked",
+        "start": 346,
+        "end": 358,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_stopping.py",
+    "sha256": "f40ab57756f7197d99311dffecf020bde48a7562d253f4ed5ce6be69dc228001",
+    "symbols": [
+      {
+        "name": "branch_statistics",
+        "start": 24,
+        "end": 36,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "should_stop",
+        "start": 39,
+        "end": 52,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "simulate",
+        "start": 55,
+        "end": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "price",
+        "start": 91,
+        "end": 109,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "configurations",
+        "start": 112,
+        "end": 123,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "fit_calibration",
+        "start": 126,
+        "end": 131,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "screen",
+        "start": 134,
+        "end": 160,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "collect",
+        "start": 163,
+        "end": 207,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 210,
+        "end": 225,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_tree_search.py",
+    "sha256": "28ba386d1fc7bc8c5112bca85027acb9ae52306b55a6a8518c2624caefffa30d",
+    "symbols": [
+      {
+        "name": "ranked_tokens",
+        "start": 27,
+        "end": 36,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "collect",
+        "start": 39,
+        "end": 76,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize",
+        "start": 79,
+        "end": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "active_tree",
+        "start": 93,
+        "end": 98,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "shape_info",
+        "start": 101,
+        "end": 108,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "simulate",
+        "start": 111,
+        "end": 155,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "evaluate",
+        "start": 158,
+        "end": 199,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "weighted_tree",
+        "start": 202,
+        "end": 212,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "rank_statistics",
+        "start": 215,
+        "end": 227,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "empirical_tree",
+        "start": 230,
+        "end": 246,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "candidates",
+        "start": 249,
+        "end": 291,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "search",
+        "start": 294,
+        "end": 376,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate",
+        "start": 379,
+        "end": 441,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 444,
+        "end": 462,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "score",
+        "start": 233,
+        "end": 235,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "add",
+        "start": 252,
+        "end": 257,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "visit",
+        "start": 410,
+        "end": 425,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_eagle3_search.py",
+    "sha256": "23467ecde0a4ffb911de86a1dfe4a13a5a229d9f3f4b36e1879c55d79b4194f6",
+    "symbols": [
+      {
+        "name": "load_costs",
+        "start": 14,
+        "end": 37,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "price",
+        "start": 40,
+        "end": 71,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "summarize",
+        "start": 74,
+        "end": 90,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 93,
+        "end": 103,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_followup_experiments.py",
+    "sha256": "38e25fb213121421a93bddbab9607542ec061f74ee31778fabc55510c027cd1e",
+    "symbols": [
+      {
+        "name": "read_json",
+        "start": 18,
+        "end": 19,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_jsonl",
+        "start": 22,
+        "end": 23,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_csv",
+        "start": 26,
+        "end": 28,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "answer_map",
+        "start": 31,
+        "end": 35,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "agreement",
+        "start": 38,
+        "end": 71,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "trace_acceptance",
+        "start": 74,
+        "end": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "drafter_costs",
+        "start": 89,
+        "end": 94,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "affine_target",
+        "start": 97,
+        "end": 100,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "result_row",
+        "start": 103,
+        "end": 132,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 135,
+        "end": 323,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_llama2_draft_sweep.py",
+    "sha256": "79fd15cc6f8ad1be71d04cbac28715155a05409ea0e963153aebe6682b611e98",
+    "symbols": [
+      {
+        "name": "rows",
+        "start": 49,
+        "end": 51,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "jsonl",
+        "start": 54,
+        "end": 55,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "affine_ms",
+        "start": 58,
+        "end": 66,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draft_costs",
+        "start": 69,
+        "end": 80,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "target_costs",
+        "start": 83,
+        "end": 112,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "interpolate",
+        "start": 115,
+        "end": 122,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_dir",
+        "start": 125,
+        "end": 127,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "aggregate_run",
+        "start": 130,
+        "end": 195,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "add_projection",
+        "start": 198,
+        "end": 220,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "output_divergence",
+        "start": 223,
+        "end": 238,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "render_report",
+        "start": 241,
+        "end": 304,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 307,
+        "end": 356,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "lookup",
+        "start": 59,
+        "end": 63,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_llama2_throughput_breadth.py",
+    "sha256": "4814bc2683060573ecdcf2750540f68af502fb2cf343cdc73d7140c88a71eaf8",
+    "symbols": [
+      {
+        "name": "read_csv",
+        "start": 60,
+        "end": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_jsonl",
+        "start": 65,
+        "end": 66,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "affine_ms",
+        "start": 69,
+        "end": 77,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draft_costs",
+        "start": 80,
+        "end": 92,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "target_costs",
+        "start": 95,
+        "end": 139,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "interpolate",
+        "start": 142,
+        "end": 149,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "answer_stats",
+        "start": 152,
+        "end": 164,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "assisted_run",
+        "start": 167,
+        "end": 232,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ngram_run",
+        "start": 235,
+        "end": 271,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "add_projections",
+        "start": 274,
+        "end": 301,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "tinyllama_gate",
+        "start": 304,
+        "end": 319,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "report",
+        "start": 322,
+        "end": 401,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 404,
+        "end": 455,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get",
+        "start": 70,
+        "end": 74,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_llama31_draft_breadth.py",
+    "sha256": "85e7c6eebb2f7df67c110795be06c893c17e820c05b7113ba5533ce3c9b52cce",
+    "symbols": [
+      {
+        "name": "read_csv",
+        "start": 33,
+        "end": 35,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "answer_stats",
+        "start": 38,
+        "end": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "measured_run",
+        "start": 53,
+        "end": 76,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "interpolate",
+        "start": 79,
+        "end": 85,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "gate_results",
+        "start": 88,
+        "end": 101,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "three_b_results",
+        "start": 104,
+        "end": 144,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "make_report",
+        "start": 147,
+        "end": 233,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 236,
+        "end": 258,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_llama31_instruct_draft_breadth.py",
+    "sha256": "98928faaa0c2cd5d678886131a1d61daeb3ecf7bebd78ddf7a0784c13710b3d1",
+    "symbols": [
+      {
+        "name": "read_csv",
+        "start": 32,
+        "end": 34,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "answer_stats",
+        "start": 37,
+        "end": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "measured_run",
+        "start": 53,
+        "end": 82,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "interpolate",
+        "start": 85,
+        "end": 91,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "gate_results",
+        "start": 94,
+        "end": 107,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "one_b_results",
+        "start": 110,
+        "end": 149,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "three_b_results",
+        "start": 152,
+        "end": 185,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "make_report",
+        "start": 188,
+        "end": 262,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 265,
+        "end": 322,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_qwama_k_sweep.py",
+    "sha256": "1810cd760823a75d1b899de9494b779bcdeda015cab22ffab24426b0d6659541",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 37,
+        "end": 46,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_csv",
+        "start": 49,
+        "end": 51,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "acceptance",
+        "start": 54,
+        "end": 100,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "interpolate",
+        "start": 103,
+        "end": 109,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 112,
+        "end": 320,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_standard_sd_search.py",
+    "sha256": "9abd2c9bbf6e15aebe66cb594e4e9736899a975c4d10f67771c2beab21a5760c",
+    "symbols": [
+      {
+        "name": "anchors",
+        "start": 17,
+        "end": 23,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 26,
+        "end": 110,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_voyager_eagle1.py",
+    "sha256": "ebb904893769fb6893a2891dcab098a44ae296bfe4ca7025eda2058872bda7f8",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 61,
+        "end": 83,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_json",
+        "start": 86,
+        "end": 87,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_jsonl",
+        "start": 90,
+        "end": 91,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_csv_rows",
+        "start": 94,
+        "end": 96,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_drafter_costs",
+        "start": 99,
+        "end": 108,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_bf16_target",
+        "start": 111,
+        "end": 115,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_quant_probe",
+        "start": 118,
+        "end": 123,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "affine_32",
+        "start": 126,
+        "end": 127,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "aggregate_eagle_trace",
+        "start": 130,
+        "end": 165,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "assemble_precision",
+        "start": 168,
+        "end": 203,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "medusa_acceptance",
+        "start": 206,
+        "end": 213,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "medusa_rows",
+        "start": 216,
+        "end": 242,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_component_csv",
+        "start": 245,
+        "end": 264,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_summary",
+        "start": 267,
+        "end": 323,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 326,
+        "end": 403,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_voyager_medusa.py",
+    "sha256": "333b295786f66514e6d2a159caa9accf2adab092ca6bac1d16d6a5b191ac8ba1",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 27,
+        "end": 40,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "read_rows",
+        "start": 43,
+        "end": 45,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "trace_intervals",
+        "start": 48,
+        "end": 84,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 87,
+        "end": 149,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/test_eagle3_search.py",
+    "sha256": "9c1bf1299f6968a35645d297b6ccf0af90400025794c7533f56c9ec11e747003",
+    "symbols": [
+      {
+        "name": "EagleSearchTest",
+        "start": 7,
+        "end": 41,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "test_bound_rejects_cutoff_ties_and_possible_descendants",
+        "start": 8,
+        "end": 12,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_rank_tree_prefix_and_padding",
+        "start": 13,
+        "end": 18,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_capacity_and_chain_limit",
+        "start": 20,
+        "end": 22,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_adaptive_uses_past_acceptance",
+        "start": 24,
+        "end": 27,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_costs_include_unused_expansion_and_no_final_carry",
+        "start": 29,
+        "end": 41,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/test_future_feature_probe.py",
+    "sha256": "9942c6c40baafb82c3bcf5351b9cabc3ff355a5fe53c440638601fe93c8c727c",
+    "symbols": [
+      {
+        "name": "FutureFeatureTests",
+        "start": 8,
+        "end": 95,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "test_grid_blocks_unverified_suffix_and_other_branches",
+        "start": 9,
+        "end": 19,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_future_bank_cannot_change_verification_states",
+        "start": 21,
+        "end": 44,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_selected_vocabulary_correction_matches_full_head",
+        "start": 46,
+        "end": 53,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_cached_bank_matches_uncached_and_rolls_back_forecasts",
+        "start": 55,
+        "end": 72,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_endpoints_and_disjoint_prompt_split",
+        "start": 74,
+        "end": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_late_selection_uses_actual_bonus_without_another_lm_projection",
+        "start": 81,
+        "end": 95,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "Transition",
+        "start": 83,
+        "end": 87,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "forbidden_projection",
+        "start": 88,
+        "end": 89,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 84,
+        "end": 87,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/test_research_scale_state_sharing.py",
+    "sha256": "a930b1bbfe8f784c6e5e9a29b454976e7e1291ff398a18e146f471391075f668",
+    "symbols": [
+      {
+        "name": "ScaleStateTests",
+        "start": 11,
+        "end": 53,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "setUpClass",
+        "start": 13,
+        "end": 15,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_prefix_branch_packing_and_boundary_properties",
+        "start": 17,
+        "end": 40,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_accept_and_reject_extracts_canonical_path",
+        "start": 42,
+        "end": 53,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/test_spare_rows_search.py",
+    "sha256": "cebdbef7728c5ad302d93e8e12de2bdec58fe215775e4ca35486caccb0dd10d5",
+    "symbols": [
+      {
+        "name": "SpareRowsTest",
+        "start": 6,
+        "end": 88,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "test_lookup_cannot_copy_future_or_wrap_history",
+        "start": 7,
+        "end": 12,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_shared_prefixes_leave_room_for_long_path",
+        "start": 14,
+        "end": 22,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_proposal_packing_is_independent_of_verification",
+        "start": 24,
+        "end": 30,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_reserved_spine_keeps_low_score_ancestors",
+        "start": 32,
+        "end": 41,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_forecast_adapters_and_masks_isolate_verified_rows",
+        "start": 43,
+        "end": 71,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_jacobi_retains_only_exact_prefix_kv",
+        "start": 73,
+        "end": 88,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/test_standard_sd_search.py",
+    "sha256": "61104af5ffc6d08b72620cd18b7ab98c407918ad52b71724a4b1f629e2d0c264",
+    "symbols": [
+      {
+        "name": "draft",
+        "start": 11,
+        "end": 13,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "SearchTests",
+        "start": 16,
+        "end": 105,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "test_out_of_vocab_padding_alias_uses_valid_eos",
+        "start": 17,
+        "end": 26,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_valid_padding_id_is_unchanged",
+        "start": 28,
+        "end": 34,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_bf16_ties_use_greedy_argmax_order",
+        "start": 36,
+        "end": 41,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_replay_matches_autoregressive_proposals",
+        "start": 43,
+        "end": 76,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_unverified_guesses_never_fold",
+        "start": 78,
+        "end": 88,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_full_acceptance_needs_two_token_catchup",
+        "start": 90,
+        "end": 97,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_rejection_needs_one_token_catchup",
+        "start": 99,
+        "end": 105,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/test_standard_sd_stopping.py",
+    "sha256": "4becfed12d3a50d8b18e0e0e5063ee0ba86d32d05c0404ae98989b46b2930234",
+    "symbols": [
+      {
+        "name": "draft",
+        "start": 9,
+        "end": 11,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "StoppingTests",
+        "start": 14,
+        "end": 62,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "test_matches_actual_off_path_rollouts",
+        "start": 15,
+        "end": 47,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_wrong_branch_confidence_is_not_teacher_confidence",
+        "start": 49,
+        "end": 56,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_no_unknown_branch_is_silently_substituted",
+        "start": 58,
+        "end": 62,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/test_standard_sd_tree_search.py",
+    "sha256": "7ac0c6c53b8cdfa7868409c5f5860e6bf85b08049231cecdbdbe7dd7a12c885c",
+    "symbols": [
+      {
+        "name": "TreeSearchTests",
+        "start": 8,
+        "end": 67,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "test_rank_replay_matches_every_branch",
+        "start": 9,
+        "end": 32,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_tree_node_capacity_not_only_depth",
+        "start": 34,
+        "end": 42,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_chain_equivalence",
+        "start": 44,
+        "end": 53,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_internal_node_correction_and_leaf_bonus",
+        "start": 55,
+        "end": 62,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "test_top_rank_ties",
+        "start": 64,
+        "end": 67,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "prediction",
+        "start": 11,
+        "end": 13,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/voyager_common.py",
+    "sha256": "3a0470f7bb61546ed4d177ea32e642639801e8abd03a09f74bcacb5ff7d9c27b",
+    "symbols": [
+      {
+        "name": "voyager_revision",
+        "start": 58,
+        "end": 69,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_git_output",
+        "start": 72,
+        "end": 82,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "git_repository_metadata",
+        "start": 85,
+        "end": 109,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_package_version",
+        "start": 112,
+        "end": 116,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "package_versions",
+        "start": 119,
+        "end": 135,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "active_voyager_repository_metadata",
+        "start": 139,
+        "end": 147,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_json_safe",
+        "start": 150,
+        "end": 159,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_mark_unfinished_manifest",
+        "start": 162,
+        "end": 173,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_run_provenance",
+        "start": 176,
+        "end": 256,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "add_sphinx_defaults",
+        "start": 259,
+        "end": 282,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_bf16_fc",
+        "start": 291,
+        "end": 296,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_spmm",
+        "start": 299,
+        "end": 300,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_can_fuse",
+        "start": 303,
+        "end": 304,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_is_constant_div",
+        "start": 307,
+        "end": 315,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_vector_pipeline",
+        "start": 322,
+        "end": 350,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "get_llama_qconfig",
+        "start": 360,
+        "end": 386,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "sphinx_transform_args",
+        "start": 389,
+        "end": 402,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_set_qconfig",
+        "start": 405,
+        "end": 422,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "stamp_unplaced_constants_as_dram",
+        "start": 429,
+        "end": 445,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "schedule_row",
+        "start": 447,
+        "end": 463,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "write_csv",
+        "start": 466,
+        "end": 473,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_rows",
+        "start": 476,
+        "end": 490,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/voyager_eagle3_drafter_sweep.py",
+    "sha256": "31af65aab67b90ac9c6f70ec1493af827e5211f3648607d2b5c233fc2b90006e",
+    "symbols": [
+      {
+        "name": "Eagle3Layer",
+        "start": 72,
+        "end": 111,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 114,
+        "end": 139,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 142,
+        "end": 351,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 75,
+        "end": 86,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 88,
+        "end": 111,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "restore_cache",
+        "start": 215,
+        "end": 219,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "DraftStep",
+        "start": 239,
+        "end": 263,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "start": 240,
+        "end": 249,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 251,
+        "end": 263,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/voyager_eagle_drafter_sweep.py",
+    "sha256": "69d047bb32b203ac3fa9ebd32f5365b8808e8619ec2388f526f728fbd73d2325",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 89,
+        "end": 121,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "build_drafter",
+        "start": 124,
+        "end": 139,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 142,
+        "end": 342,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "restore_cache_state",
+        "start": 213,
+        "end": 217,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "DraftStepWrapper",
+        "start": 237,
+        "end": 259,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "start": 240,
+        "end": 248,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 250,
+        "end": 259,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone1_decode_sweep.py",
+    "sha256": "5950c8b32f19c6d20025b44b9178b034474e82b50b295c1bc744cdf2110c48db",
+    "symbols": [
+      {
+        "name": "prepare_static_cache_causal_mask",
+        "start": 89,
+        "end": 116,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 119,
+        "end": 173,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 176,
+        "end": 476,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "restore_cache_state",
+        "start": 297,
+        "end": 312,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "DecodeStepWrapper",
+        "start": 339,
+        "end": 380,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "start": 350,
+        "end": 358,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 360,
+        "end": 380,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone3_medusa_heads.py",
+    "sha256": "8be204f6939b6c979b5fb77aa69c6b24935c2890302c92f1308641d15e99699f",
+    "symbols": [
+      {
+        "name": "parse_args",
+        "start": 74,
+        "end": 115,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_heads",
+        "start": 118,
+        "end": 131,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 134,
+        "end": 265,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_eagle3_search_on_modal.py",
+    "sha256": "4b3c12d56f8d1c8c230345d941e38926bad53da013619421db84b759b98ef035",
+    "symbols": [
+      {
+        "name": "future_probe",
+        "start": 36,
+        "end": 75,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run",
+        "start": 80,
+        "end": 142,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forecast_probe",
+        "start": 147,
+        "end": 169,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 173,
+        "end": 191,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_followups_on_modal.py",
+    "sha256": "17419e8a2d547b7060e99cd410eefb6ef49f5b2abde799486a8612e27969ae0f",
+    "symbols": [
+      {
+        "name": "base_image",
+        "start": 29,
+        "end": 43,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "prepare",
+        "start": 94,
+        "end": 101,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "execute",
+        "start": 104,
+        "end": 109,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "eagle1",
+        "start": 119,
+        "end": 131,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "medusa2",
+        "start": 141,
+        "end": 150,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "eagle3",
+        "start": 160,
+        "end": 173,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 177,
+        "end": 198,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_on_modal.py",
+    "sha256": "63f2c89b979facf39d9d77db9bc332cda0a8df345852a83a8813e537577f02a8",
+    "symbols": [
+      {
+        "name": "pair_flags",
+        "start": 269,
+        "end": 273,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_config",
+        "start": 305,
+        "end": 322,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "medusa_config",
+        "start": 325,
+        "end": 371,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "baseline_config",
+        "start": 374,
+        "end": 403,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "assisted_config",
+        "start": 406,
+        "end": 456,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "eagle_config",
+        "start": 459,
+        "end": 481,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "ngram_config",
+        "start": 484,
+        "end": 510,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 514,
+        "end": 637,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_quantized_sd_on_modal.py",
+    "sha256": "6d5768eec7fefeb846b489a62b1feb2ab42a50b6b31f3e7429293d945464ba4c",
+    "symbols": [
+      {
+        "name": "run_pair",
+        "start": 77,
+        "end": 173,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 177,
+        "end": 234,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_qwama_on_modal.py",
+    "sha256": "009bdc274f7dcb82675ea9ef0d28db3538675d8ce446e9db38b23c63047482fe",
+    "symbols": [
+      {
+        "name": "add_required_files",
+        "start": 31,
+        "end": 49,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_set",
+        "start": 74,
+        "end": 160,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 164,
+        "end": 189,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_spec_verify_profile_on_modal.py",
+    "sha256": "1b6b1b1034c427795cbcba17521d9b6cb19a63bcae1ab23a2440076cbc9dd68d",
+    "symbols": [
+      {
+        "name": "profile",
+        "start": 58,
+        "end": 108,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 112,
+        "end": 113,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_standard_sd_search_on_modal.py",
+    "sha256": "ca21261c0623900c01d02f84e908c4b2fae409ddb919dbe1bf2ed322e7920f25",
+    "symbols": [
+      {
+        "name": "collect",
+        "start": 45,
+        "end": 134,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 138,
+        "end": 164,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_standard_sd_stopping_on_modal.py",
+    "sha256": "9beffca8e7b7719da0657e20539476b474aa26db08df5b4ea6fdefb9d45138c7",
+    "symbols": [
+      {
+        "name": "collect",
+        "start": 27,
+        "end": 54,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 58,
+        "end": 59,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/scripts/run_standard_sd_tree_on_modal.py",
+    "sha256": "531028d9b56efddb1cd565a7969b15a72d69100369d33a3b815e884540d4c44f",
+    "symbols": [
+      {
+        "name": "run",
+        "start": 22,
+        "end": 63,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 66,
+        "end": 78,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/__init__.py",
+    "sha256": "cc904463653d32abcf0167cdf4c7f9c16f7faa2fa3a423c8ae9e0974cf0bc185",
+    "symbols": []
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/eagle_speculative_decoder.py",
+    "sha256": "fc416f4c56f1466377be8d91006dc124a05e746c26ac5900547a3de3e3d29a8b",
+    "symbols": [
+      {
+        "name": "EagleDraftTree",
+        "start": 38,
+        "end": 41,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "EagleVerification",
+        "start": 45,
+        "end": 52,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "EagleStepTrace",
+        "start": 56,
+        "end": 70,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_TreeNode",
+        "start": 92,
+        "end": 99,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_build_tree_nodes",
+        "start": 102,
+        "end": 113,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "EagleDrafterModel",
+        "start": 116,
+        "end": 164,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "load_official_eagle_drafter",
+        "start": 167,
+        "end": 193,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "EagleOneDrafter",
+        "start": 196,
+        "end": 331,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DebugTargetLogitsDrafter",
+        "start": 334,
+        "end": 352,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_pad_paths",
+        "start": 355,
+        "end": 360,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_eagle_draft_output",
+        "start": 363,
+        "end": 414,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "propose_eagle_tree",
+        "start": 417,
+        "end": 441,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_path_row_to_tensor",
+        "start": 444,
+        "end": 446,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_verified_append",
+        "start": 449,
+        "end": 479,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "verify_candidate_paths_slow",
+        "start": 482,
+        "end": 545,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_tree_verified",
+        "start": 548,
+        "end": 706,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate",
+        "start": 709,
+        "end": 801,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_with_trace",
+        "start": 804,
+        "end": 851,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 131,
+        "end": 143,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 145,
+        "end": 164,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 209,
+        "end": 218,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_additive_mask",
+        "start": 220,
+        "end": 224,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "propose_tree",
+        "start": 226,
+        "end": 331,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "propose_tree",
+        "start": 341,
+        "end": 352,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "full_prefill",
+        "start": 595,
+        "end": 599,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/first_principles_speculative_decoder.py",
+    "sha256": "00c0f77b9cae32feec0814b01536efeee17fa91337a9c7f57ba207e0ed324974",
+    "symbols": [
+      {
+        "name": "LogitTopK",
+        "start": 33,
+        "end": 35,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "DraftResult",
+        "start": 39,
+        "end": 43,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TargetResult",
+        "start": 47,
+        "end": 50,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SpeculativeStepTrace",
+        "start": 54,
+        "end": 69,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "LoadedModels",
+        "start": 73,
+        "end": 77,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "choose_device",
+        "start": 80,
+        "end": 87,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "hardware_status",
+        "start": 90,
+        "end": 99,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_hardware_status",
+        "start": 102,
+        "end": 114,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "synchronize_device",
+        "start": 117,
+        "end": 121,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "memory_status",
+        "start": 124,
+        "end": 138,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_memory_status",
+        "start": 141,
+        "end": 142,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "timed_operation",
+        "start": 146,
+        "end": 168,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "dtype_from_arg",
+        "start": 171,
+        "end": 182,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "extract_logits",
+        "start": 185,
+        "end": 188,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward_logits",
+        "start": 191,
+        "end": 204,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "null_operation",
+        "start": 208,
+        "end": 209,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "model_device",
+        "start": 212,
+        "end": 218,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "eos_from_config",
+        "start": 221,
+        "end": 225,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "model_vocab_size",
+        "start": 228,
+        "end": 234,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_eos_token_ids",
+        "start": 237,
+        "end": 250,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "process_logits",
+        "start": 253,
+        "end": 261,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "select_next_token",
+        "start": 264,
+        "end": 272,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "decision_logits",
+        "start": 275,
+        "end": 277,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "summarize_top_logits",
+        "start": 280,
+        "end": 288,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "is_eos",
+        "start": 291,
+        "end": 292,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "should_stop",
+        "start": 295,
+        "end": 296,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "validate_generate_inputs",
+        "start": 299,
+        "end": 309,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "greedy_generate",
+        "start": 312,
+        "end": 336,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "draft_tokens",
+        "start": 339,
+        "end": 404,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "target_predictions_for_draft",
+        "start": 407,
+        "end": 450,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "stop_reason_for",
+        "start": 453,
+        "end": 458,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate",
+        "start": 461,
+        "end": 629,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_with_trace",
+        "start": 632,
+        "end": 660,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "format_top_logits",
+        "start": 663,
+        "end": 670,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_trace",
+        "start": 673,
+        "end": 700,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 703,
+        "end": 722,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "effective_max_new_tokens",
+        "start": 725,
+        "end": 728,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_models",
+        "start": 731,
+        "end": 787,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "logits_output_path",
+        "start": 790,
+        "end": 797,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "run_prompt",
+        "start": 800,
+        "end": 852,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "interactive_loop",
+        "start": 855,
+        "end": 877,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 880,
+        "end": 896,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "heartbeat",
+        "start": 150,
+        "end": 153,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/medusa_speculative_decoder.py",
+    "sha256": "6e1b2e877cca4e32af952ef07897b07d44907c47faf1bf8e4d89304f78963fc2",
+    "symbols": [
+      {
+        "name": "MedusaBuffers",
+        "start": 47,
+        "end": 53,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MedusaCandidates",
+        "start": 57,
+        "end": 62,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MedusaVerification",
+        "start": 66,
+        "end": 80,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MedusaStepTrace",
+        "start": 84,
+        "end": 105,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_add_timing",
+        "start": 112,
+        "end": 115,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_timed_section",
+        "start": 119,
+        "end": 135,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_start_timed_step",
+        "start": 138,
+        "end": 140,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_finish_timed_step",
+        "start": 143,
+        "end": 145,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "MedusaResidualBlock",
+        "start": 191,
+        "end": 202,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "MedusaHeadStack",
+        "start": 205,
+        "end": 226,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_load_pretrained_config",
+        "start": 229,
+        "end": 230,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "infer_medusa_head_shape",
+        "start": 233,
+        "end": 266,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_resolve_medusa_head_file",
+        "start": 269,
+        "end": 281,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_strip_prefix",
+        "start": 284,
+        "end": 287,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_load_state_dict_best_effort",
+        "start": 290,
+        "end": 324,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_infer_head_shape_from_state_dict",
+        "start": 327,
+        "end": 351,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "load_official_medusa_heads",
+        "start": 354,
+        "end": 416,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "linear_medusa_choices",
+        "start": 419,
+        "end": 421,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "small_medusa_tree_choices",
+        "start": 424,
+        "end": 438,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "official_medusa_choices",
+        "start": 441,
+        "end": 462,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_validate_tree_choices",
+        "start": 465,
+        "end": 480,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_pad_path",
+        "start": 483,
+        "end": 484,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_medusa_buffers",
+        "start": 487,
+        "end": 546,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_extract_forward_result",
+        "start": 549,
+        "end": 565,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward_target_with_hidden_cache",
+        "start": 568,
+        "end": 615,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward_target_with_hidden",
+        "start": 618,
+        "end": 625,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_medusa_logits",
+        "start": 628,
+        "end": 649,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_path_row_to_tensor",
+        "start": 652,
+        "end": 654,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_verified_append",
+        "start": 657,
+        "end": 685,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "verify_candidate_paths_slow",
+        "start": 688,
+        "end": 751,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_model_dtype",
+        "start": 754,
+        "end": 758,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_additive_tree_attention_mask",
+        "start": 761,
+        "end": 781,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_safe_retrieve_indices",
+        "start": 784,
+        "end": 789,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_reorder_tree_logits",
+        "start": 792,
+        "end": 798,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_reorder_tree_medusa_logits",
+        "start": 801,
+        "end": 811,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_candidate_path_lengths",
+        "start": 814,
+        "end": 815,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_prefix_match_lengths",
+        "start": 818,
+        "end": 821,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_nucleus_sample",
+        "start": 824,
+        "end": 835,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_select_root_token",
+        "start": 838,
+        "end": 860,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_medusa_candidates",
+        "start": 863,
+        "end": 914,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "evaluate_posterior",
+        "start": 917,
+        "end": 968,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_copy_selected_tree_cache",
+        "start": 971,
+        "end": 1013,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "verify_candidate_tree",
+        "start": 1016,
+        "end": 1180,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate",
+        "start": 1183,
+        "end": 1500,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_with_trace",
+        "start": 1503,
+        "end": 1551,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_trace",
+        "start": 1554,
+        "end": 1591,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 194,
+        "end": 199,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 201,
+        "end": 202,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "start": 212,
+        "end": 223,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "forward",
+        "start": 225,
+        "end": 226,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/ngram_speculative_decoder.py",
+    "sha256": "c6991c3e681e2e2febaae871cae3ef693f3dd96021a7b0d9f4b338d8423a5f6d",
+    "symbols": [
+      {
+        "name": "NgramDraft",
+        "start": 47,
+        "end": 51,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "NgramStepTrace",
+        "start": 55,
+        "end": 70,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "_crop_before_eos",
+        "start": 73,
+        "end": 79,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "find_prompt_lookup_draft",
+        "start": 82,
+        "end": 125,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "propose_ngram_draft",
+        "start": 128,
+        "end": 149,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "_append_verified_tokens",
+        "start": 152,
+        "end": 188,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate",
+        "start": 191,
+        "end": 288,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "generate_with_trace",
+        "start": 291,
+        "end": 319,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "print_trace",
+        "start": 322,
+        "end": 348,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 351,
+        "end": 366,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 369,
+        "end": 402,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/stripped_down_llama_assisted_decoder.py",
+    "sha256": "2f107ed1fd42c373b62118b3f85dc9baf97a84248c7a87fcda43b15eb3936c04",
+    "symbols": [
+      {
+        "name": "CandidateState",
+        "start": 36,
+        "end": 39,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "CandidateDraft",
+        "start": 43,
+        "end": 46,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "TokenProbability",
+        "start": 50,
+        "end": 52,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "SamplingDecision",
+        "start": 56,
+        "end": 63,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "AssistedStepTrace",
+        "start": 67,
+        "end": 81,
+        "kind": "ClassDef"
+      },
+      {
+        "name": "choose_device",
+        "start": 84,
+        "end": 91,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "dtype_from_arg",
+        "start": 94,
+        "end": 105,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "model_device",
+        "start": 108,
+        "end": 114,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "model_forward",
+        "start": 117,
+        "end": 124,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "normalize_eos_token_ids",
+        "start": 127,
+        "end": 134,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "process_logits",
+        "start": 137,
+        "end": 145,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "select_next_token",
+        "start": 148,
+        "end": 156,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "sample_next_token",
+        "start": 159,
+        "end": 168,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "choose_next_token",
+        "start": 171,
+        "end": 180,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "summarize_top_probs",
+        "start": 183,
+        "end": 197,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "token_is_eos",
+        "start": 200,
+        "end": 201,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "should_stop",
+        "start": 204,
+        "end": 205,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "calculate_candidate_token_count",
+        "start": 208,
+        "end": 217,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "assistant_draft_candidates",
+        "start": 220,
+        "end": 263,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "target_predictions_for_candidates",
+        "start": 266,
+        "end": 302,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "count_matching_prefix",
+        "start": 305,
+        "end": 314,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "speculative_sampling_acceptance",
+        "start": 317,
+        "end": 371,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "update_candidate_strategy",
+        "start": 374,
+        "end": 388,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "assisted_generate",
+        "start": 394,
+        "end": 563,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse_args",
+        "start": 566,
+        "end": 593,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 596,
+        "end": 643,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/analyze.py",
+    "sha256": "5bd42ce0458f38c29cb8972843e14551e1b073ca8f2b87d8928adb891bd9f489",
+    "symbols": [
+      {
+        "name": "category",
+        "start": 10,
+        "end": 26,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "one",
+        "start": 28,
+        "end": 81,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 83,
+        "end": 99,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "add_event",
+        "start": 46,
+        "end": 50,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/make_report.py",
+    "sha256": "f869470ad599d3148b5bf52ce4d8f36fd7647dcf84e2f5e6a84e3d1c8abace54",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 16,
+        "end": 132,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/run_campaign.py",
+    "sha256": "d0a9fda4166be92c30a667630d754405460e3de93c4dd5e527bb6ec0c45a104e",
+    "symbols": [
+      {
+        "name": "main",
+        "start": 24,
+        "end": 47,
+        "kind": "FunctionDef"
+      }
+    ]
+  },
+  {
+    "path": "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/run_profile.py",
+    "sha256": "659a18e79604ac9f7ae490c90da0bdcbce39b0d317fb264eac19ba49b0af2a9d",
+    "symbols": [
+      {
+        "name": "compiler_identity",
+        "start": 32,
+        "end": 50,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "main",
+        "start": 53,
+        "end": 146,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parser_factory",
+        "start": 77,
+        "end": 91,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "capture",
+        "start": 98,
+        "end": 122,
+        "kind": "FunctionDef"
+      },
+      {
+        "name": "parse",
+        "start": 80,
+        "end": 89,
+        "kind": "FunctionDef"
+      }
+    ]
+  }
+]

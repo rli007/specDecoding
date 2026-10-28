@@ -80,11 +80,13 @@ def install(module, quantizer, activation='int6'):
                 for start in range(0, child.weight.shape[0], 128):
                     weight = child.weight[start:start+128]
                     weight.copy_(quantizer(weight, 'nf4_6', compiled=False))
-            kind = 'int6' if name.endswith('lm_head') else activation
-            child.register_forward_pre_hook(lambda _, args, kind=kind: (quantizer(args[0], kind),) + args[1:])
+            if activation is not None:
+                kind = 'int6' if name.endswith('lm_head') else activation
+                child.register_forward_pre_hook(lambda _, args, kind=kind: (quantizer(args[0], kind),) + args[1:])
             counts['linears'] += 1
             counts['weight_elements'] += child.weight.numel()
-        if name.endswith('self_attn'):
+        # activation=None quantizes weights only: no input hooks, unquantized attention.
+        if activation is not None and name.endswith('self_attn'):
             original = child.forward.__func__
             namespace = dict(original.__globals__)
             namespace['torch'] = AttentionTorch(quantizer)

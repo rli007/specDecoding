@@ -1,0 +1,504 @@
+[
+  [
+    "chain",
+    "Ordinary autoregression and chain SD",
+    "Input IDs have shape [B,C]; a verification call consumes [B,k+1] = pending root plus k guesses. Its logits are [B,k+1,V]. Acceptance compares the contiguous prefix, not the count of arbitrary matching positions. The legacy numerical runner rebuilds the committed prefix cache; its GPU wall time is therefore not the incremental deployment model. Later replay records k−1 serial draft calls and one-/two-row catch-up explicitly.",
+    [
+      [
+        "decoders/stripped_down_llama_assisted_decoder.py",
+        279,
+        294,
+        "Pending root and verification block"
+      ],
+      [
+        "tools/standard_sd_search.py",
+        32,
+        43,
+        "Residual-boundary budget"
+      ],
+      [
+        "tools/standard_sd_search.py",
+        74,
+        101,
+        "Accepted tokens and physical call accounting"
+      ]
+    ]
+  ],
+  [
+    "medusa",
+    "Medusa proposal heads and tree buffers",
+    "The tree contains one root plus the chosen paths. The Boolean tree attention buffer is [N,N]; runtime attention also includes the committed prefix. Logical positions follow depth, while retrieval indexes select root-to-leaf paths. Five Medusa heads transform target hidden state into five vocabulary predictions; choosing a larger tree does not necessarily mean recomputing every head on every verified row.",
+    [
+      [
+        "decoders/medusa_speculative_decoder.py",
+        493,
+        512,
+        "Tree length and ancestor visibility"
+      ],
+      [
+        "decoders/medusa_speculative_decoder.py",
+        863,
+        883,
+        "Candidate construction from head logits"
+      ]
+    ]
+  ],
+  [
+    "medusa_cost",
+    "Medusa head and target compiler costs",
+    "The P=1 head probe explicitly uses [1,1,H]. This differs from charging heads on [1,N,H]. A target verification graph uses N physical token rows; the independent head schedule is added once according to the actual proposal protocol. The full-model baseline and partial sweeps are distinguished in the ledger.",
+    [
+      [
+        "tools/run_voyager_medusa_p1_latency.py",
+        290,
+        305,
+        "Fixed P=1 proposal-head graph"
+      ],
+      [
+        "tools/voyager_milestone3_medusa_heads.py",
+        118,
+        131,
+        "Checkpoint head construction"
+      ]
+    ]
+  ],
+  [
+    "eagle_legacy",
+    "Official EAGLE and follow-up baselines",
+    "Official numerical traces supply accepted tokens and call shapes. The drafter graph is separate from the target: its carry rows represent committed features, and frontier rows represent siblings. A verification tree is not the same as the number of serial drafter invocations. Summarizers join those traces with separate target/drafter schedules; they are not GPU timing measurements.",
+    [
+      [
+        "tools/run_official_eagle_mtbench.py",
+        99,
+        118,
+        "Official decoding entry"
+      ],
+      [
+        "tools/summarize_voyager_eagle1.py",
+        130,
+        149,
+        "Recovering acceptance/call counts"
+      ],
+      [
+        "tools/voyager_eagle3_drafter_sweep.py",
+        88,
+        111,
+        "Adapter forward and projected output rows"
+      ]
+    ]
+  ],
+  [
+    "legacy_sweep",
+    "Historical draft breadth and fixed-k sweeps",
+    "Each answer trace contains a sequence of rounds with a requested k and actual committed count. Costs are functions of the verification row count N and the draft graph shape, with interpolation for uncompiled widths. A one-/two-layer affine estimate separates layer work from the final norm/head. Model vocabulary and GQA differences remain part of the shape.",
+    [
+      [
+        "tools/summarize_llama2_draft_sweep.py",
+        58,
+        80,
+        "Affine layers and draft cost"
+      ],
+      [
+        "tools/summarize_qwama_k_sweep.py",
+        54,
+        76,
+        "Reading the observed rounds"
+      ]
+    ]
+  ],
+  [
+    "tree",
+    "Conventional tree SD and explicit masks",
+    "Paths are tuples of child ranks, not token IDs. The replay follows the observed target-rank sequence until the required path is absent. Runtime tensors include input_ids[1,N], position_ids[1,N], cache_position[N] and mask[1,1,N,S]. Cache slots are contiguous physical storage, but rotary positions use logical depth; conflating them changes semantics.",
+    [
+      [
+        "tools/standard_sd_tree_search.py",
+        101,
+        109,
+        "Nodes, depth and frontier widths"
+      ],
+      [
+        "tools/standard_sd_tree_search.py",
+        130,
+        144,
+        "Contiguous accepted path"
+      ],
+      [
+        "tools/profile_standard_sd_tree_cost.py",
+        49,
+        66,
+        "Logical positions and physical cache mask"
+      ]
+    ]
+  ],
+  [
+    "stopping",
+    "Adaptive stopping policies",
+    "Stopping decides how many serial draft calls to make from confidence, margin or related statistics. It changes k, thus target rows k+1 and catch-up work. Off-path model evaluations populate the research dataset; they must not be charged as if all occurred in an online decoder. Conversely, the online selector must be charged rather than treated as free.",
+    [
+      [
+        "tools/standard_sd_stopping.py",
+        39,
+        52,
+        "Stop predicate"
+      ],
+      [
+        "tools/standard_sd_stopping.py",
+        55,
+        76,
+        "Round construction from the chosen horizon"
+      ]
+    ]
+  ],
+  [
+    "eagle",
+    "EAGLE-3 carry, frontier, oracle replay and quantization",
+    "Carry features have [1,P,12288] and project to4096; embeddings have [1,P,4096]. Frontier features are [1,K,4096]. Carry's head emits only the last row, while frontier logits are [1,K,32000]. The saved oracle passes sequential target features/tokens to proposal generation, then scores paths; it does not execute quantized target tree verification. D expansions cost D frontier calls, with D·K neural rows and K+D·K² candidate scores.",
+    [
+      [
+        "tools/profile_eagle3_cost.py",
+        79,
+        98,
+        "Adapter tensors, output pruning and sibling masks"
+      ],
+      [
+        "tools/eagle3_search.py",
+        196,
+        218,
+        "Explicit oracle contract"
+      ],
+      [
+        "tools/eagle3_quantization.py",
+        22,
+        29,
+        "Block-64 fake quantization"
+      ],
+      [
+        "tools/eagle3_quantization.py",
+        63,
+        72,
+        "Attention operand axes"
+      ]
+    ]
+  ],
+  [
+    "compiler",
+    "Export, quantize, tile, schedule and extrapolate",
+    "Export inputs describe one probe layer plus model output work; ShapeProp records concrete tensor shapes. Bufferization and tiling depend on both those shapes and the hardware config. A summary's latency_ms is the compiled probe, while extrapolated_full_model_ms adds repeated decoder-layer span. A seeded random-weight probe tests a shape/cost path, not quality or real acceptance.",
+    [
+      [
+        "tools/profile_standard_sd_cost.py",
+        95,
+        120,
+        "Graph-to-schedule pipeline"
+      ],
+      [
+        "tools/profile_standard_sd_cost.py",
+        121,
+        141,
+        "Probe span versus extrapolated full model"
+      ]
+    ]
+  ],
+  [
+    "controlled",
+    "Controlled September 29 overrides and provenance",
+    "The wrapper overrides parser hardware settings and captures per-kernel schedule records. This is why the same base profiler filename can produce a different hardware configuration. Compiler identity is verified against source blobs; a parent repository Git hash would not identify a copied compiler. Use each saved summary and campaign, not present defaults.",
+    [
+      [
+        "research/specmquant_20260929/run_profile.py",
+        32,
+        50,
+        "Compiler snapshot identity"
+      ],
+      [
+        "research/specmquant_20260929/run_profile.py",
+        77,
+        100,
+        "Hardware and KIVI overrides"
+      ]
+    ]
+  ],
+  [
+    "scale",
+    "Token-axis scale coupling and boundary replay",
+    "The primitive test appends untrusted sibling rows before quantization, then masks them in attention. If scales group across tokens, masked rows can change the encoding of committed rows. A token-local or canonical-branch representation avoids a particular coupling but must define its own numerical contract. Boundary removal replays an ideal policy; it does not implement a complete transactional cache.",
+    [
+      [
+        "tools/research_sd_quant_hardware.py",
+        102,
+        122,
+        "Constructing scale-isolation cases"
+      ],
+      [
+        "tools/research_sd_quant_hardware.py",
+        45,
+        64,
+        "Boundary counterfactual from saved records"
+      ]
+    ]
+  ],
+  [
+    "layer_precision",
+    "Per-layer activation repair and saved precision pairs",
+    "The CPU study feeds full prompt plus64 target tokens (teacher forcing), producing64 vocabulary logits per prompt. W4 weights are fixed after the FP32 control; a pre-hook quantizes each linear input to A4 or A8. The head stays A8, and one decoder layer at a time is repaired. The quantizer uses symmetric integers and block32 power-of-two scales, not NVFP4. Precision-pair replay is a separate study using saved native-path agreement.",
+    [
+      [
+        "tools/research_layer_precision_probe.py",
+        22,
+        31,
+        "Diagnostic block32 quantizer"
+      ],
+      [
+        "tools/research_layer_precision_probe.py",
+        54,
+        80,
+        "Layer hooks and teacher-forced shape"
+      ],
+      [
+        "tools/research_sd_quant_hardware.py",
+        78,
+        99,
+        "Saved precision-pair comparison"
+      ]
+    ]
+  ],
+  [
+    "roofline",
+    "Ideal dense-weight roofline",
+    "For p parameters and n rows, the screen compares p·bits/8 bytes with2·p·n arithmetic operations, then takes max(memory time,compute time). This deliberately excludes attention and detailed schedules. The source has3×4×4=48 operating points; saved JSON agrees, despite the older notebook's192 claim. It then selects among AR and chain lengths using fixed observed agreement.",
+    [
+      [
+        "tools/research_sd_quant_hardware.py",
+        159,
+        174,
+        "The analytical cost model"
+      ],
+      [
+        "tools/research_sd_quant_hardware.py",
+        174,
+        183,
+        "Selected policy and recorded row"
+      ]
+    ]
+  ],
+  [
+    "scale_state",
+    "Canonical scale-state sharing across tree branches",
+    "This study factors encodings while preserving each branch's canonical sequential quantization groups. Prefix and residual state have different reuse rules; gather/packing transforms must reconstruct the accepted path exactly. Reduced encoding work is a narrower metric than reduced DRAM traffic or decoder time.",
+    [
+      [
+        "tools/research_scale_state_sharing.py",
+        24,
+        43,
+        "Factored scale/value representation"
+      ],
+      [
+        "tools/research_scale_state_sharing.py",
+        170,
+        193,
+        "Tree inputs and visibility"
+      ]
+    ]
+  ],
+  [
+    "precision_memory",
+    "Precision diversity and persistent cache effects",
+    "Precision-branch probes compare candidate sets from alternative compute precisions. The pulse experiment changes the precision that produces K/V, while the cache itself remains FP32. Its prefix has a short high-precision interval followed by low-precision tokens; surviving state differences reveal a causal cache effect, not a compressed-storage result.",
+    [
+      [
+        "tools/research_precision_branches.py",
+        21,
+        40,
+        "Precision-diverse proposal setup"
+      ],
+      [
+        "tools/research_precision_memory.py",
+        23,
+        42,
+        "Refining the cache-producing computation"
+      ]
+    ]
+  ],
+  [
+    "refinement",
+    "Commit-time refinement rollouts",
+    "After accepting a draft prefix, a repair policy recomputes selected cache state at higher precision. k controls proposal length; accepted rows and residual state determine how much repair is needed. Count the repair pass and catch-up in addition to the reduced number of verification rounds.",
+    [
+      [
+        "tools/research_commit_refinement_sd.py",
+        23,
+        42,
+        "Rollout policy setup"
+      ],
+      [
+        "tools/research_commit_refinement_sd.py",
+        87,
+        110,
+        "Accept/commit and refinement path"
+      ]
+    ]
+  ],
+  [
+    "dispatch",
+    "Existing GEMV detection and systolic weight-reuse timing",
+    "Single-row linear/matmul shapes already have a fully-connected classifier. That does not guarantee optimal multi-row dispatch. The tiler models a weight-load term from the input-channel partition plus2; at64 this is66 cycles. Compare this model with physical controller traces before claiming it is an unavoidable hardware limit. The excerpts are from the current copied source, whose hash is recorded below.",
+    [
+      [
+        "scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/node_info.py",
+        212,
+        225,
+        "Single-row classification"
+      ],
+      [
+        "scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py",
+        1101,
+        1122,
+        "Weight-reuse tile timing"
+      ]
+    ]
+  ],
+  [
+    "spare",
+    "Lookup augmentation, deeper search and reserved spines",
+    "Lookup proposals use known prompt/committed tokens only. Shared path prefixes reduce physical node count; a row budget applies to the union, not the sum of path lengths. Deeper EAGLE variants change serial frontier calls even when target rows stay fixed. Offline per-round budget changes do not automatically reproduce changed future round boundaries.",
+    [
+      [
+        "tools/spare_rows_search.py",
+        23,
+        44,
+        "Lookup only in available history"
+      ],
+      [
+        "tools/spare_rows_search.py",
+        47,
+        70,
+        "Union of paths under a physical-row budget"
+      ],
+      [
+        "tools/spare_rows_search.py",
+        154,
+        167,
+        "Neural configuration screen"
+      ]
+    ]
+  ],
+  [
+    "shared",
+    "Shared-backbone forecast rows and Jacobi",
+    "Packed input combines real/verification rows with forecast rows and an explicit mask. Forecast-only adapters must not perturb verified states. The pilot adds rank8 Q/V adapters to a shared target; masks isolate forecast groups. Jacobi repeatedly refines a proposed block and retains only a correct prefix; packed/sequential floating-point differences still need checking.",
+    [
+      [
+        "tools/shared_backbone_probe.py",
+        26,
+        48,
+        "Packed mask and row layout"
+      ],
+      [
+        "tools/shared_backbone_probe.py",
+        61,
+        66,
+        "Forecast-only adapter contribution"
+      ],
+      [
+        "tools/shared_backbone_probe.py",
+        143,
+        164,
+        "Jacobi block refinement"
+      ]
+    ]
+  ],
+  [
+    "future",
+    "Endpoint grids and shared-target future-feature banks",
+    "For horizon h, an all-endpoint grid has(h+1)² drafter rows, covering every possible acceptance endpoint. The target still verifies h+1 separate rows. A shared bank uses(h+1)+views·h target rows: at h12,2views→37 and4views→61. Precomputed features/logits require storage, and the actual correction token enters only at late selection. Oracle target tokens are verification/training labels, not proposal inputs.",
+    [
+      [
+        "tools/future_feature_probe.py",
+        44,
+        66,
+        "Endpoint-grid layout"
+      ],
+      [
+        "tools/future_feature_probe.py",
+        153,
+        177,
+        "Shared target forecast bank"
+      ],
+      [
+        "tools/future_feature_probe.py",
+        375,
+        389,
+        "Late selection using the actual endpoint/bonus"
+      ]
+    ]
+  ],
+  [
+    "audit",
+    "Saved-trace acceptance and branch audits",
+    "These analyses operate on round/node tables, not new accelerator runs. A row contains observed acceptance, physical verification count, carry/frontier calls and reference offset. Branch attribution requires parent/rank/mask/score data, not just mean acceptance. The October CPU replay is an approximate reconstruction; its fidelity limit travels with every derived figure.",
+    [
+      [
+        "deliverables/sd_acceptance_20261013/analyze.py",
+        83,
+        98,
+        "Accepted path and priced stages"
+      ],
+      [
+        "deliverables/eagle_acceptance_20261013/analyze.py",
+        61,
+        79,
+        "EAGLE round costs"
+      ],
+      [
+        "deliverables/eagle_branch_analysis_20261014/analyze.py",
+        61,
+        86,
+        "Rebuilding ancestry and pricing a reselected tree"
+      ]
+    ]
+  ],
+  [
+    "hardware",
+    "HLS matrix-vector datapath and existing weight reuse",
+    "The matrix-vector MAC module consumes width-element input and weight packs, forms elementwise products, reduces each scale block, applies scales and reduces to a scalar sum. A pipeline initiation interval directive is an intended schedule, not a measured stall-free rate. The separate matrix weight controller already exposes loop reuse; verify what it shares before proposing multiple-vector weight broadcast.",
+    [
+      [
+        "/Users/rli7/Desktop/voyager/src/matrix_vector_unit/VectorMacUnit.h",
+        43,
+        70,
+        "Vector MAC loop"
+      ],
+      [
+        "/Users/rli7/Desktop/voyager/src/WeightController.h",
+        340,
+        359,
+        "Existing weight-reuse loop structure"
+      ],
+      [
+        "/Users/rli7/Desktop/voyager/test/toolchain/MatrixVectorMultiply.h",
+        24,
+        44,
+        "Mapping reduction/output dimensions"
+      ],
+      [
+        "/Users/rli7/Desktop/voyager/src/InputController.h",
+        216,
+        242,
+        "Input address transformation and packed request"
+      ],
+      [
+        "/Users/rli7/Desktop/voyager/src/SystolicArray.h",
+        127,
+        149,
+        "Weights and partial sums across array rows"
+      ],
+      [
+        "/Users/rli7/Desktop/voyager/src/vector_unit/VectorPipeline.h",
+        51,
+        67,
+        "Vector reduction/accumulation links and stages"
+      ]
+    ]
+  ]
+]

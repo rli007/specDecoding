@@ -1,0 +1,524 @@
+[
+  {
+    "section": "chain",
+    "label": "Pending root and verification block",
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/stripped_down_llama_assisted_decoder.py",
+    "start": 279,
+    "end": 294,
+    "source_sha256": "2f107ed1fd42c373b62118b3f85dc9baf97a84248c7a87fcda43b15eb3936c04",
+    "excerpt_sha256": "af5cf5defa5bcc4fc542229a87d23352f94d276967708c5c7c5a8ab955739565"
+  },
+  {
+    "section": "chain",
+    "label": "Residual-boundary budget",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_search.py",
+    "start": 32,
+    "end": 43,
+    "source_sha256": "93228583dccde216ab2140414e7402c6244c05e8375917ccd09e089a251fc9de",
+    "excerpt_sha256": "175f9b81a1cbcc8c612f9df08378ef765f507dc3fdf4de13f5cb1fa35620cd32"
+  },
+  {
+    "section": "chain",
+    "label": "Accepted tokens and physical call accounting",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_search.py",
+    "start": 74,
+    "end": 101,
+    "source_sha256": "93228583dccde216ab2140414e7402c6244c05e8375917ccd09e089a251fc9de",
+    "excerpt_sha256": "5be01fd03be40082fe1bbf907b26f7b17deac4fcec157ef888fde6b00ea37391"
+  },
+  {
+    "section": "medusa",
+    "label": "Tree length and ancestor visibility",
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/medusa_speculative_decoder.py",
+    "start": 493,
+    "end": 512,
+    "source_sha256": "6e1b2e877cca4e32af952ef07897b07d44907c47faf1bf8e4d89304f78963fc2",
+    "excerpt_sha256": "82b0e1e3338cd70790d716af317c2a4708c9d1fbf2d300ba9086dd5f6ed2676e"
+  },
+  {
+    "section": "medusa",
+    "label": "Candidate construction from head logits",
+    "path": "/Users/rli7/Desktop/specDecoding/decoders/medusa_speculative_decoder.py",
+    "start": 863,
+    "end": 883,
+    "source_sha256": "6e1b2e877cca4e32af952ef07897b07d44907c47faf1bf8e4d89304f78963fc2",
+    "excerpt_sha256": "f2f3dea6c537236744cfa36f40999d96c189bd53c2a946465d70ed267ca46993"
+  },
+  {
+    "section": "medusa_cost",
+    "label": "Fixed P=1 proposal-head graph",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_voyager_medusa_p1_latency.py",
+    "start": 290,
+    "end": 305,
+    "source_sha256": "f3ef9e556ee825ffd097c1ab9da98bd55fb4f960c1941ec6e23aeda1aae8bc4e",
+    "excerpt_sha256": "137b1deb07c28fc18b3b16a54bfdaaad41ffa0b955a27b7a1f9df312087ae929"
+  },
+  {
+    "section": "medusa_cost",
+    "label": "Checkpoint head construction",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/voyager_milestone3_medusa_heads.py",
+    "start": 118,
+    "end": 131,
+    "source_sha256": "8be204f6939b6c979b5fb77aa69c6b24935c2890302c92f1308641d15e99699f",
+    "excerpt_sha256": "b2576a658458385c8d76618da64daa3084b74886d4e5a82507662dc91593ad86"
+  },
+  {
+    "section": "eagle_legacy",
+    "label": "Official decoding entry",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/run_official_eagle_mtbench.py",
+    "start": 99,
+    "end": 118,
+    "source_sha256": "284b3ed547d953e1e29f028c8e868bf34a9deb990a2f087d37d45a23392424c4",
+    "excerpt_sha256": "dfb9a31cab55cec9efade7a6d840a28d6f42138de3af714754ad42f8a40d3105"
+  },
+  {
+    "section": "eagle_legacy",
+    "label": "Recovering acceptance/call counts",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_voyager_eagle1.py",
+    "start": 130,
+    "end": 149,
+    "source_sha256": "ebb904893769fb6893a2891dcab098a44ae296bfe4ca7025eda2058872bda7f8",
+    "excerpt_sha256": "b22cdc0a043d03ad6471f9325543451fa4409376193e1d22e9b80bd030448fe5"
+  },
+  {
+    "section": "eagle_legacy",
+    "label": "Adapter forward and projected output rows",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/voyager_eagle3_drafter_sweep.py",
+    "start": 88,
+    "end": 111,
+    "source_sha256": "31af65aab67b90ac9c6f70ec1493af827e5211f3648607d2b5c233fc2b90006e",
+    "excerpt_sha256": "230599e4c323b4bae25cd35274336cb6d4f1663ce5e387b30cf9f3d00bebcd44"
+  },
+  {
+    "section": "legacy_sweep",
+    "label": "Affine layers and draft cost",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_llama2_draft_sweep.py",
+    "start": 58,
+    "end": 80,
+    "source_sha256": "79fd15cc6f8ad1be71d04cbac28715155a05409ea0e963153aebe6682b611e98",
+    "excerpt_sha256": "aebaedf321230c46aee5456413cad8def7c852fabc82be3cc09b978a6b4eb9ff"
+  },
+  {
+    "section": "legacy_sweep",
+    "label": "Reading the observed rounds",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/summarize_qwama_k_sweep.py",
+    "start": 54,
+    "end": 76,
+    "source_sha256": "1810cd760823a75d1b899de9494b779bcdeda015cab22ffab24426b0d6659541",
+    "excerpt_sha256": "9310fc95efb9df3c4982095372b37cfb91d6973bc9cbf251511cb56d3895c451"
+  },
+  {
+    "section": "tree",
+    "label": "Nodes, depth and frontier widths",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_tree_search.py",
+    "start": 101,
+    "end": 109,
+    "source_sha256": "28ba386d1fc7bc8c5112bca85027acb9ae52306b55a6a8518c2624caefffa30d",
+    "excerpt_sha256": "06e0a99fe9bfabf76513c78bf2644e9982abf38ae2aa1721539d928d038d742d"
+  },
+  {
+    "section": "tree",
+    "label": "Contiguous accepted path",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_tree_search.py",
+    "start": 130,
+    "end": 144,
+    "source_sha256": "28ba386d1fc7bc8c5112bca85027acb9ae52306b55a6a8518c2624caefffa30d",
+    "excerpt_sha256": "6a8c76fdf504923552c85fac5986d62507c7e1372ec4f8cdc01fe22a2b161dc5"
+  },
+  {
+    "section": "tree",
+    "label": "Logical positions and physical cache mask",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_tree_cost.py",
+    "start": 49,
+    "end": 66,
+    "source_sha256": "610c20e5fe06d5cf18faae6b25301b498a12713470497b4cd22b89ba1fa6137a",
+    "excerpt_sha256": "8d6b2f06258db259b24f626ce54e05678a72eed1bd818dac7cbfc4ff36a0db49"
+  },
+  {
+    "section": "stopping",
+    "label": "Stop predicate",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_stopping.py",
+    "start": 39,
+    "end": 52,
+    "source_sha256": "f40ab57756f7197d99311dffecf020bde48a7562d253f4ed5ce6be69dc228001",
+    "excerpt_sha256": "e718c536fafa9e8f70cbd94f0ebf5bb6e3bebb29d969b186b32760cdea819b31"
+  },
+  {
+    "section": "stopping",
+    "label": "Round construction from the chosen horizon",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/standard_sd_stopping.py",
+    "start": 55,
+    "end": 76,
+    "source_sha256": "f40ab57756f7197d99311dffecf020bde48a7562d253f4ed5ce6be69dc228001",
+    "excerpt_sha256": "302a26c8cf94c74f6fd9afe66b4bb21e7244639c6a24beb0c38f7a5d0094fa27"
+  },
+  {
+    "section": "eagle",
+    "label": "Adapter tensors, output pruning and sibling masks",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_eagle3_cost.py",
+    "start": 79,
+    "end": 98,
+    "source_sha256": "2f5f6220cda28e8583e3d3df7a43535a166747b8d06137adf38c4fe08025187b",
+    "excerpt_sha256": "37564c2ff9328ea93a31bc85c2737300d84139b789b22b02900abe5b3550d0e2"
+  },
+  {
+    "section": "eagle",
+    "label": "Explicit oracle contract",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/eagle3_search.py",
+    "start": 196,
+    "end": 218,
+    "source_sha256": "dcff2e29c62b3c42afb53ef32903a906e6c1ef96b905737ce985d4e1294de6a0",
+    "excerpt_sha256": "27ef2472a9a03d3bb34b1774bf6dcb1416f09a2b8d2a0ff600ce86641dc8fa08"
+  },
+  {
+    "section": "eagle",
+    "label": "Block-64 fake quantization",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/eagle3_quantization.py",
+    "start": 22,
+    "end": 29,
+    "source_sha256": "b3989a9841df5cfa5ebb73093600ec98e1898fb5fceb4181424ed3d883ed8249",
+    "excerpt_sha256": "54746e21042386c2074cd9d7dbbcbdc407d4ef85f4eb5149576b9067ef014cfb"
+  },
+  {
+    "section": "eagle",
+    "label": "Attention operand axes",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/eagle3_quantization.py",
+    "start": 63,
+    "end": 72,
+    "source_sha256": "b3989a9841df5cfa5ebb73093600ec98e1898fb5fceb4181424ed3d883ed8249",
+    "excerpt_sha256": "14f89d731ab653feee5bdc7b9c1eeddd0f71f8f931d9879162688e1feb2a71f4"
+  },
+  {
+    "section": "compiler",
+    "label": "Graph-to-schedule pipeline",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_cost.py",
+    "start": 95,
+    "end": 120,
+    "source_sha256": "088648464adeb1eb3a099f536c2fb17b9f470197701d0e13c9553ca8f1d0e1fc",
+    "excerpt_sha256": "3f28895c74841cce709b35f463e263ff51d130a98460150b291ce78cc3f720c8"
+  },
+  {
+    "section": "compiler",
+    "label": "Probe span versus extrapolated full model",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/profile_standard_sd_cost.py",
+    "start": 121,
+    "end": 141,
+    "source_sha256": "088648464adeb1eb3a099f536c2fb17b9f470197701d0e13c9553ca8f1d0e1fc",
+    "excerpt_sha256": "e2a36e9bcf6ebbd76ffe21bc6ecbd99ef52dc318d6a855f3f2cfc2b0dec2d2e6"
+  },
+  {
+    "section": "controlled",
+    "label": "Compiler snapshot identity",
+    "path": "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/run_profile.py",
+    "start": 32,
+    "end": 50,
+    "source_sha256": "659a18e79604ac9f7ae490c90da0bdcbce39b0d317fb264eac19ba49b0af2a9d",
+    "excerpt_sha256": "cbff42042121f7c98e6aa3c3ca407518971fb220674d7741eb6395c9c5b596fb"
+  },
+  {
+    "section": "controlled",
+    "label": "Hardware and KIVI overrides",
+    "path": "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/run_profile.py",
+    "start": 77,
+    "end": 100,
+    "source_sha256": "659a18e79604ac9f7ae490c90da0bdcbce39b0d317fb264eac19ba49b0af2a9d",
+    "excerpt_sha256": "c75f46e8b99bf66800977fbb12dd04143862bac1fd68fa368ac3e07993bd0d65"
+  },
+  {
+    "section": "scale",
+    "label": "Constructing scale-isolation cases",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_sd_quant_hardware.py",
+    "start": 102,
+    "end": 122,
+    "source_sha256": "5b4419781f6493c22af51000319604ec4ef8fade903c81c5a8a32229db8acabd",
+    "excerpt_sha256": "624329707bffec1209b191aff571c04533f37bea65f87460be07500a91f663de"
+  },
+  {
+    "section": "scale",
+    "label": "Boundary counterfactual from saved records",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_sd_quant_hardware.py",
+    "start": 45,
+    "end": 64,
+    "source_sha256": "5b4419781f6493c22af51000319604ec4ef8fade903c81c5a8a32229db8acabd",
+    "excerpt_sha256": "f0c93a9bf9fc66b1f9ae67cd2260d303a4b862325ab71e7f77ed7d732e483125"
+  },
+  {
+    "section": "layer_precision",
+    "label": "Diagnostic block32 quantizer",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_layer_precision_probe.py",
+    "start": 22,
+    "end": 31,
+    "source_sha256": "c767e497d30f53b21496d27d8d5653b7dc123c6893b4929c770904616ca1deb3",
+    "excerpt_sha256": "05aacd5d3c7f743427c42556ab0f434c19a3a491a82b27dc52d96fb80a840b6e"
+  },
+  {
+    "section": "layer_precision",
+    "label": "Layer hooks and teacher-forced shape",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_layer_precision_probe.py",
+    "start": 54,
+    "end": 80,
+    "source_sha256": "c767e497d30f53b21496d27d8d5653b7dc123c6893b4929c770904616ca1deb3",
+    "excerpt_sha256": "a4f1b06ec2f4df9194483c24c86272538cbbf1d1bb903d9e7f2568d139756cec"
+  },
+  {
+    "section": "layer_precision",
+    "label": "Saved precision-pair comparison",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_sd_quant_hardware.py",
+    "start": 78,
+    "end": 99,
+    "source_sha256": "5b4419781f6493c22af51000319604ec4ef8fade903c81c5a8a32229db8acabd",
+    "excerpt_sha256": "c029d32981967d446c1718337ff3ae7cc95107fa6d2c9647b511c5e0425c0d9a"
+  },
+  {
+    "section": "roofline",
+    "label": "The analytical cost model",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_sd_quant_hardware.py",
+    "start": 159,
+    "end": 174,
+    "source_sha256": "5b4419781f6493c22af51000319604ec4ef8fade903c81c5a8a32229db8acabd",
+    "excerpt_sha256": "38b920b4fe7ae43beee54659e7801a052606a462370a81b9bca760cd6b7aa7a3"
+  },
+  {
+    "section": "roofline",
+    "label": "Selected policy and recorded row",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_sd_quant_hardware.py",
+    "start": 174,
+    "end": 183,
+    "source_sha256": "5b4419781f6493c22af51000319604ec4ef8fade903c81c5a8a32229db8acabd",
+    "excerpt_sha256": "62c3f31715db75238645abe02dbb9b9dfcf8ddcaad3d769d90f66f233b1ef061"
+  },
+  {
+    "section": "scale_state",
+    "label": "Factored scale/value representation",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_scale_state_sharing.py",
+    "start": 24,
+    "end": 43,
+    "source_sha256": "07dc067de6efb95535dccad31c74e685b04112d79d27fa5ac39c527c1898929f",
+    "excerpt_sha256": "bdd58c7395d2218fc123945c0a471ffe5d852c820c34c7949f89def00760e254"
+  },
+  {
+    "section": "scale_state",
+    "label": "Tree inputs and visibility",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_scale_state_sharing.py",
+    "start": 170,
+    "end": 193,
+    "source_sha256": "07dc067de6efb95535dccad31c74e685b04112d79d27fa5ac39c527c1898929f",
+    "excerpt_sha256": "f5e46e336dfc51a442b4e653d56415efc9e61a9360533afbee05ed5e1422ba6c"
+  },
+  {
+    "section": "precision_memory",
+    "label": "Precision-diverse proposal setup",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_precision_branches.py",
+    "start": 21,
+    "end": 40,
+    "source_sha256": "cacca655ed4cf35e8732e86e59104fef7e5738f8ce1f3c7090f2ce10365c4fc5",
+    "excerpt_sha256": "85441c43896c0de2708fb5053a9c2d206d959464564189352bd18d1ef4c2584c"
+  },
+  {
+    "section": "precision_memory",
+    "label": "Refining the cache-producing computation",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_precision_memory.py",
+    "start": 23,
+    "end": 42,
+    "source_sha256": "c97a2771ce1ed063e63f296365ec43bc61cde9a6ffb655415aca2af6cb0d9220",
+    "excerpt_sha256": "25fc7ba207fcd6395109891445603b324b5788c3cedecd0edf94c84363e87159"
+  },
+  {
+    "section": "refinement",
+    "label": "Rollout policy setup",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_commit_refinement_sd.py",
+    "start": 23,
+    "end": 42,
+    "source_sha256": "64dc63cd26e52e4cfbcaa19a66efd04f4eca0079d8b05b45b66de517079b429d",
+    "excerpt_sha256": "5991d6992e1b0a9b8209fd90deb80c322812b4eb278ba80fb75941f1233e8988"
+  },
+  {
+    "section": "refinement",
+    "label": "Accept/commit and refinement path",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/research_commit_refinement_sd.py",
+    "start": 87,
+    "end": 110,
+    "source_sha256": "64dc63cd26e52e4cfbcaa19a66efd04f4eca0079d8b05b45b66de517079b429d",
+    "excerpt_sha256": "d9c90e6beb503a0a6e88e952f905be221fdeb2ffb26af9bb3802908b70b58b89"
+  },
+  {
+    "section": "dispatch",
+    "label": "Single-row classification",
+    "path": "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/node_info.py",
+    "start": 212,
+    "end": 225,
+    "source_sha256": "2e6407a2c6b8edcb54f6b8342114f5ed04515a44c2ed83c692e4707aec127660",
+    "excerpt_sha256": "8ffff0fe291860a5e9878fcbb2e97281da76987778cc5f4070318b1a994fbcd2"
+  },
+  {
+    "section": "dispatch",
+    "label": "Weight-reuse tile timing",
+    "path": "/Users/rli7/Desktop/specDecoding/scratch/standard_sd_search_20260907/voyager-compiler/src/voyager_compiler/codegen/transform/tiling/tiler.py",
+    "start": 1101,
+    "end": 1122,
+    "source_sha256": "494aa9b2426759b5b8d42b8d70e1b249b1a07414fec4bcca68bcb40f7fb1e6dc",
+    "excerpt_sha256": "ec20b31298e4329e7a6aa3e70e8e5a4bd9df83a322e07a440dda049844b13eb9"
+  },
+  {
+    "section": "spare",
+    "label": "Lookup only in available history",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/spare_rows_search.py",
+    "start": 23,
+    "end": 44,
+    "source_sha256": "5c98b9c9dcfcbaf0493dbe4565f94ea642c08613dbba5113b71b36e65e4ea1b0",
+    "excerpt_sha256": "dac79464327e574f0ead111736718909a50de54711cff403a8ed899b85180e30"
+  },
+  {
+    "section": "spare",
+    "label": "Union of paths under a physical-row budget",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/spare_rows_search.py",
+    "start": 47,
+    "end": 70,
+    "source_sha256": "5c98b9c9dcfcbaf0493dbe4565f94ea642c08613dbba5113b71b36e65e4ea1b0",
+    "excerpt_sha256": "c3b54958f2105238d786cb49a4c307fa44b8bb5db1dbfa423b50aa724a42eb6f"
+  },
+  {
+    "section": "spare",
+    "label": "Neural configuration screen",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/spare_rows_search.py",
+    "start": 154,
+    "end": 167,
+    "source_sha256": "5c98b9c9dcfcbaf0493dbe4565f94ea642c08613dbba5113b71b36e65e4ea1b0",
+    "excerpt_sha256": "618fd4e6a990578636e6c2bcb1a1bf3a793a559d2861a70427a6312d09f70da6"
+  },
+  {
+    "section": "shared",
+    "label": "Packed mask and row layout",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/shared_backbone_probe.py",
+    "start": 26,
+    "end": 48,
+    "source_sha256": "f4a751b1070a54afa4118f6b56e0f062d136c3659841a720724146f349c99dfc",
+    "excerpt_sha256": "8ecc7034082ba4430c31d12d564c676e8e127334e4d6ce7b75f1af2a8fb1cfa9"
+  },
+  {
+    "section": "shared",
+    "label": "Forecast-only adapter contribution",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/shared_backbone_probe.py",
+    "start": 61,
+    "end": 66,
+    "source_sha256": "f4a751b1070a54afa4118f6b56e0f062d136c3659841a720724146f349c99dfc",
+    "excerpt_sha256": "fb760514126cc3af62e5912279e15dfa0d1fe77a33682565698362f32c1d072f"
+  },
+  {
+    "section": "shared",
+    "label": "Jacobi block refinement",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/shared_backbone_probe.py",
+    "start": 143,
+    "end": 164,
+    "source_sha256": "f4a751b1070a54afa4118f6b56e0f062d136c3659841a720724146f349c99dfc",
+    "excerpt_sha256": "b397b3dde5a024e4aff0cb861481cc968fd5644b2bee6790456a703ec9ee953a"
+  },
+  {
+    "section": "future",
+    "label": "Endpoint-grid layout",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/future_feature_probe.py",
+    "start": 44,
+    "end": 66,
+    "source_sha256": "9a556284d95b839eabf88ff7315e5b490155ce5f37134d483bd3ff8499cc7ce9",
+    "excerpt_sha256": "4edb243287818035b95308e842c5be837a559212ab8f81dfb3517d17103dca7a"
+  },
+  {
+    "section": "future",
+    "label": "Shared target forecast bank",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/future_feature_probe.py",
+    "start": 153,
+    "end": 177,
+    "source_sha256": "9a556284d95b839eabf88ff7315e5b490155ce5f37134d483bd3ff8499cc7ce9",
+    "excerpt_sha256": "9c77bbff9243f8bb8d22b7df75173e4991349b5a88423c70a1258f6577cbc3cd"
+  },
+  {
+    "section": "future",
+    "label": "Late selection using the actual endpoint/bonus",
+    "path": "/Users/rli7/Desktop/specDecoding/tools/future_feature_probe.py",
+    "start": 375,
+    "end": 389,
+    "source_sha256": "9a556284d95b839eabf88ff7315e5b490155ce5f37134d483bd3ff8499cc7ce9",
+    "excerpt_sha256": "c36e3069e770bc61e57b7e875f5550976e94c718a0b2b000520f08f0c6d297bb"
+  },
+  {
+    "section": "audit",
+    "label": "Accepted path and priced stages",
+    "path": "/Users/rli7/Desktop/specDecoding/deliverables/sd_acceptance_20261013/analyze.py",
+    "start": 83,
+    "end": 98,
+    "source_sha256": "e1b9348b88898ddb65b39961ae69886ab8d7834ec238110a05248ae4eb8c815a",
+    "excerpt_sha256": "5571ec3bd9f9c5e0aeed56e918a8f25f400fa7871aa91cf6cf77e2d4e193dc20"
+  },
+  {
+    "section": "audit",
+    "label": "EAGLE round costs",
+    "path": "/Users/rli7/Desktop/specDecoding/deliverables/eagle_acceptance_20261013/analyze.py",
+    "start": 61,
+    "end": 79,
+    "source_sha256": "4d0159bb1d79762f78ab75f34e52a69d339c1aa2a0937ffb050871a66495592d",
+    "excerpt_sha256": "4ab4cb20bb8484cac0bab0156b9231e30fae52ff493019dbb21e5385b8f77aa4"
+  },
+  {
+    "section": "audit",
+    "label": "Rebuilding ancestry and pricing a reselected tree",
+    "path": "/Users/rli7/Desktop/specDecoding/deliverables/eagle_branch_analysis_20261014/analyze.py",
+    "start": 61,
+    "end": 86,
+    "source_sha256": "6c045b3e434ea335bf51f904c0a6074545cf3af0337cd124bc111909e6fa7096",
+    "excerpt_sha256": "81aed19e5e7f6e60fde23277c5e2d322e030b44e2124399711413c891a298405"
+  },
+  {
+    "section": "hardware",
+    "label": "Vector MAC loop",
+    "path": "/Users/rli7/Desktop/voyager/src/matrix_vector_unit/VectorMacUnit.h",
+    "start": 43,
+    "end": 70,
+    "source_sha256": "0a9305122e540791d461ae0d038f5e28ebe02fa447af73e80117bb0e178d4c53",
+    "excerpt_sha256": "bc57130d8bfb0d71112ea8c6f0e7eeb08cbfc1eb1d04899e2215917ac2a416d3"
+  },
+  {
+    "section": "hardware",
+    "label": "Existing weight-reuse loop structure",
+    "path": "/Users/rli7/Desktop/voyager/src/WeightController.h",
+    "start": 340,
+    "end": 359,
+    "source_sha256": "f49f29344241de9df2464e1224c6edc4515c1e5f2c69f3e08afe91a02ea9b984",
+    "excerpt_sha256": "90ef25bdd8515afd0b26932b10122a21370b4f5f347cf622cca906db44a5f6e7"
+  },
+  {
+    "section": "hardware",
+    "label": "Mapping reduction/output dimensions",
+    "path": "/Users/rli7/Desktop/voyager/test/toolchain/MatrixVectorMultiply.h",
+    "start": 24,
+    "end": 44,
+    "source_sha256": "79cfd8d12efd4ad3cb7b385191ee18c70d1a0407d66470024c33ed2ceadce1ed",
+    "excerpt_sha256": "5f0957f0d135cce36290714ca03337de837fc7e6f959c2bedae134bbea79bada"
+  },
+  {
+    "section": "hardware",
+    "label": "Input address transformation and packed request",
+    "path": "/Users/rli7/Desktop/voyager/src/InputController.h",
+    "start": 216,
+    "end": 242,
+    "source_sha256": "46cc32090dae2faa80cc254e452f1d5ff96df81880190b52ee2cc28f3e072ca5",
+    "excerpt_sha256": "d1b049cf85c6a0e6d8884d2d8bbd7f9f337d5f005c5ccb328389953a43c1b2bc"
+  },
+  {
+    "section": "hardware",
+    "label": "Weights and partial sums across array rows",
+    "path": "/Users/rli7/Desktop/voyager/src/SystolicArray.h",
+    "start": 127,
+    "end": 149,
+    "source_sha256": "b40963e20474ae738c3e4e134420cbb261b8990e650901e177a64b8da631ecb2",
+    "excerpt_sha256": "94eef1a4e1814807be5d664a7c887a5834e74bd9f18c249d3ca0cb7527bd5f41"
+  },
+  {
+    "section": "hardware",
+    "label": "Vector reduction/accumulation links and stages",
+    "path": "/Users/rli7/Desktop/voyager/src/vector_unit/VectorPipeline.h",
+    "start": 51,
+    "end": 67,
+    "source_sha256": "8343515a40d292551bb67cf2658bd2889d560904a1163b2bacc0fae6b43f00b4",
+    "excerpt_sha256": "081191997eb0c67e4cc3809af7d4daa445fe978855f0c389fe5afc37531d17df"
+  }
+]

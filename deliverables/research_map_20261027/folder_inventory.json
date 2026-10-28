@@ -1,0 +1,881 @@
+{
+  "voyager_out/compiler_campaign_20260831": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831",
+    "files": 91,
+    "bytes": 40369985,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/bf16/ctx2048/N006/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/bf16/ctx2048/N060/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx0128/N001/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx0128/N006/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx0128/N060/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx1024/N001/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx1024/N006/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx1024/N060/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx2048/N001/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx2048/N006/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx2048/N060/run_config.json"
+    ],
+    "recorded_statuses": {
+      "complete": 11
+    }
+  },
+  "voyager_out/compiler_recheck_4c6579f": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_recheck_4c6579f",
+    "files": 7,
+    "bytes": 2757655,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/compiler_recheck_4c6579f/quant_ctx0128_N001/run_config.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/eagle1_comparison_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle1_comparison_ctx512_20260816",
+    "files": 3,
+    "bytes": 11518,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle1_comparison_ctx512_20260816/comparison.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/eagle1_target_bf16_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle1_target_bf16_ctx512_20260816",
+    "files": 7,
+    "bytes": 3321455,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle1_target_bf16_ctx512_20260816/run_config.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/eagle1_target_quant_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle1_target_quant_ctx512_20260816",
+    "files": 12,
+    "bytes": 7888080,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/eagle3_drafter_bf16_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_drafter_bf16_ctx512_20260816",
+    "files": 27,
+    "bytes": 19000212,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/eagle3_drafter_quant_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_drafter_quant_ctx512_20260816",
+    "files": 27,
+    "bytes": 12476604,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/eagle3_search_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907",
+    "files": 136,
+    "bytes": 16559904,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/bf16_draft_check_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/bf16_oracle_screen_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/comparison.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_bf16/carry1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_bf16/carry12/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_bf16/frontier1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_bf16/frontier10/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/carry1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/carry12/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/carry2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/carry4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/carry8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/frontier1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/frontier10/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/frontier2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/frontier4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/frontier6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/draft_int6/frontier8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/logsoftmax_probe/carry1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/logsoftmax_probe/frontier6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/precision_check_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/quant_bound_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/quant_final_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/quant_oracle_screen_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/quant_refine_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/quant_screen_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/quant_tree_validation_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_bf16/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_bf16/N16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_bf16/N60/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_mixed/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_mixed/N16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_mixed/N20/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_mixed/N24/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_mixed/N28/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_mixed/N32/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_mixed/N60/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/target_mixed/N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/validation.json"
+    ],
+    "recorded_statuses": {
+      "complete": 28
+    }
+  },
+  "voyager_out/eagle3_target_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle3_target_ctx512_20260816",
+    "files": 28,
+    "bytes": 22494046,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/eagle_drafter": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle_drafter",
+    "files": 18,
+    "bytes": 7584277,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/eagle_drafter_fp16_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle_drafter_fp16_ctx512_20260816",
+    "files": 18,
+    "bytes": 10998084,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/eagle_drafter_fp16_p5p6_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle_drafter_fp16_p5p6_ctx512_20260816",
+    "files": 9,
+    "bytes": 5205226,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/eagle_drafter_quant_p5p6_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/eagle_drafter_quant_p5p6_ctx512_20260816",
+    "files": 9,
+    "bytes": 3541512,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/followups_steps1_3_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/followups_steps1_3_ctx512_20260816",
+    "files": 3,
+    "bytes": 19077,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/followups_steps1_3_ctx512_20260816/comparison.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6",
+    "files": 7,
+    "bytes": 1305307,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6/summary.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6_upstream_67a0e90": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6_upstream_67a0e90",
+    "files": 7,
+    "bytes": 1302290,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6_upstream_67a0e90/summary.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/llama2_draft_sweep_ctx512_20260901": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901",
+    "files": 241,
+    "bytes": 129460824,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/amd135/bf16/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/amd135/bf16/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/amd135/sphinx_quantized/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/amd135/sphinx_quantized/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/comparison.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/jack160/bf16/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/jack160/bf16/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/jack160/sphinx_quantized/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/jack160/sphinx_quantized/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/jack68/bf16/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/jack68/bf16/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/jack68/sphinx_quantized/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/jack68/sphinx_quantized/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1_N15_N33/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1_N65/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1_N97/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2_N15_N33/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2_N65/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2_N97/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N15_N33/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N4_N6/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N65/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N97/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N15_N33/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N4_N6/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N65/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N97/run_config.json"
+    ],
+    "recorded_statuses": {
+      "complete": 30
+    }
+  },
+  "voyager_out/llama2_throughput_breadth_ctx512_20260902": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_throughput_breadth_ctx512_20260902",
+    "files": 1,
+    "bytes": 61235,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama2_throughput_breadth_ctx512_20260902/comparison.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/llama31_draft_breadth_ctx512_20260904": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama31_draft_breadth_ctx512_20260904",
+    "files": 1,
+    "bytes": 12968,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama31_draft_breadth_ctx512_20260904/comparison.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/llama31_instruct_draft_breadth_ctx512_20260904": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama31_instruct_draft_breadth_ctx512_20260904",
+    "files": 1,
+    "bytes": 22290,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama31_instruct_draft_breadth_ctx512_20260904/comparison.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/llama_assisted_k_sweep_ctx512_20260814": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama_assisted_k_sweep_ctx512_20260814",
+    "files": 142,
+    "bytes": 111445216,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama_assisted_k_sweep_ctx512_20260814/comparison.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama_assisted_sphinx_ctx512_20260814-004300",
+    "files": 197,
+    "bytes": 144260889,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/comparison.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/llama_assisted_sphinx_ctx512_20260814_smoke": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/llama_assisted_sphinx_ctx512_20260814_smoke",
+    "files": 6,
+    "bytes": 2749918,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/m1_probe": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/m1_probe",
+    "files": 11,
+    "bytes": 11528496,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/m1_quick": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/m1_quick",
+    "files": 11,
+    "bytes": 8947344,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out",
+    "files": 1,
+    "bytes": 1230,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/medusa_p1_bf16_N64_ctx512_20260813-223309": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_N64_ctx512_20260813-223309",
+    "files": 1,
+    "bytes": 4092,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_N64_ctx512_20260813-223309/run_config.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813",
+    "files": 64,
+    "bytes": 29902181,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N001/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N004/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N008/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N016/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N032/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N064/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N096/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N120/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N128/run_config.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-225955": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-225955",
+    "files": 4,
+    "bytes": 3319367,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-225955/run_config.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-231923": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-231923",
+    "files": 7,
+    "bytes": 3327930,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-231923/run_config.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/milestone1": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/milestone1",
+    "files": 43,
+    "bytes": 41080711,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/milestone1_64gbs": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/milestone1_64gbs",
+    "files": 37,
+    "bytes": 15184145,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/milestone1_64gbs_current": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/milestone1_64gbs_current",
+    "files": 21,
+    "bytes": 9022261,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/milestone1_64gbs_n128": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/milestone1_64gbs_n128",
+    "files": 6,
+    "bytes": 2909111,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/milestone3_2bit_64gbs_current": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/milestone3_2bit_64gbs_current",
+    "files": 9,
+    "bytes": 6315582,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/milestone3_64gbs": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/milestone3_64gbs",
+    "files": 1,
+    "bytes": 84437,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/milestone3_64gbs_current": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/milestone3_64gbs_current",
+    "files": 23,
+    "bytes": 8618445,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/qwama_llama31_k_sweep_ctx512_20260908": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_llama31_k_sweep_ctx512_20260908",
+    "files": 35,
+    "bytes": 9312153,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_llama31_k_sweep_ctx512_20260908/comparison.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_llama31_k_sweep_ctx512_20260908/probes/draft/bf16/N1/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_llama31_k_sweep_ctx512_20260908/probes/draft/bf16/N1/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_llama31_k_sweep_ctx512_20260908/probes/draft/sphinx_quantized/N1/L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_llama31_k_sweep_ctx512_20260908/probes/draft/sphinx_quantized/N1/L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_llama31_k_sweep_ctx512_20260908/run_config.json"
+    ],
+    "recorded_statuses": {
+      "complete": 6
+    }
+  },
+  "voyager_out/qwama_standard_sd_20260908": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_standard_sd_20260908",
+    "files": 13,
+    "bytes": 6719223,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_standard_sd_20260908/costs/qwama/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_standard_sd_20260908/costs/qwama/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_standard_sd_20260908/policy_search/comparison.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/qwama_standard_sd_20260908/policy_search/qwama_mxnf4_attn_head_int6/summary.json"
+    ],
+    "recorded_statuses": {
+      "complete": 2
+    }
+  },
+  "voyager_out/recompile_best_4c6579f": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f",
+    "files": 107,
+    "bytes": 63686779,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f/standard_draft_quant_L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f/standard_draft_quant_L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f/target_quant_L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f/target_quant_L2/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f/target_quant_standard_N5_L2_retry/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L1/run_config.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L2/run_config.json"
+    ],
+    "recorded_statuses": {
+      "complete": 7,
+      "failed_or_interrupted": 1
+    }
+  },
+  "voyager_out/repo_efficiency_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907",
+    "files": 62,
+    "bytes": 17948228,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/analysis.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/cache1152/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/double_accum/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/eagle_N24_cache1152/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/floating17/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/fold_context1151_N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/fold_context1152_N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/llama2_N17_cache1152/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/llama2_N17_full/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/native_N17/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/native_N1_cache1152/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/native_N33_cache1152/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/slide_buffers/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/split_bf16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/repo_efficiency_20260907/vector128/summary.json"
+    ],
+    "recorded_statuses": {
+      "complete": 14
+    }
+  },
+  "voyager_out/research_directions_20260923": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923",
+    "files": 45,
+    "bytes": 6573146,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/campaign.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/nf4_array128_N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/nf4_bandwidth256_N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/nf4_baseline_N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/nf4_baseline_N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/nf4_no_double_buffer_N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/nf4_no_double_buffer_N8_invalid_flag/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/nf4_sram512k_N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/compiler/nf4_vector64_N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/experiments.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/layer_summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_directions_20260923/manifest.json"
+    ],
+    "recorded_statuses": {
+      "complete": 8
+    }
+  },
+  "voyager_out/research_novelty_20260923": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/research_novelty_20260923",
+    "files": 17,
+    "bytes": 4961961,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_novelty_20260923/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_novelty_20260923/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/research_novelty_20260923/validation.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235547": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235547",
+    "files": 1,
+    "bytes": 9034,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235640": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235640",
+    "files": 8,
+    "bytes": 2462305,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830",
+    "files": 135,
+    "bytes": 81788834,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/comparison.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/standard_sd_diverse5_20260908": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_diverse5_20260908",
+    "files": 2,
+    "bytes": 1827522,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "voyager_out/standard_sd_search_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907",
+    "files": 268,
+    "bytes": 56721577,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/amd135/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/amd135/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/jack160/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/jack160/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/jack68/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/jack68/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama1b/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama1b/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N13/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N15/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N17/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N25/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N33/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N5/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N7/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama2/N9/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N13/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N17/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N25/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N3/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N33/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N5/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/llama31/N9/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/qwama/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs/qwama/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_bf16/amd135/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_bf16/amd135/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_bf16/jack160/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_bf16/jack160/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_bf16/llama1b/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_bf16/llama1b/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_bf16/qwama/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_bf16/qwama/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxint4/amd135/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/amd135/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/amd135/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/jack160/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/jack160/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/jack68/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/jack68/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/llama1b/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_mxnf4_int6/llama1b/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_two_layer/llama2/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_two_layer/llama2/N17/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_two_layer/llama31/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_two_layer/llama31/N17/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_w4a16/amd135/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_w4a16/amd135/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_w4a16/llama1b/N1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/costs_w4a16/llama1b/N2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/amd135_mxnf4_attn_head_int6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/amd135_mxnf4_int6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/amd135_w4a16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/comparison.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/jack160_mxnf4_attn_head_int6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/jack160_mxnf4_int6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/jack68_mxnf4_attn_head_int6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/jack68_mxnf4_int6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/llama1b_mxnf4_attn_head_int6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/llama1b_mxnf4_int6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/llama1b_w4a16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_search_20260907/policy_search/qwama_mxnf4_attn_head_int6/summary.json"
+    ],
+    "recorded_statuses": {
+      "complete": 56
+    }
+  },
+  "voyager_out/standard_sd_stopping_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_stopping_20260907",
+    "files": 13,
+    "bytes": 4466177,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_stopping_20260907/codegen_N17/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_stopping_20260907/manifest.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/standard_sd_tree_search_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907",
+    "files": 110,
+    "bytes": 22916851,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/comparison.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack160/N16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack160/N32/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack160/N4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack160/N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack68/N16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack68/N32/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack68/N4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/jack68/N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/llama1b/N16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/llama1b/N32/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/llama1b/N4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_draft/llama1b/N8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_target/llama2/N49/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_target/llama2/N65/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_target/llama31/N49/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/costs_target/llama31/N65/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/jack160_N3/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/jack160_N4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/jack68_N4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/llama1b_N3/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/llama1b_N4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/llama2_N23/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/llama2_N33/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/llama31_N16/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/explicit_tree_probes/llama31_N33/summary.json",
+      "/Users/rli7/Desktop/specDecoding/voyager_out/standard_sd_tree_search_20260907/manifest.json"
+    ],
+    "recorded_statuses": {
+      "complete": 25
+    }
+  },
+  "voyager_out/vicuna_assisted_sphinx_ctx512_20260816": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/vicuna_assisted_sphinx_ctx512_20260816",
+    "files": 141,
+    "bytes": 75527206,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/vicuna_assisted_sphinx_ctx512_20260816/comparison.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  },
+  "voyager_out/vicuna_bf16_decode_ctx512_20260813-220519": {
+    "path": "/Users/rli7/Desktop/specDecoding/voyager_out/vicuna_bf16_decode_ctx512_20260813-220519",
+    "files": 6,
+    "bytes": 28976507,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/voyager_out/vicuna_bf16_decode_ctx512_20260813-220519/run_config.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "run_logs/archive": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/archive",
+    "files": 11,
+    "bytes": 72000,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "run_logs/eagle3_search_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_search_20260907",
+    "files": 298,
+    "bytes": 208976022,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "run_logs/eagle3_tree_replay_20261014": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_tree_replay_20261014",
+    "files": 41,
+    "bytes": 7359708,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_tree_replay_20261014/check_q111/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_tree_replay_20261014/quant_final_N24_D5_K6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_tree_replay_20261014/quant_final_N28_D5_K6/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/eagle3_tree_replay_20261014/quant_final_N60_D5_K10/summary.json"
+    ],
+    "recorded_statuses": {}
+  },
+  "run_logs": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs",
+    "files": 7,
+    "bytes": 60376,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "run_logs/modal": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/modal",
+    "files": 561,
+    "bytes": 219800986,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/followups_20260816/eagle1_official_limit20/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/followups_20260816/eagle1_official_limit20_max1024/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/followups_20260816/eagle3_official_limit20/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/followups_20260816/medusa2_official_limit20/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/quantized_standard_sd_20260907/quantized_standard_sd/llama2_7b_mxnf4_attn_head_int6_kivi/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/quantized_standard_sd_20260907/quantized_standard_sd/llama31_8b_mxnf4_attn_head_int6_kivi/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/quantized_standard_sd_20260908/quantized_standard_sd/llama2_7b_mxnf4_attn_head_int6_kivi_diverse5/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/quantized_standard_sd_20260908/quantized_standard_sd/llama31_8b_mxnf4_attn_head_int6_kivi_diverse5/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k10/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k11/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k12/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k13/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k14/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k15/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k18/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k3/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k32/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k5/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k7/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_diverse5_k9/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k10/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k11/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k12/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k13/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k14/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k15/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k18/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k3/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k32/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k5/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k7/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k8/summary.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/modal/qwama_llama31_8b_writing5_k9/summary.json"
+    ],
+    "recorded_statuses": {
+      "complete": 4
+    }
+  },
+  "run_logs/modal_eagle3_weights_nf4_20261014": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/modal_eagle3_weights_nf4_20261014",
+    "files": 7,
+    "bytes": 720508,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "run_logs/standard_sd_search_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260907",
+    "files": 89,
+    "bytes": 10223480,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "run_logs/standard_sd_search_20260908": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_search_20260908",
+    "files": 6,
+    "bytes": 822076,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "run_logs/standard_sd_stopping_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_stopping_20260907",
+    "files": 4,
+    "bytes": 3933612,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "run_logs/standard_sd_tree_search_20260907": {
+    "path": "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_tree_search_20260907",
+    "files": 40,
+    "bytes": 7992582,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_tree_search_20260907/standard_sd_tree_search_20260907/jack160/validation/refined_0_354_conf0.6_heuristic32_turns10/validation.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_tree_search_20260907/standard_sd_tree_search_20260907/llama1b/validation/refined_0_348_conf0.8_heuristic24_turns10/validation.json",
+      "/Users/rli7/Desktop/specDecoding/run_logs/standard_sd_tree_search_20260907/standard_sd_tree_search_20260907/llama1b/validation/refined_0_348_conf0.8_recent12_turns10/validation.json"
+    ],
+    "recorded_statuses": {
+      "passed": 3
+    }
+  },
+  "research": {
+    "path": "/Users/rli7/Desktop/specDecoding/research",
+    "files": 1,
+    "bytes": 6148,
+    "metadata_files": [],
+    "recorded_statuses": {}
+  },
+  "research/specmquant_20260929": {
+    "path": "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929",
+    "files": 137,
+    "bytes": 26256854,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/analysis.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/campaign.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/carry_bf16_n4/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/carry_bf16_n4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/carry_nf4_n4/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/carry_nf4_n4/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/draft_bf16_n1/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/draft_bf16_n1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/draft_nf4_n1/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/draft_nf4_n1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/frontier_bf16_n10/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/frontier_bf16_n10/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/frontier_nf4_n10/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/frontier_nf4_n10/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n1/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n60/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n60/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n7/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_bf16_n7/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_mxint8_n7/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n1/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n1/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n24/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n24/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60_bw256/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60_bw256/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60_chain/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60_chain/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60_vu256/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n60_vu256/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n7/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n7/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n7_array8x64/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n7_array8x64/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n7_layers2/manifest.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/runs/target_nf4_n7_layers2/summary.json",
+      "/Users/rli7/Desktop/specDecoding/research/specmquant_20260929/verification.json"
+    ],
+    "recorded_statuses": {
+      "complete": 36,
+      "failed": 1
+    }
+  },
+  "research2/specmquant_20260929": {
+    "path": "/Users/rli7/Desktop/specDecoding/research2/specmquant_20260929",
+    "files": 52,
+    "bytes": 8188282,
+    "metadata_files": [
+      "/Users/rli7/Desktop/specDecoding/research2/specmquant_20260929/briefing/validation.json",
+      "/Users/rli7/Desktop/specDecoding/research2/specmquant_20260929/experiments/future_features/results.json",
+      "/Users/rli7/Desktop/specDecoding/research2/specmquant_20260929/experiments/spare_rows/carry16/summary.json"
+    ],
+    "recorded_statuses": {
+      "complete": 1
+    }
+  }
+}

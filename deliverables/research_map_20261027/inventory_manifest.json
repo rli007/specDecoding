@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-27",
+  "repo": "/Users/rli7/Desktop/specDecoding",
+  "result_roots": [
+    "voyager_out",
+    "run_logs",
+    "research",
+    "research2"
+  ],
+  "file_count": 3454,
+  "folder_count": 65,
+  "metadata_records": 339,
+  "reports": 76,
+  "source_files": 109,
+  "repo_status": " M tools/eagle3_quantization.py\n M tools/eagle3_search.py\n?? deliverables/dse_framing_20261027/\n?? deliverables/eagle_acceptance_20261013/\n?? deliverables/eagle_branch_analysis_20261014/\n?? deliverables/research_map_20261027/\n?? deliverables/sd_acceptance_20261013/\n?? tools/eagle3_tree_replay.py\n",
+  "method": "Filesystem metadata and bounded saved summaries only; no experiments rerun."
+}

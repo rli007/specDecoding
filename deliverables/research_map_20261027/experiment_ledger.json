@@ -1,0 +1,825 @@
+[
+  {
+    "id": "E01",
+    "date": "July–August",
+    "title": "Decoder correctness and smoke runs",
+    "evidence_type": "functional / historical",
+    "setup": "HF manual versus library greedy/sampling, no-assistant/ngram controls, and local decoder smoke tests.",
+    "result": "Historical notes report agreement for the tested manual/HF paths; raw answer/trace files remain. These are functional checks, not accelerator throughput measurements.",
+    "limitations": "Not rerun in this audit; exact coverage varies by surviving log. Successful local decoder checks do not certify later quantized tree implementations.",
+    "reports": [
+      "README.md",
+      "CLAUDE.md"
+    ],
+    "artifact_patterns": [
+      "run_logs/*.jsonl",
+      "run_logs/*.txt",
+      "run_logs/archive"
+    ],
+    "code_section": "chain"
+  },
+  {
+    "id": "E02",
+    "date": "July–August",
+    "title": "Medusa tree size and acceptance",
+    "evidence_type": "numerical acceptance",
+    "setup": "Medusa trees of 4–64 nodes, greedy and typical acceptance; Vicuna workloads including 20 questions, two turns, 512-token caps.",
+    "result": "The saved greedy 64-node configuration yields about 2.40 committed tokens/step, versus about 2.51 for the assisted baseline in the cited comparison.",
+    "limitations": "Typical acceptance has a different output contract. Historical traces and prompt subsets must be matched before comparing means.",
+    "reports": [
+      "docs/voyager_medusa_results_2026-08-12.md",
+      "docs/plots/latency_breakdowns/README.md"
+    ],
+    "artifact_patterns": [
+      "run_logs/*medusa*.jsonl",
+      "run_logs/archive"
+    ],
+    "code_section": "medusa"
+  },
+  {
+    "id": "E03",
+    "date": "July–August",
+    "title": "Early target/roofline and buffer sweeps",
+    "evidence_type": "compiler projection / superseded",
+    "setup": "Target width and hardware screens in milestone1, m1_probe and m1_quick; legacy array/scratchpad/vector settings.",
+    "result": "Early measured-by-compiler width curves depart from an ideal roofline; a knee near N ≈ 65 appeared in the legacy settings. Later hardware corrections changed the relevant comparisons.",
+    "limitations": "Early 2.5 MiB/64-wide assumptions and omitted head work are not the corrected Sphinx baseline. Retain these as mapping history, not current headline evidence.",
+    "reports": [
+      "docs/voyager_medusa_results_2026-08-12.md",
+      "docs/all_configs_and_isscc_comparison.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/m1_*",
+      "voyager_out/milestone1*"
+    ],
+    "code_section": "compiler"
+  },
+  {
+    "id": "E04",
+    "date": "August 12",
+    "title": "Medusa five-head cost and precision",
+    "evidence_type": "compiler + acceptance projection",
+    "setup": "Compile five proposal heads and combine their cost with target verification and saved acceptance; includes two-bit-head variants.",
+    "result": "The corrected NF4 comparison peaks at 1.872× for N = 32; the separately reported P = 1 treatment gives 1.881×. Two-bit heads did not automatically improve performance.",
+    "limitations": "Older plots omitting proposal-head cost are superseded. Head precision, number of projected rows and hardware corrections must travel with each number.",
+    "reports": [
+      "docs/voyager_medusa_results_2026-08-12.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/milestone3*"
+    ],
+    "code_section": "medusa_cost"
+  },
+  {
+    "id": "E05",
+    "date": "August 13",
+    "title": "Full BF16 Vicuna baseline and isolated P=1 heads",
+    "evidence_type": "compiler projection / partial sweep",
+    "setup": "Full 32-layer target and P = 1 Medusa heads at context 512.",
+    "result": "Full target baseline: 219.623101 ms. Isolated five-head P = 1 cost: 23.788240 ms, constant across the saved N = 1…128 head invocations. Broad sweeps include interrupted partial output.",
+    "limitations": "Do not count a partial directory as a completed width sweep; the head cost is independent of N only for the fixed P = 1 construction.",
+    "reports": [
+      "docs/voyager_medusa_results_2026-08-12.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/vicuna_bf16_decode*",
+      "voyager_out/medusa_p1_bf16*"
+    ],
+    "code_section": "medusa_cost"
+  },
+  {
+    "id": "E06",
+    "date": "August 13",
+    "title": "Selected quantized Medusa comparison",
+    "evidence_type": "compiler + acceptance projection",
+    "setup": "Corrected context-512 target/head schedules in selected comparison runs.",
+    "result": "The completed selected comparison records a 74.003206 ms target baseline and 6.281248 ms quantized P = 1 head cost.",
+    "limitations": "The earlier selected-run folders include failed/incomplete attempts; use the completed 235830 result. This is not native NVFP4.",
+    "reports": [
+      "docs/voyager_medusa_results_2026-08-12.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/sphinx_quantized_selected_comparison*"
+    ],
+    "code_section": "medusa_cost"
+  },
+  {
+    "id": "E07",
+    "date": "August 14–16",
+    "title": "Conventional assisted decoding on Vicuna",
+    "evidence_type": "numerical acceptance + compiler projection",
+    "setup": "k = 5, context-512 comparison with incremental draft and target costs.",
+    "result": "Mean committed tokens/step 2.511392; projected BF16 10.084 tok/s (2.214×) and quantized 17.940 tok/s (1.328×).",
+    "limitations": "Acceptance and cost precisions are not necessarily the same numerical implementation; early broad k sweeps and smoke outputs are separate artifacts.",
+    "reports": [
+      "docs/llama_assisted_sphinx_results.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/llama_assisted*",
+      "voyager_out/vicuna_assisted*"
+    ],
+    "code_section": "chain"
+  },
+  {
+    "id": "E08",
+    "date": "August 16",
+    "title": "EAGLE-1 official reproduction and hardware accounting",
+    "evidence_type": "official numerical acceptance + compiler projection",
+    "setup": "Vicuna target, official EAGLE-1; draft frontier/carry costs.",
+    "result": "Official acceptance is 3.609177 committed tokens/step. Matched projection: BF16 11.974 tok/s (2.630×); quantized 21.126 tok/s (1.563×).",
+    "limitations": "Earlier local 3.119 acceptance is invalid as an official reproduction. Preserve incremental carry and frontier widths 4, 8, 8, 3, 2 in cost accounting.",
+    "reports": [
+      "docs/eagle1_sphinx_results.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/eagle1*",
+      "voyager_out/eagle_drafter*"
+    ],
+    "code_section": "eagle_legacy"
+  },
+  {
+    "id": "E09",
+    "date": "August 16",
+    "title": "Official Medusa-2 and EAGLE-3 follow-ups",
+    "evidence_type": "official numerical acceptance + compiler projection",
+    "setup": "Separate official checkpoints/workloads with compiler-derived target/draft costs.",
+    "result": "Medusa-2: about 2.8887 tokens/step and 10.76 BF16 / 18.84 quantized tok/s. EAGLE-3: about 5.1289 tokens/step and 15.02 / 28.21 tok/s.",
+    "limitations": "Different targets and workload details prevent direct algorithm ranking; the saved follow-up report flags unresolved exact-output agreement on some turns.",
+    "reports": [
+      "docs/plots/latency_breakdowns/README.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/followups_steps1_3*",
+      "voyager_out/eagle3_drafter_bf16*",
+      "voyager_out/eagle3_drafter_quant*",
+      "voyager_out/eagle3_target*"
+    ],
+    "code_section": "eagle_legacy"
+  },
+  {
+    "id": "E10",
+    "date": "August–September",
+    "title": "Compiler revision rechecks",
+    "evidence_type": "compiler regression",
+    "setup": "Recompile selected old best points from inferred 2fc1428b to 4c6579f; retain acceptance.",
+    "result": "Standard-SD projection changes 25.248646 → 25.238052 tok/s; EAGLE-3 28.208744 → 28.373705. A killed exit-137 sweep was retried at an isolated width.",
+    "limitations": "This checks compiler sensitivity, not new numerical acceptance. Distinguish completed retries from failed broad runs.",
+    "reports": [
+      "voyager_out/recompile_best_4c6579f/README.md",
+      "docs/voyager_run_provenance.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/recompile_best_4c6579f",
+      "voyager_out/compiler_recheck_4c6579f"
+    ],
+    "code_section": "compiler"
+  },
+  {
+    "id": "E11",
+    "date": "August 31",
+    "title": "Context and KV-traffic classification",
+    "evidence_type": "compiler diagnostic",
+    "setup": "18 points: N = 1, 6, 60; C = 128, 1024, 2048; two precision settings.",
+    "result": "The old zero-KV-byte label concealed traffic attributed as weights. Context deltas are 4096 B/token/layer in BF16 and 1568 B/token/layer in the tested quantized graph.",
+    "limitations": "Traffic-label correction is not a new cache implementation. Quantized byte slopes include that graph’s representation; do not infer generic KV4 storage.",
+    "reports": [
+      "voyager_out/compiler_campaign_20260831/02_kv_context/summary.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/compiler_campaign_20260831"
+    ],
+    "code_section": "compiler"
+  },
+  {
+    "id": "E12",
+    "date": "September 1",
+    "title": "Llama-2 small-drafter screen",
+    "evidence_type": "FP16 acceptance + compiler projection",
+    "setup": "AMD-135M, JackFram-160M/68M; k = 3, 5, 8; writing IDs81–85, two turns.",
+    "result": "At k = 8: AMD135 5.049 tokens/step, 2.534× quantized / 4.285× BF16 projected speedup; Jack160 5.089, 2.521× / 4.196×; Jack68 4.238, 2.354× / 3.955×.",
+    "limitations": "Five-question screen with repetitive base-model tails. Only 7/10 turns have identical FP16 continuations across configurations; width-sensitive argmax differs on three turns.",
+    "reports": [
+      "docs/llama2_draft_sweep_results_2026-09-01.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/llama2_draft_sweep*",
+      "run_logs/modal/gpu_suite_limit5_llama2*"
+    ],
+    "code_section": "legacy_sweep"
+  },
+  {
+    "id": "E13",
+    "date": "September 2",
+    "title": "Llama-2 breadth and lookup hybrids",
+    "evidence_type": "FP16 acceptance + compiler projection",
+    "setup": "Wider k sweep, small drafters and lookup-assisted hybrids; legacy context512/64 GB/s cost basis.",
+    "result": "AMD135 k = 14 projects about 39.17 tok/s; a lookup hybrid n64/g4/m3 about 53.24 tok/s in the saved breadth screen.",
+    "limitations": "Legacy accounting omits later catch-up corrections; repetitive tails strongly affect results. These are not comparable to the later native-quant/KIVI search.",
+    "reports": [
+      "docs/llama2_throughput_breadth_results_2026-09-02.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/llama2_throughput_breadth*"
+    ],
+    "code_section": "legacy_sweep"
+  },
+  {
+    "id": "E14",
+    "date": "September 4",
+    "title": "Base Llama-3.1 drafter breadth",
+    "evidence_type": "FP16 acceptance + compiler projection",
+    "setup": "Base 8B target, aligned 1B and 3B draft candidates plus community candidates.",
+    "result": "1B peaks near 25.98 quantized tok/s at k = 12; BF16 best is about 10.17 at k = 5. The 3B projected upper bound is ≤19.97 tok/s; weak 340M/500M candidates fail the screen.",
+    "limitations": "Upper bounds are not measured attained throughput. Base-model response quality and old cost basis limit generalization.",
+    "reports": [
+      "docs/llama31_draft_breadth_results_2026-09-04.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/llama31_draft_breadth*"
+    ],
+    "code_section": "legacy_sweep"
+  },
+  {
+    "id": "E15",
+    "date": "September 4",
+    "title": "Instruct Llama-3.1 drafter breadth",
+    "evidence_type": "FP16 acceptance + compiler projection",
+    "setup": "Instruct target with aligned 1B-Instruct and 3B alternatives.",
+    "result": "1B-Instruct best: 19.42 quantized tok/s at k = 5 and 8.08 BF16 at k = 4. The 3B upper bound is ≤16.48 tok/s.",
+    "limitations": "Do not combine this acceptance with the base-target results as if only draft size changed.",
+    "reports": [
+      "docs/llama31_instruct_draft_breadth_results_2026-09-04.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/llama31_instruct_draft_breadth*"
+    ],
+    "code_section": "legacy_sweep"
+  },
+  {
+    "id": "E16",
+    "date": "September 7",
+    "title": "Initial native quantization/KIVI acceptance audit",
+    "evidence_type": "numerical acceptance / replay",
+    "setup": "Recheck old conclusions under deployed-style quantization and KIVI2/residual128.",
+    "result": "Reported committed tokens/verification: AMD/7B 6.684 and 1B/8B 6.132 versus an older 8B value of 7.250; width 64 lookup replay gives 10.199 and 4.890 for the two targets.",
+    "limitations": "No matched end-to-end rate follows from these means alone. This audit motivated the later matched searches.",
+    "reports": [
+      "docs/repo_review_throughput_2026-09-07.md"
+    ],
+    "artifact_patterns": [
+      "scratch/repo_review_20260907/acceptance_audit.json"
+    ],
+    "code_section": "chain"
+  },
+  {
+    "id": "E17",
+    "date": "September 7",
+    "title": "Matched standard-SD policy search",
+    "evidence_type": "numerical acceptance + policy replay + projection",
+    "setup": "Ten draft/precision configurations ×302 policies; 32 GB/s, 1.75 MiB, C1024, S2048, KIVI2; five writing questions.",
+    "result": "Frozen 7B heuristic4_32: 35.32 tok/s and held-out 40.83 versus 35.00 fixed control on selection data. Frozen 8B recent4_12/.8: 16.56 and held-out 23.61 versus 23.57 control. Screen maxima 35.38/16.82 are not the same frozen configurations.",
+    "limitations": "Small gains and consumed holdouts require fresh confirmation. Draft precision can improve agreement despite similar cost; screen winner and selected policy must remain distinct.",
+    "reports": [
+      "docs/standard_sd_search_results_2026-09-07.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/standard_sd_search_20260907",
+      "run_logs/standard_sd_search_20260907"
+    ],
+    "code_section": "chain"
+  },
+  {
+    "id": "E18",
+    "date": "September 7",
+    "title": "Conventional SD tree/topology search",
+    "evidence_type": "proposal replay + compiler projection",
+    "setup": "2, 139 topologies/controllers across three drafts; explicit runtime masks/positions.",
+    "result": "7B/160M tree 34.15 versus chain35.32 tok/s (−3.3%); 68M approximately ties at31.05. 8B tree17.32 versus 16.56 (+4.6%) on selection, but −3.7% on held-out. Alternate8B17.69 was not the tuning-selected winner.",
+    "limitations": "More candidates do not ensure benefit; tree depth, drafting work and holdout variance matter. Tree numerical validity must be considered independently.",
+    "reports": [
+      "docs/standard_sd_tree_search_results_2026-09-07.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/standard_sd_tree_search_20260907",
+      "run_logs/standard_sd_tree_search_20260907"
+    ],
+    "code_section": "tree"
+  },
+  {
+    "id": "E19",
+    "date": "September 7",
+    "title": "Active-cache and repository efficiency audit",
+    "evidence_type": "compiler counterfactual / diagnostic",
+    "setup": "Change allocated attention length, folding, vector/buffer settings and cache precision controls.",
+    "result": "S2048 → 1152: 7B/N17 166.47 → 148.41 ms, 8B/N17 172.65 → 157.41 ms, EAGLE/N24 166.20 → 152.66 ms. Conditional EAGLE projection20.24 → 21.62 tok/s. KIVI split172.65 ms, split-BF16 174.17, full BF16/no split with changed attention161.19.",
+    "limitations": "The last comparison changes more than storage precision. Shorter active-cache graph is not a validated deployed optimization; count fold and runtime bucket costs.",
+    "reports": [
+      "docs/repo_efficiency_audit_2026-09-07.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/repo_efficiency_20260907"
+    ],
+    "code_section": "compiler"
+  },
+  {
+    "id": "E20",
+    "date": "September 7",
+    "title": "Confidence/margin stopping and codegen plan",
+    "evidence_type": "numerical diagnostic + policy replay + projection",
+    "setup": "192 policies; 34, 816 off-path neural forwards and 10, 240 matching-prefix statistics; bounded stopping controllers.",
+    "result": "Selected projections: 7B37.19 versus 35.32; 8B18.49 versus 16.56 tok/s. Margin controls35.90/17.63. A later k≤4 restriction drops to27.73/15.41. Context-bucket code emission succeeded.",
+    "limitations": "The 10µs controller charge is assumed, not measured. Code emission is not a deployed-chip test; off-path calls are collection cost, not online algorithm cost.",
+    "reports": [
+      "docs/standard_sd_stopping_and_chip_plan_2026-09-07.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/standard_sd_stopping_20260907",
+      "run_logs/standard_sd_stopping_20260907"
+    ],
+    "code_section": "stopping"
+  },
+  {
+    "id": "E21",
+    "date": "September 7",
+    "title": "EAGLE-3 search and quantized-verifier failure",
+    "evidence_type": "oracle proposal replay + projection; failed live correctness",
+    "setup": "19 initial configurations, 22 neighbors, 6 controllers, 3 BF16-draft checks and19 BF16 screen points; Instruct target, BF16 persistent cache.",
+    "result": "Frozen N24/D5/K6:20.24 tok/s versus N60/D5/K10:19.53 (+3.6%); held-out +2.3%, paired interval[−3.1%, 9.7%]. Alternate N28 gives20.32. All6 live quantized verification cases disagree with sequential output. A BF16 drafter raises acceptance3.72 → 3.76 but reduces projected rate19.55 → 14.26.",
+    "limitations": "Oracle replay measures proposal efficiency, not a correct live quantized decoder. Masked sibling scale coupling is a demonstrated failure. Standard-SD base/KIVI results are not matched controls.",
+    "reports": [
+      "docs/eagle3_search_results_2026-09-07.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/eagle3_search_20260907",
+      "run_logs/eagle3_search_20260907",
+      "run_logs/modal_eagle3_weights_nf4_20261014"
+    ],
+    "code_section": "eagle"
+  },
+  {
+    "id": "E22",
+    "date": "September 8",
+    "title": "Legacy Qwama fixed-k sweep",
+    "evidence_type": "FP16 acceptance + compiler projection",
+    "setup": "Qwama0.5B → base8B; writing/mixed subsets; context512, 64 GB/s, 2 MiB.",
+    "result": "Writing optimum k11:31.15 quantized/13.55 BF16 tok/s; mixed k10:32.48/14.26; pooled quantized k12:31.55, robust k10:31.50. Pooled BF16 k10:13.83.",
+    "limitations": "Legacy FP16 agreement is reused for quantized timing. Width-sensitive output termination and repetitive tails limit tiny ranking differences.",
+    "reports": [
+      "docs/qwama_llama31_k_sweep_results_2026-09-08.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/qwama_llama31_k_sweep_ctx512_20260908",
+      "run_logs/modal/qwama_llama31_8b*"
+    ],
+    "code_section": "legacy_sweep"
+  },
+  {
+    "id": "E23",
+    "date": "September 8",
+    "title": "Matched Qwama quantized SD and quality",
+    "evidence_type": "numerical acceptance + projection",
+    "setup": "Same 32 GB/s, 1.75 MiB, C1024, KIVI2 basis as standard-SD; fixed tokenizer/vocabulary handling.",
+    "result": "Frozen recent4_8/.6:17.20 tok/s writing and16.26 mixed; screen maximum17.53; fixedk6 = 16.35. BF16-reference argmax agreement falls92.32 → 82.25% writing and92.37 → 79.36% mixed after the tested quantization.",
+    "limitations": "A vocabulary padding bug was corrected before final results. Rollout/cache-boundary checks are not proof that all batched quantized verifier layouts are exact.",
+    "reports": [
+      "docs/qwama_llama31_matched_standard_sd_results_2026-09-08.md",
+      "docs/qwama_llama31_results_2026-09-08.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/qwama_standard_sd_20260908",
+      "run_logs/standard_sd_search_20260908"
+    ],
+    "code_section": "chain"
+  },
+  {
+    "id": "E24",
+    "date": "September 8",
+    "title": "Diverse-workload standard-SD check",
+    "evidence_type": "numerical acceptance + projection",
+    "setup": "One question from each of five categories, two turns; writing comparison and first128-token controls.",
+    "result": "7B fixed 33.39 → 28.67 tok/s and adaptive 35.32 → 30.90; 8B16.56 → 15.68. First128-token rates22.53 → 21.60 and13.80 → 13.14.",
+    "limitations": "A small directional workload shift, not a representative serving benchmark; repeated diagnostic use consumes the holdout.",
+    "reports": [
+      "docs/standard_sd_diverse5_results_2026-09-08.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/standard_sd_diverse5_20260908"
+    ],
+    "code_section": "chain"
+  },
+  {
+    "id": "E25",
+    "date": "September 8",
+    "title": "Fixed-vanilla matrix and two-qconfig tables",
+    "evidence_type": "derived analysis",
+    "setup": "Reformat existing matched traces/costs into fixed-k and qconfig comparisons.",
+    "result": "Provides matched fixed-width reference tables; no additional neural experiment is implied by these reports.",
+    "limitations": "Count this as derived analysis, not new independent confirmation.",
+    "reports": [
+      "docs/fixed_vanilla_sd_matrix_2026-09-08.md",
+      "docs/fixed_vanilla_sd_two_qconfig_tables_2026-09-08.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/standard_sd_search_20260907"
+    ],
+    "code_section": "chain"
+  },
+  {
+    "id": "E26",
+    "date": "September 23",
+    "title": "Primitive scale isolation and copy-on-write",
+    "evidence_type": "CPU numerical mechanism probe",
+    "setup": "256 scale/masking tests plus canonical cache-copy checks.",
+    "result": "Unsafe grouping changes177 outputs and178 encodings; token-local variant passes256/256 tested cases; committed-storage copy-on-write passes54/54.",
+    "limitations": "Token-local scales can change the target quantizer contract. Small primitive tests do not establish full-model exactness.",
+    "reports": [
+      "docs/sd_quant_hardware_research_notebook_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_directions_20260923"
+    ],
+    "code_section": "scale"
+  },
+  {
+    "id": "E27",
+    "date": "September 23",
+    "title": "Residual-boundary removal upper bound",
+    "evidence_type": "replay counterfactual",
+    "setup": "Remove boundary restrictions in saved replay without charging an implementation.",
+    "result": "Projected gains:160M5.22%, 135M7.26%, Qwama3.33%, 1B2.86%.",
+    "limitations": "No exact boundary-free verifier or overhead is implemented by this counterfactual. It is an opportunity bound, not an achieved speedup.",
+    "reports": [
+      "docs/sd_quant_hardware_research_notebook_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_directions_20260923"
+    ],
+    "code_section": "scale"
+  },
+  {
+    "id": "E28",
+    "date": "September 23",
+    "title": "Layer-wise precision repair diagnostic",
+    "evidence_type": "CPU trained-checkpoint numerical probe",
+    "setup": "160M; 15 settings ×8 prompts ×64 positions = 120 forwards; FP32 arithmetic; W4A4/W4A8 block32; one layer restored at a time.",
+    "result": "Reference agreement/prefix:FP32 72.19%/2.909; W4A8 70.31%/2.730; W4A4 63.13%/1.870. Repair layer 4 (zero-indexed):62.50%/2.249; prefix-gain interval[−0.025, 0.961].",
+    "limitations": "The best repair is not statistically decisive; argmax and contiguous-prefix metrics disagree. This quantizer is not NVFP4 or the block64 Voyager path.",
+    "reports": [
+      "docs/sd_quant_hardware_research_notebook_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_directions_20260923"
+    ],
+    "code_section": "layer_precision"
+  },
+  {
+    "id": "E29",
+    "date": "September 23",
+    "title": "Saved activation-precision rescue",
+    "evidence_type": "paired replay + cost comparison",
+    "setup": "Swap saved NF4 activation to INT6 activation agreement for selected drafts.",
+    "result": "160M cost 4.849807 → 4.851067 ms; 271 rescued versus 92 harmed positions; held-out projection34.247 → 40.022 tok/s. 135M33.726 → 36.627; 1B18.013 → 17.965.",
+    "limitations": "Acceptance changes are model-dependent; nearly identical modeled cost does not guarantee identical deployed packing or energy.",
+    "reports": [
+      "docs/sd_quant_hardware_research_notebook_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_directions_20260923"
+    ],
+    "code_section": "layer_precision"
+  },
+  {
+    "id": "E30",
+    "date": "September 23",
+    "title": "Ideal roofline parameter grid",
+    "evidence_type": "analytical counterfactual",
+    "setup": "48 saved points over bits4/8/16, DRAM32/64/256/1024 GB/s and compute2.048/8.192/32.768/131.072 TOPS, with saved acceptance.",
+    "result": "The analytical grid includes regimes where ordinary autoregression is selected (two points in the saved selection). It motivates testing architecture-dependent algorithm winners.",
+    "limitations": "The notebook says 192 operating points, but experiments.json contains 48 rows and the source loops are 3×4×4 = 48. Acceptance is held fixed; attention, tile padding, controller and detailed scheduling overhead are omitted. Not an empirical hardware sweep.",
+    "reports": [
+      "docs/sd_quant_hardware_research_notebook_2026-09-23.md",
+      "voyager_out/research_directions_20260923/experiments.json"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_directions_20260923"
+    ],
+    "code_section": "roofline"
+  },
+  {
+    "id": "E31",
+    "date": "September 23",
+    "title": "Compiler resource sensitivity",
+    "evidence_type": "compiler projection / failed point",
+    "setup": "Seven successful sensitivity profiles plus failed MXINT8; C512, KIVI, 64 GB/s, 2 MiB baseline.",
+    "result": "N1 = 76.905 ms, N8 = 144.855 ms; BW256 gives139.978; array 128 gives147.724; vector64 gives144.854; SRAM512 KiB gives144.957; no L2 double buffer212.824.",
+    "limitations": "The first invalid boolean request is excluded; MXINT8 failure is not a timing result. This generation differs from September29.",
+    "reports": [
+      "docs/sd_quant_hardware_research_notebook_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_directions_20260923"
+    ],
+    "code_section": "compiler"
+  },
+  {
+    "id": "E32",
+    "date": "September 23",
+    "title": "Full-model canonical scale-state factoring",
+    "evidence_type": "numerical mechanism + accounting",
+    "setup": "14 full-model cases/196 nodes; canonical path and branch-state sharing.",
+    "result": "Unsafe sharing changes two argmax outputs; canonical representation is bitwise equal in14/14 cases. Exact incremental encoding saving is1.60%, not the naive27.24%. 504 prefix/36 packing/42 gather checks are retained.",
+    "limitations": "The saving concerns encoding work under the stated baseline, not whole-decoder latency.",
+    "reports": [
+      "docs/sd_quant_hardware_novelty_followup_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_novelty_20260923"
+    ],
+    "code_section": "scale_state"
+  },
+  {
+    "id": "E33",
+    "date": "September 23",
+    "title": "Precision-diverse branches",
+    "evidence_type": "numerical proposal diagnostic",
+    "setup": "JackFram and Qwama, 1280 positions/model; compare complementary candidates from precision variants.",
+    "result": "Selected Jack top2 coverage 700/896 baseline; Qwama coverage 732 → 730. No useful improvement is established.",
+    "limitations": "Coverage is not contiguous acceptance or throughput; precision diversity may duplicate or worsen proposals.",
+    "reports": [
+      "docs/sd_quant_hardware_novelty_followup_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_novelty_20260923"
+    ],
+    "code_section": "precision_memory"
+  },
+  {
+    "id": "E34",
+    "date": "September 23",
+    "title": "Precision pulse and cache memory",
+    "evidence_type": "numerical mechanism probe",
+    "setup": "Eight raised-precision steps then56 low-precision steps; W4A4/A8 computation with FP32 stored cache.",
+    "result": "K/V differences persist at76/392 elements; matches 288 → 298 (+10); resetting the cache removes persistence. History diagnostic differs68/640.",
+    "limitations": "This studies precision of cache-producing computation, not four-/eight-bit persistent KV storage.",
+    "reports": [
+      "docs/sd_quant_hardware_novelty_followup_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_novelty_20260923"
+    ],
+    "code_section": "precision_memory"
+  },
+  {
+    "id": "E35",
+    "date": "September 23",
+    "title": "Commit-time KV refinement in SD",
+    "evidence_type": "actual diagnostic rollouts + ideal cost screen",
+    "setup": "120 rollouts: six policies ×k4/8 ×10 questions, 128-token cap.",
+    "result": "k4 rounds:A4 = 345, A8 = 297, always-high-KV = 333, repair = 333 plus repair cost; k8:301, 236, 281, 289 respectively. Cost screen yields about0.81–1.04× versus the selected baseline.",
+    "limitations": "Refinement reduces some errors but does not beat the posthoc best of all baselines; screen costs are ideal assumptions, not measured hardware time.",
+    "reports": [
+      "docs/sd_quant_hardware_novelty_followup_2026-09-23.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/research_novelty_20260923"
+    ],
+    "code_section": "refinement"
+  },
+  {
+    "id": "E36",
+    "date": "September 29",
+    "title": "Controlled Sphinx mapping campaign",
+    "evidence_type": "compiler shape/cost experiment",
+    "setup": "18 successful runs and one failed MXINT8; pinned source hashes; C1024, S2048, BF16 cache, 64 GB/s, 2 MiB, 128vector.",
+    "result": "NF4 target N1 = 77.428558 ms, N7 = 137.238828, N24 ≈ 142.663, N60 ≈ 154.387; BF16 N1 ≈ 260.99, N60 ≈ 283.8. Quantization improves AR about3.37× but N60 verify about1.84×. EAGLE round193.92 ms needs2.505 committed tokens to beat quantized AR; chain-k6 round231.20 ms needs2.986.",
+    "limitations": "Seeded weights and layer extrapolation measure architecture costs, not trained-model quality or acceptance; control/selection work is incomplete. Its chain-k6 scenario prices six warm one-token draft forwards and omits catch-up; this differs from the carried-logit accounting in the policy search.",
+    "reports": [
+      "research/specmquant_20260929/profile_report.md",
+      "research/specmquant_20260929/research_notes.md"
+    ],
+    "artifact_patterns": [
+      "research/specmquant_20260929"
+    ],
+    "code_section": "controlled"
+  },
+  {
+    "id": "E37",
+    "date": "September 29",
+    "title": "Controlled hardware/layout ablations",
+    "evidence_type": "compiler shape/cost experiment",
+    "setup": "Bandwidth, vector width, array shape, two-layer and mask-layout controls within the controlled campaign.",
+    "result": "NF4 N60 BW256 = 136.579 ms (−11.53%); vector256 = 163.246 ms due to padding. 8×64 array atN7 = 164.435 ms (+19.82%).Two-layer check agrees with the layer model; chain/tree masks have the same modeled dense cost.",
+    "limitations": "Not area-matched hardware; identical dense mask cost does not prove sparse tree attention has no opportunity. Wider vector lanes can increase padded work.",
+    "reports": [
+      "research/specmquant_20260929/profile_report.md"
+    ],
+    "artifact_patterns": [
+      "research/specmquant_20260929"
+    ],
+    "code_section": "controlled"
+  },
+  {
+    "id": "E38",
+    "date": "September 29–October 5",
+    "title": "Kernel cost-model and batch-1 efficiency audit",
+    "evidence_type": "source/schedule analysis",
+    "setup": "Inspect per-kernel operations, folded traces, padding, resource reservations and weight-load assumptions.",
+    "result": "Explains the tiler's 66-cycle weight-load term, why vector reservation is not physical useful utilization, and why KV traffic must be attributed from actual operations.",
+    "limitations": "This is analysis of existing profiles. A session-note-only dual-row loading result (~76.7 versus 76.9 ms) lacks a preserved reproducible run and is not promoted to a finding.",
+    "reports": [
+      "research2/specmquant_20260929/briefing/decisions_hidden_in_code.md",
+      "research2/specmquant_20260929/briefing/batch1_efficiency_analysis.md",
+      "research2/specmquant_20260929/briefing/roofline_progress_summary.md"
+    ],
+    "artifact_patterns": [
+      "research2/specmquant_20260929/briefing"
+    ],
+    "code_section": "dispatch"
+  },
+  {
+    "id": "E39",
+    "date": "October",
+    "title": "Spare rows: lookup augmentation",
+    "evidence_type": "proposal replay + compiler projection",
+    "setup": "48 lookup variants and augmenting the existing EAGLE tree within row budgets.",
+    "result": "Lookup alone best ≈ 1.248 committed tokens/round overall, 1.268 held-out. Augmented EAGLE4.292 → 4.313 tokens/round but20.235 → 19.934 tok/s (−1.5%).",
+    "limitations": "Extra accepted tokens do not compensate for extra target work. Oracle proposal replay remains the evidence boundary.",
+    "reports": [
+      "research2/specmquant_20260929/experiments/spare_rows/README.md"
+    ],
+    "artifact_patterns": [
+      "research2/specmquant_20260929/experiments/spare_rows"
+    ],
+    "code_section": "spare"
+  },
+  {
+    "id": "E40",
+    "date": "October",
+    "title": "Spare rows: deeper EAGLE and reserved paths",
+    "evidence_type": "proposal replay + compiler projection",
+    "setup": "Ten depth/width/path configurations; new carryN16 cost anchor.",
+    "result": "D9/K4 yields4.386 tokens/round but18.291 tok/s (−9.6%); D13 gives16.316 tok/s. Reserved paths also lose. CarryN16 = 8.274 ms. Even zero drafting atD9 caps the modeled improvement at ≈ 1.29× control.",
+    "limitations": "Deeper serial draft work is not free array capacity; the zero-cost-draft figure is a bound.",
+    "reports": [
+      "research2/specmquant_20260929/experiments/spare_rows/README.md"
+    ],
+    "artifact_patterns": [
+      "research2/specmquant_20260929/experiments/spare_rows"
+    ],
+    "code_section": "spare"
+  },
+  {
+    "id": "E41",
+    "date": "October",
+    "title": "Shared-backbone forecast pilot",
+    "evidence_type": "training + numerical proposal pilot",
+    "setup": "120 updates, six prompts, 12 mask rows; rank8 Q/V adapters, 3.457M parameters.",
+    "result": "BF16 held-out mean ≈ 1.91765 tokens/round. Forecast perturbation isolation passes, but packed versus sequential execution has one argmax mismatch (maximum logit difference1.03125).",
+    "limitations": "A structural isolation test is not exact-output equivalence; tiny training scale limits algorithm conclusions.",
+    "reports": [
+      "research2/specmquant_20260929/experiments/spare_rows/README.md"
+    ],
+    "artifact_patterns": [
+      "research2/specmquant_20260929/experiments/spare_rows"
+    ],
+    "code_section": "shared"
+  },
+  {
+    "id": "E42",
+    "date": "October",
+    "title": "Jacobi refinement pilot",
+    "evidence_type": "numerical rollout",
+    "setup": "Horizons8, 16, 32 on the shared-backbone pilot.",
+    "result": "Held-out tokens/round ≈ 1.01875, 1.025157, 1.01875. Greedy equality4/6, 5/6, 4/6 held-out (all-split9/12, 8/12, 6/12).",
+    "limitations": "No exactness or useful throughput gain established.",
+    "reports": [
+      "research2/specmquant_20260929/experiments/spare_rows/README.md"
+    ],
+    "artifact_patterns": [
+      "research2/specmquant_20260929/experiments/spare_rows"
+    ],
+    "code_section": "shared"
+  },
+  {
+    "id": "E43",
+    "date": "October 5",
+    "title": "Future features: endpoint grid and shared-target bank",
+    "evidence_type": "training + oracle proposal replay",
+    "setup": "Five campaigns, 7000 optimizer updates, 26 trained configurations; 56 train/8 tune/16 held prompts; BF16 target; 2101 held-out tokens.",
+    "result": "Frozen DFlash control 3.567 tokens/round. Selected grid2.200, normalized2.120, distilled2.150, bankQ/V1.272, bankall1.326. Best grid needs38.3% lower complete-round latency merely to match control; no2× result established.",
+    "limitations": "Same holdout reused across exploratory campaigns; only509 training proposal cases. Does not reproduce a fully pretrained published DPara system or measure overlap speedup. Raw checkpoints/round traces remain remote.",
+    "reports": [
+      "research2/specmquant_20260929/experiments/future_features/README.md"
+    ],
+    "artifact_patterns": [
+      "research2/specmquant_20260929/experiments/future_features"
+    ],
+    "code_section": "future",
+    "remote_artifacts": [
+      "Modal volume specdecoding-results/eagle3_search_20260907/future_grid_20261005",
+      "Modal volume specdecoding-results/eagle3_search_20260907/future_grid_normalized_20261005",
+      "Modal volume specdecoding-results/eagle3_search_20260907/future_grid_distilled_20261005",
+      "Modal volume specdecoding-results/eagle3_search_20260907/future_bank_20261005",
+      "Modal volume specdecoding-results/eagle3_search_20260907/future_bank_all_20261005",
+      "Modal volume specdecoding-results/eagle3_search_20260907/future_data_20261005"
+    ]
+  },
+  {
+    "id": "E44",
+    "date": "October 5",
+    "title": "Future-bank 37/61-row hardware anchors",
+    "evidence_type": "compiler projection",
+    "setup": "13 verification rows plus24/48 forecast rows; old32 GB/s, 1.75 MiB, vector64 fallback, C1024, BF16cache.",
+    "result": "Ordinary target shape anchors:N37 = 176.487615 ms, N61 = 197.567646 ms. Old2× EAGLE objective would require7.143/7.996 committed tokens even if all other costs were zero.",
+    "limitations": "Adapters, mixers, conditional head, logit storage and controller work are excluded; this is a feasibility lower bound, not a compiled complete future-bank system.",
+    "reports": [
+      "research2/specmquant_20260929/experiments/future_features/README.md"
+    ],
+    "artifact_patterns": [
+      "research2/specmquant_20260929/experiments/future_features/target_N*.json"
+    ],
+    "code_section": "future"
+  },
+  {
+    "id": "E45",
+    "date": "October 13",
+    "title": "Standard-SD acceptance and waste audit",
+    "evidence_type": "derived trace analysis / counterfactual",
+    "setup": "Reanalyse chain and tree traces, repeated tails and compacted topology.",
+    "result": "Invalidated tails after the first mismatch account for 84.0%, 89.3%, 70.5% of unused proposals in the three reported adaptive-chain configurations. A compacted 11-node7B tree projects 35.67 tok/s ( ≈ 1% over chain; held-out ≈ 0.16%). Repeated 4-grams account for 84.4%/70.1% of eligible 7B/8B target positions (first three positions excluded).",
+    "limitations": "Compaction is a replay projection and needs live verification. Previously held-out samples are now diagnostic data.",
+    "reports": [
+      "deliverables/sd_acceptance_20261013/report.md"
+    ],
+    "artifact_patterns": [
+      "deliverables/sd_acceptance_20261013"
+    ],
+    "code_section": "audit"
+  },
+  {
+    "id": "E46",
+    "date": "October 13",
+    "title": "EAGLE acceptance/utilization audit",
+    "evidence_type": "derived trace analysis",
+    "setup": "Reanalyse selected 24-node versus 60-node oracle proposal traces and cost components.",
+    "result": "Selected useful speculative-node utilization 14.32% versus 6.47%; target verification ≈ 78.4% of modeled time, draft 20.5%, control 1.1%; headline 20.24 tok/s retained.",
+    "limitations": "Node utilization is not systolic PE utilization. The original 6/6 quantized-verifier failures still apply.",
+    "reports": [
+      "deliverables/eagle_acceptance_20261013/report.md"
+    ],
+    "artifact_patterns": [
+      "deliverables/eagle_acceptance_20261013"
+    ],
+    "code_section": "audit"
+  },
+  {
+    "id": "E47",
+    "date": "October 14",
+    "title": "CPU EAGLE branch replay and failure taxonomy",
+    "evidence_type": "numerical replay + derived analysis",
+    "setup": "Reconstruct trees from saved weights/features on CPU; 1218saved rounds.",
+    "result": "1066/1218 rounds faithful (87.5%). 81.4% of accepted draft tokens are their parent’s top-1 child; 36.3% are at or below a non-top-1 node. 67% of unused nodes descend from a wrong parent; 38% of rounds stop at a budget cut; 21% of rounds have an exact tie at the selection cutoff. 24 → 20 nodes reduces projected rate ≈ 1.3%; safe early-stop ceiling ≈ 9% of expansion calls.",
+    "limitations": "Use each source-defined denominator; these percentages are not one partition. Nonfaithful rounds cannot support exact branch attribution.",
+    "reports": [
+      "deliverables/eagle_branch_analysis_20261014/report.md"
+    ],
+    "artifact_patterns": [
+      "deliverables/eagle_branch_analysis_20261014",
+      "run_logs/eagle3_tree_replay_20261014"
+    ],
+    "code_section": "audit"
+  },
+  {
+    "id": "E48",
+    "date": "September",
+    "title": "Direct 7B verification/compiler identity check",
+    "evidence_type": "compiler regression",
+    "setup": "NoKIVI, C1024, 32 GB/s, 1.75 MiB, array 64; compare 9dc7e5… with pinned 67a0e90 snapshot.",
+    "result": "N1 full-model estimate 138.101301 ms; N6 142.875823 versus 142.869999 ms; N64 215.203392 versus 215.197120 ms.",
+    "limitations": "These are 7B target graphs, not the 8B controlled campaign. Small compiler differences do not establish quality or end-to-end decoder correctness.",
+    "reports": [
+      "docs/voyager_run_provenance.md"
+    ],
+    "artifact_patterns": [
+      "voyager_out/llama2_7b_spec_verify*"
+    ],
+    "code_section": "compiler"
+  },
+  {
+    "id": "E49",
+    "date": "All dates",
+    "title": "Partial jobs, raw suites and infrastructure evidence",
+    "evidence_type": "inventory / incomplete historical evidence",
+    "setup": "Raw Modal suites, retry logs, smoke runs, code-emission checks and archived outputs not uniquely summarized as separate scientific campaigns.",
+    "result": "Every local result-folder group is indexed. Complete manifests, partial files and failure logs are kept separately in the metadata inventory; no unsupported numeric outcome is inferred from directory presence.",
+    "limitations": "This catch-all preserves discoverability without claiming every historical launch succeeded or every cloud artifact is local. The campaign ledger is not a count of individual jobs.",
+    "reports": [
+      "docs/voyager_run_provenance.md"
+    ],
+    "artifact_patterns": [
+      "run_logs/modal",
+      "run_logs/archive"
+    ],
+    "code_section": "compiler"
+  }
+]

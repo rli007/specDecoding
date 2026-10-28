@@ -1,0 +1,153 @@
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+Loading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.90s/it]
+Loading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.91s/it]
+Loading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.95s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.04s/it]
+Loading checkpoint shards: 100%|██████████| 4/4 [00:09<00:00,  2.37s/it]
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+LlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From 👉v4.50👈 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.
+  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes
+  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).
+  - If you are not the owner of the model architecture class, please contact the model code owner to update it.
+Compiled/eager CUDA fake-quant: 6 exact comparisons passed
+QUANTIZE DRAFT {'linears': 9, 'attention_modules': 1, 'weight_elements': 424673280}
+BASELINE 81 256
+BASELINE 82 137
+BASELINE 91 256
+BASELINE 92 182
+BASELINE 101 63
+BASELINE 102 19
+BASELINE 111 256
+BASELINE 112 103
+BASELINE 121 256
+BASELINE 122 256
+BASELINE 131 27
+BASELINE 132 9
+RESULT N24_D5_K6_control 81 256 62 equal True
+RESULT N24_D5_K6_control 82 137 27 equal True
+RESULT N24_D5_K6_control 91 256 74 equal True
+RESULT N24_D5_K6_control 92 182 65 equal True
+RESULT N24_D5_K6_control 101 63 17 equal True
+RESULT N24_D5_K6_control 102 19 6 equal True
+RESULT N24_D5_K6_control 111 256 53 equal True
+RESULT N24_D5_K6_control 112 103 18 equal True
+RESULT N24_D5_K6_control 121 256 54 equal True
+RESULT N24_D5_K6_control 122 256 40 equal True
+RESULT N24_D5_K6_control 131 27 5 equal True
+RESULT N24_D5_K6_control 132 9 3 equal True
+RESULT N24_D9_K4 81 256 61 equal True
+RESULT N24_D9_K4 82 137 27 equal True
+RESULT N24_D9_K4 91 256 79 equal True
+RESULT N24_D9_K4 92 182 67 equal True
+RESULT N24_D9_K4 101 63 17 equal True
+RESULT N24_D9_K4 102 19 7 equal True
+RESULT N24_D9_K4 111 256 49 equal True
+RESULT N24_D9_K4 112 103 17 equal True
+RESULT N24_D9_K4 121 256 49 equal True
+RESULT N24_D9_K4 122 256 34 equal True
+RESULT N24_D9_K4 131 27 5 equal True
+RESULT N24_D9_K4 132 9 3 equal True
+RESULT N24_D9_K4_spine 81 256 61 equal True
+RESULT N24_D9_K4_spine 82 137 28 equal True
+RESULT N24_D9_K4_spine 91 256 78 equal True
+RESULT N24_D9_K4_spine 92 182 70 equal True
+RESULT N24_D9_K4_spine 101 63 18 equal True
+RESULT N24_D9_K4_spine 102 19 7 equal True
+RESULT N24_D9_K4_spine 111 256 51 equal True
+RESULT N24_D9_K4_spine 112 103 17 equal True
+RESULT N24_D9_K4_spine 121 256 49 equal True
+RESULT N24_D9_K4_spine 122 256 34 equal True
+RESULT N24_D9_K4_spine 131 27 5 equal True
+RESULT N24_D9_K4_spine 132 9 3 equal True
+RESULT N24_D13_K2 81 256 64 equal True
+RESULT N24_D13_K2 82 137 29 equal True
+RESULT N24_D13_K2 91 256 86 equal True
+RESULT N24_D13_K2 92 182 69 equal True
+RESULT N24_D13_K2 101 63 18 equal True
+RESULT N24_D13_K2 102 19 7 equal True
+RESULT N24_D13_K2 111 256 53 equal True
+RESULT N24_D13_K2 112 103 17 equal True
+RESULT N24_D13_K2 121 256 54 equal True
+RESULT N24_D13_K2 122 256 36 equal True
+RESULT N24_D13_K2 131 27 6 equal True
+RESULT N24_D13_K2 132 9 3 equal True
+RESULT N24_D13_K2_spine 81 256 70 equal True
+RESULT N24_D13_K2_spine 82 137 28 equal True
+RESULT N24_D13_K2_spine 91 256 90 equal True
+RESULT N24_D13_K2_spine 92 182 72 equal True
+RESULT N24_D13_K2_spine 101 63 18 equal True
+RESULT N24_D13_K2_spine 102 19 7 equal True
+RESULT N24_D13_K2_spine 111 256 56 equal True
+RESULT N24_D13_K2_spine 112 103 19 equal True
+RESULT N24_D13_K2_spine 121 256 54 equal True
+RESULT N24_D13_K2_spine 122 256 36 equal True
+RESULT N24_D13_K2_spine 131 27 6 equal True
+RESULT N24_D13_K2_spine 132 9 3 equal True
+RESULT N24_D13_K4 81 256 61 equal True
+RESULT N24_D13_K4 82 137 27 equal True
+RESULT N24_D13_K4 91 256 79 equal True
+RESULT N24_D13_K4 92 182 67 equal True
+RESULT N24_D13_K4 101 63 17 equal True
+RESULT N24_D13_K4 102 19 7 equal True
+RESULT N24_D13_K4 111 256 49 equal True
+RESULT N24_D13_K4 112 103 17 equal True
+RESULT N24_D13_K4 121 256 49 equal True
+RESULT N24_D13_K4 122 256 34 equal True
+RESULT N24_D13_K4 131 27 5 equal True
+RESULT N24_D13_K4 132 9 3 equal True
+RESULT N24_D13_K4_spine 81 256 65 equal True
+RESULT N24_D13_K4_spine 82 137 28 equal True
+RESULT N24_D13_K4_spine 91 256 83 equal True
+RESULT N24_D13_K4_spine 92 182 67 equal True
+RESULT N24_D13_K4_spine 101 63 19 equal True
+RESULT N24_D13_K4_spine 102 19 7 equal True
+RESULT N24_D13_K4_spine 111 256 51 equal True
+RESULT N24_D13_K4_spine 112 103 18 equal True
+RESULT N24_D13_K4_spine 121 256 51 equal True
+RESULT N24_D13_K4_spine 122 256 37 equal True
+RESULT N24_D13_K4_spine 131 27 5 equal True
+RESULT N24_D13_K4_spine 132 9 3 equal True
+RESULT N24_D5_K6_lookup60 81 256 62 equal True
+RESULT N24_D5_K6_lookup60 82 137 27 equal True
+RESULT N24_D5_K6_lookup60 91 256 74 equal True
+RESULT N24_D5_K6_lookup60 92 182 65 equal True
+RESULT N24_D5_K6_lookup60 101 63 17 equal True
+RESULT N24_D5_K6_lookup60 102 19 6 equal True
+RESULT N24_D5_K6_lookup60 111 256 51 equal True
+RESULT N24_D5_K6_lookup60 112 103 18 equal True
+RESULT N24_D5_K6_lookup60 121 256 54 equal True
+RESULT N24_D5_K6_lookup60 122 256 40 equal True
+RESULT N24_D5_K6_lookup60 131 27 5 equal True
+RESULT N24_D5_K6_lookup60 132 9 3 equal True
+RESULT N24_D5_K6_longcopy60 81 256 62 equal True
+RESULT N24_D5_K6_longcopy60 82 137 27 equal True
+RESULT N24_D5_K6_longcopy60 91 256 74 equal True
+RESULT N24_D5_K6_longcopy60 92 182 65 equal True
+RESULT N24_D5_K6_longcopy60 101 63 17 equal True
+RESULT N24_D5_K6_longcopy60 102 19 6 equal True
+RESULT N24_D5_K6_longcopy60 111 256 51 equal True
+RESULT N24_D5_K6_longcopy60 112 103 18 equal True
+RESULT N24_D5_K6_longcopy60 121 256 54 equal True
+RESULT N24_D5_K6_longcopy60 122 256 40 equal True
+RESULT N24_D5_K6_longcopy60 131 27 5 equal True
+RESULT N24_D5_K6_longcopy60 132 9 3 equal True
+RESULT N24_D9_K4_spine_lookup60 81 256 61 equal True
+RESULT N24_D9_K4_spine_lookup60 82 137 28 equal True
+RESULT N24_D9_K4_spine_lookup60 91 256 78 equal True
+RESULT N24_D9_K4_spine_lookup60 92 182 67 equal True
+RESULT N24_D9_K4_spine_lookup60 101 63 18 equal True
+RESULT N24_D9_K4_spine_lookup60 102 19 7 equal True
+RESULT N24_D9_K4_spine_lookup60 111 256 49 equal True
+RESULT N24_D9_K4_spine_lookup60 112 103 17 equal True
+RESULT N24_D9_K4_spine_lookup60 121 256 49 equal True
+RESULT N24_D9_K4_spine_lookup60 122 256 34 equal True
+RESULT N24_D9_K4_spine_lookup60 131 27 5 equal True
+RESULT N24_D9_K4_spine_lookup60 132 9 3 equal True
