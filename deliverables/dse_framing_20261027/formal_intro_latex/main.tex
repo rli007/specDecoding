@@ -1,0 +1,52 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Speculative Decoding on Quantized LLM Accelerators: Characterization and Design Implications}
+
+\author{Author Names%
+\thanks{Affiliations to be added.}}
+
+\maketitle
+
+\begin{abstract}
+Quantization and speculative decoding (SD) are two of the most widely adopted techniques for accelerating autoregressive decoding of large language models (LLMs). However, their combined benefit on specialized hardware is difficult to predict, because quantization reduces the memory traffic that SD amortizes across verified tokens. This paper presents a characterization of speculative verification on quantized weight-stationary accelerators. We identify the weight-transfer costs that determine verification latency and combine them with measured acceptance statistics in a cost model. Using a configurable reference accelerator, we perform a sensitivity analysis to quantify the effect of weight precision, DRAM bandwidth, and processing-element (PE) array dimensions on verification cost and on the resulting SD speedup. We further evaluate modifications to the weight-loading path, as well as a verification procedure that preserves the lossless property of SD under block-scaled quantization. This work provides a systematic basis for co-selecting SD configurations and hardware parameters in quantized LLM accelerators.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Hardware accelerator, large language model, quantization, speculative decoding.
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{L}{arge} language models (LLMs) are increasingly deployed on edge devices, where inference typically serves a single user and end-to-end latency is dominated by autoregressive decoding~\cite{whatmough2025edge}. At a batch size of one, each decoding step streams the complete set of model weights from off-chip DRAM while performing only a single multiply-accumulate (MAC) operation per weight. Decoding is therefore memory-bound, and the compute resources of an accelerator remain largely underutilized. Two complementary techniques have been widely adopted to mitigate this bottleneck. Quantization reduces the storage footprint of the weights, and 4-bit weight formats are now widely used for edge inference~\cite{frantar2022gptq, lin2024awq, rouhani2023mx}. Speculative decoding (SD) instead increases the number of tokens generated per weight access: a lightweight draft model proposes several candidate tokens, which the target model verifies in a single forward pass without altering its output distribution~\cite{leviathan2023fast, chen2023accelerating, cai2024medusa, li2025eagle3}.
+
+Unfortunately, despite the widespread adoption of both techniques, their combined benefit on a given accelerator remains difficult to predict. The difficulty arises from the interaction between them. SD relies on verification being inexpensive when decoding is memory-bound, since the weights are fetched once and reused across all candidate tokens~\cite{leviathan2023fast}. Quantization, however, reduces precisely the memory traffic that verification amortizes, while leaving the remaining costs of verification unchanged.
+
+Hence, speedups reported for each technique in isolation generally do not compose. For example, Zhang \emph{et al.} reported that, for 4-bit weight-quantized models on GPUs, verifying a tree-structured draft incurs significantly more latency than a single-token forward pass, which substantially limits the benefit of SD~\cite{zhang2025specmquant}. To mitigate this effect, they introduced an intermediate model that converts tree drafts into sequential drafts, reporting a $2.78\times$ speedup on a 4-bit Llama-3-70B model on an A100 GPU at the cost of an additional model in the decoding pipeline~\cite{zhang2025specmquant}. In this regime, the bottleneck of verification shifts from DRAM bandwidth to resources that quantization does not reduce.
+
+These interactions have thus far been studied primarily from an algorithmic perspective. Prior work adapts the drafting scheme to a quantized target, for example by drafting with reduced activation precision~\cite{zhao2025qspec} or by reducing the verification workload with an intermediate model~\cite{zhang2025specmquant}. Hardware-aware methods select the size of the speculation tree based on the measured verification cost of a given platform~\cite{chen2024sequoia}. However, these approaches treat the underlying hardware as fixed. Furthermore, the roofline models commonly used to reason about accelerator performance account only for the bytes transferred and the operations performed~\cite{williams2009roofline}. While several recent accelerators support SD directly~\cite{mun2026spectra, wang2026sd28nm, dong2026reram, tombesi2026spectra}, each is evaluated at a fixed design point and therefore does not isolate how weight precision and hardware resources jointly determine verification cost.
+
+Weight-stationary systolic accelerators present additional challenges beyond those of GPUs. In such architectures, each weight is transferred twice: from DRAM into an on-chip scratchpad, and subsequently from the scratchpad into the processing-element (PE) array~\cite{jouppi2017tpu, prabhu2025voyager}. Quantization reduces the cost of the first transfer but not of the second. Moreover, matrix-vector operations such as single-token decoding are commonly executed on a separate vector unit, whereas multi-token verification is executed on the systolic array. Consequently, quantization accelerates the two phases by different factors, and for the short verification passes typical of SD, the rate at which weights are loaded into the array, rather than DRAM bandwidth, can determine latency. Block-scaled quantization can additionally violate the lossless guarantee of SD when candidate tokens within a tree share a scaling group. Together, these factors give rise to a design space in which the benefit of SD on quantized hardware cannot be inferred from either technique in isolation. Consequently, a systematic characterization of speculative verification on quantized accelerators is required to inform both algorithm selection and hardware design.
+
+This paper presents a characterization of speculative verification on quantized weight-stationary accelerators. We identify the weight-transfer costs that govern verification and decoding latency, and establish a cost model that combines these costs with measured acceptance statistics. Then, to quantify the impact of each hardware parameter independently, we perform a sensitivity analysis using a configurable reference accelerator generated with the Voyager framework~\cite{prabhu2025voyager}. Finally, we evaluate modifications to the weight-loading path, together with a verification procedure that preserves the lossless property of SD under block-scaled quantization.
+
+The primary contributions of this work are:
+\begin{itemize}
+  \item We identify, to first order, the weight-transfer costs that determine speculative verification latency on weight-stationary accelerators.
+  \item We establish a cost model that combines these costs with measured acceptance statistics to predict the end-to-end benefit of SD on quantized hardware.
+  \item We perform a sensitivity analysis using a configurable reference accelerator, quantifying the impact of weight precision, DRAM bandwidth, and PE array dimensions on verification cost and SD speedup.
+  \item We evaluate modifications to the weight-loading path and propose a verification procedure that preserves the lossless guarantee of SD under block-scaled quantization.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~II provides an overview of LLM inference, quantization, and SD. Section~III describes the weight-transfer costs of weight-stationary accelerators and the resulting cost model. Section~IV studies the sensitivity of verification cost to weight precision and hardware parameters. Section~V evaluates hardware modifications and lossless quantized verification. Finally, Section~VI concludes the paper.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
