@@ -39,7 +39,7 @@ recorded one.
 | 50 | **3.707** (147) | 3.583 (151) | **3.631** (393) | 3.573 (398) |
 | 60 | **3.772** (145) | 3.676 (148) | **3.703** (387) | 3.643 (392) |
 
-Bold and the BF16 N16/N24/N28 entries are in `acceptance.csv`. A-basis N24/N28
+Bold entries and the BF16 N24 row are in `acceptance.csv`. A-basis N24/N28
 free-run calibration: 3.303 (423 rounds) and 3.375 (416) against recorded 3.292
 (424) and 3.375 (416); the A-basis N24/N28 rows in the CSV are the recorded A100
 values, not these replays.
@@ -67,24 +67,28 @@ values, not these replays.
   October checks, so these are tuning numbers, not a demonstrated lossless
   decoder.
 
-## Relabeling of the pre-existing rows (done 2026-11-03, approved by Ryan)
+## Labels after the 2026-11-03 curation
 
 The three rows that were labelled `bf16` at N60/N24/N28 (3.815 / 3.292 /
-3.375, 378 / 424 / 416 rounds) are the `quant_final` A100 oracle replays:
+3.375; 378 / 424 / 416 rounds) are the `quant_final` A100 oracle replays:
 quantized target features **and** an INT6 drafter, 12 questions, 1,820
 tokens. That is basis A, not BF16 live verification (the old note's "20
 MT-Bench questions" matches the historical official FP16 run, whose EAGLE-3
-acceptance is 4.129). They are now `nf4_oracle`, placed after the original
-602-token `nf4_oracle` rows (3.778 / 3.300 / 2.716) so those still win in
-`analyze.py` (it keeps the first row per method/N/depth/width; the self-test
-pins the 602-token N24 value). The old `bf16` N16 row (2.763) is a BF16
-drafter on quantized features (`bf16_draft_check`); it stays, clarified, but
-is shadowed by a new N16/D3/K4 row taken directly from the recorded A100
-`bf16_oracle_screen` trace (2.720, 186 rounds). The `bf16` line is therefore
-one basis end to end: N16 (recorded), N24/N28 (CPU replay, identical to the
-recorded N24), N30/40/50/60 (CPU replay). The `nf4_oracle` line is the
-602-token subset at N16/N24/N60, the 1,820-token A100 value at N28, and the
-1,820-token CPU replays at N30/40/50.
+acceptance is 4.129). The campaign session relabelled them the same day:
+N24 and N28 are now `nf4_oracle`, N60 is `nf4_oracle_a100`, the 602-token
+tuning-subset rows are `nf4_oracle_6q`, and the old N16 `bf16` row (a BF16
+drafter on quantized features, `bf16_draft_check`) is
+`bf16_drafter_on_quant_features`. `analyze.py` plots only `bf16` and
+`nf4_oracle` and keeps the first row per method/N/depth/width, so the lines
+are: `bf16` = basis B CPU replay at N24/30/40/50/60; `nf4_oracle` = A100
+values at N24/N28 and CPU replays at N30/40/50/60. The A100 N60 value (3.815)
+stays as a reference row and sits 3 % above the plotted CPU N60 replay.
+
+Two further points exist but are not in the CSV: the BF16-basis N28/K6
+replay (3.325, 160 rounds, `B_N28_D5_K6`) and the recorded A100 BF16 oracle
+value at N16/D3/K4 (2.720, 186 rounds,
+`bf16_oracle_screen/N16_D3_K4.json`). `test_analyze.py` now uses a synthetic
+acceptance table, so it no longer depends on this file.
 
 ## Exact commands
 
