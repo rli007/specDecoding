@@ -46,9 +46,19 @@ def main():
         d = runs / name
         d.mkdir(parents=True)
         (d / "summary.json").write_text(json.dumps(s))
+    # Synthetic acceptance table: the test must not depend on the live
+    # acceptance.csv (its labels and rows change as data is curated).
+    acc = tmp / "acceptance.csv"
+    acc.write_text(
+        "method,N,depth,width,acceptance_precision,drafts_per_round,tokens_per_round,rounds,source,note\n"
+        "eagle3,60,5,10,bf16,3.815,4.815,378,synthetic,\n"
+        "eagle3,24,5,6,bf16,3.292,4.292,424,synthetic,\n"
+        "eagle3,28,5,6,bf16,3.375,4.375,416,synthetic,\n"
+        "eagle3,24,5,6,nf4_oracle,3.300,4.300,,synthetic,\n"
+        "chain_sd,8,7,1,bf16,4.33,5.33,960,synthetic,\n")
     out = tmp / "out"
     cmd = [sys.executable, "-I", str(HERE / "analyze.py"), "--runs", str(runs), "--out", str(out),
-           "--sept-runs", str(tmp / "nonexistent")]
+           "--acceptance", str(acc), "--sept-runs", str(tmp / "nonexistent")]
     res = subprocess.run(cmd, capture_output=True, text=True)
     assert res.returncode == 0, res.stderr
 

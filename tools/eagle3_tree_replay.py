@@ -23,6 +23,11 @@ Usage:
     --trace run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_final/N24_D5_K6.json \
     --output run_logs/eagle3_tree_replay/quant_final_N24_D5_K6
 
+Tree overrides: --nodes/--depth/--width replace the trace's tree so a saved
+feature stream can be replayed at a tree size that was never run on the GPU
+(--free-run is then required: the recorded round boundaries belong to the
+recorded tree). Added 2026-11-03 for the Figure 2 N-sweep.
+
 Fidelity: rounds follow the recorded boundaries (--free-run lets the replay
 choose its own), so every tree is built at the recorded prefix. Quantized
 replays use tools/eagle3_quantization.py, identical to the run (9 linears,
@@ -201,7 +206,14 @@ def replay(args):
     import torch
     torch.set_grad_enabled(False)
     trace = json.loads(args.trace.read_text())
-    config = trace["config"]
+    config = dict(trace["config"])
+    overrides = {k: getattr(args, k) for k in ("nodes", "depth", "width") if getattr(args, k) is not None}
+    if overrides:
+        if not args.free_run:
+            raise ValueError("--nodes/--depth/--width change the tree; recorded round boundaries "
+                             "no longer apply, so pass --free-run")
+        config.update(overrides)
+        config["name"] = f"N{config['nodes']}_D{config['depth']}_K{config['width']}"
     unsupported = {"adaptive", "spine", "lookup"} & set(config)
     if unsupported or not trace.get("oracle_replay"):
         raise ValueError(f"Only fixed-tree oracle-replay traces are supported: {sorted(unsupported)}")
@@ -220,7 +232,7 @@ def replay(args):
         assert reference["tokens"] == record["tokens"]
         all_features = torch.load(features_dir / f"features_{qid}.pt", weights_only=True)
         rounds = replay_question(model, config, reference["prompt_ids"], record["tokens"], all_features,
-                                 record["steps"], args.free_run)
+                                 [] if overrides else record["steps"], args.free_run)
         row = {"question_id": qid, "category": record["category"], "rounds": len(rounds),
                "recorded_rounds": len(record["steps"]),
                "appended_match": sum(r["appended"] == r["recorded_appended"] for r in rounds),
@@ -234,6 +246,7 @@ def replay(args):
     totals = {key: sum(row[key] for row in summary) for key in
               ("rounds", "recorded_rounds", "appended_match", "depth_match", "appended", "recorded_appended")}
     write_json(args.output / "summary.json", {"trace": str(args.trace), "config": config,
+               "recorded_config": trace["config"], "overrides": overrides,
                "precision": trace["precision"], "free_run": args.free_run, "quantize_counts": counts,
                "questions": summary, "totals": totals})
     print("TOTAL", json.dumps(totals), flush=True)
@@ -252,6 +265,9 @@ def main():
     run.add_argument("--question-ids")
     run.add_argument("--embed", type=Path, default=EMBED)
     run.add_argument("--free-run", action="store_true")
+    run.add_argument("--nodes", type=int, help="override tree size N (verification positions incl. root)")
+    run.add_argument("--depth", type=int, help="override recurrent draft expansion rounds")
+    run.add_argument("--width", type=int, help="override frontier top-K")
     args = parser.parse_args()
     if args.command == "fetch-embed":
         raw_to_safetensors(args.from_raw, args.output) if args.from_raw else fetch_embed(args.output)
