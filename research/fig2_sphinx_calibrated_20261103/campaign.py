@@ -1,0 +1,146 @@
+"""Run the Figure 2 / Figure 1 compile matrix on one compiler checkout.
+
+Each job is one subprocess (``profile_target.py`` or
+``profile_eagle3_drafter.py``) with its own ``runs/<name>/`` directory and
+log.  A job whose ``summary.json`` says ``complete`` is skipped, so the
+campaign is resumable; a failing job is recorded in ``campaign.json`` and the
+run continues (optional precisions are expected to fail in the tiler).
+
+Stages (``--stage``):
+  smoke      target nf4 N in {1, 2}            ~2 compiles, proves the API port
+  core       fig2 for bf16 + nf4               the paper lines
+  optional   fig2 for int8, w4a16, nvfp4       SpecMQuant analogs; may fail
+  bandwidth  bf16 + nf4 at 32/128/256 GB/s     DRAM-vs-ingest discriminator
+  drafter    EAGLE-3 frontier/carry + 1B draft needed for panel (c) / Figure 1
+  layers2    nf4 N in {1, 24} with 2 layers    extrapolation cross-check
+  all        core optional bandwidth drafter layers2
+
+Order inside a stage is N-major so the interesting N=1 -> N=2 step lands
+first.  Every job logs to ``runs/<name>/log.txt``.
+"""
+from __future__ import annotations
+
+import argparse
+import fnmatch
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+RUNS = HERE / "runs"
+
+FIG2_N = [1, 2, 4, 8, 16, 24, 30, 40, 50, 60]
+CORE = ["bf16", "nf4"]
+OPTIONAL = ["int8", "w4a16", "nvfp4"]
+BANDWIDTHS = [32.0, 128.0, 256.0]
+BW_N = [1, 2, 8, 24, 60]
+FRONTIER_WIDTHS = [4, 6, 10]   # top-K of the acceptance-table trees (N16/D3/K4, N24/D5/K6, N60/D5/K10)
+CARRY_WIDTHS = [4]             # accepted tokens + 1, as in September 29
+
+
+def target_job(name, precision, n, *, bandwidth=64.0, layers=1, kind="target"):
+    return {"name": name, "script": "profile_target.py",
+            "args": ["--kind", kind, "--tokens", str(n), "--precision", precision,
+                     "--bandwidth", str(bandwidth), "--layers", str(layers)]}
+
+
+def drafter_job(name, precision, mode, width, *, bandwidth=64.0):
+    return {"name": name, "script": "profile_eagle3_drafter.py",
+            "args": ["--mode", mode, "--width", str(width), "--precision", precision,
+                     "--bandwidth", str(bandwidth)]}
+
+
+def jobs_for(stage):
+    jobs = []
+    if stage == "smoke":
+        for n in (1, 2):
+            jobs.append(target_job(f"target_nf4_n{n}", "nf4", n))
+        return jobs
+    if stage in ("core", "all"):
+        for n in FIG2_N:
+            for p in CORE:
+                jobs.append(target_job(f"target_{p}_n{n}", p, n))
+    if stage in ("optional", "all"):
+        for n in FIG2_N:
+            for p in OPTIONAL:
+                jobs.append(target_job(f"target_{p}_n{n}", p, n))
+    if stage in ("bandwidth", "all"):
+        for bw in BANDWIDTHS:
+            for n in BW_N:
+                for p in CORE:
+                    jobs.append(target_job(f"target_{p}_n{n}_bw{int(bw)}", p, n, bandwidth=bw))
+    if stage in ("drafter", "all"):
+        for p in CORE:
+            for w in FRONTIER_WIDTHS:
+                jobs.append(drafter_job(f"eagle_frontier_{p}_w{w}", p, "frontier", w))
+            for w in CARRY_WIDTHS:
+                jobs.append(drafter_job(f"eagle_carry_{p}_w{w}", p, "carry", w))
+            jobs.append(target_job(f"draft1b_{p}_n1", p, 1, kind="draft"))
+    if stage in ("layers2", "all"):
+        for n in (1, 24):
+            jobs.append(target_job(f"target_nf4_n{n}_layers2", "nf4", n, layers=2))
+    return jobs
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--compiler-root", type=Path, required=True)
+    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "all"),
+                   default="core")
+    p.add_argument("--only", default=None, help="fnmatch pattern on job names, e.g. 'target_nf4_*'")
+    p.add_argument("--python", default=sys.executable)
+    p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--force", action="store_true", help="rerun jobs that already completed")
+    p.add_argument("--extra", nargs=argparse.REMAINDER, default=[],
+                   help="everything after --extra is forwarded to every profiler (hardware overrides)")
+    own = p.parse_args()
+
+    jobs = jobs_for(own.stage)
+    if own.only:
+        jobs = [j for j in jobs if fnmatch.fnmatch(j["name"], own.only)]
+    RUNS.mkdir(exist_ok=True)
+    ledger_path = HERE / "campaign.json"
+    ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else []
+    by_name = {e["name"]: e for e in ledger}
+    print(f"{len(jobs)} jobs, stage={own.stage}, compiler={own.compiler_root}")
+    for job in jobs:
+        out = RUNS / job["name"]
+        summary = out / "summary.json"
+        if summary.exists() and not own.force:
+            try:
+                if json.loads(summary.read_text()).get("status") == "complete":
+                    print(f"skip  {job['name']} (complete)")
+                    continue
+            except json.JSONDecodeError:
+                pass
+        cmd = [own.python, "-B", str(HERE / job["script"]), "--compiler-root", str(own.compiler_root),
+               "--threads", str(own.threads), "--output", str(out), *job["args"], *own.extra]
+        print(f"run   {job['name']}: {' '.join(cmd)}", flush=True)
+        if own.dry_run:
+            continue
+        out.mkdir(parents=True, exist_ok=True)
+        started = time.monotonic()
+        with (out / "log.txt").open("w") as log:
+            code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=str(HERE))
+        entry = {"name": job["name"], "command": cmd, "exit_code": code,
+                 "wall_seconds": time.monotonic() - started,
+                 "status": "complete" if code == 0 else "failed"}
+        if code == 0 and summary.exists():
+            s = json.loads(summary.read_text())
+            entry["summary"] = {k: s.get(k) for k in ("kind", "precision", "tokens", "latency_ms",
+                                                       "extrapolated_full_model_ms", "gemm_dispatch_counts")}
+            print(f"done  {job['name']}: {s.get('extrapolated_full_model_ms', s.get('latency_ms')):.3f} ms "
+                  f"({entry['wall_seconds']:.0f} s)", flush=True)
+        else:
+            tail = (out / "log.txt").read_text().splitlines()[-3:]
+            entry["error_tail"] = tail
+            print(f"FAIL  {job['name']} exit {code}: {tail[-1] if tail else ''}", flush=True)
+        by_name[job["name"]] = entry
+        ledger_path.write_text(json.dumps(list(by_name.values()), indent=2))
+
+
+if __name__ == "__main__":
+    main()
