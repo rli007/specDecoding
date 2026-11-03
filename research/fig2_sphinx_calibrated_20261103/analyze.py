@@ -402,7 +402,8 @@ def plots(out: Path, b, c, f1, bwt):
                         ha="center", fontsize=9, color="#333")
                 ax.text(i, r["quant_only_speedup"] / 2, f"{r['quant_only_speedup']:.1f}", ha="center",
                         va="center", fontsize=8, color="white")
-            ax.set_xticks(list(xs), [LABELS[r["precision"]] for r in rows], fontsize=8)
+            ax.set_xticks(list(xs), [LABELS[r["precision"]].replace(" (", "\n(") for r in rows],
+                          fontsize=8)
             ax.set_ylabel("speedup vs BF16 sequential")
             ax.set_title(f"{m} N={n}: solid = quantization, hatched = + SD", fontsize=9)
             axes_style(ax)
