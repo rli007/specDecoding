@@ -108,6 +108,20 @@ python -B research/fig2_sphinx_calibrated_20261103/campaign.py --compiler-root s
   the kernel build keys the RTL can be asked to measure. The question for
   Jeffrey is the filled-in rows for an NF4 linear at N=1 (MVU) and N>=2 (array).
 
+## Decision 2026-11-03: MVU weight feed is priced as the compiler prices it
+
+The HLS generator declares one 256-bit weight channel for the MVU and needs two
+beats per 128-lane NF4 pack (`~/Desktop/voyager/src/Accelerator.h:66`,
+`Utils.h:30`), which reads as 64 weights/cycle, the same as the array's row
+rate. The compiler instead lets the MVU consume at the DRAM rate (the N=1 smoke
+probe sustains 57 B/cycle with DRAM 97% busy). No CLI field exposes this, and
+the chip's sustained beats per cycle on that channel is unconfirmed. The runs
+below keep the compiler's pricing. Every N=1-relative quantity (panel (b)'s NF4
+line, the Figure 1 solid/hatched split, relative speedups) inherits that
+assumption; totals versus BF16 sequential do not, because every EAGLE round
+term runs on the RTL-verified array path. For the DSE the feed rate becomes an
+explicit axis rather than a patch here.
+
 ## Caveats that travel with every number
 
 Seeded random weights; one decoder layer extrapolated x32 (the `layers2` stage

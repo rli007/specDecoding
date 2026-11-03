@@ -10,7 +10,8 @@ Definitions (all latencies are Voyager estimates, ms):
   round(p, cfg)      per methods.json, e.g. EAGLE-3:
                      target(p, N) + depth * frontier(p, K) + carry(p, 4) + controller
   tok/s(p, cfg)      1000 * tokens_per_round / round(p, cfg)
-  speedup(p, cfg)    tok/s(p, cfg) / (1000 / target(p, 1))       -> panel (c)
+  speedup(p, cfg)    tok/s(p, cfg) / (1000 / target(p, 1))       relative, same-precision baseline
+  speedup_vs_bf16_seq(p, cfg)  tok/s(p, cfg) / (1000 / target(bf16, 1))  -> panel (c), SpecMQuant's definition
   quant_only(p)      target(bf16, 1) / target(p, 1)              -> Figure 1 solid bar
   with_sd(p, cfg)    quant_only(p) * speedup(p, cfg)             -> Figure 1 hatched top
 
@@ -180,6 +181,7 @@ def compose_round(rows, T, methods, acc_row, p, bw=64.0):
 
 def panel_c(rows, T, acc, methods, bw=64.0) -> list[dict]:
     out = []
+    tb = T.get("bf16", 1, bw)[0]  # BF16 sequential baseline for the paper's panel (c)
     for p in T.precisions(bw):
         t1 = T.get(p, 1, bw)[0]
         seen = set()
@@ -205,6 +207,7 @@ def panel_c(rows, T, acc, methods, bw=64.0) -> list[dict]:
                         "round_ms": round(total, 3), "verify_ratio": round(parts["target_ms"] / t1, 4),
                         "tok_s": round(tok_s, 3), "seq_tok_s": round(1000 / t1, 3),
                         "speedup": round(tok_s * t1 / 1000, 4),
+                        "speedup_vs_bf16_seq": round(tok_s * tb / 1000, 4) if tb else None,
                         "break_even_tokens": round(total / t1, 3), "flags": ";".join(flags)})
     return out
 
@@ -316,7 +319,7 @@ def write_summary(out: Path, rows, b, c, f1, bwt, sept, methods, T):
              f"chain SD = {methods['chain_sd']['round']}.\n\n")
     L.append(md_table(c, ["precision", "method", "N", "depth", "width", "tokens_per_round", "acceptance_precision",
                           "target_ms", "draft_ms", "carry_ms", "round_ms", "verify_ratio", "tok_s", "seq_tok_s",
-                          "speedup", "break_even_tokens", "flags"]))
+                          "speedup", "speedup_vs_bf16_seq", "break_even_tokens", "flags"]))
     L.append("\n## Figure 1: quantization alone vs quantization + SD (vs BF16 sequential)\n")
     L.append(md_table(f1, ["precision", "method", "N", "quant_only_speedup", "sd_relative_speedup",
                            "total_speedup_vs_bf16_seq", "naive_product_if_multiplicative", "flags"]))
@@ -358,7 +361,8 @@ def plots(out: Path, b, c, f1, bwt):
                         label=LABELS[p], **style)
         pc = sorted([r for r in c if r["precision"] == p and r["method"] == "eagle3"], key=lambda r: r["N"])
         if pc:
-            axs[2].plot([r["N"] for r in pc], [r["speedup"] for r in pc], color=COLORS[p], marker=MARKERS[p],
+            axs[2].plot([r["N"] for r in pc], [r["speedup_vs_bf16_seq"] or r["speedup"] for r in pc],
+                        color=COLORS[p], marker=MARKERS[p],
                         label=LABELS[p], **style)
     acc_bf = sorted([r for r in c if r["precision"] == "bf16" and r["method"] == "eagle3"], key=lambda r: r["N"])
     acc_q = sorted([r for r in c if r["precision"] == "nf4" and r["method"] == "eagle3"
@@ -371,7 +375,7 @@ def plots(out: Path, b, c, f1, bwt):
                     marker=MARKERS["nf4"], label="NF4 target (oracle replay)", **style)
     for ax, title, ylab in zip(axs, ("(a) Accepted length (EAGLE-3, Llama-3.1-8B-Instruct)",
                                      "(b) Verification / decoding (Sphinx, 64 GB/s)",
-                                     "(c) Speedup vs sequential at same precision"),
+                                     "(c) Speedup vs BF16 sequential (SpecMQuant definition)"),
                                ("output tokens / round", "ratio", "speedup")):
         ax.set_title(title, fontsize=10)
         ax.set_xlabel("rows per target pass N (incl. root)")

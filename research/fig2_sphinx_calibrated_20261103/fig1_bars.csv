@@ -1,0 +1,11 @@
+precision,method,N,quant_only_speedup,sd_relative_speedup,total_speedup_vs_bf16_seq,naive_product_if_multiplicative,flags
+bf16,eagle3,24,1.0,3.3106,3.3106,3.3106,
+bf16,eagle3,60,1.0,3.4649,3.4649,3.4649,
+nf4,eagle3,24,3.3717,1.8687,6.3008,11.1625,oracle
+nf4,eagle3,60,3.3717,1.9163,6.4613,11.6827,oracle
+int8,eagle3,24,1.8639,3.2126,5.9879,6.1705,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+int8,eagle3,60,1.8639,3.2386,6.0363,6.4581,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+w4a16,eagle3,24,3.1381,2.0219,6.345,10.3891,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+w4a16,eagle3,60,3.1381,2.0592,6.462,10.8733,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+nvfp4,eagle3,24,1.3654,2.7479,3.7521,4.5204,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+nvfp4,eagle3,60,1.3654,2.7281,3.7251,4.7311,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
