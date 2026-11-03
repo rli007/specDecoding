@@ -5,6 +5,7 @@
   volume  = {17},
   number  = {3},
   pages   = {32--37},
+  doi     = {10.1109/MSSC.2025.3579704},
   year    = {2025}
 }
 
@@ -19,6 +20,7 @@
   author    = {J. Lin and others},
   title     = {{AWQ}: Activation-aware weight quantization for on-device {LLM} compression and acceleration},
   booktitle = {Proc. Machine Learning and Systems (MLSys)},
+  volume    = {6},
   year      = {2024}
 }
 
@@ -33,6 +35,8 @@
   author    = {Y. Leviathan and M. Kalman and Y. Matias},
   title     = {Fast inference from transformers via speculative decoding},
   booktitle = {Proc. Int. Conf. Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {202},
   pages     = {19274--19286},
   year      = {2023}
 }
@@ -48,6 +52,8 @@
   author    = {T. Cai and Y. Li and Z. Geng and H. Peng and J. D. Lee and D. Chen and T. Dao},
   title     = {Medusa: Simple {LLM} inference acceleration framework with multiple decoding heads},
   booktitle = {Proc. Int. Conf. Machine Learning (ICML)},
+  series    = {PMLR},
+  volume    = {235},
   pages     = {5209--5235},
   year      = {2024}
 }
@@ -71,6 +77,7 @@
   title     = {{QSpec}: Speculative decoding with complementary quantization schemes},
   booktitle = {Proc. Conf. Empirical Methods in Natural Language Processing (EMNLP)},
   pages     = {4779--4795},
+  doi       = {10.18653/v1/2025.emnlp-main.240},
   year      = {2025}
 }
 
@@ -92,9 +99,10 @@
 }
 
 @inproceedings{mun2026spectra,
-  author    = {H. Mun and others},
+  author    = {H. Mun and J. Meng and C.-T. Chen and H. J. Byun and Y. He and X. Hu and S. Park and J.-s. Seo},
   title     = {Spectra: An asymmetric-precision speculative decoding {LLM} accelerator with product quantization and reconfigurable flip-flop buffers in 28nm {CMOS}},
-  booktitle = {Proc. IEEE Symp. VLSI Technology and Circuits},
+  booktitle = {IEEE Symp. VLSI Technology and Circuits},
+  pages     = {1--3},
   year      = {2026}
 }
 
@@ -103,6 +111,7 @@
   title     = {A 28nm speculative-decoding {LLM} processor achieving 105-to-685$\mu$s/token latency for billion-parameter models},
   booktitle = {IEEE Int. Solid-State Circuits Conf. (ISSCC) Dig. Tech. Papers},
   pages     = {546--548},
+  doi       = {10.1109/ISSCC49663.2026.11408953},
   year      = {2026}
 }
 
@@ -111,6 +120,7 @@
   title     = {A 14.08-to-135.69token/s {ReRAM}-on-logic stacked outlier-free large-language-model accelerator with block-clustered weight-compression and adaptive parallel-speculative-decoding},
   booktitle = {IEEE Int. Solid-State Circuits Conf. (ISSCC) Dig. Tech. Papers},
   pages     = {532--534},
+  doi       = {10.1109/ISSCC49663.2026.11409211},
   year      = {2026}
 }
 
@@ -118,13 +128,15 @@
   author    = {G. Tombesi and others},
   title     = {{SPECTRA}: Adaptive execution of speculative decoding on a runtime-reconfigurable tiled architecture},
   booktitle = {Proc. IEEE/ACM Int. Conf. Computer-Aided Design (ICCAD)},
+  note      = {arXiv:2609.24847},
   year      = {2026}
 }
 
 @inproceedings{jouppi2017tpu,
   author    = {N. P. Jouppi and others},
   title     = {In-datacenter performance analysis of a tensor processing unit},
-  booktitle = {Proc. Int. Symp. Computer Architecture (ISCA)},
+  booktitle = {Proc. 44th Annu. Int. Symp. Computer Architecture (ISCA)},
+  pages     = {1--12},
   year      = {2017},
   doi       = {10.1145/3079856.3080246}
 }
@@ -135,3 +147,57 @@
   journal = {arXiv preprint arXiv:2509.15205},
   year    = {2025}
 }
+
+@inproceedings{ha2026smolpu,
+  author    = {S. Ha and J. Lee and Y. Moon and S. Whang and W. Jo and G. Park and S. Kim and S. Um and J. Ryu and Y. Jo and H.-J. Yoo},
+  title     = {{SMoLPU}: 122.1$\mu$J/token sparse {MoE}-based speculative decoding language processing unit with adaptive-offload {NPU-CIM} core},
+  booktitle = {IEEE Int. Solid-State Circuits Conf. (ISSCC) Dig. Tech. Papers},
+  pages     = {312--314},
+  year      = {2026}
+}
+
+@article{zhao2025speq,
+  author  = {Y. Zhao and Y. Qin and Y. Wang and X. Yang and H. Han and S. Wei and Y. Hu and S. Yin},
+  title   = {From quarter to all: Accelerating speculative {LLM} decoding via floating-point exponent remapping and parameter sharing},
+  journal = {arXiv preprint arXiv:2510.18525},
+  year    = {2025}
+}
+
+@article{wang2026smart,
+  author  = {L. Wang and P. Zhou},
+  title   = {{SMART}: When is it actually worth expanding a speculative tree?},
+  journal = {arXiv preprint arXiv:2604.09731},
+  year    = {2026}
+}
+
+@inproceedings{li2024specpim,
+  author    = {C. Li and Z. Zhou and S. Zheng and J. Zhang and Y. Liang and G. Sun},
+  title     = {{SpecPIM}: Accelerating speculative inference on {PIM}-enabled system via architecture-dataflow co-exploration},
+  booktitle = {Proc. Int. Conf. Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  doi       = {10.1145/3620666.3651352},
+  year      = {2024}
+}
+
+@article{bambhaniya2025genz,
+  author  = {A. Bambhaniya and others},
+  title   = {Demystifying {AI} platform design for distributed inference of next-generation {LLM} models},
+  journal = {arXiv preprint arXiv:2406.01698},
+  year    = {2024}
+}
+
+@inproceedings{zhang2024llmcompass,
+  author    = {H. Zhang and A. Ning and R. B. Prabhakar and D. Wentzlaff},
+  title     = {{LLMCompass}: Enabling efficient hardware design for large language model inference},
+  booktitle = {Proc. Int. Symp. Computer Architecture (ISCA)},
+  year      = {2024}
+}
+
+% Lab survey: enable only with the mentor's consent (unpublished manuscript).
+% To enable, remove the leading percent signs from the six lines below and prepend the at-sign to 'unpublished'.
+% (The at-sign is omitted here on purpose: BibTeX has no comment syntax and treats every at-sign as an entry start.)
+% unpublished{yu2026benchmarking,
+%   author = {J. Yu and F. Conti and P. N. Whatmough and J.-S. Park and R. Rao and P. Raina},
+%   title  = {Benchmarking edge {LLM} inference accelerators: Methodology and survey},
+%   note   = {unpublished manuscript},
+%   year   = {2026}
+% }
