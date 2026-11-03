@@ -1,0 +1,78 @@
+[
+  {
+    "name": "target_nf4_n1",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_target.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "2",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n1",
+      "--kind",
+      "target",
+      "--tokens",
+      "1",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--layers",
+      "1"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 59.480015166976955,
+    "status": "complete",
+    "summary": {
+      "kind": "target",
+      "precision": "nf4",
+      "tokens": 1,
+      "latency_ms": 6.689592,
+      "extrapolated_full_model_ms": 77.61443,
+      "gemm_dispatch_counts": {
+        "mma": 1,
+        "vector": 15
+      }
+    }
+  },
+  {
+    "name": "target_nf4_n2",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_target.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "2",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n2",
+      "--kind",
+      "target",
+      "--tokens",
+      "2",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--layers",
+      "1"
+    ],
+    "exit_code": 0,
+    "wall_seconds": 57.808052416017745,
+    "status": "complete",
+    "summary": {
+      "kind": "target",
+      "precision": "nf4",
+      "tokens": 2,
+      "latency_ms": 12.097336,
+      "extrapolated_full_model_ms": 132.117153,
+      "gemm_dispatch_counts": {
+        "mma": 7,
+        "mma+vector": 19
+      }
+    }
+  }
+]

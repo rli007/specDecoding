@@ -97,6 +97,9 @@ def main():
     p.add_argument("--extra", nargs=argparse.REMAINDER, default=[],
                    help="everything after --extra is forwarded to every profiler (hardware overrides)")
     own = p.parse_args()
+    # Jobs run with cwd=HERE, so a relative --compiler-root typed from the repo
+    # root would resolve under this folder; make it absolute once, here.
+    own.compiler_root = own.compiler_root.resolve()
 
     jobs = jobs_for(own.stage)
     if own.only:

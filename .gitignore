@@ -24,3 +24,6 @@ run_logs/
 
 # Local compiler/PDF build caches are machine-specific and very large.
 scratch/pdf_audit/swift-cache/
+
+# Voyager compiler worktrees used by research/fig2_sphinx_calibrated_20261103 (README)
+scratch/voyager-compiler-*/
