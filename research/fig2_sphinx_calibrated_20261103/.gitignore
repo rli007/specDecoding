@@ -1,0 +1,11 @@
+# Keep summary.json / manifest.json / log.txt per run (small, the results);
+# drop the regenerable compiler output.
+runs/*/operations.json
+runs/*/*.xlsx
+runs/*/*.perfetto.json
+runs/*/*.svg
+runs/*/model.txt
+runs/*/layers.txt
+runs/*/*.bin
+runs/*/*.npy
+__pycache__/
