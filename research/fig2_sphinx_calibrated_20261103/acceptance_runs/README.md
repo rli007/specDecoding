@@ -149,12 +149,18 @@ so the feed path is iso-byte too.  Buffers are sized in elements per column
 and so stay iso-byte as well.  The matrix-vector unit scales with the same
 factor (256 / 512 lanes); the BF16 vector unit stays at 128.
 
-`campaign.py --stage isoarea` (array only) and `--stage isoarea_feed` (plus
-`--bank-width` and array fill rows per cycle scaled by the factor; the fill
-knob is a two-line env-var patch to the scratch compiler, kept at
-`isoarea_fill_knob.diff`, default behaviour unchanged).  `analyze.py
---variants variants_isoarea_*.json` selects a scenario;
-`isoarea_compare.py` writes `../out_isoarea/` (table, summary, figure).
+**Ground truth is the array-only stage** (`campaign.py --stage isoarea`,
+decided 2026-11-04): growing columns packs two INT8 (four 4-bit) numbers
+into the bytes one BF16 number used, and the compiler fills that wider row
+in the same one cycle through the same 128 B bank port, so a 64x128 INT8
+tile costs the same 64 fill cycles as a 64x64 BF16 tile and does 2x the
+MACs.  `--stage isoarea_feed` additionally doubles the physical port
+(`--bank-width`) and the fill rate (env `VOYAGER_SA_FILL_ROWS_PER_CYCLE`, a
+two-line patch to the scratch compiler kept at `isoarea_fill_knob.diff`,
+default behaviour unchanged); that is more than packing implies and is kept
+only as an upper bound.  `analyze.py --variants variants_isoarea_*.json`
+selects a scenario; `isoarea_compare.py` writes `../out_isoarea/` (table,
+summary, figure; `--clean` draws the ground-truth lines only).
 
 Speedup vs BF16 sequential (64 GB/s, checkpoint acceptance):
 
@@ -181,8 +187,9 @@ Findings:
   iso-area NF4 leads by 1.4x at the optimum and INT8 gains mostly in the
   tail (N=128: 3.97 -> 5.58), because its N=1 step is DRAM-bound on 2x the
   bytes.
-- **Scaling the feed adds nothing** (every +feed cell within +-4% of the
-  array-only one, some lower from different tiler choices).  With columns
+- **The feed upper bound adds nothing** (every +feed cell within +-4% of
+  the array-only one, some lower from different tiler choices), so the
+  ground-truth choice changes no conclusion.  With columns
   grown the feed is already byte-matched, and the N>1 step on the wider
   array sits on the DRAM weight stream (80 vs 77 ms); what remains above
   N=64 is compute, N input rows per 64-cycle fill.
