@@ -55,17 +55,24 @@ def main():
     ap.add_argument("--methods", type=Path, default=HERE / "acceptance_runs" / "methods_checkpoints.json")
     ap.add_argument("--residual-length", type=int, default=256)
     ap.add_argument("--out", type=Path, default=HERE / "out_isoarea")
+    ap.add_argument("--clean", action="store_true",
+                    help="bf16 + nf4 only, no feed variants, PNG only (isoarea_clean.png)")
     own = ap.parse_args()
+    global PREC, SCENARIOS
+    if own.clean:
+        PREC = ["bf16", "nf4"]
+        SCENARIOS = [sc for sc in SCENARIOS if not sc[0].startswith("+feed")]
     own.out.mkdir(parents=True, exist_ok=True)
     acc = analyze.load_acceptance(own.acceptance)
     methods = json.loads(own.methods.read_text())
     table = []
     for label, vf, _ in SCENARIOS:
         table += scenario_rows(label, vf, acc, methods, own.runs, own.residual_length)
-    with (own.out / "isoarea_table.csv").open("w", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=list(table[0]))
-        w.writeheader()
-        w.writerows(table)
+    if not own.clean:
+        with (own.out / "isoarea_table.csv").open("w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(table[0]))
+            w.writeheader()
+            w.writerows(table)
 
     def pivot(col):
         Ns = sorted({r["N"] for r in table})
@@ -84,8 +91,9 @@ def main():
           "## Target step, ms (extrapolated 32 layers)\n", pivot("target_ms"), "",
           "## Verification / decoding ratio\n", pivot("verify_ratio"), "",
           "## Speedup vs BF16 sequential\n", pivot("speedup_vs_bf16_seq"), ""]
-    (own.out / "isoarea_summary.md").write_text("\n".join(md))
-    print("\n".join(md))
+    if not own.clean:
+        (own.out / "isoarea_summary.md").write_text("\n".join(md))
+        print("\n".join(md))
 
     try:
         import matplotlib  # noqa: PLC0415
@@ -119,11 +127,12 @@ def main():
     axes[0].set_ylabel("ratio")
     axes[1].set_ylabel("speedup")
     axes[1].legend(fontsize=6.5, ncol=1)
-    fig.suptitle("Sphinx 64 GB/s: solid = 64x64 for every precision; dashed = iso-area array (2x MACs per halving); dotted = + scaled feed",
-                 fontsize=9)
+    fig.suptitle("Sphinx 64 GB/s: solid = 64x64 for every precision; dashed = iso-area array (2x MACs per halving)"
+                 + ("" if own.clean else "; dotted = + scaled feed"), fontsize=9)
     fig.tight_layout()
-    fig.savefig(own.out / "isoarea.png")
-    print(f"-> {own.out / 'isoarea.png'}")
+    name = "isoarea_clean.png" if own.clean else "isoarea.png"
+    fig.savefig(own.out / name)
+    print(f"-> {own.out / name}")
 
 
 if __name__ == "__main__":

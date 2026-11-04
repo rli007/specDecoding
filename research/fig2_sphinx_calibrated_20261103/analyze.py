@@ -368,7 +368,16 @@ def write_summary(out: Path, rows, b, c, f1, bwt, sept, methods, T):
     (out / "summary.md").write_text("".join(L))
 
 
-def plots(out: Path, b, c, f1, bwt, acc=()):
+def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix=""):
+    """PNGs.  ``only`` restricts panels (b), (c) and Figure 1 to those
+    precisions (panel (a) always shows every measured acceptance curve);
+    ``suffix`` names the files (``fig2<suffix>.png``), so a filtered set can
+    sit beside the full one.  The bandwidth sweep is drawn only unfiltered."""
+    if only:
+        b = [r for r in b if r["precision"] in only]
+        c = [r for r in c if r["precision"] in only]
+        f1 = [r for r in f1 if r["precision"] in only]
+        bwt = []
     try:
         import matplotlib  # noqa: PLC0415
         matplotlib.use("Agg")
@@ -418,7 +427,7 @@ def plots(out: Path, b, c, f1, bwt, acc=()):
         axes_style(ax)
         ax.legend(fontsize=8, frameon=False)
     fig.tight_layout()
-    fig.savefig(out / "fig2.png", dpi=160)
+    fig.savefig(out / f"fig2{suffix}.png", dpi=160)
     plt.close(fig)
 
     # Figure 1: stacked bars per precision at each figure1 config.
@@ -443,7 +452,7 @@ def plots(out: Path, b, c, f1, bwt, acc=()):
             ax.set_title(f"{m} N={n}: solid = quantization, hatched = + SD", fontsize=9)
             axes_style(ax)
         fig.tight_layout()
-        fig.savefig(out / "fig1.png", dpi=160)
+        fig.savefig(out / f"fig1{suffix}.png", dpi=160)
         plt.close(fig)
 
     # Bandwidth sweep: ratio vs N, one panel per precision, one line per GB/s.
@@ -476,6 +485,9 @@ def main():
     p.add_argument("--out", type=Path, default=HERE)
     p.add_argument("--variants", type=Path, default=None,
                    help="JSON {precision: run-name suffix} selecting iso-area runs (see campaign.py isoarea)")
+    p.add_argument("--plot-only", default=None,
+                   help="comma-separated precisions for panels (b)/(c)/Figure 1; with --plot-suffix, only PNGs are written")
+    p.add_argument("--plot-suffix", default="", help="suffix for the PNG names, e.g. _clean")
     p.add_argument("--residual-length", type=int, default=128,
                    help="KIVI residual chunk of the target runs to use (128 = the Figure 2 family, 256 = *_r256)")
     own = p.parse_args()
@@ -493,6 +505,10 @@ def main():
     f1 = figure1(T, c, methods)
     bwt = bandwidth_table(rows)
     sept = sept_compare(rows, own.sept_runs)
+    only = own.plot_only.split(",") if own.plot_only else None
+    if own.plot_suffix:
+        plots(own.out, b, c, f1, bwt, acc, only=only, suffix=own.plot_suffix)
+        return
     write_csv(own.out / "fig2_panel_a.csv", [{k: v for k, v in r.items()} for r in acc])
     write_csv(own.out / "fig2_panel_b.csv", b)
     write_csv(own.out / "fig2_panel_c.csv", c)
@@ -500,7 +516,7 @@ def main():
     write_csv(own.out / "bandwidth.csv", bwt)
     write_csv(own.out / "sept_vs_now.csv", sept)
     write_summary(own.out, rows, b, c, f1, bwt, sept, methods, T)
-    plots(own.out, b, c, f1, bwt, acc)
+    plots(own.out, b, c, f1, bwt, acc, only=only)
     print((own.out / "summary.md").read_text())
 
 
