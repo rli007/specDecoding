@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "kind": "target",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "tokens": 64,
+  "precision": "nvfp4",
+  "qconfig": "nvfp4",
+  "layout": "chain",
+  "layers": 1,
+  "context": 1024,
+  "cache_slots": 2048,
+  "hardware": {
+    "array": "64,64",
+    "bandwidth": 64.0,
+    "dram_latency": 100.0,
+    "frequency": 1.0,
+    "vector_width": 128,
+    "mvu_width": 128,
+    "scratchpad": 2097152,
+    "num_banks": 16,
+    "bank_width": 128,
+    "input_buffer": 512,
+    "weight_buffer": 1152,
+    "accum_buffer": 512,
+    "double_buffered_l2": true,
+    "double_buffered_accum": true,
+    "extra_compiler_flag": [
+      "--residual_length=256"
+    ]
+  },
+  "compiler": {
+    "path": "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+    "commit": "db08440dba23e82e7c692e43519a01bf71794a9d",
+    "dirty": false,
+    "dirty_files": [],
+    "diff_sha256": null
+  },
+  "environment": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "argv": [
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_target.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "2",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/target_nvfp4_n64_r256",
+      "--kind",
+      "target",
+      "--tokens",
+      "64",
+      "--precision",
+      "nvfp4",
+      "--bandwidth",
+      "64.0",
+      "--layers",
+      "1",
+      "--extra-compiler-flag=--residual_length=256"
+    ],
+    "torch": "2.12.1",
+    "torchao": "0.17.0",
+    "transformers": "5.13.0",
+    "numpy": "2.3.5"
+  },
+  "weights": "seeded random, architecture matched; cost only, no acceptance",
+  "exclusions": [
+    "prefill",
+    "sampling/top-k",
+    "tree construction",
+    "accepted-path commit/gather",
+    "host launch overhead",
+    "target feature export"
+  ],
+  "cache": "BF16, 2048 static slots, 1024 prefix; attention quantized per qconfig",
+  "elapsed_seconds": 68.72110645804787
+}

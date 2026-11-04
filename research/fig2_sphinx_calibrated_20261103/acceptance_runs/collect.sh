@@ -23,6 +23,10 @@ for stage in ckpt16_bf16 ckpt16_sphinx_mixed ckpt16_mxint8_pot ckpt16_mxfp8_pot 
 done
 python -B "$HERE/acceptance_runs/ingest.py" --stages "$DEST"/ckpt16_* --out "$HERE/acceptance_checkpoints.csv"
 mkdir -p "$HERE/out_checkpoints"
+# Costs: the *_r256 target family (256-slot KIVI residual chunk, the only one
+# that can compile N=160; campaign.py --stage checkpoints_r256).
 python -B "$HERE/analyze.py" --acceptance "$HERE/acceptance_checkpoints.csv" \
-  --methods "$HERE/acceptance_runs/methods_checkpoints.json" --out "$HERE/out_checkpoints" > /dev/null
+  --methods "$HERE/acceptance_runs/methods_checkpoints.json" --out "$HERE/out_checkpoints" \
+  --residual-length 256 > /dev/null
+python -B "$HERE/acceptance_runs/residual_check.py" --out "$HERE/out_checkpoints/residual_128_vs_256.csv"
 echo "analysis in $HERE/out_checkpoints"

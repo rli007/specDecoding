@@ -46,7 +46,11 @@ def acceptance_label(p):
 # --------------------------------------------------------------------------
 # Loading
 # --------------------------------------------------------------------------
-def load_runs(runs: Path) -> list[dict]:
+def load_runs(runs: Path, residual_length: int | None = 128) -> list[dict]:
+    """Completed ``runs/*/summary.json`` rows.  Target runs compiled with a
+    different KIVI residual chunk than ``residual_length`` are left out (the
+    ``*_r256`` family exists so N=160 can compile); drafter runs carry no
+    residual and always load."""
     rows = []
     for d in sorted(runs.iterdir()) if runs.exists() else []:
         s = d / "summary.json"
@@ -54,6 +58,9 @@ def load_runs(runs: Path) -> list[dict]:
             continue
         js = json.loads(s.read_text())
         if js.get("status") != "complete":
+            continue
+        if (residual_length is not None and js["kind"] == "target"
+                and js.get("residual_length", 128) != residual_length):
             continue
         hwc = js.get("hardware", {})
         rows.append({
@@ -66,6 +73,7 @@ def load_runs(runs: Path) -> list[dict]:
             "busy_compute_frac": (js.get("busy_compute", 0) / js["total_cycles"]) if js.get("total_cycles") else None,
             "dispatch": js.get("gemm_dispatch_counts", {}),
             "compiler_commit": js.get("compiler_commit"),
+            "residual_length": js.get("residual_length"),
         })
     return rows
 
@@ -453,10 +461,12 @@ def main():
     p.add_argument("--methods", type=Path, default=HERE / "methods.json")
     p.add_argument("--sept-runs", type=Path, default=ROOT / "research/specmquant_20260929/runs")
     p.add_argument("--out", type=Path, default=HERE)
+    p.add_argument("--residual-length", type=int, default=128,
+                   help="KIVI residual chunk of the target runs to use (128 = the Figure 2 family, 256 = *_r256)")
     own = p.parse_args()
     own.out.mkdir(parents=True, exist_ok=True)
 
-    rows = load_runs(own.runs)
+    rows = load_runs(own.runs, own.residual_length)
     if not rows:
         raise SystemExit(f"no completed runs under {own.runs}")
     methods = json.loads(own.methods.read_text())

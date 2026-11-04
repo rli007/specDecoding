@@ -14,6 +14,11 @@ Stages (``--stage``):
   drafter    EAGLE-3 frontier/carry + 1B draft needed for panel (c) / Figure 1
   layers2    nf4 N in {1, 24} with 2 layers    extrapolation cross-check
   checkpoints all 5 precisions at N in {32,64,96,128,160}  acceptance checkpoints (16 and 60 exist)
+  checkpoints_r256  all 5 precisions at N in {1,16,32,64,96,128,160} with a 256-slot KIVI
+             residual chunk (``--residual_length 256``): the upstream decode graph
+             refuses a step that crosses a residual chunk, so N=160 needs it;
+             runs are named ``*_r256`` and analyze.py selects them with
+             ``--residual-length 256``
   all        core optional bandwidth drafter layers2
 
 Order inside a stage is N-major so the interesting N=1 -> N=2 step lands
@@ -40,12 +45,15 @@ BW_N = [1, 2, 8, 24, 60]
 FRONTIER_WIDTHS = [4, 6, 10]   # top-K of the acceptance-table trees (N16/D3/K4, N24/D5/K6, N60/D5/K10)
 CARRY_WIDTHS = [4]             # accepted tokens + 1, as in September 29
 CHECKPOINT_N = [32, 64, 96, 128, 160]   # acceptance checkpoints 2026-11-03 (16 is in FIG2_N)
+RESIDUAL_N = [1, 16, 32, 64, 96, 128, 160]   # one residual-256 family incl. the N=1 denominator
 
 
-def target_job(name, precision, n, *, bandwidth=64.0, layers=1, kind="target"):
-    return {"name": name, "script": "profile_target.py",
-            "args": ["--kind", kind, "--tokens", str(n), "--precision", precision,
-                     "--bandwidth", str(bandwidth), "--layers", str(layers)]}
+def target_job(name, precision, n, *, bandwidth=64.0, layers=1, kind="target", residual=None):
+    args = ["--kind", kind, "--tokens", str(n), "--precision", precision,
+            "--bandwidth", str(bandwidth), "--layers", str(layers)]
+    if residual is not None:
+        args.append(f"--extra-compiler-flag=--residual_length={residual}")
+    return {"name": name, "script": "profile_target.py", "args": args}
 
 
 def drafter_job(name, precision, mode, width, *, bandwidth=64.0):
@@ -84,6 +92,10 @@ def jobs_for(stage):
         for n in CHECKPOINT_N:
             for p in CORE + OPTIONAL:
                 jobs.append(target_job(f"target_{p}_n{n}", p, n))
+    if stage == "checkpoints_r256":
+        for n in RESIDUAL_N:
+            for p in CORE + OPTIONAL:
+                jobs.append(target_job(f"target_{p}_n{n}_r256", p, n, residual=256))
     if stage in ("layers2", "all"):
         for n in (1, 24):
             jobs.append(target_job(f"target_nf4_n{n}_layers2", "nf4", n, layers=2))
@@ -93,7 +105,7 @@ def jobs_for(stage):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--compiler-root", type=Path, required=True)
-    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "all"),
+    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "checkpoints_r256", "all"),
                    default="core")
     p.add_argument("--only", default=None, help="fnmatch pattern on job names, e.g. 'target_nf4_*'")
     p.add_argument("--python", default=sys.executable)

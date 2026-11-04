@@ -5,7 +5,8 @@ drafter at six target/drafter precisions and six tree sizes, on one shared
 question set. Results: [`../acceptance_checkpoints.csv`](../acceptance_checkpoints.csv)
 (one row per precision x N) and
 [`../acceptance_checkpoints_by_category.csv`](../acceptance_checkpoints_by_category.csv).
-Figures joined to the compiled costs: [`../out_checkpoints/`](../out_checkpoints/).
+Figures joined to the compiled costs: [`../out_checkpoints/`](../out_checkpoints/)
+(costs: the `runs/target_<p>_n<N>_r256` family, see "Compiled costs" below).
 
 ## Workload
 
@@ -85,3 +86,47 @@ power-of-two FP4 (W4A4, no codebook, no fine block scale) loses 1.4 to 1.6
 and has 22.7% zero-accept rounds versus 3.7% for BF16: the drafter, quantized
 the same way, is what collapses. Zero-accept rounds: bf16 3.7%, fp8 4.7%,
 int8 5.8%, nf4 6.0%, nvfp4 7.6%, fp4 22.7%.
+
+## Compiled costs at the checkpoints (Voyager `db08440`, Sphinx config, 64 GB/s)
+
+`campaign.py --stage checkpoints_r256` compiles every cost-line precision at
+N in {1, 16, 32, 64, 96, 128, 160}; `analyze.py --residual-length 256` selects
+that family (default 128 keeps the committed Figure 2 untouched).  N=160 needs
+`--residual_length 256`: upstream `build_decode` refuses a step that crosses a
+KIVI residual chunk (`context % 256 + 160 <= 256` holds, `% 128` does not).
+The priced graph is the tree wrapper over a flat 2048-slot static cache with
+no cache split (September setting), so the residual length never enters the
+schedule: all 30 overlapping (precision, N) pairs are identical to the cycle,
+`out_checkpoints/residual_128_vs_256.csv` (`residual_check.py`).  FP8 and FP4
+have acceptance but no cost line (no `fp8` config; `mxfp4_pot` is not in
+`hw.py`).  Extrapolated 32-layer step, ms:
+
+| N | bf16 | int8 | w4a16 | nf4 (Sphinx) | nvfp4 |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 261.70 | 140.40 | 83.39 | 77.61 | 191.66 |
+| 16 | 261.11 | 146.05 | 135.92 | 136.98 | 254.04 |
+| 32 | 269.39 | 152.59 | 141.57 | 142.63 | 267.94 |
+| 64 | 285.66 | 167.15 | 153.84 | 153.48 | 295.90 |
+| 96 | 323.26 | 227.16 | 232.69 | 225.03 | 384.88 |
+| 128 | 360.06 | 308.29 | 308.88 | 297.55 | 472.87 |
+| 160 | 409.89 | 383.29 | 383.67 | 380.29 | 571.21 |
+
+Joined with the acceptance above (`out_checkpoints/fig2_panel_c.csv`;
+w4a16 borrows the nf4 acceptance, every quantized line borrows the nf4
+drafter cost), speedup vs BF16 sequential:
+
+| N | bf16 | int8 | w4a16 | nf4 (Sphinx) | nvfp4 |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 3.38 | 6.22 | 6.17 | 6.13 | 3.54 |
+| 32 | 3.64 | **6.68** | 6.52 | 6.48 | **3.73** |
+| 64 | **3.71** | 6.57 | **6.53** | **6.55** | 3.67 |
+| 96 | 3.45 | 5.19 | 4.82 | 4.96 | 3.01 |
+| 128 | 3.19 | 4.01 | 3.82 | 3.95 | 2.52 |
+| 160 | 2.88 | 3.33 | 3.16 | 3.18 | 2.13 |
+
+The optimum is N=32-64 for every precision.  Past 64 the quantized targets
+leave the fill-bound shelf (nf4 verify ratio 1.98 at N=64, 3.83 at 128, 4.90
+at 160) and acceptance grows far too slowly to pay for it.  At N=160 the
+speculative factor on the NF4 target is **0.94x** (Figure 1 right panel):
+EAGLE-3 at that tree size is slower than plain NF4 decoding, while the same
+tree still gives 1.78x on INT8 and 2.88x on BF16, whose steps have more slack.
