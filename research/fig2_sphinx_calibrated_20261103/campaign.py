@@ -19,6 +19,8 @@ Stages (``--stage``):
              refuses a step that crosses a residual chunk, so N=160 needs it;
              runs are named ``*_r256`` and analyze.py selects them with
              ``--residual-length 256``
+  drafter_optional  EAGLE-3 frontier(10) + carry(4) for int8 / w4a16 / nvfp4, so those
+             lines stop borrowing the nf4 drafter cost
   isoarea    quantized lines on a precision-scaled array (iso-area: 2x MACs per
              halving of the wider multiplier operand, columns grown, MVU lanes
              scaled, feed bytes/cycle unchanged): int8 64x128, nf4 64x128 and
@@ -114,6 +116,10 @@ def jobs_for(stage):
         for n in RESIDUAL_N:
             for p in CORE + OPTIONAL:
                 jobs.append(target_job(f"target_{p}_n{n}_r256", p, n, residual=256))
+    if stage == "drafter_optional":
+        for p in OPTIONAL:
+            jobs.append(drafter_job(f"eagle_frontier_{p}_w10", p, "frontier", 10))
+            jobs.append(drafter_job(f"eagle_carry_{p}_w4", p, "carry", 4))
     if stage in ("isoarea", "isoarea_feed"):
         feed = stage == "isoarea_feed"
         for n in RESIDUAL_N:
@@ -129,7 +135,7 @@ def jobs_for(stage):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--compiler-root", type=Path, required=True)
-    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "checkpoints_r256", "isoarea", "isoarea_feed", "all"),
+    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "checkpoints_r256", "drafter_optional", "isoarea", "isoarea_feed", "all"),
                    default="core")
     p.add_argument("--only", default=None, help="fnmatch pattern on job names, e.g. 'target_nf4_*'")
     p.add_argument("--python", default=sys.executable)

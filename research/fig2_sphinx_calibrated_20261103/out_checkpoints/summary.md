@@ -72,12 +72,12 @@ Round composition: EAGLE-3 = target(N) + depth * frontier(width) + carry(carry_w
 | nf4 | eagle3 | 32 | 5 | 10 | 4.4907 | nf4_oracle | 142.632 | 32.371 | 6.224 | 181.226 | 1.8377 | 24.779 | 12.884 | 1.9232 | 6.4847 | 2.335 | oracle |
 | nf4 | eagle3 | 64 | 5 | 10 | 4.804 | nf4_oracle | 153.48 | 32.371 | 6.224 | 192.075 | 1.9775 | 25.011 | 12.884 | 1.9412 | 6.5453 | 2.475 | oracle |
 | nf4 | eagle3 | 96 | 5 | 10 | 4.9948 | nf4_oracle | 225.03 | 32.371 | 6.224 | 263.624 | 2.8993 | 18.947 | 12.884 | 1.4705 | 4.9583 | 3.397 | oracle |
-| int8 | eagle3 | 128 | 5 | 10 | 5.3153 | int8_oracle | 308.292 | 32.371 | 6.224 | 346.887 | 2.1957 | 15.323 | 7.122 | 2.1514 | 4.0099 | 2.471 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 160 | 5 | 10 | 5.3607 | int8_oracle | 383.286 | 32.371 | 6.224 | 421.881 | 2.7299 | 12.707 | 7.122 | 1.7841 | 3.3253 | 3.005 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 16 | 5 | 10 | 4.386 | int8_oracle | 146.054 | 32.371 | 6.224 | 184.648 | 1.0402 | 23.753 | 7.122 | 3.3351 | 6.2161 | 1.315 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 32 | 5 | 10 | 4.8771 | int8_oracle | 152.588 | 32.371 | 6.224 | 191.182 | 1.0868 | 25.51 | 7.122 | 3.5817 | 6.6759 | 1.362 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 64 | 5 | 10 | 5.1664 | int8_oracle | 167.15 | 32.371 | 6.224 | 205.744 | 1.1905 | 25.111 | 7.122 | 3.5257 | 6.5714 | 1.465 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 96 | 5 | 10 | 5.2706 | int8_oracle | 227.162 | 32.371 | 6.224 | 265.757 | 1.6179 | 19.832 | 7.122 | 2.7846 | 5.1901 | 1.893 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
+| int8 | eagle3 | 128 | 5 | 10 | 5.3153 | int8_oracle | 308.292 | 34.369 | 7.642 | 350.303 | 2.1957 | 15.173 | 7.122 | 2.1304 | 3.9708 | 2.495 | oracle |
+| int8 | eagle3 | 160 | 5 | 10 | 5.3607 | int8_oracle | 383.286 | 34.369 | 7.642 | 425.297 | 2.7299 | 12.605 | 7.122 | 1.7697 | 3.2986 | 3.029 | oracle |
+| int8 | eagle3 | 16 | 5 | 10 | 4.386 | int8_oracle | 146.054 | 34.369 | 7.642 | 188.064 | 1.0402 | 23.322 | 7.122 | 3.2745 | 6.1032 | 1.339 | oracle |
+| int8 | eagle3 | 32 | 5 | 10 | 4.8771 | int8_oracle | 152.588 | 34.369 | 7.642 | 194.598 | 1.0868 | 25.062 | 7.122 | 3.5189 | 6.5587 | 1.386 | oracle |
+| int8 | eagle3 | 64 | 5 | 10 | 5.1664 | int8_oracle | 167.15 | 34.369 | 7.642 | 209.16 | 1.1905 | 24.701 | 7.122 | 3.4681 | 6.4641 | 1.49 | oracle |
+| int8 | eagle3 | 96 | 5 | 10 | 5.2706 | int8_oracle | 227.162 | 34.369 | 7.642 | 269.173 | 1.6179 | 19.581 | 7.122 | 2.7492 | 5.1242 | 1.917 | oracle |
 | w4a16 | eagle3 | 128 | 5 | 10 | 5.0737 | nf4_oracle | 308.878 | 32.371 | 6.224 | 347.473 | 3.7039 | 14.602 | 11.992 | 1.2177 | 3.8212 | 4.167 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 | w4a16 | eagle3 | 160 | 5 | 10 | 5.0915 | nf4_oracle | 383.674 | 32.371 | 6.224 | 422.269 | 4.6008 | 12.057 | 11.992 | 1.0055 | 3.1554 | 5.064 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 | w4a16 | eagle3 | 16 | 5 | 10 | 4.1138 | nf4_oracle | 135.923 | 32.371 | 6.224 | 174.517 | 1.6299 | 23.572 | 11.992 | 1.9658 | 6.1688 | 2.093 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
@@ -98,8 +98,8 @@ Round composition: EAGLE-3 = target(N) + depth * frontier(width) + carry(carry_w
 | bf16 | eagle3 | 160 | 1.0 | 2.8812 | 2.8812 | 2.8812 |  |
 | nf4 | eagle3 | 64 | 3.3717 | 1.9412 | 6.5452 | 12.5145 | oracle |
 | nf4 | eagle3 | 160 | 3.3717 | 0.9434 | 3.1809 | 9.7146 | oracle |
-| int8 | eagle3 | 64 | 1.8639 | 3.5257 | 6.5714 | 6.9179 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 160 | 1.8639 | 1.7841 | 3.3253 | 5.3702 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
+| int8 | eagle3 | 64 | 1.8639 | 3.4681 | 6.4641 | 6.9179 | oracle |
+| int8 | eagle3 | 160 | 1.8639 | 1.7697 | 3.2985 | 5.3702 | oracle |
 | w4a16 | eagle3 | 64 | 3.1381 | 2.0819 | 6.5333 | 11.6475 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 | w4a16 | eagle3 | 160 | 3.1381 | 1.0055 | 3.1554 | 9.0416 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 | nvfp4 | eagle3 | 64 | 1.3654 | 2.6905 | 3.6737 | 5.068 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |

@@ -56,11 +56,11 @@ def main():
     ap.add_argument("--residual-length", type=int, default=256)
     ap.add_argument("--out", type=Path, default=HERE / "out_isoarea")
     ap.add_argument("--clean", action="store_true",
-                    help="bf16 + nf4 only, no feed variants, PNG only (isoarea_clean.png)")
+                    help="bf16 + nf4 + int8 only, no feed variants, PNG only (isoarea_clean.png)")
     own = ap.parse_args()
     global PREC, SCENARIOS
     if own.clean:
-        PREC = ["bf16", "nf4"]
+        PREC = ["bf16", "nf4", "int8"]   # the lines with their own acceptance, target and drafter cost
         SCENARIOS = [sc for sc in SCENARIOS if not sc[0].startswith("+feed")]
     own.out.mkdir(parents=True, exist_ok=True)
     acc = analyze.load_acceptance(own.acceptance)

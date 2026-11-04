@@ -112,17 +112,19 @@ have acceptance but no cost line (no `fp8` config; `mxfp4_pot` is not in
 | 160 | 409.89 | 383.29 | 383.67 | 380.29 | 571.21 |
 
 Joined with the acceptance above (`out_checkpoints/fig2_panel_c.csv`;
-w4a16 borrows the nf4 acceptance, every quantized line borrows the nf4
-drafter cost), speedup vs BF16 sequential:
+w4a16 borrows the nf4 acceptance; w4a16 and nvfp4 borrow the nf4 drafter
+cost; int8 has its own since 2026-11-04, `campaign.py --stage
+drafter_optional`: frontier(10) 6.874 ms and carry(4) 7.642 ms against
+nf4's 6.474 / 6.224, which lowers int8 by ~1.7%), speedup vs BF16 sequential:
 
 | N | bf16 | int8 | w4a16 | nf4 (Sphinx) | nvfp4 |
 |---:|---:|---:|---:|---:|---:|
-| 16 | 3.38 | 6.22 | 6.17 | 6.13 | 3.54 |
-| 32 | 3.64 | **6.68** | 6.52 | 6.48 | **3.73** |
-| 64 | **3.71** | 6.57 | **6.53** | **6.55** | 3.67 |
-| 96 | 3.45 | 5.19 | 4.82 | 4.96 | 3.01 |
-| 128 | 3.19 | 4.01 | 3.82 | 3.95 | 2.52 |
-| 160 | 2.88 | 3.33 | 3.16 | 3.18 | 2.13 |
+| 16 | 3.38 | 6.10 | 6.17 | 6.13 | 3.54 |
+| 32 | 3.64 | **6.56** | 6.52 | 6.48 | **3.73** |
+| 64 | **3.71** | 6.46 | **6.53** | **6.55** | 3.67 |
+| 96 | 3.45 | 5.12 | 4.82 | 4.96 | 3.01 |
+| 128 | 3.19 | 3.97 | 3.82 | 3.95 | 2.52 |
+| 160 | 2.88 | 3.30 | 3.16 | 3.18 | 2.13 |
 
 The optimum is N=32-64 for every precision.  Past 64 the quantized targets
 leave the fill-bound shelf (nf4 verify ratio 1.98 at N=64, 3.83 at 128, 4.90
@@ -158,12 +160,12 @@ Speedup vs BF16 sequential (64 GB/s, checkpoint acceptance):
 
 | N | nf4 64x64 | nf4 64x128 | nf4 64x256 | int8 64x64 | int8 64x128 | nvfp4 64x64 | nvfp4 64x256 |
 |---:|---:|---:|---:|---:|---:|---:|---:|
-| 16 | 6.13 | 9.05 | 8.69 | 6.22 | 6.36 | 3.54 | 3.70 |
-| 32 | 6.48 | **9.37** | 8.98 | 6.68 | **6.82** | 3.73 | **3.86** |
-| 64 | 6.55 | 8.98 | 8.59 | 6.57 | 6.66 | 3.67 | 3.72 |
-| 96 | 4.96 | 7.54 | 8.09 | 5.19 | 6.28 | 3.01 | 3.46 |
-| 128 | 3.95 | 6.17 | 7.46 | 4.01 | 5.66 | 2.52 | 3.14 |
-| 160 | 3.18 | 4.97 | 6.31 | 3.33 | 4.77 | 2.13 | 2.57 |
+| 16 | 6.13 | 9.05 | 8.69 | 6.10 | 6.24 | 3.54 | 3.70 |
+| 32 | 6.48 | **9.37** | 8.98 | 6.56 | **6.70** | 3.73 | **3.86** |
+| 64 | 6.55 | 8.98 | 8.59 | 6.46 | 6.55 | 3.67 | 3.72 |
+| 96 | 4.96 | 7.54 | 8.09 | 5.12 | 6.18 | 3.01 | 3.46 |
+| 128 | 3.95 | 6.17 | 7.46 | 3.97 | 5.58 | 2.52 | 3.14 |
+| 160 | 3.18 | 4.97 | 6.31 | 3.30 | 4.72 | 2.13 | 2.57 |
 
 Findings:
 
@@ -177,7 +179,7 @@ Findings:
   N=32-64 and the tail flattens, so the knee moves right rather than away.
 - **INT8 separates from NF4 at last.** Iso-array they tie within 2%;
   iso-area NF4 leads by 1.4x at the optimum and INT8 gains mostly in the
-  tail (N=128: 4.01 -> 5.66), because its N=1 step is DRAM-bound on 2x the
+  tail (N=128: 3.97 -> 5.58), because its N=1 step is DRAM-bound on 2x the
   bytes.
 - **Scaling the feed adds nothing** (every +feed cell within +-4% of the
   array-only one, some lower from different tiler choices).  With columns
@@ -189,5 +191,5 @@ Findings:
 
 Caveats: the compute factor is a modeling assumption (2x per halving, the
 conventional slightly conservative rule; multiplier area shrinks faster than
-accumulators and routing); the EAGLE-3 drafter cost is still the 64x64 NF4
-one; BF16 and W4A16 share the 64x64 runs by construction.
+accumulators and routing); the EAGLE-3 drafter cost is still the 64x64 one
+(nf4's for w4a16 / nvfp4); BF16 and W4A16 share the 64x64 runs by construction.

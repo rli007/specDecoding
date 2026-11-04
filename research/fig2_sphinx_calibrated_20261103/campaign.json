@@ -8341,5 +8341,80 @@
         "mma+vector": 24
       }
     }
+  },
+  {
+    "name": "eagle_frontier_int8_w10",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_eagle3_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "2",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/eagle_frontier_int8_w10",
+      "--mode",
+      "frontier",
+      "--width",
+      "10",
+      "--precision",
+      "int8",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 41.93283929099562,
+    "status": "complete",
+    "summary": {
+      "kind": "eagle3_frontier",
+      "precision": "int8",
+      "tokens": 10,
+      "latency_ms": 6.873775,
+      "extrapolated_full_model_ms": 6.873775,
+      "gemm_dispatch_counts": {
+        "mma": 7,
+        "mma+vector": 21
+      }
+    }
+  },
+  {
+    "name": "eagle_carry_int8_w4",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_eagle3_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "2",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/eagle_carry_int8_w4",
+      "--mode",
+      "carry",
+      "--width",
+      "4",
+      "--precision",
+      "int8",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 37.89294754201546,
+    "status": "complete",
+    "summary": {
+      "kind": "eagle3_carry",
+      "precision": "int8",
+      "tokens": 4,
+      "latency_ms": 7.641652,
+      "extrapolated_full_model_ms": 7.641652,
+      "gemm_dispatch_counts": {
+        "mma": 7,
+        "mma+vector": 21,
+        "vector": 2
+      }
+    }
   }
 ]
