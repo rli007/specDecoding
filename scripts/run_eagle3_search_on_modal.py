@@ -19,7 +19,9 @@ image = (base_image
     .add_local_file(ROOT/"tools/shared_backbone_probe.py", "/repo/tools/shared_backbone_probe.py")
     .add_local_file(ROOT/"tools/summarize_eagle3_search.py", "/repo/tools/summarize_eagle3_search.py")
     .add_local_file(ROOT/"tools/standard_sd_search.py", "/repo/tools/standard_sd_search.py")
-    .add_local_file(ROOT/"voyager_out/eagle3_search_20260907/quantization_maps.json", "/repo/quantization_maps.json"))
+    .add_local_file(ROOT/"voyager_out/eagle3_search_20260907/quantization_maps.json", "/repo/quantization_maps.json")
+    # Tables from calibrated Voyager db08440 with the INT8/FP8/FP4/NVFP4 kinds (2026-11-03).
+    .add_local_file(ROOT/"voyager_out/eagle3_search_20261103/quantization_maps.json", "/repo/quantization_maps_20261103.json"))
 app = modal.App("eagle3-sphinx-search")
 cache = modal.Volume.from_name("specdecoding-hf-cache")
 results = modal.Volume.from_name("specdecoding-results")
@@ -77,7 +79,8 @@ def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage,
 @app.function(image=image, gpu="A100-80GB", cpu=4, memory=32768, timeout=3600,
               max_containers=1, secrets=[modal.Secret.from_name("huggingface")],
               volumes={"/cache":cache,"/results":results})
-def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False, precision='bf16', reference_stage='', verify_bound=0):
+def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False, precision='bf16', reference_stage='', verify_bound=0,
+        maps='/repo/quantization_maps.json'):
     import os
     import subprocess
     import time
@@ -114,7 +117,7 @@ def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False
         command += ["--smoke"]
     if oracle:
         command += ['--oracle']
-    command += ['--precision',precision,'--quantization-maps','/repo/quantization_maps.json']
+    command += ['--precision',precision,'--quantization-maps',maps]
     command += ['--verify-bound',str(verify_bound)]
     if reference_stage:
         command += ['--reference-source',str(Path('/results/eagle3_search_20260907')/reference_stage)]
@@ -174,7 +177,7 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
          configs_file:str="", smoke:bool=False, oracle:bool=False, precision:str='bf16', reference_stage:str='',verify_bound:int=0,
          timeout_seconds:int=3600, probe_steps:int=0, jacobi_only:bool=False,
          future_phase:str='', data_stage:str='', grid_stage:str='', limit_prompts:int=80, resume_stage:str='',
-         future_distill:bool=False, bank_all_projections:bool=False):
+         future_distill:bool=False, bank_all_projections:bool=False, maps:str='/repo/quantization_maps.json'):
     if future_phase:
         result = future_probe.with_options(timeout=timeout_seconds).remote(
             stage, data_stage, future_phase, probe_steps or 600, max_tokens, limit_prompts, grid_stage, resume_stage,
@@ -188,4 +191,4 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
         return
     configs = json.loads(Path(configs_file).read_text()) if configs_file else None
     print(json.dumps(run.with_options(timeout=timeout_seconds).remote(
-        stage,question_ids,max_tokens,configs,smoke,oracle,precision,reference_stage,verify_bound),indent=2))
+        stage,question_ids,max_tokens,configs,smoke,oracle,precision,reference_stage,verify_bound,maps),indent=2))

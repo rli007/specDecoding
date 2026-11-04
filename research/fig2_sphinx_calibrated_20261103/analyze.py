@@ -29,12 +29,18 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
-PREC_ORDER = ["bf16", "nf4", "int8", "w4a16", "nvfp4"]
+PREC_ORDER = ["bf16", "nf4", "int8", "w4a16", "nvfp4", "fp8", "fp4"]
 LABELS = {"bf16": "BF16", "nf4": "NF4/INT6 (Sphinx)", "int8": "INT8 (W8A8 analog)",
-          "w4a16": "W4A16 analog", "nvfp4": "NVFP4"}
-# Fixed categorical order (never cycled): blue, orange, aqua, yellow, magenta.
-COLORS = {"bf16": "#2a78d6", "nf4": "#eb6834", "int8": "#1baf7a", "w4a16": "#eda100", "nvfp4": "#e87ba4"}
-MARKERS = {"bf16": "o", "nf4": "s", "int8": "^", "w4a16": "D", "nvfp4": "v"}
+          "w4a16": "W4A16 analog", "nvfp4": "NVFP4", "fp8": "FP8 E4M3 (mx, pot)", "fp4": "FP4 E2M1 (mx, pot)"}
+# Fixed categorical order (never cycled): blue, orange, aqua, yellow, magenta, grey, brown.
+COLORS = {"bf16": "#2a78d6", "nf4": "#eb6834", "int8": "#1baf7a", "w4a16": "#eda100", "nvfp4": "#e87ba4",
+          "fp8": "#6b6b6b", "fp4": "#8c5a2b"}
+MARKERS = {"bf16": "o", "nf4": "s", "int8": "^", "w4a16": "D", "nvfp4": "v", "fp8": "P", "fp4": "X"}
+
+
+def acceptance_label(p):
+    """The acceptance_precision label a cost-side precision joins to."""
+    return "bf16" if p == "bf16" else f"{p}_oracle"
 
 
 # --------------------------------------------------------------------------
@@ -124,13 +130,18 @@ def pick_acceptance(acc, method, cfg, p):
     same = [r for r in acc if r["method"] == method and r["N"] == cfg["N"]
             and (cfg.get("depth") is None or r["depth"] == cfg.get("depth"))
             and (cfg.get("width") is None or r["width"] == cfg.get("width"))]
-    want = "bf16" if p == "bf16" else "nf4_oracle"
+    want = acceptance_label(p)
     exact = [r for r in same if r["acceptance_precision"] == want]
     if exact:
         return exact[0], "" if p == "bf16" else "oracle"
-    fallback = [r for r in same if r["acceptance_precision"] == "bf16"]
-    if fallback:
-        return fallback[0], "borrowed_bf16_acceptance"
+    # No measurement at this quantized precision: the NF4 oracle row stands
+    # in, then BF16.  A BF16 target never borrows a quantized-basis row.
+    if p == "bf16":
+        return None, None
+    for label, flag in (("nf4_oracle", "borrowed_nf4_acceptance;oracle"), ("bf16", "borrowed_bf16_acceptance")):
+        fallback = [r for r in same if r["acceptance_precision"] == label]
+        if fallback:
+            return fallback[0], flag
     return None, None
 
 
@@ -336,7 +347,7 @@ def write_summary(out: Path, rows, b, c, f1, bwt, sept, methods, T):
     (out / "summary.md").write_text("".join(L))
 
 
-def plots(out: Path, b, c, f1, bwt):
+def plots(out: Path, b, c, f1, bwt, acc=()):
     try:
         import matplotlib  # noqa: PLC0415
         matplotlib.use("Agg")
@@ -364,15 +375,18 @@ def plots(out: Path, b, c, f1, bwt):
             axs[2].plot([r["N"] for r in pc], [r["speedup_vs_bf16_seq"] or r["speedup"] for r in pc],
                         color=COLORS[p], marker=MARKERS[p],
                         label=LABELS[p], **style)
-    acc_bf = sorted([r for r in c if r["precision"] == "bf16" and r["method"] == "eagle3"], key=lambda r: r["N"])
-    acc_q = sorted([r for r in c if r["precision"] == "nf4" and r["method"] == "eagle3"
-                    and r["acceptance_precision"] == "nf4_oracle"], key=lambda r: r["N"])
-    if acc_bf:
-        axs[0].plot([r["N"] for r in acc_bf], [r["tokens_per_round"] for r in acc_bf], color=COLORS["bf16"],
-                    marker=MARKERS["bf16"], label="BF16 target (live)", **style)
-    if acc_q:
-        axs[0].plot([r["N"] for r in acc_q], [r["tokens_per_round"] for r in acc_q], color=COLORS["nf4"],
-                    marker=MARKERS["nf4"], label="NF4 target (oracle replay)", **style)
+    # Panel (a) draws every precision that has its own acceptance rows (one
+    # line per label, first row per N wins), measured or not costed.
+    for p in PREC_ORDER:
+        seen, pa = set(), []
+        for r in sorted(acc, key=lambda r: r["N"]):
+            if r["method"] == "eagle3" and r["acceptance_precision"] == acceptance_label(p) and r["N"] not in seen:
+                seen.add(r["N"])
+                pa.append(r)
+        if pa:
+            tag = "live" if p == "bf16" else "oracle"
+            axs[0].plot([r["N"] for r in pa], [r["tokens_per_round"] for r in pa], color=COLORS[p],
+                        marker=MARKERS[p], label=f"{LABELS[p]} target ({tag})", **style)
     for ax, title, ylab in zip(axs, ("(a) Accepted length (EAGLE-3, Llama-3.1-8B-Instruct)",
                                      "(b) Verification / decoding (Sphinx, 64 GB/s)",
                                      "(c) Speedup vs BF16 sequential (SpecMQuant definition)"),
@@ -460,7 +474,7 @@ def main():
     write_csv(own.out / "bandwidth.csv", bwt)
     write_csv(own.out / "sept_vs_now.csv", sept)
     write_summary(own.out, rows, b, c, f1, bwt, sept, methods, T)
-    plots(own.out, b, c, f1, bwt)
+    plots(own.out, b, c, f1, bwt, acc)
     print((own.out / "summary.md").read_text())
 
 

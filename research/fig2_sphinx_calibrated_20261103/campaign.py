@@ -13,6 +13,7 @@ Stages (``--stage``):
   bandwidth  bf16 + nf4 at 32/128/256 GB/s     DRAM-vs-ingest discriminator
   drafter    EAGLE-3 frontier/carry + 1B draft needed for panel (c) / Figure 1
   layers2    nf4 N in {1, 24} with 2 layers    extrapolation cross-check
+  checkpoints all 5 precisions at N in {32,64,96,128,160}  acceptance checkpoints (16 and 60 exist)
   all        core optional bandwidth drafter layers2
 
 Order inside a stage is N-major so the interesting N=1 -> N=2 step lands
@@ -38,6 +39,7 @@ BANDWIDTHS = [32.0, 128.0, 256.0]
 BW_N = [1, 2, 8, 24, 60]
 FRONTIER_WIDTHS = [4, 6, 10]   # top-K of the acceptance-table trees (N16/D3/K4, N24/D5/K6, N60/D5/K10)
 CARRY_WIDTHS = [4]             # accepted tokens + 1, as in September 29
+CHECKPOINT_N = [32, 64, 96, 128, 160]   # acceptance checkpoints 2026-11-03 (16 is in FIG2_N)
 
 
 def target_job(name, precision, n, *, bandwidth=64.0, layers=1, kind="target"):
@@ -78,6 +80,10 @@ def jobs_for(stage):
             for w in CARRY_WIDTHS:
                 jobs.append(drafter_job(f"eagle_carry_{p}_w{w}", p, "carry", w))
             jobs.append(target_job(f"draft1b_{p}_n1", p, 1, kind="draft"))
+    if stage == "checkpoints":
+        for n in CHECKPOINT_N:
+            for p in CORE + OPTIONAL:
+                jobs.append(target_job(f"target_{p}_n{n}", p, n))
     if stage in ("layers2", "all"):
         for n in (1, 24):
             jobs.append(target_job(f"target_nf4_n{n}_layers2", "nf4", n, layers=2))
@@ -87,7 +93,7 @@ def jobs_for(stage):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--compiler-root", type=Path, required=True)
-    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "all"),
+    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "all"),
                    default="core")
     p.add_argument("--only", default=None, help="fnmatch pattern on job names, e.g. 'target_nf4_*'")
     p.add_argument("--python", default=sys.executable)

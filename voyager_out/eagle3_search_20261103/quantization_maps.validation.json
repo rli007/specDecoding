@@ -1,0 +1,470 @@
+[
+  {
+    "kind": "nf4_6",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "nf4_6",
+    "shape": [
+      256,
+      192
+    ],
+    "axis": -1,
+    "dtype": "chunked weight",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int6",
+    "shape": [
+      256,
+      192
+    ],
+    "axis": -1,
+    "dtype": "chunked weight",
+    "exact": true
+  },
+  {
+    "kind": "int8_pot",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int8_pot",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int8_pot",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int8_pot",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int8_pot",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "int8_pot",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "int8_pot",
+    "shape": [
+      256,
+      192
+    ],
+    "axis": -1,
+    "dtype": "chunked weight",
+    "exact": true
+  },
+  {
+    "kind": "fp8_pot",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "fp8_pot",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "fp8_pot",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "fp8_pot",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "fp8_pot",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "fp8_pot",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "fp8_pot",
+    "shape": [
+      256,
+      192
+    ],
+    "axis": -1,
+    "dtype": "chunked weight",
+    "exact": true
+  },
+  {
+    "kind": "fp4_pot",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "fp4_pot",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "fp4_pot",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "fp4_pot",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "fp4_pot",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "fp4_pot",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "fp4_pot",
+    "shape": [
+      256,
+      192
+    ],
+    "axis": -1,
+    "dtype": "chunked weight",
+    "exact": true
+  },
+  {
+    "kind": "nvfp4",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nvfp4",
+    "shape": [
+      3,
+      128
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "nvfp4",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nvfp4",
+    "shape": [
+      1,
+      4,
+      7,
+      129
+    ],
+    "axis": -1,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "nvfp4",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.bfloat16",
+    "exact": true
+  },
+  {
+    "kind": "nvfp4",
+    "shape": [
+      1,
+      4,
+      129,
+      7
+    ],
+    "axis": -2,
+    "dtype": "torch.float32",
+    "exact": true
+  },
+  {
+    "kind": "nvfp4",
+    "shape": [
+      256,
+      192
+    ],
+    "axis": -1,
+    "dtype": "chunked weight",
+    "exact": true
+  }
+]

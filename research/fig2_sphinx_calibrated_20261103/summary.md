@@ -43,6 +43,7 @@ GEMM dispatch (units the cost model priced each GEMM on):
 | bf16 | 16 | 261.107 | 0.9978 |
 | bf16 | 24 | 265.247 | 1.0136 |
 | bf16 | 30 | 268.341 | 1.0254 |
+| bf16 | 32 | 269.388 | 1.0294 |
 | bf16 | 40 | 273.498 | 1.0451 |
 | bf16 | 50 | 279.165 | 1.0668 |
 | bf16 | 60 | 283.287 | 1.0825 |
@@ -53,6 +54,7 @@ GEMM dispatch (units the cost model priced each GEMM on):
 | nf4 | 16 | 136.984 | 1.7649 |
 | nf4 | 24 | 139.973 | 1.8034 |
 | nf4 | 30 | 141.983 | 1.8293 |
+| nf4 | 32 | 142.632 | 1.8377 |
 | nf4 | 40 | 145.273 | 1.8717 |
 | nf4 | 50 | 148.596 | 1.9145 |
 | nf4 | 60 | 151.887 | 1.9569 |
@@ -105,27 +107,27 @@ Round composition: EAGLE-3 = target(N) + depth * frontier(width) + carry(carry_w
 | nf4 | eagle3 | 30 | 5 | 10 | 4.396 | nf4_oracle | 141.983 | 32.371 | 6.224 | 180.578 | 1.8293 | 24.344 | 12.884 | 1.8894 | 6.3707 | 2.327 | oracle |
 | nf4 | eagle3 | 40 | 5 | 10 | 4.55 | nf4_oracle | 145.273 | 32.371 | 6.224 | 183.868 | 1.8717 | 24.746 | 12.884 | 1.9206 | 6.4759 | 2.369 | oracle |
 | nf4 | eagle3 | 50 | 5 | 10 | 4.631 | nf4_oracle | 148.596 | 32.371 | 6.224 | 187.191 | 1.9145 | 24.739 | 12.884 | 1.9201 | 6.4742 | 2.412 | oracle |
-| int8 | eagle3 | 60 | 5 | 10 | 4.703 | nf4_oracle | 165.295 | 32.371 | 6.224 | 203.89 | 1.1773 | 23.066 | 7.122 | 3.2386 | 6.0364 | 1.452 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 24 | 5 | 6 | 4.292 | nf4_oracle | 149.293 | 32.063 | 6.224 | 187.58 | 1.0633 | 22.881 | 7.122 | 3.2126 | 5.9878 | 1.336 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 28 | 5 | 6 | 4.375 | nf4_oracle | 150.944 | 32.063 | 6.224 | 189.231 | 1.0751 | 23.12 | 7.122 | 3.2461 | 6.0504 | 1.348 | interp(24,30);borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
+| int8 | eagle3 | 60 | 5 | 10 | 4.703 | nf4_oracle | 165.295 | 32.371 | 6.224 | 203.89 | 1.1773 | 23.066 | 7.122 | 3.2386 | 6.0364 | 1.452 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| int8 | eagle3 | 24 | 5 | 6 | 4.292 | nf4_oracle | 149.293 | 32.063 | 6.224 | 187.58 | 1.0633 | 22.881 | 7.122 | 3.2126 | 5.9878 | 1.336 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| int8 | eagle3 | 28 | 5 | 6 | 4.375 | nf4_oracle | 150.944 | 32.063 | 6.224 | 189.231 | 1.0751 | 23.12 | 7.122 | 3.2461 | 6.0504 | 1.348 | interp(24,30);borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 | int8 | chain_sd | 8 | 7 | 1 | 5.33 | bf16 | 142.834 | 110.247 | 0.0 | 253.081 | 1.0173 | 21.06 | 7.122 | 2.957 | 5.5114 | 1.803 | borrowed_nf4_drafter;borrowed_bf16_acceptance |
-| int8 | eagle3 | 30 | 5 | 10 | 4.396 | nf4_oracle | 151.769 | 32.371 | 6.224 | 190.364 | 1.0809 | 23.093 | 7.122 | 3.2423 | 6.0432 | 1.356 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 40 | 5 | 10 | 4.55 | nf4_oracle | 155.886 | 32.371 | 6.224 | 194.481 | 1.1103 | 23.396 | 7.122 | 3.2848 | 6.1225 | 1.385 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 50 | 5 | 10 | 4.631 | nf4_oracle | 160.632 | 32.371 | 6.224 | 199.226 | 1.1441 | 23.245 | 7.122 | 3.2637 | 6.0831 | 1.419 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| w4a16 | eagle3 | 60 | 5 | 10 | 4.703 | nf4_oracle | 151.863 | 32.371 | 6.224 | 190.458 | 1.8211 | 24.693 | 11.992 | 2.0592 | 6.4621 | 2.284 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| w4a16 | eagle3 | 24 | 5 | 6 | 4.292 | nf4_oracle | 138.738 | 32.063 | 6.224 | 177.025 | 1.6637 | 24.245 | 11.992 | 2.0219 | 6.3449 | 2.123 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| w4a16 | eagle3 | 28 | 5 | 6 | 4.375 | nf4_oracle | 140.144 | 32.063 | 6.224 | 178.431 | 1.6805 | 24.519 | 11.992 | 2.0447 | 6.4166 | 2.14 | interp(24,30);borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
+| int8 | eagle3 | 30 | 5 | 10 | 4.396 | nf4_oracle | 151.769 | 32.371 | 6.224 | 190.364 | 1.0809 | 23.093 | 7.122 | 3.2423 | 6.0432 | 1.356 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| int8 | eagle3 | 40 | 5 | 10 | 4.55 | nf4_oracle | 155.886 | 32.371 | 6.224 | 194.481 | 1.1103 | 23.396 | 7.122 | 3.2848 | 6.1225 | 1.385 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| int8 | eagle3 | 50 | 5 | 10 | 4.631 | nf4_oracle | 160.632 | 32.371 | 6.224 | 199.226 | 1.1441 | 23.245 | 7.122 | 3.2637 | 6.0831 | 1.419 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| w4a16 | eagle3 | 60 | 5 | 10 | 4.703 | nf4_oracle | 151.863 | 32.371 | 6.224 | 190.458 | 1.8211 | 24.693 | 11.992 | 2.0592 | 6.4621 | 2.284 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| w4a16 | eagle3 | 24 | 5 | 6 | 4.292 | nf4_oracle | 138.738 | 32.063 | 6.224 | 177.025 | 1.6637 | 24.245 | 11.992 | 2.0219 | 6.3449 | 2.123 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| w4a16 | eagle3 | 28 | 5 | 6 | 4.375 | nf4_oracle | 140.144 | 32.063 | 6.224 | 178.431 | 1.6805 | 24.519 | 11.992 | 2.0447 | 6.4166 | 2.14 | interp(24,30);borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 | w4a16 | chain_sd | 8 | 7 | 1 | 5.33 | bf16 | 133.004 | 110.247 | 0.0 | 243.251 | 1.5949 | 21.912 | 11.992 | 1.8272 | 5.7341 | 2.917 | borrowed_nf4_drafter;borrowed_bf16_acceptance |
-| w4a16 | eagle3 | 30 | 5 | 10 | 4.396 | nf4_oracle | 140.847 | 32.371 | 6.224 | 179.441 | 1.689 | 24.498 | 11.992 | 2.043 | 6.4111 | 2.152 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| w4a16 | eagle3 | 40 | 5 | 10 | 4.55 | nf4_oracle | 144.357 | 32.371 | 6.224 | 182.952 | 1.7311 | 24.87 | 11.992 | 2.074 | 6.5083 | 2.194 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| w4a16 | eagle3 | 50 | 5 | 10 | 4.631 | nf4_oracle | 147.868 | 32.371 | 6.224 | 186.463 | 1.7732 | 24.836 | 11.992 | 2.0711 | 6.4995 | 2.236 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| nvfp4 | eagle3 | 60 | 5 | 10 | 4.703 | nf4_oracle | 291.808 | 32.371 | 6.224 | 330.403 | 1.5226 | 14.234 | 5.218 | 2.7281 | 3.725 | 1.724 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| nvfp4 | eagle3 | 24 | 5 | 6 | 4.292 | nf4_oracle | 261.06 | 32.063 | 6.224 | 299.346 | 1.3621 | 14.338 | 5.218 | 2.7479 | 3.7522 | 1.562 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| nvfp4 | eagle3 | 28 | 5 | 6 | 4.375 | nf4_oracle | 264.504 | 32.063 | 6.224 | 302.791 | 1.3801 | 14.449 | 5.218 | 2.7692 | 3.7812 | 1.58 | interp(24,30);borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
+| w4a16 | eagle3 | 30 | 5 | 10 | 4.396 | nf4_oracle | 140.847 | 32.371 | 6.224 | 179.441 | 1.689 | 24.498 | 11.992 | 2.043 | 6.4111 | 2.152 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| w4a16 | eagle3 | 40 | 5 | 10 | 4.55 | nf4_oracle | 144.357 | 32.371 | 6.224 | 182.952 | 1.7311 | 24.87 | 11.992 | 2.074 | 6.5083 | 2.194 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| w4a16 | eagle3 | 50 | 5 | 10 | 4.631 | nf4_oracle | 147.868 | 32.371 | 6.224 | 186.463 | 1.7732 | 24.836 | 11.992 | 2.0711 | 6.4995 | 2.236 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| nvfp4 | eagle3 | 60 | 5 | 10 | 4.703 | nf4_oracle | 291.808 | 32.371 | 6.224 | 330.403 | 1.5226 | 14.234 | 5.218 | 2.7281 | 3.725 | 1.724 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| nvfp4 | eagle3 | 24 | 5 | 6 | 4.292 | nf4_oracle | 261.06 | 32.063 | 6.224 | 299.346 | 1.3621 | 14.338 | 5.218 | 2.7479 | 3.7522 | 1.562 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| nvfp4 | eagle3 | 28 | 5 | 6 | 4.375 | nf4_oracle | 264.504 | 32.063 | 6.224 | 302.791 | 1.3801 | 14.449 | 5.218 | 2.7692 | 3.7812 | 1.58 | interp(24,30);borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 | nvfp4 | chain_sd | 8 | 7 | 1 | 5.33 | bf16 | 247.92 | 110.247 | 0.0 | 358.168 | 1.2936 | 14.881 | 5.218 | 2.8521 | 3.8944 | 1.869 | borrowed_nf4_drafter;borrowed_bf16_acceptance |
-| nvfp4 | eagle3 | 30 | 5 | 10 | 4.396 | nf4_oracle | 266.227 | 32.371 | 6.224 | 304.821 | 1.3891 | 14.422 | 5.218 | 2.764 | 3.7741 | 1.59 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| nvfp4 | eagle3 | 40 | 5 | 10 | 4.55 | nf4_oracle | 274.411 | 32.371 | 6.224 | 313.006 | 1.4318 | 14.536 | 5.218 | 2.786 | 3.8041 | 1.633 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| nvfp4 | eagle3 | 50 | 5 | 10 | 4.631 | nf4_oracle | 282.463 | 32.371 | 6.224 | 321.058 | 1.4738 | 14.424 | 5.218 | 2.7645 | 3.7747 | 1.675 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
+| nvfp4 | eagle3 | 30 | 5 | 10 | 4.396 | nf4_oracle | 266.227 | 32.371 | 6.224 | 304.821 | 1.3891 | 14.422 | 5.218 | 2.764 | 3.7741 | 1.59 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| nvfp4 | eagle3 | 40 | 5 | 10 | 4.55 | nf4_oracle | 274.411 | 32.371 | 6.224 | 313.006 | 1.4318 | 14.536 | 5.218 | 2.786 | 3.8041 | 1.633 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| nvfp4 | eagle3 | 50 | 5 | 10 | 4.631 | nf4_oracle | 282.463 | 32.371 | 6.224 | 321.058 | 1.4738 | 14.424 | 5.218 | 2.7645 | 3.7747 | 1.675 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 
 ## Figure 1: quantization alone vs quantization + SD (vs BF16 sequential)
 | precision | method | N | quant_only_speedup | sd_relative_speedup | total_speedup_vs_bf16_seq | naive_product_if_multiplicative | flags |
@@ -134,12 +136,12 @@ Round composition: EAGLE-3 = target(N) + depth * frontier(width) + carry(carry_w
 | bf16 | eagle3 | 60 | 1.0 | 3.4649 | 3.4649 | 3.4649 |  |
 | nf4 | eagle3 | 24 | 3.3717 | 1.8687 | 6.3008 | 11.1625 | oracle |
 | nf4 | eagle3 | 60 | 3.3717 | 1.9163 | 6.4613 | 11.6827 | oracle |
-| int8 | eagle3 | 24 | 1.8639 | 3.2126 | 5.9879 | 6.1705 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| int8 | eagle3 | 60 | 1.8639 | 3.2386 | 6.0363 | 6.4581 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| w4a16 | eagle3 | 24 | 3.1381 | 2.0219 | 6.345 | 10.3891 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| w4a16 | eagle3 | 60 | 3.1381 | 2.0592 | 6.462 | 10.8733 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| nvfp4 | eagle3 | 24 | 1.3654 | 2.7479 | 3.7521 | 4.5204 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
-| nvfp4 | eagle3 | 60 | 1.3654 | 2.7281 | 3.7251 | 4.7311 | borrowed_nf4_drafter;borrowed_nf4_drafter;oracle |
+| int8 | eagle3 | 24 | 1.8639 | 3.2126 | 5.9879 | 6.1705 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| int8 | eagle3 | 60 | 1.8639 | 3.2386 | 6.0363 | 6.4581 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| w4a16 | eagle3 | 24 | 3.1381 | 2.0219 | 6.345 | 10.3891 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| w4a16 | eagle3 | 60 | 3.1381 | 2.0592 | 6.462 | 10.8733 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| nvfp4 | eagle3 | 24 | 1.3654 | 2.7479 | 3.7521 | 4.5204 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
+| nvfp4 | eagle3 | 60 | 1.3654 | 2.7281 | 3.7251 | 4.7311 | borrowed_nf4_drafter;borrowed_nf4_drafter;borrowed_nf4_acceptance;oracle |
 
 ## Bandwidth sweep: ratio vs N per DRAM GB/s
 | precision | bandwidth | N | target_ms | ratio |
@@ -156,6 +158,7 @@ Round composition: EAGLE-3 = target(N) + depth * frontier(width) + carry(carry_w
 | bf16 | 64.0 | 16 | 261.107 | 0.9978 |
 | bf16 | 64.0 | 24 | 265.247 | 1.0136 |
 | bf16 | 64.0 | 30 | 268.341 | 1.0254 |
+| bf16 | 64.0 | 32 | 269.388 | 1.0294 |
 | bf16 | 64.0 | 40 | 273.498 | 1.0451 |
 | bf16 | 64.0 | 50 | 279.165 | 1.0668 |
 | bf16 | 64.0 | 60 | 283.287 | 1.0825 |
@@ -191,6 +194,7 @@ Round composition: EAGLE-3 = target(N) + depth * frontier(width) + carry(carry_w
 | nf4 | 64.0 | 16 | 136.984 | 1.7649 |
 | nf4 | 64.0 | 24 | 139.973 | 1.8034 |
 | nf4 | 64.0 | 30 | 141.983 | 1.8293 |
+| nf4 | 64.0 | 32 | 142.632 | 1.8377 |
 | nf4 | 64.0 | 40 | 145.273 | 1.8717 |
 | nf4 | 64.0 | 50 | 148.596 | 1.9145 |
 | nf4 | 64.0 | 60 | 151.887 | 1.9569 |

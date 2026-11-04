@@ -20,6 +20,11 @@ DRAFT = "yuhuili/EAGLE3-LLaMA3.1-Instruct-8B"
 EAGLE_COMMIT = "cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b"
 TRAIN = (81, 91, 101, 111, 121, 131)
 HELDOUT = (82, 92, 102, 112, 122, 132)
+# --precision name -> eagle3_quantization kind applied uniformly (compiler
+# names: mxint8_pot, mxfp4_pot, nvfp4 exist upstream; mxfp8_pot is the FP8
+# E4M3 analog of mxint8_pot).
+UNIFORM_PRECISIONS = {'mxint8_pot': 'int8_pot', 'mxfp8_pot': 'fp8_pot',
+                      'mxfp4_pot': 'fp4_pot', 'nvfp4': 'nvfp4'}
 
 
 def write_json(path, value):
@@ -266,7 +271,8 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=128)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--oracle", action="store_true")
-    parser.add_argument("--precision", choices=('bf16','draft_int6','target_mixed','sphinx_mixed','weights_nf4'),default='bf16')
+    parser.add_argument("--precision", choices=('bf16','draft_int6','target_mixed','sphinx_mixed','weights_nf4',
+                                                *UNIFORM_PRECISIONS),default='bf16')
     parser.add_argument("--quantization-maps", type=Path)
     parser.add_argument("--reference-source", type=Path)
     parser.add_argument("--verify-bound", type=int,default=0)
@@ -307,7 +313,14 @@ def main():
     if args.precision != 'bf16':
         from tools.eagle3_quantization import Quantizer,install
         quantizer = Quantizer(args.quantization_maps,model.ea_layer.lm_head.weight.device,compile_kernel=True)
-        if args.precision == 'weights_nf4':
+        if args.precision in UNIFORM_PRECISIONS:
+            # One format for weights, activations, head input and attention
+            # operands, on target and drafter alike (compiler uniform_config).
+            kind = UNIFORM_PRECISIONS[args.precision]
+            uniform = dict(activation=kind, weight=kind, attention=kind, head=kind)
+            print('QUANTIZE TARGET',install(model.base_model,quantizer,**uniform),flush=True)
+            print('QUANTIZE DRAFT',install(model.ea_layer,quantizer,**uniform),flush=True)
+        elif args.precision == 'weights_nf4':
             # NF4 weights only; activations, attention and KV stay BF16, so
             # the weight-quantized target's own sequential output is the reference.
             print('QUANTIZE TARGET',install(model.base_model,quantizer,None),flush=True)
@@ -327,7 +340,8 @@ def main():
         source_evidence = next(args.reference_source.glob('N*.json'))
         evidence = json.loads(source_evidence.read_text())
         assert evidence['max_tokens'] == args.max_tokens
-        target_kind = lambda p: 'mixed' if p in ('target_mixed','sphinx_mixed') else 'nf4_weights' if p == 'weights_nf4' else 'bf16'
+        target_kind = lambda p: ('mixed' if p in ('target_mixed','sphinx_mixed') else 'nf4_weights' if p == 'weights_nf4'
+                                 else p if p in UNIFORM_PRECISIONS else 'bf16')
         assert target_kind(evidence['precision']) == target_kind(args.precision)
         references = json.loads((args.reference_source/'baselines.json').read_text())
         write_json(baseline_file,references)

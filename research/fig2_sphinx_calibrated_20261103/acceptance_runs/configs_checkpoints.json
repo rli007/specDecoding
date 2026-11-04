@@ -1,0 +1,38 @@
+[
+ {
+  "name": "N16_D5_K10",
+  "nodes": 16,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N32_D5_K10",
+  "nodes": 32,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N64_D5_K10",
+  "nodes": 64,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N96_D5_K10",
+  "nodes": 96,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N128_D5_K10",
+  "nodes": 128,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N160_D5_K10",
+  "nodes": 160,
+  "depth": 5,
+  "width": 10
+ }
+]

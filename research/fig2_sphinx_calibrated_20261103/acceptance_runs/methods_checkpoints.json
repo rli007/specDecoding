@@ -1,0 +1,33 @@
+{
+  "_comment": "How analyze.py composes one decode round from compiled pieces. All times are ms from runs/*/summary.json (extrapolated_full_model_ms). Edit freely; every number used is echoed into summary.md.",
+  "eagle3": {
+    "round": "target(N) + depth * frontier(width) + carry(carry_width) + controller_ms",
+    "carry_width": 4,
+    "controller_ms": 0.0,
+    "_controller_note": "Oct 13 report charged a 'controller allowance' of 2.155 s / 378 rounds = 5.70 ms (N60) and 0.890 s / 424 rounds = 2.10 ms (N24) plus ~0.3-0.7 ms data movement. Set controller_ms to include it; default 0 reproduces the Sept 29 neural-only convention."
+  },
+  "chain_sd": {
+    "round": "target(k + 1) + k * draft1b(1)",
+    "_note": "k = the acceptance row's depth; N = k + 1 rows verified. Draft cache catch-up after rejection is excluded (HF crops caches)."
+  },
+  "sequential": {
+    "round": "target(1)"
+  },
+  "figure1_configs": [
+    {
+      "method": "eagle3",
+      "N": 64,
+      "depth": 5,
+      "width": 10
+    },
+    {
+      "method": "eagle3",
+      "N": 160,
+      "depth": 5,
+      "width": 10
+    }
+  ],
+  "quantized_acceptance_policy": "prefer the <precision>_oracle row for a quantized target; fall back to nf4_oracle, then bf16, and flag 'borrowed'",
+  "quantized_drafter_policy": "drafter compiled at bf16 and nf4 only; int8/w4a16/nvfp4 targets borrow the nf4 drafter and are flagged",
+  "_comment_checkpoints": "Variant for the 2026-11-03 acceptance checkpoints (N in 16..160, D5 K10, 16 MT-Bench q x 256 tok): Figure 1 at N=64 and N=160."
+}
