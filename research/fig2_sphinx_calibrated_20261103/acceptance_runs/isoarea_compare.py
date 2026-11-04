@@ -57,8 +57,13 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE / "out_isoarea")
     ap.add_argument("--clean", action="store_true",
                     help="bf16 + nf4 + int8 only, no feed variants, PNG only (isoarea_clean.png)")
+    ap.add_argument("--plain", action="store_true",
+                    help="presentation: every precision, 64x64 solid + the feed-scaled iso-area arrays dashed "
+                         "(int8 64x128, nf4 64x256, nvfp4 64x256), plain labels, PNG only (isoarea_plain.png)")
     own = ap.parse_args()
     global PREC, SCENARIOS
+    if own.plain:
+        SCENARIOS = [SCENARIOS[0], ("iso-area, feed scaled", "variants_isoarea_feed_nf4x4.json", "--")]
     if own.clean:
         PREC = ["bf16", "nf4", "int8"]   # the lines with their own acceptance, target and drafter cost
         SCENARIOS = [sc for sc in SCENARIOS if not sc[0].startswith("+feed")]
@@ -68,7 +73,7 @@ def main():
     table = []
     for label, vf, _ in SCENARIOS:
         table += scenario_rows(label, vf, acc, methods, own.runs, own.residual_length)
-    if not own.clean:
+    if not (own.clean or own.plain):
         with (own.out / "isoarea_table.csv").open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(table[0]))
             w.writeheader()
@@ -91,7 +96,7 @@ def main():
           "## Target step, ms (extrapolated 32 layers)\n", pivot("target_ms"), "",
           "## Verification / decoding ratio\n", pivot("verify_ratio"), "",
           "## Speedup vs BF16 sequential\n", pivot("speedup_vs_bf16_seq"), ""]
-    if not own.clean:
+    if not (own.clean or own.plain):
         (own.out / "isoarea_summary.md").write_text("\n".join(md))
         print("\n".join(md))
 
@@ -116,8 +121,9 @@ def main():
                 if p in ("int8", "nvfp4") and ("x4" in label):
                     continue
                 arr = rs[0]["array"]
-                name = analyze.LABELS[p] + ("" if label == SCENARIOS[0][0] else
-                                            f" on {arr}" + (" + feed" if ls == ":" else ""))
+                base = analyze.PLAIN_LABELS[p] if own.plain else analyze.LABELS[p]
+                name = base + ("" if label == SCENARIOS[0][0] else
+                               f" on {arr}" + (" + feed" if ls == ":" and not own.plain else ""))
                 ax.plot([r["N"] for r in rs], [r[col] for r in rs], ls, marker=analyze.MARKERS[p],
                         color=analyze.COLORS[p], ms=4.5, lw=1.6 if ls == "-" else 1.3, label=name,
                         alpha=1.0 if ls == "-" else 0.85)
@@ -127,10 +133,14 @@ def main():
     axes[0].set_ylabel("ratio")
     axes[1].set_ylabel("speedup")
     axes[1].legend(fontsize=6.5, ncol=1)
-    fig.suptitle("Sphinx 64 GB/s: solid = 64x64 for every precision; dashed = iso-area array (2x MACs per halving)"
-                 + ("" if own.clean else "; dotted = + scaled feed"), fontsize=9)
+    if own.plain:
+        fig.suptitle("Sphinx 64 GB/s: solid = 64x64 for every precision; dashed = iso-area array "
+                     "(2x MACs per halving of the multiplier width, feed scaled alike)", fontsize=9)
+    else:
+        fig.suptitle("Sphinx 64 GB/s: solid = 64x64 for every precision; dashed = iso-area array (2x MACs per halving)"
+                     + ("" if own.clean else "; dotted = + scaled feed"), fontsize=9)
     fig.tight_layout()
-    name = "isoarea_clean.png" if own.clean else "isoarea.png"
+    name = "isoarea_plain.png" if own.plain else "isoarea_clean.png" if own.clean else "isoarea.png"
     fig.savefig(own.out / name)
     print(f"-> {own.out / name}")
 

@@ -36,6 +36,8 @@ LABELS = {"bf16": "BF16", "nf4": "NF4/INT6 (Sphinx)", "int8": "INT8 (W8A8 analog
 # Fixed categorical order (never cycled): blue, orange, aqua, yellow, magenta, grey, brown.
 COLORS = {"bf16": "#2a78d6", "nf4": "#eb6834", "int8": "#1baf7a", "w4a16": "#eda100", "nvfp4": "#e87ba4",
           "fp8": "#6b6b6b", "fp4": "#8c5a2b"}
+PLAIN_LABELS = {"bf16": "BF16", "nf4": "NF4/INT6", "int8": "INT8", "w4a16": "W4A16", "nvfp4": "NVFP4",
+                "fp8": "FP8", "fp4": "FP4"}   # presentation labels: no method / analog tags
 MARKERS = {"bf16": "o", "nf4": "s", "int8": "^", "w4a16": "D", "nvfp4": "v", "fp8": "P", "fp4": "X"}
 
 
@@ -368,11 +370,14 @@ def write_summary(out: Path, rows, b, c, f1, bwt, sept, methods, T):
     (out / "summary.md").write_text("".join(L))
 
 
-def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix=""):
+def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix="", plain=False):
     """PNGs.  ``only`` restricts panels (b), (c) and Figure 1 to those
     precisions (panel (a) always shows every measured acceptance curve);
     ``suffix`` names the files (``fig2<suffix>.png``), so a filtered set can
-    sit beside the full one.  The bandwidth sweep is drawn only unfiltered."""
+    sit beside the full one.  ``plain`` uses PLAIN_LABELS and drops the
+    live / oracle tags from panel (a).  The bandwidth sweep is drawn only
+    unfiltered."""
+    labels = PLAIN_LABELS if plain else LABELS
     if only:
         b = [r for r in b if r["precision"] in only]
         c = [r for r in c if r["precision"] in only]
@@ -399,12 +404,12 @@ def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix=""):
         pb = [r for r in b if r["precision"] == p]
         if pb:
             axs[1].plot([r["N"] for r in pb], [r["ratio"] for r in pb], color=COLORS[p], marker=MARKERS[p],
-                        label=LABELS[p], **style)
+                        label=labels[p], **style)
         pc = sorted([r for r in c if r["precision"] == p and r["method"] == "eagle3"], key=lambda r: r["N"])
         if pc:
             axs[2].plot([r["N"] for r in pc], [r["speedup_vs_bf16_seq"] or r["speedup"] for r in pc],
                         color=COLORS[p], marker=MARKERS[p],
-                        label=LABELS[p], **style)
+                        label=labels[p], **style)
     # Panel (a) draws every precision that has its own acceptance rows (one
     # line per label, first row per N wins), measured or not costed.
     for p in PREC_ORDER:
@@ -416,7 +421,7 @@ def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix=""):
         if pa:
             tag = "live" if p == "bf16" else "oracle"
             axs[0].plot([r["N"] for r in pa], [r["tokens_per_round"] for r in pa], color=COLORS[p],
-                        marker=MARKERS[p], label=f"{LABELS[p]} target ({tag})", **style)
+                        marker=MARKERS[p], label=labels[p] if plain else f"{LABELS[p]} target ({tag})", **style)
     for ax, title, ylab in zip(axs, ("(a) Accepted length (EAGLE-3, Llama-3.1-8B-Instruct)",
                                      "(b) Verification / decoding (Sphinx, 64 GB/s)",
                                      "(c) Speedup vs BF16 sequential (SpecMQuant definition)"),
@@ -446,7 +451,7 @@ def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix=""):
                         ha="center", fontsize=9, color="#333")
                 ax.text(i, r["quant_only_speedup"] / 2, f"{r['quant_only_speedup']:.1f}", ha="center",
                         va="center", fontsize=8, color="white")
-            ax.set_xticks(list(xs), [LABELS[r["precision"]].replace(" (", "\n(") for r in rows],
+            ax.set_xticks(list(xs), [labels[r["precision"]].replace(" (", "\n(") for r in rows],
                           fontsize=8)
             ax.set_ylabel("speedup vs BF16 sequential")
             ax.set_title(f"{m} N={n}: solid = quantization, hatched = + SD", fontsize=9)
@@ -488,6 +493,7 @@ def main():
     p.add_argument("--plot-only", default=None,
                    help="comma-separated precisions for panels (b)/(c)/Figure 1; with --plot-suffix, only PNGs are written")
     p.add_argument("--plot-suffix", default="", help="suffix for the PNG names, e.g. _clean")
+    p.add_argument("--plain-labels", action="store_true", help="presentation labels without method / analog tags")
     p.add_argument("--residual-length", type=int, default=128,
                    help="KIVI residual chunk of the target runs to use (128 = the Figure 2 family, 256 = *_r256)")
     own = p.parse_args()
@@ -507,7 +513,7 @@ def main():
     sept = sept_compare(rows, own.sept_runs)
     only = own.plot_only.split(",") if own.plot_only else None
     if own.plot_suffix:
-        plots(own.out, b, c, f1, bwt, acc, only=only, suffix=own.plot_suffix)
+        plots(own.out, b, c, f1, bwt, acc, only=only, suffix=own.plot_suffix, plain=own.plain_labels)
         return
     write_csv(own.out / "fig2_panel_a.csv", [{k: v for k, v in r.items()} for r in acc])
     write_csv(own.out / "fig2_panel_b.csv", b)
