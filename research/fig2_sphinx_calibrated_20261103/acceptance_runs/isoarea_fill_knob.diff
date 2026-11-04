@@ -1,0 +1,18 @@
+diff --git a/src/voyager_compiler/codegen/transform/tiling/tiler.py b/src/voyager_compiler/codegen/transform/tiling/tiler.py
+index 1b51caa..6fac94f 100644
+--- a/src/voyager_compiler/codegen/transform/tiling/tiler.py
++++ b/src/voyager_compiler/codegen/transform/tiling/tiler.py
+@@ -1307,7 +1307,12 @@ class RuntimeCalculator:
+         partitionings = mapping.loop_partitionings
+ 
+         # --- L1: weight-reuse tile timing ---
+-        sa_weight_loading_time = partitionings[le.IC][0]
++        # Rows of a weight tile the array accepts per cycle: 1 in the RTL
++        # calibration; VOYAGER_SA_FILL_ROWS_PER_CYCLE scales it for the
++        # specDecoding iso-area feed-path variant (2026-11-03).
++        sa_weight_loading_time = math.ceil(
++            partitionings[le.IC][0] / float(os.environ.get("VOYAGER_SA_FILL_ROWS_PER_CYCLE", "1"))
++        )
+ 
+         first_non_ox_oy_index = 6
+         for i in range(le.NUM):

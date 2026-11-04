@@ -130,3 +130,64 @@ at 160) and acceptance grows far too slowly to pay for it.  At N=160 the
 speculative factor on the NF4 target is **0.94x** (Figure 1 right panel):
 EAGLE-3 at that tree size is slower than plain NF4 decoding, while the same
 tree still gives 1.78x on INT8 and 2.88x on BF16, whose steps have more slack.
+
+## Iso-area: compute scales with precision (2026-11-03)
+
+Everything above is *iso-array*: every precision runs on Sphinx's physical
+64x64 INT6 array, so quantization buys bytes but never MACs.  The iso-area
+framing fixes the silicon budget instead and gives a narrower multiplier more
+multipliers, 2x per halving of the *wider* multiplier operand (the GPU
+tensor-core rule): BF16 and W4A16 (NF4 decoded to BF16 before the MAC) stay
+64x64; INT8 gets 64x128; NVFP4 gets 64x256; NF4/INT6 (INT6 x INT6, 16/6 =
+2.67x) is bracketed by 64x128 and 64x256.  Columns are grown, not rows: the
+calibrated tiler fills one weight row per cycle (`sa_weight_loading_time =
+rows`), so extra rows lengthen every fill while extra columns halve the tile
+count; a wider row at a narrower precision carries the same bytes per cycle,
+so the feed path is iso-byte too.  Buffers are sized in elements per column
+and so stay iso-byte as well.  The matrix-vector unit scales with the same
+factor (256 / 512 lanes); the BF16 vector unit stays at 128.
+
+`campaign.py --stage isoarea` (array only) and `--stage isoarea_feed` (plus
+`--bank-width` and array fill rows per cycle scaled by the factor; the fill
+knob is a two-line env-var patch to the scratch compiler, kept at
+`isoarea_fill_knob.diff`, default behaviour unchanged).  `analyze.py
+--variants variants_isoarea_*.json` selects a scenario;
+`isoarea_compare.py` writes `../out_isoarea/` (table, summary, figure).
+
+Speedup vs BF16 sequential (64 GB/s, checkpoint acceptance):
+
+| N | nf4 64x64 | nf4 64x128 | nf4 64x256 | int8 64x64 | int8 64x128 | nvfp4 64x64 | nvfp4 64x256 |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 16 | 6.13 | 9.05 | 8.69 | 6.22 | 6.36 | 3.54 | 3.70 |
+| 32 | 6.48 | **9.37** | 8.98 | 6.68 | **6.82** | 3.73 | **3.86** |
+| 64 | 6.55 | 8.98 | 8.59 | 6.57 | 6.66 | 3.67 | 3.72 |
+| 96 | 4.96 | 7.54 | 8.09 | 5.19 | 6.28 | 3.01 | 3.46 |
+| 128 | 3.95 | 6.17 | 7.46 | 4.01 | 5.66 | 2.52 | 3.14 |
+| 160 | 3.18 | 4.97 | 6.31 | 3.33 | 4.77 | 2.13 | 2.57 |
+
+Findings:
+
+- **NF4 verification becomes nearly free again.** On 64x128 the N=16 step is
+  80.4 ms against 77.6 ms for N=1 (ratio 1.05 instead of 1.76); the N=1 to
+  N>1 jump that pinned every quantized line at ~1.7-2.0x disappears.  Peak
+  speedup rises from 6.55x to 9.37x (x2) or 8.98x (x4), at N=32.
+- **The bracket crosses.** 64x128 beats 64x256 up to N=64 (the wider array
+  is padded and under-filled at small N) and loses past it (N=160: 4.97 vs
+  6.31).  The INT6 truth sits between; either way the optimum stays at
+  N=32-64 and the tail flattens, so the knee moves right rather than away.
+- **INT8 separates from NF4 at last.** Iso-array they tie within 2%;
+  iso-area NF4 leads by 1.4x at the optimum and INT8 gains mostly in the
+  tail (N=128: 4.01 -> 5.66), because its N=1 step is DRAM-bound on 2x the
+  bytes.
+- **Scaling the feed adds nothing** (every +feed cell within +-4% of the
+  array-only one, some lower from different tiler choices).  With columns
+  grown the feed is already byte-matched, and the N>1 step on the wider
+  array sits on the DRAM weight stream (80 vs 77 ms); what remains above
+  N=64 is compute, N input rows per 64-cycle fill.
+- **NVFP4 barely moves** (3.73 -> 3.86): its step is dominated by the KV
+  cache rescaling traffic, not by MACs.
+
+Caveats: the compute factor is a modeling assumption (2x per halving, the
+conventional slightly conservative rule; multiplier area shrinks faster than
+accumulators and routing); the EAGLE-3 drafter cost is still the 64x64 NF4
+one; BF16 and W4A16 share the 64x64 runs by construction.

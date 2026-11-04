@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 from collections import defaultdict
 from pathlib import Path
 
@@ -46,11 +47,18 @@ def acceptance_label(p):
 # --------------------------------------------------------------------------
 # Loading
 # --------------------------------------------------------------------------
-def load_runs(runs: Path, residual_length: int | None = 128) -> list[dict]:
+VARIANT = re.compile(r"_c(\d+)(f?)$")   # iso-area runs: target_<p>_n<N>_r256_c<cols>[f]
+
+
+def load_runs(runs: Path, residual_length: int | None = 128, variants: dict | None = None) -> list[dict]:
     """Completed ``runs/*/summary.json`` rows.  Target runs compiled with a
     different KIVI residual chunk than ``residual_length`` are left out (the
     ``*_r256`` family exists so N=160 can compile); drafter runs carry no
-    residual and always load."""
+    residual and always load.  ``variants`` maps a target precision to the
+    run-name suffix it should take (``""`` = the 64x64 runs, ``"_c128"`` =
+    the iso-area 64x128 array, ``"_c256f"`` = 64x256 with the feed scaled);
+    unmapped precisions take the 64x64 runs."""
+    variants = variants or {}
     rows = []
     for d in sorted(runs.iterdir()) if runs.exists() else []:
         s = d / "summary.json"
@@ -61,6 +69,10 @@ def load_runs(runs: Path, residual_length: int | None = 128) -> list[dict]:
             continue
         if (residual_length is not None and js["kind"] == "target"
                 and js.get("residual_length", 128) != residual_length):
+            continue
+        m = VARIANT.search(d.name)
+        variant = m.group(0) if m else ""
+        if js["kind"] == "target" and variant != variants.get(js["precision"], ""):
             continue
         hwc = js.get("hardware", {})
         rows.append({
@@ -73,7 +85,8 @@ def load_runs(runs: Path, residual_length: int | None = 128) -> list[dict]:
             "busy_compute_frac": (js.get("busy_compute", 0) / js["total_cycles"]) if js.get("total_cycles") else None,
             "dispatch": js.get("gemm_dispatch_counts", {}),
             "compiler_commit": js.get("compiler_commit"),
-            "residual_length": js.get("residual_length"),
+            "residual_length": js.get("residual_length"), "variant": variant,
+            "array": list(hwc.get("pe_array_size", [64, 64])),
         })
     return rows
 
@@ -461,12 +474,15 @@ def main():
     p.add_argument("--methods", type=Path, default=HERE / "methods.json")
     p.add_argument("--sept-runs", type=Path, default=ROOT / "research/specmquant_20260929/runs")
     p.add_argument("--out", type=Path, default=HERE)
+    p.add_argument("--variants", type=Path, default=None,
+                   help="JSON {precision: run-name suffix} selecting iso-area runs (see campaign.py isoarea)")
     p.add_argument("--residual-length", type=int, default=128,
                    help="KIVI residual chunk of the target runs to use (128 = the Figure 2 family, 256 = *_r256)")
     own = p.parse_args()
     own.out.mkdir(parents=True, exist_ok=True)
 
-    rows = load_runs(own.runs, own.residual_length)
+    variants = json.loads(own.variants.read_text()) if own.variants else None
+    rows = load_runs(own.runs, own.residual_length, variants)
     if not rows:
         raise SystemExit(f"no completed runs under {own.runs}")
     methods = json.loads(own.methods.read_text())

@@ -19,6 +19,14 @@ Stages (``--stage``):
              refuses a step that crosses a residual chunk, so N=160 needs it;
              runs are named ``*_r256`` and analyze.py selects them with
              ``--residual-length 256``
+  isoarea    quantized lines on a precision-scaled array (iso-area: 2x MACs per
+             halving of the wider multiplier operand, columns grown, MVU lanes
+             scaled, feed bytes/cycle unchanged): int8 64x128, nf4 64x128 and
+             64x256 (INT6 sits between), nvfp4 64x256; N in RESIDUAL_N; names
+             ``*_r256_c<cols>``.  bf16 / w4a16 keep the 64x64 runs.
+  isoarea_feed  same, plus the weight feed scaled by the same factor (bank port
+             bytes/cycle and array fill rows/cycle, env
+             VOYAGER_SA_FILL_ROWS_PER_CYCLE in the patched compiler); ``*f``.
   all        core optional bandwidth drafter layers2
 
 Order inside a stage is N-major so the interesting N=1 -> N=2 step lands
@@ -29,6 +37,7 @@ from __future__ import annotations
 import argparse
 import fnmatch
 import json
+import os
 import subprocess
 import sys
 import time
@@ -46,14 +55,23 @@ FRONTIER_WIDTHS = [4, 6, 10]   # top-K of the acceptance-table trees (N16/D3/K4,
 CARRY_WIDTHS = [4]             # accepted tokens + 1, as in September 29
 CHECKPOINT_N = [32, 64, 96, 128, 160]   # acceptance checkpoints 2026-11-03 (16 is in FIG2_N)
 RESIDUAL_N = [1, 16, 32, 64, 96, 128, 160]   # one residual-256 family incl. the N=1 denominator
+# (precision, compute factor): 64 columns x factor, MVU lanes 128 x factor.
+ISOAREA = [("int8", 2), ("nf4", 2), ("nf4", 4), ("nvfp4", 4)]
 
 
-def target_job(name, precision, n, *, bandwidth=64.0, layers=1, kind="target", residual=None):
+def target_job(name, precision, n, *, bandwidth=64.0, layers=1, kind="target", residual=None,
+               factor=1, feed=False):
     args = ["--kind", kind, "--tokens", str(n), "--precision", precision,
             "--bandwidth", str(bandwidth), "--layers", str(layers)]
     if residual is not None:
         args.append(f"--extra-compiler-flag=--residual_length={residual}")
-    return {"name": name, "script": "profile_target.py", "args": args}
+    env = {}
+    if factor != 1:
+        args += ["--array", f"64,{64 * factor}", "--mvu-width", str(128 * factor)]
+        if feed:
+            args += ["--bank-width", str(128 * factor)]
+            env["VOYAGER_SA_FILL_ROWS_PER_CYCLE"] = str(factor)
+    return {"name": name, "script": "profile_target.py", "args": args, "env": env}
 
 
 def drafter_job(name, precision, mode, width, *, bandwidth=64.0):
@@ -96,6 +114,12 @@ def jobs_for(stage):
         for n in RESIDUAL_N:
             for p in CORE + OPTIONAL:
                 jobs.append(target_job(f"target_{p}_n{n}_r256", p, n, residual=256))
+    if stage in ("isoarea", "isoarea_feed"):
+        feed = stage == "isoarea_feed"
+        for n in RESIDUAL_N:
+            for p, k in ISOAREA:
+                jobs.append(target_job(f"target_{p}_n{n}_r256_c{64 * k}{'f' if feed else ''}", p, n,
+                                       residual=256, factor=k, feed=feed))
     if stage in ("layers2", "all"):
         for n in (1, 24):
             jobs.append(target_job(f"target_nf4_n{n}_layers2", "nf4", n, layers=2))
@@ -105,7 +129,7 @@ def jobs_for(stage):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--compiler-root", type=Path, required=True)
-    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "checkpoints_r256", "all"),
+    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "checkpoints_r256", "isoarea", "isoarea_feed", "all"),
                    default="core")
     p.add_argument("--only", default=None, help="fnmatch pattern on job names, e.g. 'target_nf4_*'")
     p.add_argument("--python", default=sys.executable)
@@ -139,14 +163,16 @@ def main():
                 pass
         cmd = [own.python, "-B", str(HERE / job["script"]), "--compiler-root", str(own.compiler_root),
                "--threads", str(own.threads), "--output", str(out), *job["args"], *own.extra]
-        print(f"run   {job['name']}: {' '.join(cmd)}", flush=True)
+        env = job.get("env", {})
+        print(f"run   {job['name']}: {' '.join(f'{k}={v}' for k, v in env.items())} {' '.join(cmd)}", flush=True)
         if own.dry_run:
             continue
         out.mkdir(parents=True, exist_ok=True)
         started = time.monotonic()
         with (out / "log.txt").open("w") as log:
-            code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=str(HERE))
-        entry = {"name": job["name"], "command": cmd, "exit_code": code,
+            code = subprocess.call(cmd, stdout=log, stderr=subprocess.STDOUT, cwd=str(HERE),
+                                   env={**os.environ, **env})
+        entry = {"name": job["name"], "command": cmd, "env": env, "exit_code": code,
                  "wall_seconds": time.monotonic() - started,
                  "status": "complete" if code == 0 else "failed"}
         if code == 0 and summary.exists():
