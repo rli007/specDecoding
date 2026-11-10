@@ -80,7 +80,7 @@ def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage,
               max_containers=1, secrets=[modal.Secret.from_name("huggingface")],
               volumes={"/cache":cache,"/results":results})
 def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False, precision='bf16', reference_stage='', verify_bound=0,
-        maps='/repo/quantization_maps.json'):
+        maps='/repo/quantization_maps.json', typical=''):
     import os
     import subprocess
     import time
@@ -102,6 +102,7 @@ def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False
         matches = (data.get('status')=='complete' and data.get('config')==config
                    and data.get('precision')==precision and data.get('max_tokens')==max_tokens
                    and data.get('oracle_replay',False)==oracle
+                   and bool(data.get('typical'))==bool(typical)
                    and {r['question_id'] for r in data.get('records',[])}==set(map(int,question_ids.split(','))))
         if not matches:
             raise ValueError(f'Existing result differs from this request; choose a new stage: {path}')
@@ -119,6 +120,8 @@ def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False
         command += ['--oracle']
     command += ['--precision',precision,'--quantization-maps',maps]
     command += ['--verify-bound',str(verify_bound)]
+    if typical:
+        command += ['--typical',typical]
     if reference_stage:
         command += ['--reference-source',str(Path('/results/eagle3_search_20260907')/reference_stage)]
     started = time.monotonic()
@@ -177,7 +180,8 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
          configs_file:str="", smoke:bool=False, oracle:bool=False, precision:str='bf16', reference_stage:str='',verify_bound:int=0,
          timeout_seconds:int=3600, probe_steps:int=0, jacobi_only:bool=False,
          future_phase:str='', data_stage:str='', grid_stage:str='', limit_prompts:int=80, resume_stage:str='',
-         future_distill:bool=False, bank_all_projections:bool=False, maps:str='/repo/quantization_maps.json'):
+         future_distill:bool=False, bank_all_projections:bool=False, maps:str='/repo/quantization_maps.json',
+         typical:str=''):
     if future_phase:
         result = future_probe.with_options(timeout=timeout_seconds).remote(
             stage, data_stage, future_phase, probe_steps or 600, max_tokens, limit_prompts, grid_stage, resume_stage,
@@ -191,4 +195,4 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
         return
     configs = json.loads(Path(configs_file).read_text()) if configs_file else None
     print(json.dumps(run.with_options(timeout=timeout_seconds).remote(
-        stage,question_ids,max_tokens,configs,smoke,oracle,precision,reference_stage,verify_bound,maps),indent=2))
+        stage,question_ids,max_tokens,configs,smoke,oracle,precision,reference_stage,verify_bound,maps,typical),indent=2))

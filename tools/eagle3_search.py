@@ -88,8 +88,52 @@ def allocate_cache(model, length=4096):
     model.ea_layer.reset_kv()
 
 
-def generate(model, prompt_ids, config, maximum, stops):
+def evaluate_typical(logits, candidates, temperature, threshold, alpha):
+    """Medusa's typical acceptance on EAGLE candidate rows (lossy).
+
+    A drafted token is accepted when the target, at ``temperature``, gives it
+    more than ``min(threshold, alpha * exp(-entropy))``; a round keeps the
+    longest accepted prefix and, among ties, the most likely row (Medusa
+    ``evaluate_posterior``, typical branch).  The token after the accepted
+    path stays the target's argmax.  Also returns the accepted length greedy
+    matching would have reached on the same logits and whether that greedy
+    stop was contested (the tree held a child of the last greedy-accepted
+    node), so a run measures the share of contested misses the rule waives.
+    """
+    import torch
+    cand = candidates[:, 1:].to(logits.device)
+    valid = cand >= 0                     # padded path slots are -1
+    top = logits[:, :-1].argmax(-1)
+    greedy_lengths = torch.cumprod((cand == top).int(), 1).sum(1)
+    greedy = int(greedy_lengths.max())
+    greedy_best = int(greedy_lengths.argmax())
+    contested = False
+    if greedy + 1 < candidates.shape[1]:
+        same = (candidates[:, :greedy + 1] == candidates[greedy_best, :greedy + 1]).all(1)
+        contested = bool((candidates[same, greedy + 1] >= 0).any())
+    if temperature is None:
+        best = torch.tensor(greedy_best if greedy else 0, dtype=torch.long, device=candidates.device)
+        return best, greedy_lengths.max(), logits[best, greedy], greedy, contested, 0
+    prob = torch.softmax(logits[:, :-1].float() / temperature, -1)
+    cand_prob = torch.gather(prob, -1, cand.clamp_min(0).unsqueeze(-1)).squeeze(-1)
+    entropy = -(prob * torch.log(prob + 1e-5)).sum(-1)
+    limit = torch.minimum(torch.full_like(entropy, threshold), torch.exp(-entropy) * alpha)
+    lengths = torch.cumprod(((cand_prob > limit) & valid).int(), 1).sum(1)
+    accept = lengths.max()
+    if accept == 0:
+        best = torch.tensor(0, dtype=torch.long, device=candidates.device)
+    else:
+        rows = torch.where(lengths == accept)[0]
+        best = rows[torch.log(cand_prob[rows, :accept]).sum(-1).argmax()].to(torch.long)
+    relaxed = int((cand[best, :accept] != top[best, :accept]).sum())
+    return best, accept, logits[best, accept], greedy, contested, relaxed
+
+
+def generate(model, prompt_ids, config, maximum, stops, typical=None):
     """Official greedy acceptance and KV gather, without unused final drafting.
+
+    ``typical`` = (temperature, threshold, alpha) switches the acceptance rule
+    to Medusa's typical acceptance (lossy; see ``evaluate_typical``).
 
     Carry processes accepted target features with shifted token embeddings.
     Every expansion round and every speculative physical cache position is
@@ -120,7 +164,12 @@ def generate(model, prompt_ids, config, maximum, stops):
             model, draft, model.past_key_values, positions, ids, retrieve)
         padded = torch.cat((draft, torch.full((1,1), -1, dtype=torch.long, device=ids.device)), dim=1)
         candidates = padded[0, retrieve]
-        best, accepted, next_logits = evaluate_posterior(tree_logits, candidates, None)
+        if typical is None:
+            best, accepted, next_logits = evaluate_posterior(tree_logits, candidates, None)
+            _, _, _, greedy_accept, contested, relaxed = evaluate_typical(tree_logits, candidates, None, 0, 0)
+        else:
+            best, accepted, next_logits, greedy_accept, contested, relaxed = evaluate_typical(
+                tree_logits, candidates, *typical)
         raw_count = int(accepted) + 1
         count = min(raw_count, maximum - (ids.shape[1] - prompt_length))
         block = candidates[best, :count]
@@ -145,7 +194,8 @@ def generate(model, prompt_ids, config, maximum, stops):
                      "raw_appended": raw_count, "tree_max_depth": int(positions.max()),
                      "candidate_pool": chosen["width"] + actual_depth*chosen["width"]**2,
                      "draft_speculative_slots": actual_depth*chosen["width"],
-                     "recent_before": recent})
+                     "recent_before": recent, "greedy_appended": greedy_accept + 1,
+                     "greedy_contested": contested, "relaxed_tokens": relaxed})
         recent = .75*recent + .25*raw_count
         if int(block[-1]) in stops:
             break
@@ -276,7 +326,12 @@ def main():
     parser.add_argument("--quantization-maps", type=Path)
     parser.add_argument("--reference-source", type=Path)
     parser.add_argument("--verify-bound", type=int,default=0)
+    parser.add_argument("--typical", default=None,
+                        help="temperature,threshold,alpha: Medusa typical acceptance on the live path (lossy), e.g. 0.7,0.09,0.3")
     args = parser.parse_args()
+    typical = tuple(map(float, args.typical.split(','))) if args.typical else None
+    if typical and args.oracle:
+        raise ValueError('Typical acceptance changes the output; it needs live verification, not oracle replay')
     import urllib.request
     import torch
     from eagle.model.ea_model import EaModel
@@ -377,7 +432,7 @@ def main():
             qid = str(question["question_id"])
             ref = references[qid]["tokens"]
             result = (generate_from_reference(model,prompts[qid],ref,saved_features[qid],config,args.verify_bound)
-                      if args.oracle else generate(model, prompts[qid], config, args.max_tokens, stops))
+                      if args.oracle else generate(model, prompts[qid], config, args.max_tokens, stops, typical))
             common = 0
             while common < min(len(ref), len(result["tokens"])) and ref[common] == result["tokens"][common]:
                 common += 1
@@ -390,6 +445,7 @@ def main():
         write_json(output, {"status":"complete", "config":config, "records":records,
                    "precision":args.precision, "cache":"floating BF16; no native KIVI",
                    "oracle_replay":args.oracle, "target":TARGET, "draft":DRAFT,
+                   "typical":dict(zip(("temperature","threshold","alpha"),typical)) if typical else None,
                    "eagle_commit":EAGLE_COMMIT, "max_tokens":args.max_tokens,
                    "provenance":provenance,
                    "reference_source":str(args.reference_source) if args.reference_source else None,
