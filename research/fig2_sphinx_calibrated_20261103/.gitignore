@@ -9,3 +9,13 @@ runs/*/layers.txt
 runs/*/*.bin
 runs/*/*.npy
 __pycache__/
+
+# Same rule for the drafter costs compiled for the typical-acceptance sweep.
+runs_typical/*/operations.json
+runs_typical/*/*.xlsx
+runs_typical/*/*.perfetto.json
+runs_typical/*/*.svg
+runs_typical/*/model.txt
+runs_typical/*/layers.txt
+runs_typical/*/*.bin
+runs_typical/*/*.npy

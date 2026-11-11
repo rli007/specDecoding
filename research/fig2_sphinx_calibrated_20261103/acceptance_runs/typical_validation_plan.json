@@ -1,0 +1,22 @@
+{
+ "_comment": "Fixed 2026-11-10 from the 48-question screen (42 of 47 typical shapes in; the five outstanding are 16-node shapes that cannot lead a 64x64 line) BEFORE any held-out run. Held-out numbers are quoted for these shapes only.",
+ "heldout_questions": "MT-Bench first turns x7..x10 of each category (87-90, 97-100, ..., 157-160): 32 questions, 512-token cap",
+ "typical": {
+  "N64_D7_K10": "screen winner on BF16 / INT8 / NF4 64x64 and INT8 64x128",
+  "N32_D7_K4": "screen winner on NF4 64x128 and NF4 64x256",
+  "N64_D5_K10": "official EAGLE-3 default shape",
+  "N64_D9_K10_spine": "most tokens per round at 64 nodes inside the 64x64 plateau",
+  "N96_D9_K10": "most tokens per round overall"
+ },
+ "greedy": {
+  "N64_D7_K10": "best greedy control on the 64x64 lines, and same-shape control",
+  "N32_D5_K10": "best greedy control on the NF4 iso-area lines",
+  "N64_D5_K10": "official default, same-shape control",
+  "N32_D7_K4": "same-shape control"
+ },
+ "nf4_2x2": {
+  "questions": "87,88,97,98,107,108,117,118,127,128,137,138,147,148,157,158 (16 held-out), 256-token cap",
+  "precision": "sphinx_mixed live (NF4/INT6 target and INT6 drafter), greedy and typical",
+  "shapes": ["N64_D7_K10", "N32_D7_K4"]
+ }
+}

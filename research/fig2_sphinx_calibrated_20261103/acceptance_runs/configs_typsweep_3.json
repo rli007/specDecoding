@@ -1,0 +1,128 @@
+[
+ {
+  "name": "N32_D7_K6",
+  "nodes": 32,
+  "depth": 7,
+  "width": 6
+ },
+ {
+  "name": "N32_D9_K6",
+  "nodes": 32,
+  "depth": 9,
+  "width": 6
+ },
+ {
+  "name": "N32_D11_K6",
+  "nodes": 32,
+  "depth": 11,
+  "width": 6
+ },
+ {
+  "name": "N32_D7_K4",
+  "nodes": 32,
+  "depth": 7,
+  "width": 4
+ },
+ {
+  "name": "N32_D9_K4",
+  "nodes": 32,
+  "depth": 9,
+  "width": 4
+ },
+ {
+  "name": "N32_D11_K4",
+  "nodes": 32,
+  "depth": 11,
+  "width": 4
+ },
+ {
+  "name": "N32_D7_K3",
+  "nodes": 32,
+  "depth": 7,
+  "width": 3
+ },
+ {
+  "name": "N32_D9_K3",
+  "nodes": 32,
+  "depth": 9,
+  "width": 3
+ },
+ {
+  "name": "N32_D11_K3",
+  "nodes": 32,
+  "depth": 11,
+  "width": 3
+ },
+ {
+  "name": "N32_D9_K2",
+  "nodes": 32,
+  "depth": 9,
+  "width": 2
+ },
+ {
+  "name": "N32_D11_K2",
+  "nodes": 32,
+  "depth": 11,
+  "width": 2
+ },
+ {
+  "name": "N16_D7_K4",
+  "nodes": 16,
+  "depth": 7,
+  "width": 4
+ },
+ {
+  "name": "N16_D9_K4",
+  "nodes": 16,
+  "depth": 9,
+  "width": 4
+ },
+ {
+  "name": "N16_D11_K4",
+  "nodes": 16,
+  "depth": 11,
+  "width": 4
+ },
+ {
+  "name": "N16_D7_K3",
+  "nodes": 16,
+  "depth": 7,
+  "width": 3
+ },
+ {
+  "name": "N16_D9_K3",
+  "nodes": 16,
+  "depth": 9,
+  "width": 3
+ },
+ {
+  "name": "N16_D11_K3",
+  "nodes": 16,
+  "depth": 11,
+  "width": 3
+ },
+ {
+  "name": "N16_D7_K2",
+  "nodes": 16,
+  "depth": 7,
+  "width": 2
+ },
+ {
+  "name": "N16_D9_K2",
+  "nodes": 16,
+  "depth": 9,
+  "width": 2
+ },
+ {
+  "name": "N16_D11_K2",
+  "nodes": 16,
+  "depth": 11,
+  "width": 2
+ },
+ {
+  "name": "N16_D5_K4",
+  "nodes": 16,
+  "depth": 5,
+  "width": 4
+ }
+]

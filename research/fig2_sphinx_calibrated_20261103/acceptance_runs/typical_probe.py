@@ -40,10 +40,16 @@ def stats(d):
     rounds = len(steps)
     contested = sum(s["greedy_contested"] for s in steps)
     extended = [s["raw_appended"] - s["greedy_appended"] for s in steps if s["raw_appended"] > s["greedy_appended"]]
+    # A round can only be a *waived miss* if greedy stopped at a contested node; a longer typical
+    # path after an uncontested greedy stop is a switch to another branch.  Review 2026-11-10:
+    # the first version divided all extended rounds by contested rounds and overstated the rate.
+    waived = [s["raw_appended"] - s["greedy_appended"] for s in steps
+              if s["raw_appended"] > s["greedy_appended"] and s["greedy_contested"]]
     relaxed = sum(s["relaxed_tokens"] for s in steps)
     cap = sum(s["raw_appended"] >= s["tree_max_depth"] + 1 for s in steps)
     return {"rounds": rounds, "tokens": tokens, "tpr": tokens / rounds, "contested": contested,
             "extended": len(extended), "extra": sum(extended) / len(extended) if extended else 0.0,
+            "waived": len(waived), "switch_tokens_pct": 100 * (sum(extended) - sum(waived)) / sum(extended) if extended else 0.0,
             "relaxed": relaxed, "cap": cap,
             "equal": sum(r["greedy_equal"] for r in d["records"]), "questions": len(d["records"]),
             "prefix": sum(r["matching_prefix"] for r in d["records"]) / len(d["records"])}
@@ -57,9 +63,10 @@ def main():
     G, T = load(own.greedy), load(own.typical)
     rule = next(iter(T.values())).get("typical")
     print(f"typical rule: {rule}")
-    print("\n| depth | greedy tok/round | lossless | typical tok/round | gain | contested misses | waived (x) | extra tok per waive | "
+    print("\n| depth | greedy tok/round | lossless | typical tok/round | gain | contested misses | waived, upper bound | "
+          "extra tokens from branch switches | extra tok per longer round | "
           "non-argmax tokens | rounds at cap g -> t | mean matching prefix |")
-    print("|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    print("|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     S = {}
     for depth in sorted(G):
         g, t = stats(G[depth]), stats(T[depth]) if depth in T else None
@@ -67,7 +74,7 @@ def main():
         if t is None:
             continue
         print(f"| {depth} | {g['tpr']:.3f} | {g['equal']}/{g['questions']} | {t['tpr']:.3f} | {100 * (t['tpr'] / g['tpr'] - 1):+.1f}% | "
-              f"{t['contested']} of {t['rounds']} | {100 * t['extended'] / t['contested']:.1f}% | {t['extra']:.2f} | "
+              f"{t['contested']} of {t['rounds']} | {100 * t['waived'] / t['contested']:.1f}% | {t['switch_tokens_pct']:.0f}% | {t['extra']:.2f} | "
               f"{100 * t['relaxed'] / t['tokens']:.1f}% | {100 * g['cap'] / g['rounds']:.0f}% -> {100 * t['cap'] / t['rounds']:.0f}% | "
               f"{t['prefix']:.0f} of {t['tokens'] / t['questions']:.0f} |")
     base = {p: S[min(S)][0]["tpr"] / (c[0] + min(S) * c[1] + c[2]) for p, c in COSTS.items()}

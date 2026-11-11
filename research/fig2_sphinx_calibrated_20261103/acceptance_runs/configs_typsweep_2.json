@@ -1,0 +1,95 @@
+[
+ {
+  "name": "N64_D5_K4",
+  "nodes": 64,
+  "depth": 5,
+  "width": 4
+ },
+ {
+  "name": "N64_D7_K4",
+  "nodes": 64,
+  "depth": 7,
+  "width": 4
+ },
+ {
+  "name": "N64_D9_K4",
+  "nodes": 64,
+  "depth": 9,
+  "width": 4
+ },
+ {
+  "name": "N64_D11_K4",
+  "nodes": 64,
+  "depth": 11,
+  "width": 4
+ },
+ {
+  "name": "N64_D9_K3",
+  "nodes": 64,
+  "depth": 9,
+  "width": 3
+ },
+ {
+  "name": "N64_D11_K3",
+  "nodes": 64,
+  "depth": 11,
+  "width": 3
+ },
+ {
+  "name": "N64_D9_K10_spine",
+  "nodes": 64,
+  "depth": 9,
+  "width": 10,
+  "spine": true
+ },
+ {
+  "name": "N64_D11_K4_spine",
+  "nodes": 64,
+  "depth": 11,
+  "width": 4,
+  "spine": true
+ },
+ {
+  "name": "N32_D9_K6_spine",
+  "nodes": 32,
+  "depth": 9,
+  "width": 6,
+  "spine": true
+ },
+ {
+  "name": "N32_D5_K10",
+  "nodes": 32,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N32_D7_K10",
+  "nodes": 32,
+  "depth": 7,
+  "width": 10
+ },
+ {
+  "name": "N32_D9_K10",
+  "nodes": 32,
+  "depth": 9,
+  "width": 10
+ },
+ {
+  "name": "N8_D6_K1",
+  "nodes": 8,
+  "depth": 6,
+  "width": 1
+ },
+ {
+  "name": "N10_D8_K1",
+  "nodes": 10,
+  "depth": 8,
+  "width": 1
+ },
+ {
+  "name": "N12_D10_K1",
+  "nodes": 12,
+  "depth": 10,
+  "width": 1
+ }
+]

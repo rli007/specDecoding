@@ -1,0 +1,73 @@
+{
+  "status": "complete",
+  "kind": "eagle3_frontier",
+  "mode": "frontier",
+  "width": 4,
+  "precision": "nf4",
+  "qconfig": "mxlut4_int6_e5m3_a_int6",
+  "context": 1024,
+  "cache_slots": 2048,
+  "include_logsoftmax": true,
+  "hardware": {
+    "array": "64,128",
+    "bandwidth": 64.0,
+    "dram_latency": 100.0,
+    "frequency": 1.0,
+    "vector_width": 128,
+    "mvu_width": 256,
+    "scratchpad": 2097152,
+    "num_banks": 16,
+    "bank_width": 128,
+    "input_buffer": 512,
+    "weight_buffer": 1152,
+    "accum_buffer": 512,
+    "double_buffered_l2": true,
+    "double_buffered_accum": true,
+    "extra_compiler_flag": []
+  },
+  "compiler": {
+    "path": "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+    "commit": "db08440dba23e82e7c692e43519a01bf71794a9d",
+    "dirty": true,
+    "dirty_files": [
+      "M src/voyager_compiler/codegen/transform/tiling/tiler.py"
+    ],
+    "diff_sha256": "88c4f1ff91273da0dd5dbeffe85338b6b32260edf4bc79cafe8d4eb1c603191d"
+  },
+  "environment": {
+    "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:11:29) [Clang 20.1.8 ]",
+    "platform": "macOS-15.7.3-arm64-arm-64bit-Mach-O",
+    "argv": [
+      "profile_eagle3_drafter.py",
+      "--compiler-root",
+      "../../scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--output",
+      "runs_typical/eagle_frontier_nf4_w4_c128",
+      "--mode",
+      "frontier",
+      "--width",
+      "4",
+      "--array",
+      "64,128",
+      "--mvu-width",
+      "256"
+    ],
+    "torch": "2.12.1",
+    "torchao": "0.17.0",
+    "transformers": "5.13.0",
+    "numpy": "2.3.5"
+  },
+  "weights": "seeded random, official EAGLE-3 8B adapter shapes; cost only",
+  "simplifications": [
+    "embeddings precomputed (gather DMA excluded)",
+    "draft cache rebuilt per step excluded",
+    "target feature export excluded"
+  ],
+  "elapsed_seconds": 34.18276583299985
+}

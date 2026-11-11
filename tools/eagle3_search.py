@@ -88,45 +88,87 @@ def allocate_cache(model, length=4096):
     model.ea_layer.reset_kv()
 
 
-def evaluate_typical(logits, candidates, temperature, threshold, alpha):
+def evaluate_typical(logits, candidates, temperature, threshold, alpha, retrieve=None):
     """Medusa's typical acceptance on EAGLE candidate rows (lossy).
 
     A drafted token is accepted when the target, at ``temperature``, gives it
     more than ``min(threshold, alpha * exp(-entropy))``; a round keeps the
     longest accepted prefix and, among ties, the most likely row (Medusa
     ``evaluate_posterior``, typical branch).  The token after the accepted
-    path stays the target's argmax.  Also returns the accepted length greedy
-    matching would have reached on the same logits and whether that greedy
-    stop was contested (the tree held a child of the last greedy-accepted
-    node), so a run measures the share of contested misses the rule waives.
+    path stays the target's argmax.  ``temperature=None`` evaluates greedy
+    matching and only fills the diagnostics.
+
+    Returns ``best, accept, next_logits, info``.  ``info`` records, on the
+    same tree logits: what greedy matching would have accepted and whether
+    that stop was contested (the tree held a child of the last
+    greedy-accepted node); whether the chosen row shares greedy's accepted
+    prefix (a longer round that does not is a branch switch, not a waived
+    miss); whether the chosen stop was contested; per accepted drafted token
+    whether it was not the target's argmax, how many of those tie the row
+    maximum exactly (BF16 logit ties), the rank and temperature-1 probability
+    of each non-argmax token, and the summed temperature-1 log-probability of
+    the accepted drafted tokens.
+
+    ``retrieve`` (the row -> tree-node index table) lets probabilities and
+    entropy be computed once per tree node instead of once per row slot; the
+    result is identical.
     """
     import torch
     cand = candidates[:, 1:].to(logits.device)
     valid = cand >= 0                     # padded path slots are -1
-    top = logits[:, :-1].argmax(-1)
+    body = logits[:, :-1]
+    top = body.argmax(-1)
     greedy_lengths = torch.cumprod((cand == top).int(), 1).sum(1)
     greedy = int(greedy_lengths.max())
     greedy_best = int(greedy_lengths.argmax())
-    contested = False
-    if greedy + 1 < candidates.shape[1]:
-        same = (candidates[:, :greedy + 1] == candidates[greedy_best, :greedy + 1]).all(1)
-        contested = bool((candidates[same, greedy + 1] >= 0).any())
+
+    def contested_after(row, length):
+        if length + 1 >= candidates.shape[1]:
+            return False
+        same = (candidates[:, :length + 1] == candidates[row, :length + 1]).all(1)
+        return bool((candidates[same, length + 1] >= 0).any())
+
+    info = {"greedy": greedy, "greedy_contested": contested_after(greedy_best, greedy)}
     if temperature is None:
         best = torch.tensor(greedy_best if greedy else 0, dtype=torch.long, device=candidates.device)
-        return best, greedy_lengths.max(), logits[best, greedy], greedy, contested, 0
-    prob = torch.softmax(logits[:, :-1].float() / temperature, -1)
-    cand_prob = torch.gather(prob, -1, cand.clamp_min(0).unsqueeze(-1)).squeeze(-1)
-    entropy = -(prob * torch.log(prob + 1e-5)).sum(-1)
-    limit = torch.minimum(torch.full_like(entropy, threshold), torch.exp(-entropy) * alpha)
-    lengths = torch.cumprod(((cand_prob > limit) & valid).int(), 1).sum(1)
-    accept = lengths.max()
-    if accept == 0:
-        best = torch.tensor(0, dtype=torch.long, device=candidates.device)
+        accept = greedy_lengths.max()
     else:
-        rows = torch.where(lengths == accept)[0]
-        best = rows[torch.log(cand_prob[rows, :accept]).sum(-1).argmax()].to(torch.long)
-    relaxed = int((cand[best, :accept] != top[best, :accept]).sum())
-    return best, accept, logits[best, accept], greedy, contested, relaxed
+        rows_n, slots = cand.shape
+        if retrieve is None:
+            keys = torch.arange(rows_n * slots, device=logits.device).reshape(rows_n, slots)
+        else:
+            keys = retrieve[:, :-1].to(logits.device)
+        nodes, inverse = torch.unique(keys, return_inverse=True)
+        flat = inverse.reshape(-1)
+        first = torch.full((nodes.numel(),), flat.numel(), dtype=torch.long, device=logits.device)
+        first.scatter_reduce_(0, flat, torch.arange(flat.numel(), device=logits.device), reduce="amin")
+        prob = torch.softmax(body.reshape(rows_n * slots, -1)[first].float() / temperature, -1)   # [nodes, vocab]
+        entropy = -(prob * torch.log(prob + 1e-5)).sum(-1)
+        limit = torch.minimum(torch.full_like(entropy, threshold), torch.exp(-entropy) * alpha)
+        cand_prob = prob[inverse, cand.clamp_min(0)]
+        lengths = torch.cumprod(((cand_prob > limit[inverse]) & valid).int(), 1).sum(1)
+        accept = lengths.max()
+        if accept == 0:
+            best = torch.tensor(0, dtype=torch.long, device=candidates.device)
+        else:
+            rows = torch.where(lengths == accept)[0]
+            best = rows[torch.log(cand_prob[rows, :accept]).sum(-1).argmax()].to(torch.long)
+    row, n = int(best), int(accept)
+    picked = body[row, :n].float()
+    tokens = cand[row, :n]
+    token_logit = picked.gather(-1, tokens.unsqueeze(-1)).squeeze(-1) if n else picked.new_zeros(0)
+    relaxed_mask = tokens != top[row, :n]
+    logp = token_logit - torch.logsumexp(picked, -1) if n else token_logit
+    ranks = (picked > token_logit.unsqueeze(-1)).sum(-1) if n else token_logit.long()
+    info.update(
+        on_greedy_path=bool((candidates[row, :greedy + 1] == candidates[greedy_best, :greedy + 1]).all()),
+        contested=contested_after(row, n),
+        relaxed_mask=relaxed_mask.tolist(),
+        tie_tokens=int((relaxed_mask & (token_logit == picked.max(-1).values)).sum()) if n else 0,
+        relaxed_detail=[[int(r), round(float(q), 4)] for r, q, m in
+                        zip(ranks.tolist(), logp.exp().tolist(), relaxed_mask.tolist()) if m],
+        logprob_sum=float(logp.sum()) if n else 0.0)
+    return best, accept, logits[best, accept], info
 
 
 def generate(model, prompt_ids, config, maximum, stops, typical=None):
@@ -166,10 +208,9 @@ def generate(model, prompt_ids, config, maximum, stops, typical=None):
         candidates = padded[0, retrieve]
         if typical is None:
             best, accepted, next_logits = evaluate_posterior(tree_logits, candidates, None)
-            _, _, _, greedy_accept, contested, relaxed = evaluate_typical(tree_logits, candidates, None, 0, 0)
+            _, _, _, info = evaluate_typical(tree_logits, candidates, None, 0, 0)
         else:
-            best, accepted, next_logits, greedy_accept, contested, relaxed = evaluate_typical(
-                tree_logits, candidates, *typical)
+            best, accepted, next_logits, info = evaluate_typical(tree_logits, candidates, *typical, retrieve=retrieve)
         raw_count = int(accepted) + 1
         count = min(raw_count, maximum - (ids.shape[1] - prompt_length))
         block = candidates[best, :count]
@@ -194,8 +235,14 @@ def generate(model, prompt_ids, config, maximum, stops, typical=None):
                      "raw_appended": raw_count, "tree_max_depth": int(positions.max()),
                      "candidate_pool": chosen["width"] + actual_depth*chosen["width"]**2,
                      "draft_speculative_slots": actual_depth*chosen["width"],
-                     "recent_before": recent, "greedy_appended": greedy_accept + 1,
-                     "greedy_contested": contested, "relaxed_tokens": relaxed})
+                     "recent_before": recent, "greedy_appended": info["greedy"] + 1,
+                     "greedy_contested": info["greedy_contested"],
+                     # diagnostics over the tokens actually emitted (block[0] is the argmax root)
+                     "relaxed_tokens": sum(info["relaxed_mask"][:count - 1]),
+                     "on_greedy_path": info["on_greedy_path"], "contested": info["contested"],
+                     "tie_tokens": info["tie_tokens"], "relaxed_detail": info["relaxed_detail"],
+                     "logprob_sum": info["logprob_sum"], "drafted_accepted": int(accepted),
+                     "stop_relaxed": bool(count >= 2 and int(block[-1]) in stops and info["relaxed_mask"][count - 2])})
         recent = .75*recent + .25*raw_count
         if int(block[-1]) in stops:
             break
@@ -326,10 +373,14 @@ def main():
     parser.add_argument("--quantization-maps", type=Path)
     parser.add_argument("--reference-source", type=Path)
     parser.add_argument("--verify-bound", type=int,default=0)
+    parser.add_argument("--no-baseline", action="store_true",
+                        help="skip the sequential greedy reference (matching_prefix / greedy_equal become meaningless)")
     parser.add_argument("--typical", default=None,
                         help="temperature,threshold,alpha: Medusa typical acceptance on the live path (lossy), e.g. 0.7,0.09,0.3")
     args = parser.parse_args()
     typical = tuple(map(float, args.typical.split(','))) if args.typical else None
+    if typical and typical[0] <= 0:
+        raise ValueError('--typical needs a temperature above 0 (use greedy acceptance instead)')
     if typical and args.oracle:
         raise ValueError('Typical acceptance changes the output; it needs live verification, not oracle replay')
     import urllib.request
@@ -415,7 +466,7 @@ def main():
                 tokens,features = reference_features(model,ids,args.max_tokens,stops)
                 torch.save(features,feature_file)
             else:
-                tokens = baseline(model,ids,args.max_tokens,stops)
+                tokens = [] if args.no_baseline else baseline(model,ids,args.max_tokens,stops)
             references[qid] = {"tokens": tokens,
                                "prompt_ids": ids[0].tolist(), "category": question["category"]}
             write_json(baseline_file, references)
@@ -425,6 +476,10 @@ def main():
     for config in configs:
         output = args.output / (config["name"] + ".json")
         if output.exists() and json.loads(output.read_text()).get("status") == "complete":
+            done = json.loads(output.read_text())
+            rule = dict(zip(("temperature","threshold","alpha"),typical)) if typical else None
+            if done.get("typical") != rule or done.get("precision") != args.precision or done.get("max_tokens") != args.max_tokens:
+                raise ValueError(f"{output} holds a different rule, precision or token cap; use a fresh stage")
             print("REUSE", config["name"], flush=True)
             continue
         records = []

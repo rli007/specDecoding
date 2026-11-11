@@ -1,0 +1,26 @@
+[
+ {
+  "name": "N64_D7_K10",
+  "nodes": 64,
+  "depth": 7,
+  "width": 10
+ },
+ {
+  "name": "N32_D5_K10",
+  "nodes": 32,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N64_D5_K10",
+  "nodes": 64,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N32_D7_K4",
+  "nodes": 32,
+  "depth": 7,
+  "width": 4
+ }
+]
