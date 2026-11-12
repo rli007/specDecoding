@@ -1,174 +1,129 @@
 # DSE vision and roadmap
 
-November 3, 2026 · Proposed direction and execution plan
+November 3, 2026 · Updated with the user's scope decisions
 
-**The destination: explain the tradeoffs, then recommend configurations.** Given a model, workload, hardware configuration, and quality budget, the framework should identify an efficient decoding configuration, explain why it works, and show which hardware changes would improve it.
+**The destination: characterize quantization and decoding tradeoffs on Sphinx, explain them, and recommend configurations according to the user's priorities.** Keep latency, energy, memory, and quality as separate outputs so the same evidence can answer different optimization questions.
 
-The Sphinx study is the first complete example of this capability. The broader destination includes precision allocation, execution mapping, and hardware design across a defined family of accelerators.
+## 1. Decisions we have made
 
-## 1. What the finished framework should do
-
-It should answer three connected questions:
-
-| Question | Useful answer |
-| --- | --- |
-| **What should I run on this hardware?** | Sequential decoding, chain SD, or tree SD; draft/tree settings; supported precisions; execution mapping. Include sequential decoding in every comparison. |
-| **Why is that the right choice?** | A breakdown connecting useful output to drafting, verification, internal weight delivery, memory traffic, and state/control costs. Identify the resource or dependency limiting improvement. |
-| **What should I change?** | Compare a larger tree, a different precision assignment, a schedule change, and an additional hardware resource. State the expected benefit, resource cost, and evidence needed to trust it. |
-
-For example, a researcher could ask: “For Llama-3.1-8B-Instruct at batch one and this context length, under my quality and memory limits, what should Sphinx run? Would wider weight delivery change the answer?” The output should contain:
-
-- A recommended configuration and its closest alternatives.
-- Predicted time per committed token, memory use, and measured quality relative to the declared reference.
-- The reason for the ranking, including how many proposals become useful output.
-- Sensitivity to selected hardware changes, with each configuration retuned after the change.
-- Uncertainty and evidence labels; when the ranking is unresolved, the next experiment needed to resolve it.
-
-This example specifies the desired output; it is not a finding about which configuration wins.
-
-There are two uses of the same model. **Deployment tuning** holds hardware fixed and chooses software settings. **Hardware exploration** compares feasible hardware candidates, finding the best software settings for each under explicit resource budgets. Matching weight bandwidth alone does not establish equal area or energy.
-
-## 2. The central research idea
-
-Connect **how much useful output a configuration produces** with **what its actual execution costs**. Acceptance alone cannot choose a configuration; tensor cost alone cannot either.
-
-For the first, batch-one version:
-
-```text
-time per committed token = total decode elapsed time / total committed tokens
-```
-
-Count drafting, verification, carry/catch-up, cache maintenance, selection, and control. Account for overlapping work through its dependencies. Aggregate total time and total tokens rather than averaging per-round ratios. Report prefill separately.
-
-Two explanations should meet in every result:
-
-- **Useful-output explanation:** where proposals succeed, where they fail, and whether additional depth or width earns more committed tokens.
-- **Execution explanation:** which operations run, on which engine, with what data movement, padding, stalls, and serial dependencies.
-
-The current weight-delivery hypothesis is a strong starting point to test. The framework must also explain the result if recalibration changes that hypothesis or if attention, drafting, or control becomes dominant.
-
-Target quality and draft acceptance remain separate. Changing target precision changes the numerical reference and requires quality evaluation. Changing draft precision changes proposal cost and agreement with that reference. Every decoding-method comparison fixes its target numerical contract.
-
-## 3. A small first version with a clear boundary
-
-| Dimension | First working version | Add after it works |
+| Dimension | First version | Possible extension |
 | --- | --- | --- |
-| Model | One pinned Llama-3.1-8B-Instruct target and compatible trained drafters | A second model family to test transfer |
-| Workload | Batch one, greedy decoding, one fixed context/length policy, separate development and final prompts | Long contexts, multiple request batches, serving latency constraints |
-| Methods | Sequential, conventional chain SD, EAGLE-3 tree SD | Additional methods only when they test a new mechanism |
-| Precision | BF16 reference; existing NF4/INT6 path when its numerical and cost contracts pass | Precision by role, then selected layer groups; KV precision and other validated formats |
-| Hardware | One explicit Sphinx configuration, with unresolved parameters represented as alternative assumptions | Controlled resource perturbations, then additional coherent hardware configurations |
-| Selection | A small enumerated candidate set and an interpretable selector | Broader search and, if justified, runtime adaptation |
+| Hardware | One explicit Sphinx configuration; unresolved hardware assumptions remain visible | Another accelerator if the additional validation is modest |
+| Models | One Llama-3.1-8B-Instruct target; one conventional drafter and one compatible EAGLE-3 adapter | Additional models only after the first comparison works |
+| Workload | A spread of writing, conversational/roleplay, reasoning, math, and coding questions; batch one and greedy decoding initially | Longer contexts and request batching |
+| Quantization | A small set of complete, explicitly defined target/draft presets | Precision by selected layer or operation |
+| Decoding | Sequential, chain SD, and EAGLE-3, with a few length/tree settings | Additional policies when evidence justifies them |
+| Outputs | Latency, memory, quality, and energy with explicit coverage | More detailed serving objectives |
+| Recommendation | Explain useful alternatives and select under a user's constraints | More sophisticated search if the candidate space becomes costly |
 
-Start with a scriptable evaluator and readable reports. Existing collection and profiling scripts already supply much of the machinery.
+Hardware redesign is outside the main deliverable. Hardware sensitivity checks can help explain results or bracket an uncertain parameter without turning into a new chip-design project.
 
-The minimum implementation has five parts:
+## 2. What the framework should answer
 
-1. **Experiment specification:** model revisions, workload, numerical rules, hardware, and candidate settings.
-2. **Behavior measurements:** proposals, accepted/committed tokens, quality, and exactness checks.
-3. **Execution costs:** actual shapes, schedules, and component costs with calibration coverage.
-4. **Common evaluator:** joins compatible measurements and costs into one result per configuration.
-5. **Selector and report:** ranks valid candidates, explains tradeoffs, and requests more evidence near uncertain choices.
+A user should be able to ask:
 
-Reuse behavior traces across hardware settings only when the numerical execution and proposal policy remain equivalent. Changes to target/draft precision, context, or proposal construction can require new traces. Evidence type belongs to each quantity: a result can combine measured acceptance with modeled latency; oracle replay needs its own label.
+- What is the fastest valid configuration within my memory and quality limits?
+- Which configuration uses the least energy while meeting my response-time requirement?
+- Which setups offer useful compromises, and why does the preferred setup change with the workload or constraints?
 
-## 4. Six milestones
+The output is a small set of **non-dominated configurations**: each offers an advantage that cannot be improved without sacrificing another measured characteristic. This is the tradeoff frontier. A constraint-based recommendation selects from it; there need not be one universal winner.
 
-Each milestone ends in something small enough to inspect in one meeting.
-
-### 1 — Establish a reference we can trust
-
-**Question:** Are we comparing the same system, and do we understand what the numbers mean?
-
-Freeze the model, workload splits, hardware assumptions, compiler identity, and numerical rules. Reproduce a few historical canaries before updating the compiler. Check representative single-row and multi-row target and drafter paths against available calibration evidence. Compare the acceptance quantizer with the compiler's actual grouping, rounding, and scale rules before attributing divergence to hardware.
-
-**Deliverable:** one reference manifest, a compact cost/calibration table, and a numerical-validity report.
-
-**Done when:** repeated anchor runs are reproducible; changes from historical estimates are explained; every important cost is either supported or explicitly bounded. BF16 provides the initial valid decoding reference. Quantized packed verification enters the recommendation set only after its declared contract passes.
-
-**If blocked:** preserve an uncertainty band for uncalibrated hardware paths. Timebox the quantizer diagnosis; BF16 work continues while quantized acceptance remains labeled oracle replay or unresolved.
-
-### 2 — Explain one complete comparison
-
-**Question:** At this one setting, where does each method spend time and gain useful tokens?
-
-Use the same target and prompts for sequential decoding, a small chain-length screen, and a small tree screen. Collect acceptance distributions and physical work counts. Join them with full-round costs, including carry and state/control work. Use actual committed counts at EOS and the output cap.
-
-**Deliverable:** one comparison table, one phase breakdown, and one accepted-length plot.
-
-**Done when:** each method's time per committed token can be traced to its inputs, and the ranking has an explanation. Unmeasured overhead must be bounded; if that bound changes the winner, resolving it becomes the next task.
-
-This is the first useful version of the framework, even before automated search.
-
-### 3 — Find where the decision changes
-
-**Question:** Which interactions actually change the best configuration?
-
-Vary speculation size, supported precision, DRAM bandwidth, and internal weight delivery around the reference. Use small screens to identify transitions, then targeted combinations near those transitions. Follow with selected array/engine changes when the cost model supports them. Reuse compatible acceptance measurements.
-
-**Deliverable:** a small decision map: best valid configuration, underlying bottleneck, and uncertainty for each setting.
-
-**Done when:** meaningful changes in ranking are reproduced, or the evidence supports a stable default over the tested range. Explain the mechanism and check the closest alternative. A stable winner is a useful result; it reduces the case for a complicated selector.
-
-### 4 — Choose well with fewer expensive evaluations
-
-**Question:** Can the framework recover good choices without evaluating everything?
-
-Build the simplest selector that the decision map supports: prune invalid configurations, use calibrated costs and acceptance estimates to rank candidates, then spend additional evaluations on uncertain competitors. Keep a small fully evaluated space as the reference. Hold out both prompts and combinations of hardware/workload settings.
-
-Compare against a fixed default, a simple bytes/operations cost model, and random candidate selection at equal evaluation budgets. Count calibration, numerical collection, and compiler work; report initial setup cost separately from reuse across later queries.
-
-**Deliverable:** selected-configuration performance gap versus evaluation cost, with held-out results and failures.
-
-**Done when:** the selector meets a predeclared decision-quality target or the report identifies where a simpler baseline is sufficient. A proposed target is within **5% of the best enumerated valid configuration on at least 90% of held-out settings**, using **at most 25% of the candidate evaluations**. These are design goals, not results; freeze them before final testing, report worst-case gaps, and include calibration cost and uncertainty alongside them.
-
-This milestone establishes the DSE contribution. The claim is bounded by the evaluated candidate space and the validity of the cost model.
-
-### 5 — Use the diagnosis to improve a design
-
-**Question:** Which change buys the most useful performance under a defensible resource budget?
-
-Choose one intervention supported by the map: weight-feed changes, shared-load multi-vector execution, engine mapping, or a precision change. Compare against retuned software baselines and alternative uses of the same resources. Include the extra buffers, ports, accumulators, conversion, or control the intervention needs.
-
-**Deliverable:** one architectural or scheduling recommendation with end-to-end benefit, resource cost, and regimes where it helps or fails.
-
-**Done when:** the benefit survives complete-round accounting and fresh workloads. Label modeled designs and resource proxies explicitly; seek stronger hardware validation for the selected intervention.
-
-### 6 — Expand one dimension at a time
-
-**Question:** How much of the explanation transfers beyond the first study?
-
-Recommended order: longer contexts and KV effects; precision by role and selected layer groups; request batching and serving; another coherent hardware configuration or model family. Revise the order if earlier evidence identifies a stronger opportunity.
-
-**Deliverable:** an expanded decision map, with a held-out check for each extension and a record of where the model required changes.
-
-**Done when, per extension:** the new dimension changes a useful decision or establishes a meaningful transfer boundary. Serving introduces aggregate throughput under per-request latency constraints; batch-one time per token does not establish serving performance.
-
-## 5. The next three work sessions
-
-| Session | Work | Result to review |
-| --- | --- | --- |
-| **1. Freeze the first question** | Write the reference manifest and candidate list; select the quality metric/tolerance and data splits; record which hardware facts remain unresolved. Use the existing October/September configurations as provenance, not interchangeable baselines. | A one-page experiment specification and a short list of evidence gaps. |
-| **2. Reproduce the anchors** | Reproduce historical target/drafter canaries; inspect calibration coverage and compiler compatibility; reproduce the small quantization counterexample and compare semantics. | Pass/fail table and the exact next repair or missing calibration item. |
-| **3. Connect one complete round** | Trace one valid sequential, chain, and EAGLE run into the same result schema; include every phase and evidence source. | A working evaluator for the three methods, with uncertainties visible. |
-
-These are bounded work sessions, not a promise that all dependencies clear in three days. Request missing RTL/port information from the lab when it blocks a specific conclusion; continue independent BF16 and evaluator work meanwhile.
-
-For one researcher, a provisional allowance is **2–3 active weeks for milestone 1, 1–2 for milestone 2, 2–3 for milestone 3, and 1–2 for milestone 4**: roughly **6–10 active weeks to a bounded DSE demonstration**. This assumes usable compute access and a workable compiler path. External calibration delays and an unresolved quantized verifier can extend the schedule or narrow the demonstrated scope. Allow another 2–4 weeks for one intervention; expansion and paper writing are separate. Re-estimate after milestone 1.
-
-## 6. How this fits the existing work
-
-The [current testbench inventory](../research_map_20261027/current_testbench.md) identifies the collection, replay, profiling, and cost-join pieces already present. The [November 3 review](formal_intro_review_2026-11-03.md) records that M0 has not run and that historical latencies remain pre-calibration estimates. This roadmap does not turn those estimates into validated results.
-
-Use the detailed [October 28 methods plan](paper_draft_intro_methods_2026-10-28.md) as the experiment backlog:
-
-| This roadmap | Existing experiments |
+| Output | Definition / evidence needed |
 | --- | --- |
-| 1. Trusted reference | G1–G3, M0/M1, quantizer-equivalence check and M2 validity work |
-| 2. Complete comparison | M3, initial M4, M12-lite for each numerical target |
-| 3. Decision map | M5 and M6 v1 |
-| 4. Efficient selection | M6 v2, promoted into the core DSE evaluation |
-| 5. Design intervention | M7 |
-| 6. Expansion | M8/M9, M12, additional models/hardware; M11 where useful |
+| Decode latency | Total decode elapsed time divided by total committed tokens. Prefill is reported separately. |
+| Energy | Total energy in the declared system boundary divided by committed tokens. State component coverage, coefficient sources, and any missing power information. |
+| Memory | Target/draft weights, KV caches, and peak live workspace; report capacity in the relevant memory pools. Cumulative traffic is a separate quantity. |
+| Quality | Change from the numerical reference, reported across question categories with named scoring methods. Exactness against a quantized target is separate from that target's quality. |
 
-The change in priority is deliberate: correctness enters early, and efficient selection becomes essential to the broader DSE vision. The characterization can stand on milestones 1–3; the recommendation framework is demonstrated at milestone 4; a hardware contribution follows at milestone 5.
+Searching configurations produces candidates; measurements and models establish their characteristics. Unknown energy must remain unknown rather than becoming zero. A DRAM-only energy estimate can be informative but is not total system energy. Do not infer equal energy from equal latency.
+
+## 3. How the pieces fit together
+
+The framework joins **behavior measurements** with **execution costs**.
+
+Behavior measurements record actual proposals, accepted and committed tokens, numerical validity, and target quality. Execution costs record physical shapes, engine mapping, memory traffic, peak storage, phase timing, and available energy estimates. Their common evaluator produces one result per compatible configuration and workload.
+
+Include drafting, verification, carry/catch-up, cache maintenance, selection, and control. Account for overlap through dependencies. Aggregate total time and tokens, rather than averaging per-round ratios. Record initial/final-round and EOS handling explicitly.
+
+Changing target precision changes the reference model and requires quality evaluation. Once exact decoding equivalence is established, different speculative settings against that same numerical target can reuse its task-quality measurements. Their draft settings still require acceptance and cost measurements.
+
+The weight-delivery mechanism is one explanation the model should test. Other limiting terms may include attention, serial drafting, state updates, and control. Recommendations should remain valid when the dominant term changes.
+
+Use the existing collectors and profilers, with a shared experiment specification and result table. A scriptable evaluator and a small exhaustive search are sufficient for the first working version.
+
+## 4. Six bounded milestones
+
+### 1 — Freeze the pilot and audit existing evidence
+
+Write one manifest for hardware, model/tokenizer revisions, numerical rules, workload splits, and complete precision presets. Record which settings execute on Sphinx, which are modeled controls, and which are unsupported.
+
+Reuse the new November 3 compiler campaign. Audit calibration coverage, the unresolved MVU feed assumption, one-/two-layer extrapolation, and layout-specific costs. Compile only missing shapes after the manifest is fixed.
+
+**Deliverable:** a six-row candidate list and a cost/validity coverage table. **Done when:** every pilot row has a clear path to compatible measurements, supported costs, and explicit uncertainty.
+
+### 2 — Make the three decoding paths comparable
+
+Check live sequential, chain, and EAGLE decoding against the same numerical reference. Begin with BF16, then check the existing NF4/INT6 path. Compare the acceptance quantizer with compiler semantics and test rejection, EOS, cache state, and branch isolation.
+
+Use diverse development questions. Existing replay traces remain valuable diagnostic data, with their original provenance and fidelity labels.
+
+**Deliverable:** three valid BF16 rows, followed by the quantized rows that pass. **Done when:** correctness status is explicit for every candidate. Quantized oracle acceptance can support diagnosis but cannot certify a deployed lossless recommendation.
+
+### 3 — Produce one complete comparison
+
+Join observed rounds with target/draft/carry costs and the remaining state/control work. Add peak-memory accounting and quality for each target numerical configuration. Export the available energy components and identify missing power inputs or system costs.
+
+**Deliverable:** one table with time/token, memory, quality by category, energy coverage, validity, and evidence provenance. **Done when:** each ranking can be explained and uncertainties that could reverse it are visible.
+
+This is the first useful version of the framework.
+
+### 4 — Explore complete presets and build the frontier
+
+Vary a few chain lengths, EAGLE settings, and supported whole-model target/draft precision presets. Keep the hardware basis fixed. Use paired questions and compatible numerical/cost bases across comparisons. Allow sequential decoding to win.
+
+**Deliverable:** tradeoff plots and non-dominated configurations, with bottleneck explanations and category breakdowns. **Done when:** added candidates either improve a useful tradeoff or are shown to be dominated within the tested space. Include total energy as an optimization dimension only where coverage supports it.
+
+### 5 — Validate recommendations
+
+Freeze selected configurations and evaluate them on questions withheld from development and selection. Test several explicit constraint queries, such as minimum latency under memory and quality limits. Compare each recommendation with the best feasible configuration in the bounded evaluated space, accounting for uncertainty and infeasible queries.
+
+**Deliverable:** held-out recommendation results and documented failure cases. **Done when:** decisions generalize adequately for the stated use case, or the limitations and additional evidence needed are clear.
+
+If exhaustive evaluation becomes too expensive, add an efficient selector and compare its decision quality and total evaluation cost against simple baselines. This is an extension, not a requirement to invent a search algorithm before the evaluator works.
+
+### 6 — Go deeper only where the evidence points
+
+First consider selected layer/operator precision changes and longer-context/KV effects. An additional accelerator is optional and requires its own numerical, schedule, and cost validation. Hardware redesign remains a separate possible project.
+
+**Deliverable:** one useful extension at a time. **Done when:** the extension adds a meaningful choice or identifies a limit of the existing explanation.
+
+## 5. The first concrete pilot
+
+Proposed starting settings, not assumed optima:
+
+| Target preset | Sequential | Conventional chain | EAGLE-3 |
+| --- | --- | --- | --- |
+| BF16 reference | One token per step | Llama-3.2-1B, k=4 | Compatible adapter, N=24/D=5/K=6 |
+| Existing NF4/INT6 preset | Same numerical target contract | Same fixed drafter, k=4 | Same fixed adapter and tree settings |
+
+Fix drafter precision initially and declare KV precision, scaling rules, context policy, and cache capacity. Additional draft-precision presets enter milestone 4. Classify native support and modeled controls explicitly before interpreting the table as a set of deployable Sphinx configurations.
+
+Begin with about 20 development questions spread across five categories to check the pipeline. This is a pilot, not a final evaluation. Freeze larger, disjoint selection and evaluation sets before tuning; previously inspected prompts are development data. Use task-appropriate quality measures and retain category-level results.
+
+The first three work sessions are:
+
+1. **Specification and coverage:** freeze the six cells; inventory the new compiler results, acceptance sources, calibration coverage, and energy inputs.
+2. **Correctness and missing costs:** check live BF16 equivalence and quantizer semantics; identify/compile missing valid shapes. Chain k=4 requires N=5 target verification, absent at this review's inspection.
+3. **One joined table:** connect actual rounds to complete costs, peak memory, quality, and energy coverage. Resolve the largest uncertainty before expanding the search.
+
+Sessions are bounded work packages, not guaranteed one-day completions. Re-estimate effort after the coverage audit. The prior 6–10 week estimate assumed a broader hardware study and an efficient-search contribution; it should not be treated as a deadline for this refined scope.
+
+## 6. Current starting point and supporting notes
+
+The [November 3 compiler campaign](../../research/fig2_sphinx_calibrated_20261103/README.md) now has many completed runs on compiler `db08440`. Therefore the earlier statement that the rerun had not started is outdated. Completion of the broader validation gate still requires checking calibration coverage and the campaign's documented assumptions.
+
+The [current figure composition](../../research/fig2_sphinx_calibrated_20261103/methods.json) uses simplified round costs, including zero controller cost by default and excluded chain catch-up. The [replay provenance note](../../research/fig2_sphinx_calibrated_20261103/eagle3_replay_rows_20261103.md) documents oracle status and differing workload bases. These are inputs to the first audit, not reasons to discard the existing work.
+
+The [testbench inventory](../research_map_20261027/current_testbench.md) identifies reusable collectors and profilers. The [detailed methods backlog](paper_draft_intro_methods_2026-10-28.md) remains useful for individual experiments, but hardware-remedy campaigns and cross-architecture exploration no longer define the main sequence.
+
+The [introduction review](dse_intro_alignment_review_2026-11-03.md) explains how the paper framing should change to match this goal and records the current evidence gaps.

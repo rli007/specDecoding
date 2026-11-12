@@ -8,7 +8,7 @@ one synthesizer, and primary-source verification of the top five threats. Every 
 corrected by them. Upstream Voyager (hardware and compiler) has no commits since the Oct 28 pull; the repo's newest work is
 the Oct 29 cloud-session commits.
 
-> **Applied 2026-11-03:** must-1 through must-10 and should-1 (needed for consistency with must-4) are now in `formal_intro_latex/main.tex`; the bibliography field fixes and the six new entries (SMoLPU, SPEQ, SMART, SpecPIM, GenZ, LLMCompass) are in `references.bib`, with the lab-survey entry commented out. `main.pdf` is stale: no TeX toolchain is installed on this machine, so it was not recompiled. Not applied: should-2 through should-6 and the nice items; the companion-draft changes in section 3; the title.
+> **Applied 2026-11-03:** must-1 through must-10 and should-1 (needed for consistency with must-4) are now in `formal_intro_latex/main.tex`; the bibliography field fixes and the six new entries (SMoLPU, SPEQ, SMART, SpecPIM, GenZ, LLMCompass) are in `references.bib`, with the lab-survey entry commented out. `main.pdf` is stale: no TeX toolchain is installed on this machine, so it was not recompiled. Not applied: should-2 through should-6 and the nice items; the companion-draft changes in section 3; the title. Later on 2026-11-03: the EAGLE-4 citation from the section 4 C2 row was added to the tree-sizer sentence of paragraph 4 (bib key `eagle2026eagle4`, a repository-hosted preprint with no arXiv identifier), and that sentence now also says these methods size the number of verified tokens.
 
 ## 0. Verdict in four lines
 
