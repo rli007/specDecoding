@@ -29,3 +29,7 @@ runs_bw32/*/model.txt
 runs_bw32/*/layers.txt
 runs_bw32/*/*.bin
 runs_bw32/*/*.npy
+
+# The W4A16 job left out of the reduced 32 GB/s set; same artifact rule.
+runs_bw32_unused/*/operations.json
+runs_bw32_unused/*/*.xlsx

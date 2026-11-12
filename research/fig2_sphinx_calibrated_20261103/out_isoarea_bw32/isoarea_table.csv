@@ -1,0 +1,81 @@
+scenario,precision,N,array,target_ms,decode_ms,verify_ratio,tok_s,speedup_vs_bf16_seq,flags
+iso-array 64x64,bf16,16,64x64,508.113,519.512,0.9781,6.628,3.4434,
+iso-array 64x64,bf16,32,64x64,525.063,519.512,1.0107,7.138,3.708,
+iso-array 64x64,bf16,64,64x64,567.857,519.512,1.0931,7.157,3.7183,
+iso-array 64x64,bf16,96,64x64,615.631,519.512,1.185,6.889,3.5791,
+iso-array 64x64,nf4,16,64x64,156.968,148.015,1.0605,20.483,10.6411,oracle
+iso-array 64x64,nf4,32,64x64,169.721,148.015,1.1466,21.024,10.9224,oracle
+iso-array 64x64,nf4,64,64x64,197.948,148.015,1.3373,19.866,10.3206,oracle
+iso-array 64x64,nf4,96,64x64,267.173,148.015,1.805,16.058,8.3424,oracle
+iso-array 64x64,int8,16,64x64,277.206,273.644,1.013,12.261,6.3697,oracle
+iso-array 64x64,int8,32,64x64,290.308,273.644,1.0609,13.152,6.8326,oracle
+iso-array 64x64,int8,64,64x64,321.867,273.644,1.1762,12.839,6.6703,oracle
+iso-array 64x64,int8,96,64x64,355.809,273.644,1.3003,12.079,6.2754,oracle
+iso-array 64x64,nvfp4,16,64x64,401.239,374.717,1.0708,8.904,4.6258,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-array 64x64,nvfp4,32,64x64,429.657,374.717,1.1466,9.215,4.7873,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-array 64x64,nvfp4,64,64x64,487.703,374.717,1.3015,8.834,4.5891,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-array 64x64,nvfp4,96,64x64,575.835,374.717,1.5367,7.858,4.0823,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-area x2 (nf4 64x128),bf16,16,64x64,508.113,519.512,0.9781,6.628,3.4434,
+iso-area x2 (nf4 64x128),bf16,32,64x64,525.063,519.512,1.0107,7.138,3.708,
+iso-area x2 (nf4 64x128),bf16,64,64x64,567.857,519.512,1.0931,7.157,3.7183,
+iso-area x2 (nf4 64x128),bf16,96,64x64,615.631,519.512,1.185,6.889,3.5791,
+iso-area x2 (nf4 64x128),nf4,16,64x128,151.778,147.931,1.026,21.026,10.9234,oracle
+iso-area x2 (nf4 64x128),nf4,32,64x128,165.904,147.931,1.1215,21.407,11.1212,oracle
+iso-area x2 (nf4 64x128),nf4,64,64x128,195.214,147.931,1.3196,20.093,10.4386,oracle
+iso-area x2 (nf4 64x128),nf4,96,64x128,225.805,147.931,1.5264,18.521,9.6221,oracle
+iso-area x2 (nf4 64x128),int8,16,64x128,273.311,273.685,0.9986,12.396,6.4398,oracle
+iso-area x2 (nf4 64x128),int8,32,64x128,288.217,273.685,1.0531,13.227,6.8714,oracle
+iso-area x2 (nf4 64x128),int8,64,64x128,320.789,273.685,1.1721,12.874,6.6882,oracle
+iso-area x2 (nf4 64x128),int8,96,64x128,353.247,273.685,1.2907,12.151,6.3125,oracle
+iso-area x2 (nf4 64x128),nvfp4,16,64x256,476.024,451.791,1.0536,7.623,3.9604,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-area x2 (nf4 64x128),nvfp4,32,64x256,506.051,451.791,1.1201,7.935,4.1223,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-area x2 (nf4 64x128),nvfp4,64,64x256,566.455,451.791,1.2538,7.694,3.997,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-area x2 (nf4 64x128),nvfp4,96,64x256,640.095,451.791,1.4168,7.12,3.6987,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-area x4 (nf4 64x256),bf16,16,64x64,508.113,519.512,0.9781,6.628,3.4434,
+iso-area x4 (nf4 64x256),bf16,32,64x64,525.063,519.512,1.0107,7.138,3.708,
+iso-area x4 (nf4 64x256),bf16,64,64x64,567.857,519.512,1.0931,7.157,3.7183,
+iso-area x4 (nf4 64x256),bf16,96,64x64,615.631,519.512,1.185,6.889,3.5791,
+iso-area x4 (nf4 64x256),nf4,16,64x256,160.377,159.366,1.0063,20.141,10.4635,oracle
+iso-area x4 (nf4 64x256),nf4,32,64x256,175.268,159.366,1.0998,20.492,10.646,oracle
+iso-area x4 (nf4 64x256),nf4,64,64x256,205.282,159.366,1.2881,19.281,10.0168,oracle
+iso-area x4 (nf4 64x256),nf4,96,64x256,236.825,159.366,1.486,17.794,9.2443,oracle
+iso-area x4 (nf4 64x256),int8,16,64x128,273.311,273.685,0.9986,12.396,6.4398,oracle
+iso-area x4 (nf4 64x256),int8,32,64x128,288.217,273.685,1.0531,13.227,6.8714,oracle
+iso-area x4 (nf4 64x256),int8,64,64x128,320.789,273.685,1.1721,12.874,6.6882,oracle
+iso-area x4 (nf4 64x256),int8,96,64x128,353.247,273.685,1.2907,12.151,6.3125,oracle
+iso-area x4 (nf4 64x256),nvfp4,16,64x256,476.024,451.791,1.0536,7.623,3.9604,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-area x4 (nf4 64x256),nvfp4,32,64x256,506.051,451.791,1.1201,7.935,4.1223,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-area x4 (nf4 64x256),nvfp4,64,64x256,566.455,451.791,1.2538,7.694,3.997,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
+iso-area x4 (nf4 64x256),nvfp4,96,64x256,640.095,451.791,1.4168,7.12,3.6987,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
++feed x2,bf16,16,64x64,508.113,519.512,0.9781,6.628,3.4434,
++feed x2,bf16,32,64x64,525.063,519.512,1.0107,7.138,3.708,
++feed x2,bf16,64,64x64,567.857,519.512,1.0931,7.157,3.7183,
++feed x2,bf16,96,64x64,615.631,519.512,1.185,6.889,3.5791,
++feed x2,nf4,16,64x128,151.429,147.931,1.0236,21.064,10.9429,oracle
++feed x2,nf4,32,64x128,166.016,147.931,1.1223,21.396,11.1152,oracle
++feed x2,nf4,64,64x128,195.662,147.931,1.3227,20.056,10.4191,oracle
++feed x2,nf4,96,64x128,225.866,147.931,1.5268,18.517,9.6199,oracle
++feed x2,int8,16,64x128,273.942,275.012,0.9961,12.374,6.4283,oracle
++feed x2,int8,32,64x128,288.785,275.012,1.0501,13.206,6.8608,oracle
++feed x2,int8,64,64x128,321.184,275.012,1.1679,12.861,6.6816,oracle
++feed x2,int8,96,64x128,353.219,275.012,1.2844,12.152,6.3129,oracle
++feed x2,nvfp4,16,64x256,476.324,452.199,1.0534,7.619,3.9581,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
++feed x2,nvfp4,32,64x256,506.23,452.199,1.1195,7.932,4.1209,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
++feed x2,nvfp4,64,64x256,567.39,452.199,1.2547,7.682,3.9909,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
++feed x2,nvfp4,96,64x256,640.791,452.199,1.4171,7.112,3.695,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
++feed x4,bf16,16,64x64,508.113,519.512,0.9781,6.628,3.4434,
++feed x4,bf16,32,64x64,525.063,519.512,1.0107,7.138,3.708,
++feed x4,bf16,64,64x64,567.857,519.512,1.0931,7.157,3.7183,
++feed x4,bf16,96,64x64,615.631,519.512,1.185,6.889,3.5791,
++feed x4,nf4,16,64x256,157.937,159.365,0.991,20.384,10.59,oracle
++feed x4,nf4,32,64x256,172.917,159.365,1.085,20.714,10.7614,oracle
++feed x4,nf4,64,64x256,204.953,159.365,1.2861,19.307,10.03,oracle
++feed x4,nf4,96,64x256,236.826,159.365,1.4861,17.794,9.2443,oracle
++feed x4,int8,16,64x128,273.942,275.012,0.9961,12.374,6.4283,oracle
++feed x4,int8,32,64x128,288.785,275.012,1.0501,13.206,6.8608,oracle
++feed x4,int8,64,64x128,321.184,275.012,1.1679,12.861,6.6816,oracle
++feed x4,int8,96,64x128,353.219,275.012,1.2844,12.152,6.3129,oracle
++feed x4,nvfp4,16,64x256,476.324,452.199,1.0534,7.619,3.9581,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
++feed x4,nvfp4,32,64x256,506.23,452.199,1.1195,7.932,4.1209,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
++feed x4,nvfp4,64,64x256,567.39,452.199,1.2547,7.682,3.9909,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
++feed x4,nvfp4,96,64x256,640.791,452.199,1.4171,7.112,3.695,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle

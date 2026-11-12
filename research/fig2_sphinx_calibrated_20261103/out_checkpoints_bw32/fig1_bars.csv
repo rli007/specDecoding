@@ -1,0 +1,5 @@
+precision,method,N,quant_only_speedup,sd_relative_speedup,total_speedup_vs_bf16_seq,naive_product_if_multiplicative,flags
+bf16,eagle3,64,1.0,3.7183,3.7183,3.7183,
+nf4,eagle3,64,3.5098,2.9405,10.3207,13.0507,oracle
+int8,eagle3,64,1.8985,3.5134,6.6702,7.0592,oracle
+nvfp4,eagle3,64,1.3864,3.3101,4.5892,5.1551,borrowed_nf4_drafter;borrowed_nf4_drafter;oracle
