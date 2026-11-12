@@ -1,0 +1,684 @@
+{
+  "k": 32,
+  "horizons": [
+    12
+  ],
+  "draft_ms": {
+    "nf4": {
+      "ms": 27.868926,
+      "source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json"
+    },
+    "bf16": {
+      "ms": 53.596653,
+      "source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json"
+    }
+  },
+  "eagle3_context": {
+    "nf4": {
+      "24": [
+        178.259,
+        4.292
+      ],
+      "60": [
+        190.482,
+        4.703
+      ]
+    },
+    "bf16": {
+      "24": [
+        341.884,
+        4.325
+      ],
+      "60": [
+        360.413,
+        4.772
+      ]
+    }
+  },
+  "runs": [
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "chain",
+      "rows": 13,
+      "tokens": 2101,
+      "rounds": 589,
+      "tokens_per_round": 3.567062818336163,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 135.907,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 163.776,
+        "tok_s": 21.78,
+        "speedup_vs_ar": 1.6904
+      },
+      "bf16": {
+        "target_ms": 259.545,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 313.141,
+        "tok_s": 11.391,
+        "speedup_vs_ar": 2.981
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 8,
+      "tokens": 2101,
+      "rounds": 551,
+      "tokens_per_round": 3.8130671506352085,
+      "max_tree_depth": 7,
+      "nf4": {
+        "target_ms": 134.112,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 161.981,
+        "tok_s": 23.54,
+        "speedup_vs_ar": 1.8271
+      },
+      "bf16": {
+        "target_ms": 256.941,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 310.538,
+        "tok_s": 12.279,
+        "speedup_vs_ar": 3.2133
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 10,
+      "tokens": 2101,
+      "rounds": 528,
+      "tokens_per_round": 3.9791666666666665,
+      "max_tree_depth": 9,
+      "nf4": {
+        "target_ms": 134.83,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 162.699,
+        "tok_s": 24.457,
+        "speedup_vs_ar": 1.8982
+      },
+      "bf16": {
+        "target_ms": 257.982,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 311.579,
+        "tok_s": 12.771,
+        "speedup_vs_ar": 3.3421
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 13,
+      "tokens": 2101,
+      "rounds": 503,
+      "tokens_per_round": 4.176938369781312,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 135.907,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 163.776,
+        "tok_s": 25.504,
+        "speedup_vs_ar": 1.9795
+      },
+      "bf16": {
+        "target_ms": 259.545,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 313.141,
+        "tok_s": 13.339,
+        "speedup_vs_ar": 3.4907
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 16,
+      "tokens": 2101,
+      "rounds": 485,
+      "tokens_per_round": 4.331958762886598,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 136.984,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 164.853,
+        "tok_s": 26.278,
+        "speedup_vs_ar": 2.0395
+      },
+      "bf16": {
+        "target_ms": 261.107,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 314.704,
+        "tok_s": 13.765,
+        "speedup_vs_ar": 3.6023
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 24,
+      "tokens": 2101,
+      "rounds": 462,
+      "tokens_per_round": 4.5476190476190474,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 139.973,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 167.842,
+        "tok_s": 27.095,
+        "speedup_vs_ar": 2.1029
+      },
+      "bf16": {
+        "target_ms": 265.247,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 318.844,
+        "tok_s": 14.263,
+        "speedup_vs_ar": 3.7325
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 30,
+      "tokens": 2101,
+      "rounds": 454,
+      "tokens_per_round": 4.627753303964758,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 141.983,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 169.852,
+        "tok_s": 27.246,
+        "speedup_vs_ar": 2.1147
+      },
+      "bf16": {
+        "target_ms": 268.341,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 321.938,
+        "tok_s": 14.375,
+        "speedup_vs_ar": 3.7618
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 32,
+      "tokens": 2101,
+      "rounds": 454,
+      "tokens_per_round": 4.627753303964758,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 142.632,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 170.501,
+        "tok_s": 27.142,
+        "speedup_vs_ar": 2.1066
+      },
+      "bf16": {
+        "target_ms": 269.388,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 322.985,
+        "tok_s": 14.328,
+        "speedup_vs_ar": 3.7496
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 40,
+      "tokens": 2101,
+      "rounds": 444,
+      "tokens_per_round": 4.731981981981982,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 145.273,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 173.142,
+        "tok_s": 27.33,
+        "speedup_vs_ar": 2.1212
+      },
+      "bf16": {
+        "target_ms": 273.498,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 327.095,
+        "tok_s": 14.467,
+        "speedup_vs_ar": 3.7859
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 50,
+      "tokens": 2101,
+      "rounds": 434,
+      "tokens_per_round": 4.841013824884793,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 148.596,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 176.465,
+        "tok_s": 27.433,
+        "speedup_vs_ar": 2.1292
+      },
+      "bf16": {
+        "target_ms": 279.165,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 332.762,
+        "tok_s": 14.548,
+        "speedup_vs_ar": 3.8071
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 60,
+      "tokens": 2101,
+      "rounds": 424,
+      "tokens_per_round": 4.955188679245283,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 151.887,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 179.756,
+        "tok_s": 27.566,
+        "speedup_vs_ar": 2.1395
+      },
+      "bf16": {
+        "target_ms": 283.287,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 336.884,
+        "tok_s": 14.709,
+        "speedup_vs_ar": 3.8492
+      }
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 64,
+      "tokens": 2101,
+      "rounds": 421,
+      "tokens_per_round": 4.990498812351544,
+      "max_tree_depth": 12,
+      "nf4": null,
+      "bf16": null
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 96,
+      "tokens": 2101,
+      "rounds": 407,
+      "tokens_per_round": 5.162162162162162,
+      "max_tree_depth": 12,
+      "nf4": null,
+      "bf16": null
+    },
+    {
+      "split": "heldout",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 128,
+      "tokens": 2101,
+      "rounds": 399,
+      "tokens_per_round": 5.265664160401003,
+      "max_tree_depth": 12,
+      "nf4": null,
+      "bf16": null
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "chain",
+      "rows": 13,
+      "tokens": 11523,
+      "rounds": 3304,
+      "tokens_per_round": 3.487590799031477,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 135.907,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 163.776,
+        "tok_s": 21.295,
+        "speedup_vs_ar": 1.6528
+      },
+      "bf16": {
+        "target_ms": 259.545,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 313.141,
+        "tok_s": 11.137,
+        "speedup_vs_ar": 2.9146
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 8,
+      "tokens": 11523,
+      "rounds": 3057,
+      "tokens_per_round": 3.769381746810599,
+      "max_tree_depth": 7,
+      "nf4": {
+        "target_ms": 134.112,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 161.981,
+        "tok_s": 23.271,
+        "speedup_vs_ar": 1.8061
+      },
+      "bf16": {
+        "target_ms": 256.941,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 310.538,
+        "tok_s": 12.138,
+        "speedup_vs_ar": 3.1765
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 10,
+      "tokens": 11523,
+      "rounds": 2897,
+      "tokens_per_round": 3.9775629962029684,
+      "max_tree_depth": 9,
+      "nf4": {
+        "target_ms": 134.83,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 162.699,
+        "tok_s": 24.447,
+        "speedup_vs_ar": 1.8975
+      },
+      "bf16": {
+        "target_ms": 257.982,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 311.579,
+        "tok_s": 12.766,
+        "speedup_vs_ar": 3.3408
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 13,
+      "tokens": 11523,
+      "rounds": 2763,
+      "tokens_per_round": 4.170466883821932,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 135.907,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 163.776,
+        "tok_s": 25.464,
+        "speedup_vs_ar": 1.9764
+      },
+      "bf16": {
+        "target_ms": 259.545,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 313.141,
+        "tok_s": 13.318,
+        "speedup_vs_ar": 3.4853
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 16,
+      "tokens": 11523,
+      "rounds": 2675,
+      "tokens_per_round": 4.307663551401869,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 136.984,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 164.853,
+        "tok_s": 26.13,
+        "speedup_vs_ar": 2.0281
+      },
+      "bf16": {
+        "target_ms": 261.107,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 314.704,
+        "tok_s": 13.688,
+        "speedup_vs_ar": 3.5821
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 24,
+      "tokens": 11523,
+      "rounds": 2537,
+      "tokens_per_round": 4.541978715017738,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 139.973,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 167.842,
+        "tok_s": 27.061,
+        "speedup_vs_ar": 2.1003
+      },
+      "bf16": {
+        "target_ms": 265.247,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 318.844,
+        "tok_s": 14.245,
+        "speedup_vs_ar": 3.7279
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 30,
+      "tokens": 11523,
+      "rounds": 2493,
+      "tokens_per_round": 4.622141997593261,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 141.983,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 169.852,
+        "tok_s": 27.213,
+        "speedup_vs_ar": 2.1121
+      },
+      "bf16": {
+        "target_ms": 268.341,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 321.938,
+        "tok_s": 14.357,
+        "speedup_vs_ar": 3.7572
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 32,
+      "tokens": 11523,
+      "rounds": 2486,
+      "tokens_per_round": 4.635156878519711,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 142.632,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 170.501,
+        "tok_s": 27.186,
+        "speedup_vs_ar": 2.11
+      },
+      "bf16": {
+        "target_ms": 269.388,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 322.985,
+        "tok_s": 14.351,
+        "speedup_vs_ar": 3.7556
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 40,
+      "tokens": 11523,
+      "rounds": 2426,
+      "tokens_per_round": 4.749793899422919,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 145.273,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 173.142,
+        "tok_s": 27.433,
+        "speedup_vs_ar": 2.1292
+      },
+      "bf16": {
+        "target_ms": 273.498,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 327.095,
+        "tok_s": 14.521,
+        "speedup_vs_ar": 3.8001
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 50,
+      "tokens": 11523,
+      "rounds": 2373,
+      "tokens_per_round": 4.855878634639697,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 148.596,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 176.465,
+        "tok_s": 27.518,
+        "speedup_vs_ar": 2.1357
+      },
+      "bf16": {
+        "target_ms": 279.165,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 332.762,
+        "tok_s": 14.593,
+        "speedup_vs_ar": 3.8188
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 60,
+      "tokens": 11523,
+      "rounds": 2335,
+      "tokens_per_round": 4.93490364025696,
+      "max_tree_depth": 12,
+      "nf4": {
+        "target_ms": 151.887,
+        "draft_ms": 27.868926,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c5/summary.json",
+        "round_ms": 179.756,
+        "tok_s": 27.453,
+        "speedup_vs_ar": 2.1308
+      },
+      "bf16": {
+        "target_ms": 283.287,
+        "draft_ms": 53.596653,
+        "draft_source": "compiled:research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c5/summary.json",
+        "round_ms": 336.884,
+        "tok_s": 14.649,
+        "speedup_vs_ar": 3.8335
+      }
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 64,
+      "tokens": 11523,
+      "rounds": 2320,
+      "tokens_per_round": 4.966810344827586,
+      "max_tree_depth": 12,
+      "nf4": null,
+      "bf16": null
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 96,
+      "tokens": 11523,
+      "rounds": 2250,
+      "tokens_per_round": 5.121333333333333,
+      "max_tree_depth": 12,
+      "nf4": null,
+      "bf16": null
+    },
+    {
+      "split": "all80",
+      "horizon": 12,
+      "tree": "ddtree",
+      "rows": 128,
+      "tokens": 11523,
+      "rounds": 2199,
+      "tokens_per_round": 5.240109140518418,
+      "max_tree_depth": 12,
+      "nf4": null,
+      "bf16": null
+    }
+  ]
+}

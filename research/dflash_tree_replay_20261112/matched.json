@@ -1,0 +1,289 @@
+{
+  "references_identical": 7,
+  "questions": 16,
+  "reference_prefix_match": {
+    "82": [
+      84,
+      145,
+      145
+    ],
+    "83": [
+      160,
+      160,
+      160
+    ],
+    "92": [
+      160,
+      160,
+      160
+    ],
+    "93": [
+      64,
+      160,
+      160
+    ],
+    "102": [
+      27,
+      27,
+      27
+    ],
+    "103": [
+      74,
+      160,
+      160
+    ],
+    "112": [
+      10,
+      87,
+      102
+    ],
+    "113": [
+      6,
+      160,
+      160
+    ],
+    "122": [
+      160,
+      160,
+      160
+    ],
+    "123": [
+      7,
+      160,
+      160
+    ],
+    "132": [
+      9,
+      9,
+      9
+    ],
+    "133": [
+      73,
+      73,
+      73
+    ],
+    "142": [
+      109,
+      160,
+      160
+    ],
+    "143": [
+      160,
+      160,
+      160
+    ],
+    "152": [
+      50,
+      160,
+      160
+    ],
+    "153": [
+      25,
+      160,
+      160
+    ]
+  },
+  "eagle3": [
+    {
+      "method": "eagle3",
+      "config": "N24_D5_K6",
+      "rows": 24,
+      "tokens": 2116,
+      "rounds": 467,
+      "tokens_per_round": 4.5310492505353315,
+      "depths_seen": [
+        5
+      ],
+      "nf4": {
+        "round_ms": 178.26,
+        "tok_s": 25.418,
+        "speedup_vs_ar": 1.9728
+      },
+      "bf16": {
+        "round_ms": 341.884,
+        "tok_s": 13.253,
+        "speedup_vs_ar": 3.4683
+      },
+      "dflash_tokens_per_round": 4.5476190476190474,
+      "dflash_nf4_speedup": 2.1029,
+      "dflash_bf16_speedup": 3.7325,
+      "identical_subset": {
+        "questions": [
+          83,
+          92,
+          102,
+          122,
+          132,
+          133,
+          143
+        ],
+        "tokens": 749,
+        "eagle3_rounds": 163,
+        "eagle3_tokens_per_round": 4.595092024539877,
+        "dflash_rounds": 160,
+        "dflash_tokens_per_round": 4.68125
+      }
+    },
+    {
+      "method": "eagle3",
+      "config": "N30_D5_K10",
+      "rows": 30,
+      "tokens": 2116,
+      "rounds": 451,
+      "tokens_per_round": 4.691796008869179,
+      "depths_seen": [
+        5
+      ],
+      "nf4": {
+        "round_ms": 180.578,
+        "tok_s": 25.982,
+        "speedup_vs_ar": 2.0166
+      },
+      "bf16": {
+        "round_ms": 345.467,
+        "tok_s": 13.581,
+        "speedup_vs_ar": 3.5541
+      },
+      "dflash_tokens_per_round": 4.627753303964758,
+      "dflash_nf4_speedup": 2.1147,
+      "dflash_bf16_speedup": 3.7618,
+      "identical_subset": {
+        "questions": [
+          83,
+          92,
+          102,
+          122,
+          132,
+          133,
+          143
+        ],
+        "tokens": 749,
+        "eagle3_rounds": 157,
+        "eagle3_tokens_per_round": 4.770700636942675,
+        "dflash_rounds": 159,
+        "dflash_tokens_per_round": 4.710691823899371
+      }
+    },
+    {
+      "method": "eagle3",
+      "config": "N40_D5_K10",
+      "rows": 40,
+      "tokens": 2116,
+      "rounds": 436,
+      "tokens_per_round": 4.853211009174312,
+      "depths_seen": [
+        5
+      ],
+      "nf4": {
+        "round_ms": 183.868,
+        "tok_s": 26.395,
+        "speedup_vs_ar": 2.0486
+      },
+      "bf16": {
+        "round_ms": 350.624,
+        "tok_s": 13.842,
+        "speedup_vs_ar": 3.6223
+      },
+      "dflash_tokens_per_round": 4.731981981981982,
+      "dflash_nf4_speedup": 2.1212,
+      "dflash_bf16_speedup": 3.7859,
+      "identical_subset": {
+        "questions": [
+          83,
+          92,
+          102,
+          122,
+          132,
+          133,
+          143
+        ],
+        "tokens": 749,
+        "eagle3_rounds": 149,
+        "eagle3_tokens_per_round": 5.026845637583893,
+        "dflash_rounds": 154,
+        "dflash_tokens_per_round": 4.863636363636363
+      }
+    },
+    {
+      "method": "eagle3",
+      "config": "N50_D5_K10",
+      "rows": 50,
+      "tokens": 2116,
+      "rounds": 429,
+      "tokens_per_round": 4.932400932400933,
+      "depths_seen": [
+        5
+      ],
+      "nf4": {
+        "round_ms": 187.191,
+        "tok_s": 26.35,
+        "speedup_vs_ar": 2.0451
+      },
+      "bf16": {
+        "round_ms": 356.291,
+        "tok_s": 13.844,
+        "speedup_vs_ar": 3.6228
+      },
+      "dflash_tokens_per_round": 4.841013824884793,
+      "dflash_nf4_speedup": 2.1292,
+      "dflash_bf16_speedup": 3.8071,
+      "identical_subset": {
+        "questions": [
+          83,
+          92,
+          102,
+          122,
+          132,
+          133,
+          143
+        ],
+        "tokens": 749,
+        "eagle3_rounds": 147,
+        "eagle3_tokens_per_round": 5.095238095238095,
+        "dflash_rounds": 150,
+        "dflash_tokens_per_round": 4.993333333333333
+      }
+    },
+    {
+      "method": "eagle3",
+      "config": "N60_D5_K10",
+      "rows": 60,
+      "tokens": 2116,
+      "rounds": 418,
+      "tokens_per_round": 5.062200956937799,
+      "depths_seen": [
+        5
+      ],
+      "nf4": {
+        "round_ms": 190.482,
+        "tok_s": 26.576,
+        "speedup_vs_ar": 2.0626
+      },
+      "bf16": {
+        "round_ms": 360.413,
+        "tok_s": 14.046,
+        "speedup_vs_ar": 3.6757
+      },
+      "dflash_tokens_per_round": 4.955188679245283,
+      "dflash_nf4_speedup": 2.1395,
+      "dflash_bf16_speedup": 3.8492,
+      "identical_subset": {
+        "questions": [
+          83,
+          92,
+          102,
+          122,
+          132,
+          133,
+          143
+        ],
+        "tokens": 749,
+        "eagle3_rounds": 144,
+        "eagle3_tokens_per_round": 5.201388888888889,
+        "dflash_rounds": 147,
+        "dflash_tokens_per_round": 5.095238095238095
+      }
+    }
+  ],
+  "pricing": "EAGLE-3 = target(N) + 5 x frontier(width) + carry(4) from fig2_panel_c; DFlash = target(N) + compiled block pass (replay.json)"
+}

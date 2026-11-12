@@ -377,6 +377,9 @@ def main():
                         help="skip the sequential greedy reference (matching_prefix / greedy_equal become meaningless)")
     parser.add_argument("--typical", default=None,
                         help="temperature,threshold,alpha: Medusa typical acceptance on the live path (lossy), e.g. 0.7,0.09,0.3")
+    parser.add_argument("--prompt-format", choices=("system", "user_only"), default="system",
+                        help="user_only = the first user turn alone through the chat template, exactly as "
+                             "tools/future_feature_probe.py (E43 / DFlash replay) builds its prompts")
     args = parser.parse_args()
     typical = tuple(map(float, args.typical.split(','))) if args.typical else None
     if typical and typical[0] <= 0:
@@ -453,10 +456,14 @@ def main():
         write_json(baseline_file,references)
     for question in questions:
         qid = str(question["question_id"])
-        prompt = tokenizer.apply_chat_template([
-            {"role":"system", "content":"You are a helpful assistant."},
-            {"role":"user", "content":question["turns"][0]}], tokenize=False, add_generation_prompt=True)
-        ids = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").input_ids.cuda()
+        if args.prompt_format == "user_only":
+            ids = tokenizer.apply_chat_template([{"role":"user", "content":question["turns"][0]}],
+                                                add_generation_prompt=True, return_tensors="pt").cuda()
+        else:
+            prompt = tokenizer.apply_chat_template([
+                {"role":"system", "content":"You are a helpful assistant."},
+                {"role":"user", "content":question["turns"][0]}], tokenize=False, add_generation_prompt=True)
+            ids = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").input_ids.cuda()
         prompts[qid] = ids
         feature_file = (args.reference_source or args.output) / f'features_{qid}.pt'
         if qid in references:
@@ -502,6 +509,7 @@ def main():
                    "oracle_replay":args.oracle, "target":TARGET, "draft":DRAFT,
                    "typical":dict(zip(("temperature","threshold","alpha"),typical)) if typical else None,
                    "eagle_commit":EAGLE_COMMIT, "max_tokens":args.max_tokens,
+                   "prompt_format":args.prompt_format,
                    "provenance":provenance,
                    "reference_source":str(args.reference_source) if args.reference_source else None,
                    "question_file_sha256":hashlib.sha256(question_file.read_bytes()).hexdigest()})

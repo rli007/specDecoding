@@ -215,7 +215,8 @@ def load_trainable(model, path):
 
 
 @torch.no_grad()
-def native(draft, target, features, root, horizon):
+def native_logits(draft, target, features, root, horizon):
+    """One frozen DFlash block pass: [horizon, vocab] logits for the masked positions."""
     adapters = [m for m in draft.modules() if isinstance(m, DraftLinear)]
     previous = [a.start for a in adapters]
     for a in adapters:
@@ -225,10 +226,58 @@ def native(draft, target, features, root, horizon):
         positions = torch.arange(features.shape[1]+horizon+1, device=target.device)[None]
         hidden = draft(target_hidden=features, noise_embedding=target.get_input_embeddings()(ids),
                        position_ids=positions, use_cache=False)
-        return target.lm_head(hidden[:, 1:])[0].argmax(-1).tolist()
+        return target.lm_head(hidden[:, 1:])[0]
     finally:
         for a, start in zip(adapters, previous):
             a.start = start
+
+
+@torch.no_grad()
+def native(draft, target, features, root, horizon):
+    return native_logits(draft, target, features, root, horizon).argmax(-1).tolist()
+
+
+def topk_with_argmax_first(logits, k):
+    """Top-k ids/log-probs per position, forcing rank 0 to equal argmax (the native chain).
+
+    BF16 logits can tie; topk's order among ties is unspecified while argmax takes the
+    first index, so rank 0 is pinned to argmax to keep the chain replay exact.
+    """
+    logprobs = torch.log_softmax(logits.float(), -1)
+    values, ids = logprobs.topk(k, -1)
+    best = logits.argmax(-1)
+    for row in range(ids.shape[0]):
+        if ids[row, 0] != best[row]:
+            hit = (ids[row] == best[row]).nonzero()
+            j = int(hit[0]) if len(hit) else k-1
+            ids[row, 1:j+1] = ids[row, :j].clone()
+            values[row, 1:j+1] = values[row, :j].clone()
+            ids[row, 0], values[row, 0] = best[row], logprobs[row, best[row]]
+    return ids, values, best
+
+
+@torch.no_grad()
+def topk_lists(records, target, draft, horizons, k):
+    """Per-offset DFlash top-k lists. Under greedy reference replay the drafter input at an
+    offset is fixed (root = reference token), so these serve every tree shape offline."""
+    out = {}
+    for rec in records:
+        features = rec['features'].to(target.device)
+        entry = {'question_id':rec['question_id'], 'split':rec['split'], 'category':rec['category'],
+                 'tokens':rec['tokens']}
+        for h in horizons:
+            ids, logprobs, best = [], [], []
+            for offset in range(len(rec['tokens'])):
+                end = len(rec['prompt_ids'])+offset
+                i, v, b = topk_with_argmax_first(
+                    native_logits(draft, target, features[:, :end], rec['tokens'][offset], h), k)
+                ids.append(i.int().cpu()); logprobs.append(v.half().cpu()); best.append(b.int().cpu())
+            entry[f'h{h}'] = {'ids':torch.stack(ids), 'logprobs':torch.stack(logprobs),
+                              'argmax':torch.stack(best)}
+        out[rec['question_id']] = entry
+        print('topk', rec['question_id'], len(rec['tokens']), flush=True)
+        del features
+    return out
 
 
 def feature_prefix(record, offset, device):
@@ -523,7 +572,7 @@ def replay(records, target, draft, model, horizon, *, views=0, shortlist=0, use_
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--phase', choices=('prepare','grid','bank'), required=True)
+    parser.add_argument('--phase', choices=('prepare','grid','bank','topk'), required=True)
     parser.add_argument('--data',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--prompts',type=Path,default=Path('/opt/EAGLE/eagle/data/mt_bench/question.jsonl'))
@@ -535,6 +584,8 @@ def main():
     parser.add_argument('--max-tokens',type=int,default=160)
     parser.add_argument('--limit',type=int,default=80)
     parser.add_argument('--horizon',type=int,default=12)
+    parser.add_argument('--topk-horizons',default='12')
+    parser.add_argument('--topk-k',type=int,default=32)
     args = parser.parse_args()
     torch.manual_seed(17); random.seed(17); torch.set_num_threads(2)
     if not torch.cuda.is_available():
@@ -557,7 +608,18 @@ def main():
                     bank_second_round_training='one in four updates after update 200')
     metadata['configuration'] = {k:str(v) if isinstance(v,Path) else v for k,v in vars(args).items()}
     write_json(args.output/'summary.json',metadata)
-    if args.phase == 'prepare':
+    if args.phase == 'topk':
+        records = load_records(args.data)[:args.limit]
+        horizons = [int(h) for h in args.topk_horizons.split(',')]
+        started = time.monotonic()
+        lists = topk_lists(records,target,draft,horizons,args.topk_k)
+        torch.save({'k':args.topk_k,'horizons':horizons,'draft':DRAFT,'draft_revision':REVISION,
+                    'data_manifest_sha256':hashlib.sha256((args.data/'manifest.json').read_bytes()).hexdigest(),
+                    'records':lists}, args.output/'topk.pt')
+        metadata.update(records=len(lists), positions=sum(len(r['tokens']) for r in lists.values()),
+                        topk_seconds=time.monotonic()-started,
+                        data_manifest_sha256=hashlib.sha256((args.data/'manifest.json').read_bytes()).hexdigest())
+    elif args.phase == 'prepare':
         prepare(target,draft,tokenizer,args.prompts,args.data,args.max_tokens,args.limit)
         records = load_records(args.data)
         cases = make_cases(records,target,draft,args.horizon,args.data)
