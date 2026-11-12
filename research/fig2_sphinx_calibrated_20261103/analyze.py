@@ -329,15 +329,15 @@ def md_table(rows, cols):
     return head + body
 
 
-def write_summary(out: Path, rows, b, c, f1, bwt, sept, methods, T):
+def write_summary(out: Path, rows, b, c, f1, bwt, sept, methods, T, bw=64.0):
     L = ["# Figure 2 / Figure 1 on Sphinx, calibrated Voyager\n",
          "All latencies are Voyager cost-model estimates (ms). Seeded random weights, one layer "
          "extrapolated x32 unless noted, 1024-token prefix, 2048-slot cache, no KIVI.\n"]
     commits = sorted({r["compiler_commit"] for r in rows if r.get("compiler_commit")})
     L.append(f"Compiler commit(s): {', '.join(commits) or 'unknown'}\n")
     L.append("\n## Headline: the N=1 -> N=2 step\n")
-    for p in T.precisions():
-        t1, t2 = T.get(p, 1)[0], T.get(p, 2)[0]
+    for p in T.precisions(bw):
+        t1, t2 = T.get(p, 1, bw)[0], T.get(p, 2, bw)[0]
         if t1 and t2:
             L.append(f"- {LABELS[p]}: N=1 {t1:.2f} ms, N=2 {t2:.2f} ms, ratio {t2 / t1:.3f}\n")
     disp = [(r["name"], r["dispatch"]) for r in rows if r["kind"] == "target" and r["tokens"] in (1, 2) and r["layers"] == 1]
@@ -345,7 +345,7 @@ def write_summary(out: Path, rows, b, c, f1, bwt, sept, methods, T):
         L.append("\nGEMM dispatch (units the cost model priced each GEMM on):\n")
         for name, d in disp:
             L.append(f"- {name}: {d}\n")
-    L.append("\n## Panel (b): verification / decoding ratio, 64 GB/s\n")
+    L.append(f"\n## Panel (b): verification / decoding ratio, {bw:g} GB/s\n")
     L.append(md_table(b, ["precision", "N", "target_ms", "ratio"]))
     L.append("\n## Panel (a)+(c): acceptance joined to cost\n")
     L.append(f"Round composition: EAGLE-3 = {methods['eagle3']['round']} (carry width "
@@ -370,7 +370,7 @@ def write_summary(out: Path, rows, b, c, f1, bwt, sept, methods, T):
     (out / "summary.md").write_text("".join(L))
 
 
-def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix="", plain=False):
+def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix="", plain=False, bw=64.0):
     """PNGs.  ``only`` restricts panels (b), (c) and Figure 1 to those
     precisions (panel (a) always shows every measured acceptance curve);
     ``suffix`` names the files (``fig2<suffix>.png``), so a filtered set can
@@ -423,7 +423,7 @@ def plots(out: Path, b, c, f1, bwt, acc=(), only=None, suffix="", plain=False):
             axs[0].plot([r["N"] for r in pa], [r["tokens_per_round"] for r in pa], color=COLORS[p],
                         marker=MARKERS[p], label=labels[p] if plain else f"{LABELS[p]} target ({tag})", **style)
     for ax, title, ylab in zip(axs, ("(a) Accepted length (EAGLE-3, Llama-3.1-8B-Instruct)",
-                                     "(b) Verification / decoding (Sphinx, 64 GB/s)",
+                                     f"(b) Verification / decoding (Sphinx, {bw:g} GB/s)",
                                      "(c) Speedup vs BF16 sequential (SpecMQuant definition)"),
                                ("output tokens / round", "ratio", "speedup")):
         ax.set_title(title, fontsize=10)
@@ -496,8 +496,11 @@ def main():
     p.add_argument("--plain-labels", action="store_true", help="presentation labels without method / analog tags")
     p.add_argument("--residual-length", type=int, default=128,
                    help="KIVI residual chunk of the target runs to use (128 = the Figure 2 family, 256 = *_r256)")
+    p.add_argument("--bandwidth", type=float, default=64.0,
+                   help="DRAM GB/s of the target runs the panels use (the BF16 sequential baseline too)")
     own = p.parse_args()
     own.out.mkdir(parents=True, exist_ok=True)
+    bw = own.bandwidth
 
     variants = json.loads(own.variants.read_text()) if own.variants else None
     rows = load_runs(own.runs, own.residual_length, variants)
@@ -506,14 +509,14 @@ def main():
     methods = json.loads(own.methods.read_text())
     acc = load_acceptance(own.acceptance)
     T = Targets(rows)
-    b = panel_b(T)
-    c = panel_c(rows, T, acc, methods)
-    f1 = figure1(T, c, methods)
+    b = panel_b(T, bw)
+    c = panel_c(rows, T, acc, methods, bw)
+    f1 = figure1(T, c, methods, bw)
     bwt = bandwidth_table(rows)
     sept = sept_compare(rows, own.sept_runs)
     only = own.plot_only.split(",") if own.plot_only else None
     if own.plot_suffix:
-        plots(own.out, b, c, f1, bwt, acc, only=only, suffix=own.plot_suffix, plain=own.plain_labels)
+        plots(own.out, b, c, f1, bwt, acc, only=only, suffix=own.plot_suffix, plain=own.plain_labels, bw=bw)
         return
     write_csv(own.out / "fig2_panel_a.csv", [{k: v for k, v in r.items()} for r in acc])
     write_csv(own.out / "fig2_panel_b.csv", b)
@@ -521,8 +524,8 @@ def main():
     write_csv(own.out / "fig1_bars.csv", f1)
     write_csv(own.out / "bandwidth.csv", bwt)
     write_csv(own.out / "sept_vs_now.csv", sept)
-    write_summary(own.out, rows, b, c, f1, bwt, sept, methods, T)
-    plots(own.out, b, c, f1, bwt, acc, only=only)
+    write_summary(own.out, rows, b, c, f1, bwt, sept, methods, T, bw)
+    plots(own.out, b, c, f1, bwt, acc, only=only, bw=bw)
     print((own.out / "summary.md").read_text())
 
 

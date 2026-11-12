@@ -33,14 +33,14 @@ SCENARIOS = [  # (label, variants file or None, linestyle)
 PREC = ["bf16", "int8", "w4a16", "nf4", "nvfp4"]
 
 
-def scenario_rows(label, variants_file, acc, methods, runs, residual):
+def scenario_rows(label, variants_file, acc, methods, runs, residual, bw=64.0):
     variants = json.loads((HERE / "acceptance_runs" / variants_file).read_text()) if variants_file else None
     rows = analyze.load_runs(runs, residual, variants)
     T = analyze.Targets(rows)
     out = []
-    for r in analyze.panel_c(rows, T, acc, methods):
+    for r in analyze.panel_c(rows, T, acc, methods, bw):
         p, n = r["precision"], r["N"]
-        t1 = T.get(p, 1)[0]
+        t1 = T.get(p, 1, bw)[0]
         out.append({"scenario": label, "precision": p, "N": n, "array": "x".join(map(str, next(
             (x["array"] for x in rows if x["kind"] == "target" and x["precision"] == p), [64, 64]))),
             "target_ms": r["target_ms"], "decode_ms": round(t1, 3), "verify_ratio": r["verify_ratio"],
@@ -55,6 +55,7 @@ def main():
     ap.add_argument("--methods", type=Path, default=HERE / "acceptance_runs" / "methods_checkpoints.json")
     ap.add_argument("--residual-length", type=int, default=256)
     ap.add_argument("--out", type=Path, default=HERE / "out_isoarea")
+    ap.add_argument("--bandwidth", type=float, default=64.0, help="DRAM GB/s of the runs to use")
     ap.add_argument("--clean", action="store_true",
                     help="bf16 + nf4 + int8 only, no feed variants, PNG only (isoarea_clean.png)")
     ap.add_argument("--plain", action="store_true",
@@ -72,7 +73,7 @@ def main():
     methods = json.loads(own.methods.read_text())
     table = []
     for label, vf, _ in SCENARIOS:
-        table += scenario_rows(label, vf, acc, methods, own.runs, own.residual_length)
+        table += scenario_rows(label, vf, acc, methods, own.runs, own.residual_length, own.bandwidth)
     if not (own.clean or own.plain):
         with (own.out / "isoarea_table.csv").open("w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(table[0]))
@@ -92,7 +93,7 @@ def main():
                 L.append(f"| {label} | {p} | {arr} | " + " | ".join(
                     f"{rs[n][col]:.2f}" if n in rs and rs[n][col] is not None else "-" for n in Ns) + " |")
         return "\n".join(L)
-    md = ["# Iso-array vs iso-area (checkpoint family, 64 GB/s)\n", __doc__.split("\n\n")[1], "",
+    md = [f"# Iso-array vs iso-area (checkpoint family, {own.bandwidth:g} GB/s)\n", __doc__.split("\n\n")[1], "",
           "## Target step, ms (extrapolated 32 layers)\n", pivot("target_ms"), "",
           "## Verification / decoding ratio\n", pivot("verify_ratio"), "",
           "## Speedup vs BF16 sequential\n", pivot("speedup_vs_bf16_seq"), ""]
@@ -134,10 +135,10 @@ def main():
     axes[1].set_ylabel("speedup")
     axes[1].legend(fontsize=6.5, ncol=1)
     if own.plain:
-        fig.suptitle("Sphinx 64 GB/s: solid = 64x64 for every precision; dashed = iso-area array "
+        fig.suptitle(f"Sphinx {own.bandwidth:g} GB/s: solid = 64x64 for every precision; dashed = iso-area array "
                      "(2x MACs per halving of the multiplier width, feed scaled alike)", fontsize=9)
     else:
-        fig.suptitle("Sphinx 64 GB/s: solid = 64x64 for every precision; dashed = iso-area array (2x MACs per halving)"
+        fig.suptitle(f"Sphinx {own.bandwidth:g} GB/s: solid = 64x64 for every precision; dashed = iso-area array (2x MACs per halving)"
                      + ("" if own.clean else "; dotted = + scaled feed"), fontsize=9)
     fig.tight_layout()
     name = "isoarea_plain.png" if own.plain else "isoarea_clean.png" if own.clean else "isoarea.png"

@@ -19,3 +19,13 @@ runs_typical/*/model.txt
 runs_typical/*/layers.txt
 runs_typical/*/*.bin
 runs_typical/*/*.npy
+
+# Same rule for the 32 GB/s basis (output-channel iso-area arrays, 2026-11-12).
+runs_bw32/*/operations.json
+runs_bw32/*/*.xlsx
+runs_bw32/*/*.perfetto.json
+runs_bw32/*/*.svg
+runs_bw32/*/model.txt
+runs_bw32/*/layers.txt
+runs_bw32/*/*.bin
+runs_bw32/*/*.npy

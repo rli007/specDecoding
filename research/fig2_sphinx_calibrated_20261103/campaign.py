@@ -137,9 +137,18 @@ def main():
     p.add_argument("--compiler-root", type=Path, required=True)
     p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "checkpoints_r256", "drafter_optional", "isoarea", "isoarea_feed", "all"),
                    default="core")
-    p.add_argument("--only", default=None, help="fnmatch pattern on job names, e.g. 'target_nf4_*'")
+    p.add_argument("--only", default=None,
+                   help="fnmatch pattern(s) on job names, comma-separated, e.g. 'target_nf4_*'")
+    p.add_argument("--exclude", default=None,
+                   help="fnmatch pattern(s) on job names to leave out, comma-separated, "
+                        "e.g. '*w4a16*,*_n128_*,*_n160_*'")
     p.add_argument("--python", default=sys.executable)
     p.add_argument("--threads", type=int, default=2)
+    p.add_argument("--runs-dir", type=Path, default=RUNS,
+                   help="where the per-job folders go (default runs/); a second basis such as 32 GB/s "
+                        "gets its own folder, e.g. runs_bw32, so job names stay the same")
+    p.add_argument("--bandwidth", type=float, default=None,
+                   help="DRAM GB/s for EVERY job of the stage, overriding the job's own value")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--force", action="store_true", help="rerun jobs that already completed")
     p.add_argument("--extra", nargs=argparse.REMAINDER, default=[],
@@ -151,14 +160,18 @@ def main():
 
     jobs = jobs_for(own.stage)
     if own.only:
-        jobs = [j for j in jobs if fnmatch.fnmatch(j["name"], own.only)]
-    RUNS.mkdir(exist_ok=True)
-    ledger_path = HERE / "campaign.json"
+        jobs = [j for j in jobs if any(fnmatch.fnmatch(j["name"], pat) for pat in own.only.split(","))]
+    if own.exclude:
+        jobs = [j for j in jobs if not any(fnmatch.fnmatch(j["name"], pat) for pat in own.exclude.split(","))]
+    runs_dir = own.runs_dir if own.runs_dir.is_absolute() else HERE / own.runs_dir
+    runs_dir.mkdir(exist_ok=True)
+    ledger_path = HERE / ("campaign.json" if runs_dir == RUNS else f"campaign_{runs_dir.name}.json")
+    override = ["--bandwidth", str(own.bandwidth)] if own.bandwidth is not None else []
     ledger = json.loads(ledger_path.read_text()) if ledger_path.exists() else []
     by_name = {e["name"]: e for e in ledger}
     print(f"{len(jobs)} jobs, stage={own.stage}, compiler={own.compiler_root}")
     for job in jobs:
-        out = RUNS / job["name"]
+        out = runs_dir / job["name"]
         summary = out / "summary.json"
         if summary.exists() and not own.force:
             try:
@@ -168,7 +181,7 @@ def main():
             except json.JSONDecodeError:
                 pass
         cmd = [own.python, "-B", str(HERE / job["script"]), "--compiler-root", str(own.compiler_root),
-               "--threads", str(own.threads), "--output", str(out), *job["args"], *own.extra]
+               "--threads", str(own.threads), "--output", str(out), *job["args"], *override, *own.extra]
         env = job.get("env", {})
         print(f"run   {job['name']}: {' '.join(f'{k}={v}' for k, v in env.items())} {' '.join(cmd)}", flush=True)
         if own.dry_run:
