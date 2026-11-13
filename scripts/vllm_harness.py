@@ -10,10 +10,10 @@ One run = one config. It reports:
 Examples (run from the repo root; prefix MODAL_PROFILE=ryan10035869):
 
   # plain decoding, checkpoint precision
-  modal run scripts/vllm_harness.py --model meta-llama/Llama-3.1-8B-Instruct
+  modal run scripts/vllm_harness.py::main --model meta-llama/Llama-3.1-8B-Instruct
 
   # EAGLE-3, 5 draft tokens per step
-  modal run scripts/vllm_harness.py --model meta-llama/Llama-3.1-8B-Instruct \
+  modal run scripts/vllm_harness.py::main --model meta-llama/Llama-3.1-8B-Instruct \
       --spec eagle3 --draft yuhuili/EAGLE3-LLaMA3.1-Instruct-8B --k 5
 
   # same, with the target quantized to FP8 when it loads
@@ -24,6 +24,9 @@ Examples (run from the repo root; prefix MODAL_PROFILE=ryan10035869):
 
   # n-gram prompt lookup (no draft weights)
   ... --spec ngram --k 4
+
+  # full grid: {baseline, EAGLE-3, DFlash, draft-model SD} x {BF16, FP8, INT8, NVFP4}
+  VLLM_GPU=RTX-PRO-6000 modal run scripts/vllm_harness.py::sweep
 
 Knobs:
   --quant        Target precision. Omit for the checkpoint's own dtype. Applied at
@@ -40,6 +43,7 @@ specdecoding-results volume under vllm/ in case the connection drops
 (use `modal run --detach` for long runs).
 """
 
+import dataclasses
 import json
 import os
 import time
@@ -88,45 +92,57 @@ def run(config: dict, questions: list[str]) -> dict:
         if config["quant"] == "bitsandbytes" and config["draft"]:
             # The NF4 loader can't read EAGLE heads; load drafter weights normally.
             spec["draft_load_config"] = {"load_format": "auto"}
+    start = time.perf_counter()
     llm = LLM(
         model=config["model"],
         quantization=config["quant"],  # None = checkpoint precision
         speculative_config=spec,  # None = plain decoding
         max_model_len=4096,
         max_num_seqs=1,  # batch size 1, like the rest of this repo
-        disable_log_stats=False,  # turns on the spec-decode counters
+        disable_log_stats=False,  # turns on vLLM's metrics
+        **({"per_request_spec_decode_metrics": "detailed"} if spec else {}),  # per-step acceptance log
+        **({"linear_backend": config["linear_backend"]} if config["linear_backend"] else {}),
     )
+    startup_s = time.perf_counter() - start
 
     # 2. Prompts in the model's chat format; greedy by default (lossless).
     tok = llm.get_tokenizer()
     prompts = [{"prompt_token_ids": encode_chat(tok, q)} for q in questions]
     params = SamplingParams(temperature=config["temperature"], max_tokens=config["max_tokens"])
 
-    # 3. Warm up once, then time the real run. Counters are cumulative,
-    #    so subtract the warm-up's share.
+    # 3. Warm up once, then time the real run. vLLM's metrics are running
+    #    totals, so snapshot before and after and keep the difference.
     llm.generate(prompts[:1], SamplingParams(max_tokens=8))
-    before = spec_counters(llm)
+    before = llm.get_metrics()
     start = time.perf_counter()
     outputs = llm.generate(prompts, params)
     seconds = time.perf_counter() - start
-    after = spec_counters(llm)
+    engine = metrics_delta(before, llm.get_metrics())
 
-    steps = after["drafts"] - before["drafts"]
-    accepted = after["accepted"] - before["accepted"]
-    per_pos = [a - b for a, b in zip(after["per_pos"], before["per_pos"] or [0] * len(after["per_pos"]))]
-    out_tokens = sum(len(o.outputs[0].token_ids) for o in outputs)
-
+    # 4. Headline numbers. One verify step = one target forward over the drafts.
+    steps = engine.get("vllm:spec_decode_num_drafts", 0)
+    drafted = engine.get("vllm:spec_decode_num_draft_tokens", 0)
+    accepted = engine.get("vllm:spec_decode_num_accepted_tokens", 0)
+    per_pos = engine.get("vllm:spec_decode_num_accepted_tokens_per_pos", [])
+    per_request = [request_record(q, o) for q, o in zip(questions, outputs)]
+    out_tokens = sum(r["output_tokens"] for r in per_request)
+    decode_s = sum(r["decode_s"] or 0 for r in per_request)
     result = {
         "config": config,
         "gpu": GPU,
         "vllm_version": VLLM_VERSION,
+        "engine_startup_s": startup_s,
         "output_tokens": out_tokens,
         "seconds": seconds,
-        "tokens_per_second": out_tokens / seconds,
+        "tokens_per_second": out_tokens / seconds,  # end to end, includes prefill
+        # decode only: the first token of each answer comes from prefill
+        "decode_tokens_per_second": (out_tokens - len(outputs)) / decode_s if decode_s else None,
         "verify_steps": steps,
         "mean_acceptance_length": 1 + accepted / steps if steps else 1.0,
+        "draft_acceptance_rate": accepted / drafted if drafted else None,
         "acceptance_per_position": [n / steps for n in per_pos] if steps else [],
-        "outputs": [{"question": q, "text": o.outputs[0].text} for q, o in zip(questions, outputs)],
+        "per_request": per_request,  # timing, acceptance histogram, per-step log, text
+        "vllm_metrics": engine,  # every engine metric, timed run only
     }
 
     path = Path("/results/vllm") / f"{config['tag']}.json"
@@ -147,17 +163,79 @@ def encode_chat(tok, question: str) -> list[int]:
     return tok.encode(f"{VICUNA_SYSTEM} USER: {question} ASSISTANT:")
 
 
-def spec_counters(llm) -> dict:
-    """vLLM's cumulative speculative-decoding counters (all zero without --spec)."""
-    counts = {"drafts": 0, "accepted": 0, "per_pos": []}
-    for m in llm.get_metrics():
-        if m.name == "vllm:spec_decode_num_drafts":
-            counts["drafts"] += m.value
-        elif m.name == "vllm:spec_decode_num_accepted_tokens":
-            counts["accepted"] += m.value
-        elif m.name == "vllm:spec_decode_num_accepted_tokens_per_pos":
-            counts["per_pos"] = list(m.values)
-    return counts
+def request_record(question: str, out) -> dict:
+    """Everything vLLM reports about one request."""
+    c = out.outputs[0]
+    t = dataclasses.asdict(out.metrics) if dataclasses.is_dataclass(out.metrics) else {}
+    n = len(c.token_ids)
+    decode_s = t["last_token_ts"] - t["first_token_ts"] if t else None
+    return {
+        "question": question,
+        "text": c.text,
+        "output_tokens": n,
+        "finish_reason": c.finish_reason,
+        "prefill_s": t["first_token_ts"] - t["scheduled_ts"] if t else None,
+        "decode_s": decode_s,
+        "decode_tokens_per_second": (n - 1) / decode_s if decode_s else None,
+        "timing": t,  # raw engine timestamps
+        "spec_decode": c.spec_decode_metrics.to_dict() if c.spec_decode_metrics else None,
+    }
+
+
+def metrics_delta(before: list, after: list) -> dict:
+    """Every vLLM engine metric over the timed run: after minus before.
+    Gauges (levels such as KV-cache usage) are kept as-is."""
+
+    def key(m):
+        labels = ",".join(f"{k}={v}" for k, v in sorted(m.labels.items()) if k not in ("model_name", "engine"))
+        return f"{m.name}{{{labels}}}" if labels else m.name
+
+    old = {key(m): m for m in before}
+    delta = {}
+    for m in after:
+        b, kind = old.get(key(m)), type(m).__name__
+        if kind == "Counter":
+            delta[key(m)] = m.value - (b.value if b else 0)
+        elif kind == "Vector":
+            delta[key(m)] = [x - (b.values[i] if b else 0) for i, x in enumerate(m.values)]
+        elif kind == "Histogram":
+            delta[key(m)] = {
+                "count": m.count - (b.count if b else 0),
+                "sum": m.sum - (b.sum if b else 0.0),
+                "buckets": {le: n - (b.buckets.get(le, 0) if b else 0) for le, n in m.buckets.items()},
+            }
+        else:  # Gauge
+            delta[key(m)] = m.value
+    return delta
+
+
+QUESTIONS = "data/mt_bench/question.jsonl"
+
+
+def load_questions(path: str, n: int) -> list[str]:
+    """First turn of the first n MT-Bench questions."""
+    return [json.loads(line)["turns"][0] for line in Path(path).read_text().splitlines()[:n]]
+
+
+def make_config(model, quant="", spec="", draft="", k=5, draft_quant="",
+                max_tokens=256, temperature=0.0, tag="", linear_backend="") -> dict:
+    if not tag:  # e.g. Llama-3.1-8B-Instruct_noquant_eagle3_EAGLE3-..._k5_<time>
+        name = [model.split("/")[-1], quant or "noquant"]
+        if spec:
+            name += [spec, draft.split("/")[-1], f"k{k}"] if draft else [spec, f"k{k}"]
+        tag = "_".join(name + [time.strftime("%Y%m%d-%H%M%S")])
+    return dict(
+        tag=tag, model=model, quant=quant or None, spec=spec or None, draft=draft or None,
+        k=k, draft_quant=draft_quant or None, max_tokens=max_tokens, temperature=temperature,
+        linear_backend=linear_backend or None,
+    )
+
+
+def save_local(result: dict) -> Path:
+    out = Path("run_logs/vllm") / f"{result['config']['tag']}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2))
+    return out
 
 
 @app.local_entrypoint()
@@ -171,28 +249,109 @@ def main(
     num_prompts: int = 10,
     max_tokens: int = 256,
     temperature: float = 0.0,
-    questions: str = "data/mt_bench/question.jsonl",
+    linear_backend: str = "",
+    questions: str = QUESTIONS,
 ):
-    lines = Path(questions).read_text().splitlines()[:num_prompts]
-    qs = [json.loads(line)["turns"][0] for line in lines]  # first turn of each MT-Bench question
-
-    name = [model.split("/")[-1], quant or "noquant"]
-    if spec:
-        name += [spec, draft.split("/")[-1], f"k{k}"] if draft else [spec, f"k{k}"]
-    tag = "_".join(name + [time.strftime("%Y%m%d-%H%M%S")])
-    config = dict(
-        tag=tag, model=model, quant=quant or None, spec=spec or None, draft=draft or None,
-        k=k, draft_quant=draft_quant or None, max_tokens=max_tokens, temperature=temperature,
-    )
-
+    qs = load_questions(questions, num_prompts)
+    config = make_config(model, quant, spec, draft, k, draft_quant, max_tokens, temperature,
+                         linear_backend=linear_backend)
     r = run.remote(config, qs)
-
-    out = Path("run_logs/vllm") / f"{tag}.json"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(r, indent=2))
-    print(f"\n=== {tag} on {GPU} ===")
+    out = save_local(r)
+    print(f"\n=== {config['tag']} on {GPU} ===")
     print(f"prompts x max tokens      : {len(qs)} x {max_tokens} (generated {r['output_tokens']})")
     print(f"mean acceptance length    : {r['mean_acceptance_length']:.3f} tokens/step")
     print(f"acceptance by position    : {' '.join(f'{p:.2f}' for p in r['acceptance_per_position'])}")
-    print(f"tokens/s (batch 1, GPU)   : {r['tokens_per_second']:.1f}")
+    print(f"draft acceptance rate     : {r['draft_acceptance_rate']}")
+    print(f"decode tokens/s (GPU)     : {r['decode_tokens_per_second']}")
+    print(f"end-to-end tokens/s (GPU) : {r['tokens_per_second']:.1f}")
     print(f"saved                     : {out}")
+
+
+# ---------------------------------------------------------------------------
+# Sweep: every algorithm x every target precision, one GPU per run, in parallel.
+#   VLLM_GPU=RTX-PRO-6000 modal run scripts/vllm_harness.py::sweep
+# Rerun some configs into an existing sweep folder:
+#   ... ::sweep --only bf16_baseline,int8 --into sweep_20261113-101823
+
+# Precision = which target checkpoint. The quantized ones are all RedHatAI
+# llm-compressor checkpoints (weights AND activations quantized).
+TARGETS = {
+    "bf16": "meta-llama/Llama-3.1-8B-Instruct",
+    "fp8": "RedHatAI/Meta-Llama-3.1-8B-Instruct-FP8",  # W8A8 FP8, per-tensor scales
+    "int8": "RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w8a8",  # W8A8 INT8
+    "nvfp4": "RedHatAI/Llama-3.1-8B-Instruct-NVFP4",  # W4A4 NVFP4, 16-value groups
+}
+# vLLM 0.33's CUTLASS INT8 kernel refuses Blackwell (SM120), so INT8 uses its Triton kernel.
+BACKENDS = {"int8": "triton"}
+# Algorithm = (vLLM method, drafter weights, draft tokens per step). Drafters stay BF16.
+ALGOS = {
+    "baseline": ("", "", 0),
+    "eagle3": ("eagle3", "yuhuili/EAGLE3-LLaMA3.1-Instruct-8B", 5),
+    "dflash": ("dflash", "z-lab/LLaMA3.1-8B-Instruct-DFlash-UltraChat", 9),  # model card's k
+    "sd": ("draft_model", "meta-llama/Llama-3.2-1B-Instruct", 5),
+}
+
+
+@app.function(
+    image=image,
+    timeout=60 * 60,
+    secrets=[modal.Secret.from_name("huggingface")],
+    volumes={"/cache": hf_cache},
+)
+def prefetch(repos: list[str]):
+    """Download all weights once on a cheap CPU container, so parallel GPU runs don't race."""
+    from huggingface_hub import snapshot_download
+
+    for repo in repos:
+        snapshot_download(repo, ignore_patterns=["original/*", "*.pth"])
+    hf_cache.commit()
+
+
+@app.local_entrypoint()
+def sweep(num_prompts: int = 20, max_tokens: int = 256, questions: str = QUESTIONS,
+          only: str = "", into: str = ""):
+    qs = load_questions(questions, num_prompts)
+    folder = into or f"sweep_{time.strftime('%Y%m%d-%H%M%S')}"
+    wanted = [w for w in only.split(",") if w]  # "int8" matches every int8 run
+    configs = []
+    for prec, model in TARGETS.items():
+        for algo, (method, drafter, k) in ALGOS.items():
+            name = f"{prec}_{algo}"
+            if wanted and not any(name.startswith(w) for w in wanted):
+                continue
+            configs.append(make_config(model, spec=method, draft=drafter, k=k, max_tokens=max_tokens,
+                                       tag=f"{folder}/{name}", linear_backend=BACKENDS.get(prec, "")))
+
+    prefetch.remote(sorted({c["model"] for c in configs} | {c["draft"] for c in configs if c["draft"]}))
+    for c, r in zip(configs, run.starmap([(c, qs) for c in configs], return_exceptions=True)):
+        if isinstance(r, Exception):
+            print(f"FAILED {c['tag']}: {str(r).splitlines()[0][:120]}")
+        else:
+            save_local(r)
+    summarize(Path("run_logs/vllm") / folder)
+
+
+def summarize(folder: Path):
+    """Table of every run saved in a sweep folder. Speedup uses decode-only tokens/s
+    (prefill excluded) against the same precision's baseline."""
+    runs = {f.stem: json.loads(f.read_text()) for f in folder.glob("*.json")}
+    cols = ["precision", "algo", "tokens_per_step", "draft_acceptance_rate",
+            "decode_tok_s", "e2e_tok_s", "speedup", "startup_s"]
+    lines = [",".join(cols)]
+    print(f"\n{'precision':9} {'algo':9} {'tok/step':>8} {'acc.rate':>8} {'dec tok/s':>9} {'e2e tok/s':>9} {'speedup':>8}")
+    for prec in TARGETS:
+        base = runs.get(f"{prec}_baseline", {}).get("decode_tokens_per_second")
+        for algo in ALGOS:
+            r = runs.get(f"{prec}_{algo}")
+            if r is None:
+                print(f"{prec:9} {algo:9} (missing or failed)")
+                lines.append(f"{prec},{algo}" + "," * (len(cols) - 2))
+                continue
+            al, e2e = r["mean_acceptance_length"], r["tokens_per_second"]
+            dec = r["decode_tokens_per_second"] or float("nan")
+            rate = r["draft_acceptance_rate"] if r["draft_acceptance_rate"] is not None else float("nan")
+            speedup = dec / base if base else float("nan")
+            print(f"{prec:9} {algo:9} {al:8.2f} {rate:8.2f} {dec:9.1f} {e2e:9.1f} {speedup:7.2f}x")
+            lines.append(f"{prec},{algo},{al:.3f},{rate:.3f},{dec:.2f},{e2e:.2f},{speedup:.3f},{r['engine_startup_s']:.0f}")
+    (folder / "summary.csv").write_text("\n".join(lines) + "\n")
+    print(f"saved: {folder / 'summary.csv'}")
