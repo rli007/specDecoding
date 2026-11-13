@@ -3037,5 +3037,434 @@
         "mma+vector": 24
       }
     }
+  },
+  {
+    "name": "dflash_block_bf16_b13_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_bf16_b13_c5",
+      "--block",
+      "13",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 61.792126083004405,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 104.783819,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b13_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_nf4_b13_c5",
+      "--block",
+      "13",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 91.21377683299943,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 31.482011,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 23,
+        "mma+vector": 67
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b5_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_bf16_b5_c5",
+      "--block",
+      "5",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 50.385760707999,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 103.142614,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b5_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_nf4_b5_c5",
+      "--block",
+      "5",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 83.44348441700276,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 30.141043,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 23,
+        "mma+vector": 67
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b8_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_bf16_b8_c5",
+      "--block",
+      "8",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 55.89298516600684,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 103.72708,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b8_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_nf4_b8_c5",
+      "--block",
+      "8",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 84.48039091700048,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 30.61115,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 23,
+        "mma+vector": 67
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b10_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_bf16_b10_c5",
+      "--block",
+      "10",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 57.996408207996865,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 104.123057,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b10_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_nf4_b10_c5",
+      "--block",
+      "10",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 87.12266183400061,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 30.935089,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 23,
+        "mma+vector": 67
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b17_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_bf16_b17_c5",
+      "--block",
+      "17",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 61.98847654199926,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 105.654108,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b17_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_nf4_b17_c5",
+      "--block",
+      "17",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 90.86804816700169,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 32.154139,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 23,
+        "mma+vector": 67
+      }
+    }
+  },
+  {
+    "name": "dflash_block_int8_b13_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_int8_b13_c5",
+      "--block",
+      "13",
+      "--carry",
+      "5",
+      "--precision",
+      "int8",
+      "--bandwidth",
+      "64.0",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 86.43210612500843,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "int8",
+      "tokens": null,
+      "latency_ms": 56.434904,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 28,
+        "mma+vector": 87
+      }
+    }
   }
 ]

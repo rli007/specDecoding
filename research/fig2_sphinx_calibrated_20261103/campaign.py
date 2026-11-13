@@ -29,6 +29,11 @@ Stages (``--stage``):
   isoarea_feed  same, plus the weight feed scaled by the same factor (bank port
              bytes/cycle and array fill rows/cycle, env
              VOYAGER_SA_FILL_ROWS_PER_CYCLE in the patched compiler); ``*f``.
+  dflash     DFlash drafter pass (complete drafter + shared lm_head + log-softmax):
+             block (root + draft slots) in DFLASH_BLOCKS with carry 5 for bf16 + nf4,
+             int8 at block 13, and carry 1 / 13 at block 13; names
+             ``dflash_block_<p>_b<block>_c<carry>``.  Run once per basis
+             (``--runs-dir runs_bw32 --bandwidth 32`` for 32 GB/s).
   all        core optional bandwidth drafter layers2
 
 Order inside a stage is N-major so the interesting N=1 -> N=2 step lands
@@ -59,6 +64,9 @@ CHECKPOINT_N = [32, 64, 96, 128, 160]   # acceptance checkpoints 2026-11-03 (16 
 RESIDUAL_N = [1, 16, 32, 64, 96, 128, 160]   # one residual-256 family incl. the N=1 denominator
 # (precision, compute factor): 64 columns x factor, MVU lanes 128 x factor.
 ISOAREA = [("int8", 2), ("nf4", 2), ("nf4", 4), ("nvfp4", 4)]
+DFLASH_BLOCKS = [13, 5, 8, 10, 17]   # 13 = the E43 / tree-replay block; 8, 10 = E43 chains h=7, 9
+DFLASH_CARRY = 5                     # ~ appended tokens of the previous round
+DFLASH_CARRY_SWEEP = [1, 13]         # bounds: one token appended / a full 12-slot chain accepted
 
 
 def target_job(name, precision, n, *, bandwidth=64.0, layers=1, kind="target", residual=None,
@@ -79,6 +87,12 @@ def target_job(name, precision, n, *, bandwidth=64.0, layers=1, kind="target", r
 def drafter_job(name, precision, mode, width, *, bandwidth=64.0):
     return {"name": name, "script": "profile_eagle3_drafter.py",
             "args": ["--mode", mode, "--width", str(width), "--precision", precision,
+                     "--bandwidth", str(bandwidth)]}
+
+
+def dflash_job(precision, block, carry, *, bandwidth=64.0):
+    return {"name": f"dflash_block_{precision}_b{block}_c{carry}", "script": "profile_dflash_drafter.py",
+            "args": ["--block", str(block), "--carry", str(carry), "--precision", precision,
                      "--bandwidth", str(bandwidth)]}
 
 
@@ -126,6 +140,14 @@ def jobs_for(stage):
             for p, k in ISOAREA:
                 jobs.append(target_job(f"target_{p}_n{n}_r256_c{64 * k}{'f' if feed else ''}", p, n,
                                        residual=256, factor=k, feed=feed))
+    if stage == "dflash":
+        for b in DFLASH_BLOCKS:
+            for p in CORE:
+                jobs.append(dflash_job(p, b, DFLASH_CARRY))
+        jobs.append(dflash_job("int8", 13, DFLASH_CARRY))
+        for c in DFLASH_CARRY_SWEEP:
+            for p in CORE:
+                jobs.append(dflash_job(p, 13, c))
     if stage in ("layers2", "all"):
         for n in (1, 24):
             jobs.append(target_job(f"target_nf4_n{n}_layers2", "nf4", n, layers=2))
@@ -135,7 +157,7 @@ def jobs_for(stage):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--compiler-root", type=Path, required=True)
-    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "checkpoints_r256", "drafter_optional", "isoarea", "isoarea_feed", "all"),
+    p.add_argument("--stage", choices=("smoke", "core", "optional", "bandwidth", "drafter", "layers2", "checkpoints", "checkpoints_r256", "drafter_optional", "isoarea", "isoarea_feed", "dflash", "all"),
                    default="core")
     p.add_argument("--only", default=None,
                    help="fnmatch pattern(s) on job names, comma-separated, e.g. 'target_nf4_*'")

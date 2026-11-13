@@ -1,0 +1,17 @@
+W1112 16:46:43.097000 22942 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1112 16:46:43.118000 22942 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1112 16:46:48.251000 22942 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+Cannot fuse transpose with cat
+Cannot fuse transpose_1 with slice_2
+Cannot fuse transpose_2 with slice_5
+Cannot fuse transpose_6 with slice_8
+Cannot fuse transpose_7 with slice_11
+Cannot fuse transpose_11 with slice_14
+Cannot fuse transpose_12 with slice_17
+Cannot fuse transpose_16 with slice_20
+Cannot fuse transpose_17 with slice_23
+Cannot fuse transpose_21 with slice_26
+Cannot fuse transpose_22 with slice_29
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py:2262: UserWarning: Pred is a Python constant. When used with torch.cond, it specializes on one of the branches. If you want torch.cond to preserve two branches, please make the predicate a boolean tensor or a SymBool.
+  warnings.warn(
+RESULT {"status": "complete", "kind": "dflash_block", "block": 17, "carry": 5, "head_rows": 16, "precision": "bf16", "qconfig": "bf16", "context": 1024, "cache_slots": 2048, "latency_ms": 105.654108, "lm_head_span_ms": 33.370745, "extrapolation": "none (complete drafter compiled)", "hardware": {"pe_array_size": [64, 64], "vector_unit_width": 128, "matrix_vector_unit_width": 128, "accumulator_width": null, "frequency": 1.0, "input_buffer_size": 512, "weight_buffer_size": 1152, "accum_buffer_size": 512, "double_buffered_accum_buffer": true, "scratchpad_size": 2097152, "scratchpad_offset": 0, "num_banks": 16, "bank_width": 128, "double_buffered_l2": true, "dram_size": 16.0, "dram_bandwidth": 32.0, "dram_access_latency": 100.0, "dram_energy_per_bit": 6.25}, "scratchpad_bytes": 2097152, "head_logsoftmax": true, "compiler_commit": "db08440dba23e82e7c692e43519a01bf71794a9d", "total_cycles": 105654108, "busy_compute": 28215586, "busy_dram": 104561806, "busy_any": 105654108, "dram_read_bytes": 3255301378, "dram_write_bytes": 48511222, "dram_weight_bytes": 3190328728, "dram_kv_bytes": 0, "dram_activation_bytes": 113483872, "gemm_dispatch_counts": {"mma": 43, "mma+vector": 102}}

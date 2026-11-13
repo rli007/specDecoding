@@ -8416,5 +8416,488 @@
         "vector": 2
       }
     }
+  },
+  {
+    "name": "dflash_block_bf16_b5_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b5_c5",
+      "--block",
+      "5",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 50.079554500000086,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 52.767098,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b5_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b5_c5",
+      "--block",
+      "5",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 85.75399787499919,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 27.288673,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 28,
+        "mma+vector": 87
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b8_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b8_c5",
+      "--block",
+      "8",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 56.60587379199569,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 53.060582,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b8_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b8_c5",
+      "--block",
+      "8",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 98.62323112500599,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 27.46625,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 28,
+        "mma+vector": 87
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b10_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b10_c5",
+      "--block",
+      "10",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 57.53072558400163,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 53.259428,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b10_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b10_c5",
+      "--block",
+      "10",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 89.51951212499989,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 27.610987,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 28,
+        "mma+vector": 87
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b17_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b17_c5",
+      "--block",
+      "17",
+      "--carry",
+      "5",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 54.6607342500065,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 54.061387,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b17_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b17_c5",
+      "--block",
+      "17",
+      "--carry",
+      "5",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 93.96269404099439,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 28.178309,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 28,
+        "mma+vector": 87
+      }
+    }
+  },
+  {
+    "name": "dflash_block_int8_b13_c5",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_int8_b13_c5",
+      "--block",
+      "13",
+      "--carry",
+      "5",
+      "--precision",
+      "int8",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 90.98196591599844,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "int8",
+      "tokens": null,
+      "latency_ms": 29.608557,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 33,
+        "mma+vector": 97
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b13_c1",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c1",
+      "--block",
+      "13",
+      "--carry",
+      "1",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 64.17418524999812,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 53.558831,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "vector": 2,
+        "mma": 42,
+        "mma+vector": 100
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b13_c1",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c1",
+      "--block",
+      "13",
+      "--carry",
+      "1",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 90.52161858300678,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 27.230948,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "vector": 2,
+        "mma": 27,
+        "mma+vector": 85
+      }
+    }
+  },
+  {
+    "name": "dflash_block_bf16_b13_c13",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_bf16_b13_c13",
+      "--block",
+      "13",
+      "--carry",
+      "13",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 50.518400624991045,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "bf16",
+      "tokens": null,
+      "latency_ms": 53.65732,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 43,
+        "mma+vector": 102
+      }
+    }
+  },
+  {
+    "name": "dflash_block_nf4_b13_c13",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_dflash_drafter.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs/dflash_block_nf4_b13_c13",
+      "--block",
+      "13",
+      "--carry",
+      "13",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 79.2376231669914,
+    "status": "complete",
+    "summary": {
+      "kind": "dflash_block",
+      "precision": "nf4",
+      "tokens": null,
+      "latency_ms": 27.923932,
+      "extrapolated_full_model_ms": null,
+      "gemm_dispatch_counts": {
+        "mma": 28,
+        "mma+vector": 87
+      }
+    }
   }
 ]

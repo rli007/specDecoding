@@ -1,0 +1,53 @@
+{
+  "status": "complete",
+  "kind": "dflash_block",
+  "block": 13,
+  "carry": 5,
+  "head_rows": 12,
+  "precision": "int8",
+  "qconfig": "mxint8_pot",
+  "context": 1024,
+  "cache_slots": 2048,
+  "latency_ms": 56.434904,
+  "lm_head_span_ms": 16.990149,
+  "extrapolation": "none (complete drafter compiled)",
+  "hardware": {
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "vector_unit_width": 128,
+    "matrix_vector_unit_width": 128,
+    "accumulator_width": null,
+    "frequency": 1.0,
+    "input_buffer_size": 512,
+    "weight_buffer_size": 1152,
+    "accum_buffer_size": 512,
+    "double_buffered_accum_buffer": true,
+    "scratchpad_size": 2097152,
+    "scratchpad_offset": 0,
+    "num_banks": 16,
+    "bank_width": 128,
+    "double_buffered_l2": true,
+    "dram_size": 16.0,
+    "dram_bandwidth": 32.0,
+    "dram_access_latency": 100.0,
+    "dram_energy_per_bit": 6.25
+  },
+  "scratchpad_bytes": 2097152,
+  "head_logsoftmax": true,
+  "compiler_commit": "db08440dba23e82e7c692e43519a01bf71794a9d",
+  "total_cycles": 56434904,
+  "busy_compute": 36240573,
+  "busy_dram": 54841743,
+  "busy_any": 56434904,
+  "dram_read_bytes": 1676609066,
+  "dram_write_bytes": 42589814,
+  "dram_weight_bytes": 1630522008,
+  "dram_kv_bytes": 0,
+  "dram_activation_bytes": 88676872,
+  "gemm_dispatch_counts": {
+    "mma": 28,
+    "mma+vector": 87
+  }
+}
