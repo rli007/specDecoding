@@ -30,21 +30,25 @@ results = modal.Volume.from_name("specdecoding-results")
 future_image = (base_image.pip_install('transformers==4.57.3', 'datasets==3.6.0')
     .add_local_file(ROOT/'tools/eagle3_search.py', '/repo/tools/eagle3_search.py')
     .add_local_file(ROOT/'tools/shared_backbone_probe.py', '/repo/tools/shared_backbone_probe.py')
-    .add_local_file(ROOT/'tools/future_feature_probe.py', '/repo/tools/future_feature_probe.py'))
+    .add_local_file(ROOT/'tools/future_feature_probe.py', '/repo/tools/future_feature_probe.py')
+    .add_local_file(ROOT/'tools/eagle3_quantization.py', '/repo/tools/eagle3_quantization.py')
+    .add_local_file(ROOT/'voyager_out/eagle3_search_20260907/quantization_maps.json', '/repo/quantization_maps.json'))
 
 @app.function(image=future_image, gpu='A100-80GB', cpu=4, memory=32768, timeout=3600,
               max_containers=1, secrets=[modal.Secret.from_name('huggingface')],
               volumes={'/cache':cache, '/results':results})
-def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage, resume_stage, distill, all_projections):
+def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage, resume_stage, distill, all_projections,
+                 topk_horizons='12', quantize='none', question_ids='', prompt_format='user_only'):
     import os
     import shutil
     import subprocess
     import time
     base = Path('/results/eagle3_search_20260907')
     output = base/stage
-    if output.exists():
+    if output.exists() and phase not in ('topk', 'prepare_topk'):
         raise ValueError('Choose a fresh result stage; data can be reused separately')
-    output.mkdir(parents=True)
+    # top-k phases resume: finished questions are kept in <stage>/topk_parts/ and reused.
+    output.mkdir(parents=True, exist_ok=True)
     shutil.copyfile('/repo/tools/future_feature_probe.py',output/'source.py')
     command = ['python', '/repo/tools/future_feature_probe.py', '--phase', phase,
                '--output', str(output), '--data', str(base/data_stage), '--steps', str(steps),
@@ -57,6 +61,14 @@ def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage,
         command.append('--distill')
     if all_projections:
         command.append('--bank-all-projections')
+    if phase in ('topk', 'prepare_topk'):
+        command += ['--topk-horizons', topk_horizons]
+    if quantize != 'none':
+        command += ['--quantize', quantize]
+    if question_ids:
+        command += ['--question-ids', question_ids]
+    if prompt_format != 'user_only':
+        command += ['--prompt-format', prompt_format]
     started = last_commit = time.monotonic()
     env = dict(os.environ, HF_HOME='/cache/huggingface', PYTHONUNBUFFERED='1', OMP_NUM_THREADS='2')
     try:
@@ -186,11 +198,12 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
          timeout_seconds:int=3600, probe_steps:int=0, jacobi_only:bool=False,
          future_phase:str='', data_stage:str='', grid_stage:str='', limit_prompts:int=80, resume_stage:str='',
          future_distill:bool=False, bank_all_projections:bool=False, maps:str='/repo/quantization_maps.json',
-         typical:str='', no_baseline:bool=False, prompt_format:str='system'):
+         typical:str='', no_baseline:bool=False, prompt_format:str='system', topk_horizons:str='12',
+         quantize:str='none', future_question_ids:str='', future_prompt_format:str='user_only'):
     if future_phase:
         result = future_probe.with_options(timeout=timeout_seconds).remote(
             stage, data_stage, future_phase, probe_steps or 600, max_tokens, limit_prompts, grid_stage, resume_stage,
-            future_distill,bank_all_projections)
+            future_distill,bank_all_projections,topk_horizons,quantize,future_question_ids,future_prompt_format)
         print(json.dumps(result, indent=2))
         return
     if probe_steps or jacobi_only:

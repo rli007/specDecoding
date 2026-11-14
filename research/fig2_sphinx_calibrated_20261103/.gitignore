@@ -33,3 +33,13 @@ runs_bw32/*/*.npy
 # The W4A16 job left out of the reduced 32 GB/s set; same artifact rule.
 runs_bw32_unused/*/operations.json
 runs_bw32_unused/*/*.xlsx
+
+# Same rule for the hypothetical 2x weight-feed basis (64x64, NF4, 64 GB/s; 2026-11-12).
+runs_feed2/*/operations.json
+runs_feed2/*/*.xlsx
+runs_feed2/*/*.perfetto.json
+runs_feed2/*/*.svg
+runs_feed2/*/model.txt
+runs_feed2/*/layers.txt
+runs_feed2/*/*.bin
+runs_feed2/*/*.npy

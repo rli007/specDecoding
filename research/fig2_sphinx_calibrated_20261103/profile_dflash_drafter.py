@@ -41,6 +41,9 @@ def parse():
     p.add_argument("--precision", choices=sorted(hw.PRECISIONS), default="nf4")
     p.add_argument("--qconfig", default=None)
     p.add_argument("--include-logsoftmax", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--draft-vocab", type=int, default=128256,
+                   help="rows of the borrowed target lm_head used for drafting (FR-Spec style frequent-token "
+                        "subset, e.g. 32768); verification keeps the full vocabulary")
     p.add_argument("--context", type=int, default=1024)
     p.add_argument("--cache-slots", type=int, default=2048)
     p.add_argument("--threads", type=int, default=2)
@@ -59,7 +62,8 @@ def main():
     manifest = {
         "status": "running", "kind": "dflash_block", "block": own.block, "carry": own.carry,
         "precision": own.precision, "qconfig": qconfig, "context": own.context, "cache_slots": own.cache_slots,
-        "include_logsoftmax": own.include_logsoftmax, "hardware": hw.hardware_dict(own),
+        "include_logsoftmax": own.include_logsoftmax, "draft_vocab": own.draft_vocab,
+        "hardware": hw.hardware_dict(own),
         "compiler": hw.compiler_identity(own.compiler_root), "environment": hw.environment_note(),
         "weights": "seeded random, official DFlash Llama-3.1-8B drafter shapes (config d3af30d); cost only",
         "simplifications": ["noise embeddings precomputed (gather DMA excluded)",
@@ -111,7 +115,7 @@ def run(own, qconfig):
     accelerator = ca["config"]
 
     layers_n, hidden, heads, kv_heads, head_dim = 5, 4096, 32, 8, 128
-    cfg = LlamaConfig(vocab_size=128256, hidden_size=hidden, intermediate_size=12288, num_hidden_layers=layers_n,
+    cfg = LlamaConfig(vocab_size=own.draft_vocab, hidden_size=hidden, intermediate_size=12288, num_hidden_layers=layers_n,
                       num_attention_heads=heads, num_key_value_heads=kv_heads, head_dim=head_dim,
                       rms_norm_eps=1e-6, rope_theta=1000000.0)
     cfg._attn_implementation = "eager"
@@ -215,7 +219,7 @@ def run(own, qconfig):
     head = [r for r in result.records if "lm_head" in r.node_name + r.kernel]
     summary = {
         "status": "complete", "kind": "dflash_block", "block": block, "carry": carry,
-        "head_rows": block - 1, "precision": own.precision, "qconfig": qconfig, "context": prefix,
+        "head_rows": block - 1, "draft_vocab": own.draft_vocab, "precision": own.precision, "qconfig": qconfig, "context": prefix,
         "cache_slots": slots, "latency_ms": ms(result.total_latency),
         "lm_head_span_ms": ms(max(r.end for r in head) - min(r.start for r in head)) if head else None,
         "extrapolation": "none (complete drafter compiled)",

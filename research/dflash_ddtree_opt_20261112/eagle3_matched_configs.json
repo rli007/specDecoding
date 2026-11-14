@@ -1,0 +1,38 @@
+[
+ {
+  "name": "N24_D5_K6",
+  "nodes": 24,
+  "depth": 5,
+  "width": 6
+ },
+ {
+  "name": "N30_D5_K10",
+  "nodes": 30,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N40_D5_K10",
+  "nodes": 40,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N50_D5_K10",
+  "nodes": 50,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N60_D5_K10",
+  "nodes": 60,
+  "depth": 5,
+  "width": 10
+ },
+ {
+  "name": "N64_D7_K10",
+  "nodes": 64,
+  "depth": 7,
+  "width": 10
+ }
+]
