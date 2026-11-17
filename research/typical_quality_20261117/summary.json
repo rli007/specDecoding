@@ -1,0 +1,141 @@
+{
+ "judge": "gpt-4o-2024-08-06",
+ "failed": 0,
+ "means": [
+  {
+   "model": "llama31-bf16-plain",
+   "n": 64,
+   "mean": 6.625,
+   "lo": 6.0,
+   "hi": 7.21875
+  },
+  {
+   "model": "eagle3-bf16-greedy-N64D7K10",
+   "n": 48,
+   "mean": 6.5,
+   "lo": 5.75,
+   "hi": 7.25
+  },
+  {
+   "model": "eagle3-bf16-typical-N64D7K10",
+   "n": 64,
+   "mean": 6.453125,
+   "lo": 5.8125,
+   "hi": 7.078125
+  },
+  {
+   "model": "eagle3-bf16-typical-N32D7K4",
+   "n": 64,
+   "mean": 6.734375,
+   "lo": 6.09375,
+   "hi": 7.34375
+  },
+  {
+   "model": "llama31-nf4-plain",
+   "n": 16,
+   "mean": 6.8125,
+   "lo": 5.625,
+   "hi": 7.9375
+  },
+  {
+   "model": "eagle3-nf4-typical-N64D7K10",
+   "n": 16,
+   "mean": 6.5625,
+   "lo": 5.375,
+   "hi": 7.625
+  },
+  {
+   "model": "eagle3-nf4-typical-N32D7K4",
+   "n": 16,
+   "mean": 6.5,
+   "lo": 5.375,
+   "hi": 7.5625
+  }
+ ],
+ "paired": [
+  {
+   "model": "eagle3-bf16-greedy-N64D7K10",
+   "ref": "llama31-bf16-plain",
+   "n": 48,
+   "identical": 14,
+   "mean": 0.041666666666666664,
+   "lo": -0.4583333333333333,
+   "hi": 0.5416666666666666,
+   "wins": 9,
+   "ties": 32,
+   "losses": 7,
+   "model_mean": 6.5,
+   "ref_mean": 6.458333333333333
+  },
+  {
+   "model": "eagle3-bf16-typical-N64D7K10",
+   "ref": "llama31-bf16-plain",
+   "n": 64,
+   "identical": 1,
+   "mean": -0.171875,
+   "lo": -0.6875,
+   "hi": 0.359375,
+   "wins": 13,
+   "ties": 34,
+   "losses": 17,
+   "model_mean": 6.453125,
+   "ref_mean": 6.625
+  },
+  {
+   "model": "eagle3-bf16-typical-N32D7K4",
+   "ref": "llama31-bf16-plain",
+   "n": 64,
+   "identical": 2,
+   "mean": 0.109375,
+   "lo": -0.359375,
+   "hi": 0.578125,
+   "wins": 17,
+   "ties": 34,
+   "losses": 13,
+   "model_mean": 6.734375,
+   "ref_mean": 6.625
+  },
+  {
+   "model": "llama31-nf4-plain",
+   "ref": "llama31-bf16-plain",
+   "n": 16,
+   "identical": 0,
+   "mean": -0.3125,
+   "lo": -0.9375,
+   "hi": 0.1875,
+   "wins": 2,
+   "ties": 11,
+   "losses": 3,
+   "model_mean": 6.8125,
+   "ref_mean": 7.125
+  },
+  {
+   "model": "eagle3-nf4-typical-N64D7K10",
+   "ref": "llama31-nf4-plain",
+   "n": 16,
+   "identical": 1,
+   "mean": -0.25,
+   "lo": -0.75,
+   "hi": 0.1875,
+   "wins": 3,
+   "ties": 8,
+   "losses": 5,
+   "model_mean": 6.5625,
+   "ref_mean": 6.8125
+  },
+  {
+   "model": "eagle3-nf4-typical-N32D7K4",
+   "ref": "llama31-nf4-plain",
+   "n": 16,
+   "identical": 0,
+   "mean": -0.3125,
+   "lo": -1.4375,
+   "hi": 0.5625,
+   "wins": 3,
+   "ties": 9,
+   "losses": 4,
+   "model_mean": 6.5,
+   "ref_mean": 6.8125
+  }
+ ]
+}

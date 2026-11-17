@@ -188,7 +188,8 @@ the chip (backup B9).
 - Accept a guess if the target gives it enough probability, even when it is not the top
   token. Output is no longer identical to plain greedy.
 - EAGLE-3 typical (T=0.7): 6.8 tokens/step against 5.7 for greedy at the same tree shape.
-- Unjudged for quality so far, so it stays out of the headline.
+- First judge pass (GPT-4o, 64 first-turn questions): no quality loss within ±0.5 points,
+  with a possible drop on coding. Too small a test to put typical in the headline yet.
 
 *Figure:* `../sphinx_vllm_methods_20261113/fig1_accepted_tokens_per_step.png` (dashed line).
 
@@ -344,7 +345,7 @@ linear at N=1 and N≥2.
 | Drafter precision | BF16 vs quantized with the target | settled: quantize it |
 | DRAM bandwidth | 32, 64, 128, 256 GB/s | explored for cost |
 | Array size and feed | 64×64; iso-area 64×128 / 64×256; 2x feed | modeled design points |
-| Acceptance rule | greedy; typical | typical unjudged |
+| Acceptance rule | greedy; typical | typical judged once, small sample |
 | Context length, KV precision, batch size | one setting each | not explored |
 
 *No figure.* *Say:* the next slides walk the axes that moved the answer.

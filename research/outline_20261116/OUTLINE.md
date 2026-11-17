@@ -144,8 +144,9 @@ Findings (`research/dflash_ddtree_opt_20261112/README.md`):
   32 GB/s or with a 2x feed.
 - **Software tuning is exhausted** on today's basis: the first config tried is within
   0.5% of the best of 125. What remains is the hardware rate from step 4.
-- Typical (lossy) acceptance lifts EAGLE-3 by ~25% over its greedy result, but it is
-  unjudged for quality and its NF4 values are estimates.
+- Typical (lossy) acceptance lifts EAGLE-3 by ~25% over its greedy result. A first judge
+  pass (2026-11-17, `../typical_quality_20261117/`) finds no quality loss within ±0.5
+  points on 64 questions, with a possible drop on coding. Its NF4 values are estimates.
 
 ### Step 6. Is this a Sphinx effect or a general one? (Nov 13)
 
