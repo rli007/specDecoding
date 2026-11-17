@@ -207,6 +207,7 @@ def summarize(args):
                                                 'paired': paired}, indent=1))
     print('\n'.join(lines))
     figure(paired, args.judge_model)
+    overview(scores, table, category, cats, args.judge_model)
 
 
 def figure(paired, judge_model):
@@ -241,6 +242,121 @@ def figure(paired, judge_model):
              f'{judge_model}, temperature 0. Gray = controls with no acceptance-rule change.', fontsize=7.6, color=ink2)
     fig.subplots_adjust(left=0.36, right=0.98, top=0.88, bottom=0.2)
     fig.savefig(OUT/'fig_quality_paired.png', dpi=160)
+
+
+SPEED = ROOT/'research/sphinx_vllm_methods_20261113/sphinx_numbers.csv'
+# judged model -> (basis, method, config) row of sphinx_numbers.csv holding its modeled Sphinx speedup
+SPEED_ROW = {
+    'eagle3-bf16-greedy-N64D7K10': ('BF16, 64 GB/s', 'EAGLE-3 greedy', 'd7/K10, 64 rows'),
+    'eagle3-bf16-typical-N64D7K10': ('BF16, 64 GB/s', 'EAGLE-3 typical (lossy)', 'd7/K10, 64 rows'),
+    'eagle3-bf16-typical-N32D7K4': ('BF16, 64 GB/s', 'EAGLE-3 typical (lossy)', 'd7/K4, 32 rows'),
+    'eagle3-nf4-typical-N64D7K10': ('NF4, 64 GB/s', 'EAGLE-3 typical (lossy)', 'd7/K10, 64 rows'),
+    'eagle3-nf4-typical-N32D7K4': ('NF4, 64 GB/s', 'EAGLE-3 typical (lossy)', 'd7/K4, 32 rows'),
+}
+SHORT = {
+    'llama31-bf16-plain': 'plain greedy', 'eagle3-bf16-greedy-N64D7K10': 'EAGLE-3 greedy, 64 rows',
+    'eagle3-bf16-typical-N64D7K10': 'typical, 64 rows', 'eagle3-bf16-typical-N32D7K4': 'typical, 32 rows',
+    'llama31-nf4-plain': 'plain greedy', 'eagle3-nf4-typical-N64D7K10': 'typical, 64 rows',
+    'eagle3-nf4-typical-N32D7K4': 'typical, 32 rows',
+}
+# label position per point in the overview: (above its interval?, horizontal alignment)
+PLACE = {'llama31-bf16-plain': (False, 'center'), 'llama31-nf4-plain': (True, 'center'),
+         'eagle3-bf16-greedy-N64D7K10': (False, 'center'), 'eagle3-bf16-typical-N32D7K4': (True, 'right'),
+         'eagle3-bf16-typical-N64D7K10': (False, 'left'), 'eagle3-nf4-typical-N32D7K4': (False, 'right'),
+         'eagle3-nf4-typical-N64D7K10': (True, 'left')}
+
+
+def overview(scores, table, category, cats, judge_model):
+    """Speed against quality for every judged configuration, and the per-category change under typical."""
+    try:
+        import csv
+        import matplotlib
+        matplotlib.use('Agg')
+        import matplotlib.pyplot as plt
+    except ImportError:
+        return
+    surface, ink, ink2, grid, blue, orange, gray = '#fcfcfb', '#0b0b0b', '#52514e', '#e4e3df', '#2a78d6', '#eb6834', '#b9b8b2'
+    plt.rcParams.update({'figure.facecolor': surface, 'axes.facecolor': surface, 'savefig.facecolor': surface,
+                         'axes.edgecolor': grid, 'axes.labelcolor': ink2, 'xtick.color': ink2, 'ytick.color': ink2,
+                         'axes.grid': True, 'grid.color': grid, 'axes.spines.top': False, 'axes.spines.right': False,
+                         'axes.axisbelow': True, 'font.size': 10, 'axes.titlesize': 10.5, 'axes.titleweight': 'bold',
+                         'axes.titlecolor': ink, 'legend.frameon': False})
+    speed = {}
+    if SPEED.exists():
+        with open(SPEED) as f:
+            rows = list(csv.DictReader(f))
+        for model, key in SPEED_ROW.items():
+            hit = [r for r in rows if (r['basis'], r['method'], r['config']) == key]
+            if hit:
+                speed[model] = float(hit[0]['speedup'])
+    speed.update({'llama31-bf16-plain': 1.0, 'llama31-nf4-plain': 1.0})
+    stats = {t['model']: t for t in table}
+
+    fig, (a, b) = plt.subplots(1, 2, figsize=(13.4, 5.6), gridspec_kw={'width_ratios': [1.05, 1]})
+    for model, t in stats.items():
+        if model not in speed:
+            continue
+        nf4 = 'nf4' in model
+        color = orange if nf4 else blue
+        typical = 'typical' in model
+        # the two plain points share x = 1: nudge them apart so both intervals stay readable
+        x = speed[model] + {'llama31-nf4-plain': 0.05, 'llama31-bf16-plain': -0.05}.get(model, 0)
+        a.plot([x] * 2, [t['lo'], t['hi']], color=color, lw=2.2, alpha=0.55, solid_capstyle='round', zorder=2)
+        a.scatter([x], [t['mean']], s=95, marker='D' if typical else 'o', color=color if typical else surface,
+                  edgecolor=color, linewidth=2, zorder=3)
+        above, ha = PLACE[model]
+        a.annotate(f"{SHORT[model]}\n{t['mean']:.2f} (n={t['n']})", (x, t['hi'] if above else t['lo']),
+                   xytext=(0, 5 if above else -5), textcoords='offset points', fontsize=8.4, color=ink,
+                   va='bottom' if above else 'top', ha=ha)
+    for prec, color, label in (('bf16', blue, 'BF16 target'), ('nf4', orange, 'NF4/INT6 target')):
+        ref = stats.get(f'llama31-{prec}-plain')
+        if ref:
+            a.axhline(ref['mean'], color=color, lw=1, ls=(0, (3, 3)), alpha=0.7)
+            a.scatter([], [], s=70, color=color, label=label)
+    a.scatter([], [], s=70, marker='o', color=surface, edgecolor=ink2, linewidth=2, label='lossless (greedy)')
+    a.scatter([], [], s=70, marker='D', color=ink2, label='typical acceptance (lossy)')
+    a.set_xlim(0.4, 5.6)
+    a.set_ylim(4.6, 9.4)
+    a.set_xlabel('modeled Sphinx speedup over plain decoding at the same precision (64 GB/s)')
+    a.set_ylabel('mean judge score, 1-10 (bars: 95% interval)')
+    a.set_title('Speed against quality: typical is faster at the same score', loc='left')
+    a.legend(loc='upper right', fontsize=8.6, ncol=2)
+
+    ref = scores.get('llama31-bf16-plain', {})
+    series = [('eagle3-bf16-greedy-N64D7K10', 'EAGLE-3 greedy, 64 rows (control)', gray, -0.25),
+              ('eagle3-bf16-typical-N32D7K4', 'typical, 32 rows', blue, 0.0),
+              ('eagle3-bf16-typical-N64D7K10', 'typical, 64 rows', orange, 0.25)]
+    for model, label, color, shift in series:
+        have = scores.get(model, {})
+        for i, c in enumerate(cats):
+            diffs = [have[q] - ref[q] for q in have if q in ref and category[q] == c]
+            if not diffs:
+                continue
+            mean = sum(diffs) / len(diffs)
+            lo, hi = bootstrap(diffs) if len(set(diffs)) > 1 else (mean, mean)
+            b.plot([i + shift] * 2, [lo, hi], color=color, lw=2.2, alpha=0.6, solid_capstyle='round', zorder=2)
+            b.scatter([i + shift], [mean], s=55, color=color, zorder=3, label=label if i == 0 else None)
+    b.axhline(0, color=ink2, lw=1, ls=(0, (3, 3)))
+    if 'coding' in cats:
+        k = cats.index('coding')
+        b.axvspan(k - 0.5, k + 0.5, color=orange, alpha=0.07, lw=0)
+        b.text(k, 4.6, 'only category with an\ninterval that excludes 0\n(typical, 64 rows)', fontsize=8.2, color=ink, ha='center', va='top')
+    b.set_xticks(range(len(cats)), cats, rotation=25, ha='right')
+    b.set_ylim(-5, 5)
+    b.grid(axis='x', visible=False)
+    b.set_ylabel('judge score change vs BF16 plain greedy')
+    b.set_title('By category (BF16, 8 questions each; control has 6)', loc='left')
+    b.legend(loc='lower left', fontsize=8.6)
+
+    fig.suptitle('Typical acceptance: no measurable quality loss overall, with a possible drop on coding',
+                 x=0.012, ha='left', fontsize=12.5, fontweight='bold', color=ink)
+    fig.text(0.012, 0.012, f'Llama-3.1-8B-Instruct, MT-Bench first turns cut to {CAP} tokens, FastChat single-answer judge '
+             f'({judge_model}), one pass. Scores: 64 questions (BF16), 48 (control), 16 (NF4/INT6); intervals are bootstrap '
+             'over questions.\nSpeedups are Voyager estimates from research/sphinx_vllm_methods_20261113 (acceptance from 16 '
+             'prompts, first 160 tokens; NF4 typical acceptance is estimated). Typical: T=0.7, eps=0.09, alpha=0.3.',
+             fontsize=7.6, color=ink2, va='bottom')
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.86, bottom=0.26, wspace=0.2)
+    fig.savefig(OUT/'fig_quality_overview.png', dpi=160)
 
 
 def main():

@@ -64,7 +64,10 @@ quantized target in the repo; 16 questions is too few to settle it.
 
 - `answers/*.jsonl`: decoded answers in FastChat format (source run recorded per row).
 - `judgments_gpt-4o-2024-08-06.jsonl`: every prompt, judgment and score.
-- `summary.md`, `summary.json`, `fig_quality_paired.png`.
+- `summary.md`, `summary.json`.
+- `fig_quality_overview.png`: judge score against modeled Sphinx speedup for every judged
+  configuration, and the per-category change under typical acceptance.
+- `fig_quality_paired.png`: the six paired differences with their intervals.
 - `judge.log`: the judge run's console output.
 
 ## Reproduce
