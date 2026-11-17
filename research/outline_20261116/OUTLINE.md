@@ -224,6 +224,7 @@ New, in this folder (`python research/outline_20261116/make_figures.py`, numbers
 | `figC_speedups_do_not_multiply.png` | quantization × speculation vs the naive product, 7 bases |
 | `figD_retention_gpu_vs_sphinx.png` | 4-bit retention of the speculative speedup, GPU vs Sphinx |
 | `figE_bf16_premise.png` | at BF16, 64 rows cost 9% more than one and commit five tokens (used in `SLIDES.md`) |
+| `figF_drafter_cost_vs_yield.png` | the drafter design space: drafting ms vs tokens per step, with equal-speedup lines (used in `SLIDES.md`) |
 
 Existing, used above:
 

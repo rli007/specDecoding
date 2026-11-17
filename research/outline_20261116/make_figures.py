@@ -1,4 +1,4 @@
-"""Five summary figures for research/outline_20261116/OUTLINE.md and SLIDES.md.  Reads saved artifacts only
+"""Six summary figures for research/outline_20261116/OUTLINE.md and SLIDES.md.  Reads saved artifacts only
 (no compiler, no GPU, no model loads); runs in a few seconds.
 
     python research/outline_20261116/make_figures.py
@@ -8,6 +8,7 @@
   figC_speedups_do_not_multiply.png   quantization x speculation vs the naive product, 7 bases
   figD_retention_gpu_vs_sphinx.png    share of the BF16 speculative speedup that survives 4-bit
   figE_bf16_premise.png          at BF16 the premise holds: rows are nearly free and return tokens
+  figF_drafter_cost_vs_yield.png the drafter design space: ms of drafting vs tokens per step
 
 Sources
   August basis (frozen results, typed in below with their files):
@@ -411,12 +412,79 @@ def fig_premise():
     return cost, acc
 
 
+# --------------------------------------------------------------------------- F: drafter plane
+
+def fig_plane():
+    """Every drafter as a point: how long it drafts per step vs how many tokens the step commits."""
+    import numpy as np
+    allrows = rows(SPHINX)
+    sd = next(r for r in rows(NUMBERS) if r['method'] == 'Standard SD' and r['precision'] == 'nf4')
+    panels = [('NF4, 64 GB/s', "Today's Sphinx basis: NF4, 64 GB/s", 145.0),
+              ('NF4, 64 GB/s, 2x feed*', 'Cheap verification: NF4, 64 GB/s, 2x feed*', 93.0)]
+    pick = [('DFlash chain', 'block 13 chain', 'DFlash chain', BLUE, 'o', False),
+            ('DFlash + DDTree', None, 'DFlash + DDTree', BLUE, 'o', True),
+            ('EAGLE-3 greedy', None, 'EAGLE-3, depth 5', ORANGE, 's', True),
+            ('EAGLE-3 greedy', 'd7/K10, 64 rows', 'EAGLE-3, depth 7', ORANGE, '^', True),
+            ('EAGLE-3 typical (lossy)', None, 'EAGLE-3 typical (lossy)', ORANGE, 'D', False)]
+    fig, axes = plt.subplots(1, 2, figsize=(13.0, 5.4), sharey=True)
+    out = []
+    for ax, (basis, title, verify) in zip(axes, panels):
+        plain = float(next(r for r in allrows if r['basis'] == basis)['plain_ms'])
+        d = np.linspace(0, 125, 200)
+        levels = [1.5, 2.0, 2.5] if verify > 120 else [2.0, 2.5, 3.0, 3.5]
+        for lv in levels:
+            y = lv * (verify + d) / plain
+            ax.plot(d, y, color=GRID, lw=1.4, zorder=1)
+            k = np.searchsorted(y, 7.05) - 1 if y[-1] > 7.05 else len(d) - 1
+            ax.text(d[k], min(y[k], 7.05), f'{lv:.1f}x', fontsize=8.2, color=INK2, ha='right', va='bottom')
+        pts = []
+        for method, config, label, color, marker, filled in pick:
+            cands = [r for r in allrows if r['basis'] == basis and r['method'] == method
+                     and (r['config'] == config if config else r['chosen'] == 'True')]
+            # skip a shape whose own verify pass is far from the one the guide lines assume
+            if cands and abs(float(cands[0]['verify_ms']) - verify) / verify <= 0.15:
+                r = cands[0]
+                pts.append((label, float(r['step_ms']) - float(r['verify_ms']), float(r['tokens_per_step']),
+                            float(r['speedup']), color, marker, filled))
+        if basis == 'NF4, 64 GB/s':
+            pts.append(('Standard SD, 7 draft passes', float(sd['round_ms']) - float(sd['verify_ms']),
+                        float(sd['tokens_per_round']), float(sd['speedup']), AQUA, 'P', True))
+        for label, dms, tok, sp, color, marker, filled in pts:
+            ax.scatter([dms], [tok], s=95, marker=marker, color=color if filled else SURFACE, edgecolor=color,
+                       linewidth=1.8, zorder=3)
+            below = label.startswith('DFlash chain') or label.startswith('EAGLE-3, depth 5')
+            left = label.startswith('Standard SD') or label.startswith('DFlash + DDTree')
+            ax.annotate(f'{label}\n{sp:.2f}x', (dms, tok), xytext=(-9 if left else 9, -4 if below else 4),
+                        textcoords='offset points', fontsize=8.4, color=INK, va='top' if below else 'bottom',
+                        ha='right' if left else 'left')
+            out.append((basis, label, dms, tok, sp))
+        ax.set_xlim(0, 125)
+        ax.set_ylim(2.5, 7.2)
+        ax.set_xlabel('drafting time per step, ms')
+        ax.set_title(f'{title}\n(lines: equal speedup for a {verify:.0f} ms verify pass)', loc='left')
+    axes[0].set_ylabel('tokens committed per step')
+    axes[0].annotate('better', xy=(4, 6.9), xytext=(26, 5.9), fontsize=9, color=INK2, ha='center',
+                     arrowprops=dict(arrowstyle='->', color=INK2, lw=1.2))
+    fig.suptitle('The drafter design space: up is more tokens, left is cheaper drafting, and verification sets the '
+                 'exchange rate', x=0.012, ha='left', fontsize=12.5, fontweight='bold', color=INK)
+    note(fig, 'Llama-3.1-8B-Instruct, 16 held-out MT-Bench prompts, measured NF4/INT6 acceptance (typical: estimated; '
+              'standard SD: 5 questions). Drafting time is compiled (Voyager db08440). Labels give each point\'s own '
+              'priced speedup.\nGray lines assume one verify cost, so they are a guide: real verify cost varies by '
+              'tree size (132-153 ms today, 83-154 ms with the 2x feed). *Hypothetical hardware; standard SD is not '
+              'compiled there.')
+    fig.subplots_adjust(left=0.06, right=0.985, top=0.83, bottom=0.2, wspace=0.06)
+    fig.savefig(HERE/'figF_drafter_cost_vs_yield.png', dpi=160)
+    plt.close(fig)
+    return out
+
+
 def main():
     nov = fig_arc()
     cur, feed2 = fig_ingest()
     table = fig_product()
     keep = fig_retention()
     pcost, pacc = fig_premise()
+    plane = fig_plane()
     with open(HERE/'figure_numbers.csv', 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['figure', 'row', 'a', 'b', 'c', 'd'])
@@ -437,7 +505,10 @@ def main():
         for n in sorted(pcost):
             w.writerow(['E', f'bf16 @ 64 GB/s, N={n}', f'target_ms={pcost[n]:.2f}',
                         f'tokens_per_pass={pacc[n]:.3f}' if n in pacc else '', '', ''])
-    print('wrote 5 figures + figure_numbers.csv to', HERE)
+        for basis, label, dms, tok, sp in plane:
+            w.writerow(['F', f'{basis} | {label}', f'draft_ms={dms:.2f}', f'tokens_per_step={tok:.3f}',
+                        f'speedup={sp:.3f}', ''])
+    print('wrote 6 figures + figure_numbers.csv to', HERE)
 
 
 if __name__ == '__main__':
