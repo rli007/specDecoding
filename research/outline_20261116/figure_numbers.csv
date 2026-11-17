@@ -1,0 +1,38 @@
+figure,row,a,b,c,d
+A,August | Medusa-1 · Vicuna-7B,bf16_speedup=1.966,quantized_speedup=1.188,,
+A,August | Standard SD k=5 · Vicuna-7B + 160M draft,bf16_speedup=2.214,quantized_speedup=1.328,,
+A,August | Medusa-2 · Vicuna-7B v1.5,bf16_speedup=2.36,quantized_speedup=1.39,,
+A,August | EAGLE-1 · Vicuna-7B†,bf16_speedup=2.74,quantized_speedup=1.63,,
+A,August | Standard SD k=5 · Llama-3.1-8B + 1B draft,bf16_speedup=2.606,quantized_speedup=1.74,,
+A,August | EAGLE-3 · Llama-3.1-8B,bf16_speedup=3.74,quantized_speedup=1.94,,
+A,November | Standard SD k=7 · 1B draft,bf16_speedup=1.717,quantized_speedup=1.199,,
+A,November | DFlash chain (official),bf16_speedup=2.981,quantized_speedup=1.592,,
+A,"November | EAGLE-3 tree, greedy",bf16_speedup=3.676,quantized_speedup=1.927,,
+A,November | DFlash + DDTree,bf16_speedup=3.850,quantized_speedup=2.064,,
+B,bf16 @ 32 GB/s,weights_per_cycle=16,t1_ms=519.51,t2_ms=493.54,ratio=0.950
+B,bf16 @ 64 GB/s,weights_per_cycle=32,t1_ms=261.69,t2_ms=253.74,ratio=0.970
+B,bf16 @ 128 GB/s,weights_per_cycle=64,t1_ms=134.45,t2_ms=133.84,ratio=0.995
+B,bf16 @ 256 GB/s,weights_per_cycle=128,t1_ms=70.88,t2_ms=127.82,ratio=1.803
+B,int8 @ 64 GB/s,weights_per_cycle=64,t1_ms=140.40,t2_ms=140.26,ratio=0.999
+B,nf4 @ 32 GB/s,weights_per_cycle=64,t1_ms=148.01,t2_ms=146.09,ratio=0.987
+B,nf4 @ 64 GB/s,weights_per_cycle=128,t1_ms=77.61,t2_ms=132.12,ratio=1.702
+B,nf4 @ 128 GB/s,weights_per_cycle=256,t1_ms=67.40,t2_ms=129.72,ratio=1.925
+B,nf4 @ 256 GB/s,weights_per_cycle=512,t1_ms=66.73,t2_ms=129.14,ratio=1.935
+B,nvfp4 @ 64 GB/s,weights_per_cycle=128,t1_ms=191.66,t2_ms=243.12,ratio=1.269
+B,w4a16 @ 64 GB/s,weights_per_cycle=128,t1_ms=83.39,t2_ms=130.74,ratio=1.568
+B,"nf4 @ 64 GB/s, 2x feed",,t1_ms=77.61,t2_ms=83.42,ratio=1.075
+C,"BF16, 64 GB/s",quant=1.000,sd=3.850,total=3.850,naive=3.850
+C,"INT8, 64 GB/s",quant=1.864,sd=3.587,total=6.686,naive=7.176
+C,"NF4, 64 GB/s",quant=3.372,sd=2.064,total=6.960,naive=12.981
+C,"NF4, 64 GB/s, 2x feed*",quant=3.372,sd=3.003,total=10.124,naive=12.981
+C,"BF16, 32 GB/s",quant=1.000,sd=3.897,total=3.897,naive=3.897
+C,"INT8, 32 GB/s",quant=1.898,sd=3.663,total=6.954,naive=7.398
+C,"NF4, 32 GB/s",quant=3.510,sd=3.362,total=11.801,naive=13.678
+D,"GPU, measured (vLLM, NVFP4 target, chains) | EAGLE-3",bf16=2.587,four_bit=1.971,kept_pct=76.2,
+D,"GPU, measured (vLLM, NVFP4 target, chains) | DFlash",bf16=2.594,four_bit=2.081,kept_pct=80.2,
+D,"Sphinx 64 GB/s (NF4/INT6, trees) | EAGLE-3",bf16=3.676,four_bit=1.927,kept_pct=52.4,
+D,"Sphinx 64 GB/s (NF4/INT6, trees) | DFlash",bf16=3.850,four_bit=2.064,kept_pct=53.6,
+D,Sphinx 64 GB/s + 2x feed* | EAGLE-3,bf16=3.676,four_bit=2.740,kept_pct=74.5,
+D,Sphinx 64 GB/s + 2x feed* | DFlash,bf16=3.850,four_bit=3.003,kept_pct=78.0,
+D,"Sphinx 32 GB/s (NF4/INT6, trees) | EAGLE-3",bf16=3.713,four_bit=3.070,kept_pct=82.7,
+D,"Sphinx 32 GB/s (NF4/INT6, trees) | DFlash",bf16=3.897,four_bit=3.362,kept_pct=86.3,
