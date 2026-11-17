@@ -1,4 +1,4 @@
-"""Four summary figures for research/outline_20261116/OUTLINE.md.  Reads saved artifacts only
+"""Five summary figures for research/outline_20261116/OUTLINE.md and SLIDES.md.  Reads saved artifacts only
 (no compiler, no GPU, no model loads); runs in a few seconds.
 
     python research/outline_20261116/make_figures.py
@@ -7,6 +7,7 @@
   figB_ingest_law.png            where the NF4 1 -> 2 row verify step comes from
   figC_speedups_do_not_multiply.png   quantization x speculation vs the naive product, 7 bases
   figD_retention_gpu_vs_sphinx.png    share of the BF16 speculative speedup that survives 4-bit
+  figE_bf16_premise.png          at BF16 the premise holds: rows are nearly free and return tokens
 
 Sources
   August basis (frozen results, typed in below with their files):
@@ -355,11 +356,67 @@ def fig_retention():
     return out
 
 
+# --------------------------------------------------------------------------- E: BF16 premise
+
+def fig_premise():
+    cost = {int(r['N']): float(r['target_ms']) for r in rows(FIG2/'bandwidth.csv')
+            if r['precision'] == 'bf16' and float(r['bandwidth']) == 64.0}
+    for d in (FIG2/'runs').iterdir():                      # compiled sizes past 60 rows (64x64 array)
+        m = re.match(r'^target_bf16_n(\d+)(_r256)?$', d.name)
+        f = d/'summary.json'
+        if m and f.exists():
+            js = json.loads(f.read_text())
+            if js.get('status') == 'complete' and float(js['hardware']['dram_bandwidth']) == 64.0:
+                cost.setdefault(int(m.group(1)), js['extrapolated_full_model_ms'])
+    acc = {1: 1.0}
+    for r in rows(FIG2/'out_checkpoints/fig2_panel_a.csv'):
+        if r['method'] == 'eagle3' and r['acceptance_precision'] == 'bf16':
+            acc[int(r['N'])] = float(r['tokens_per_round'])
+    fig, (a, b) = plt.subplots(1, 2, figsize=(12.2, 4.9))
+    xs = sorted(cost)
+    a.plot(xs, [cost[n] for n in xs], color=INK2, marker='o', ms=4.5)
+    a.axvspan(1, 64, color=AQUA, alpha=0.08, lw=0)
+    a.axhline(cost[1], color=INK2, lw=1, ls=(0, (3, 3)))
+    a.text(150, cost[1] - 9, f'plain decoding, {cost[1]:.0f} ms', fontsize=8.4, color=INK2, ha='right', va='top')
+    a.annotate(f'64 rows: {cost[64]:.0f} ms\n(+{100 * (cost[64] / cost[1] - 1):.0f}% over one row)', xy=(64, cost[64]),
+               xytext=(70, 190), fontsize=8.6, color=INK, arrowprops=dict(arrowstyle='->', color=INK2, lw=1))
+    a.text(32, 440, 'weights stream from DRAM once;\nthe idle array checks more rows', fontsize=8.6, color=INK,
+           ha='center', va='top')
+    a.text(118, 440, 'array is full:\nrows cost time', fontsize=8.6, color=INK, ha='center', va='top')
+    a.set_xlim(0, 165)
+    a.set_ylim(0, 460)
+    a.set_xlabel('rows N checked in one target pass')
+    a.set_ylabel('BF16 target pass, ms')
+    a.set_title('Cost: a BF16 pass over 64 rows takes about as long as over 1', loc='left')
+    xs = sorted(acc)
+    b.plot(xs, [acc[n] for n in xs], color=BLUE, marker='o', ms=4.5)
+    b.axvspan(1, 64, color=AQUA, alpha=0.08, lw=0)
+    b.annotate(f'{acc[64]:.1f} tokens per pass\nat 64 rows', xy=(64, acc[64]), xytext=(78, 3.4), fontsize=8.6,
+               color=INK, arrowprops=dict(arrowstyle='->', color=INK2, lw=1))
+    b.annotate('plain decoding:\n1 token per pass', xy=(1, 1.0), xytext=(14, 1.25), fontsize=8.6, color=INK,
+               arrowprops=dict(arrowstyle='->', color=INK2, lw=1))
+    b.set_xlim(0, 165)
+    b.set_ylim(0, 6)
+    b.set_xlabel('rows N in the draft tree (EAGLE-3, depth 5, top-10)')
+    b.set_ylabel('tokens committed per pass')
+    b.set_title('Yield: the same pass commits 4 to 5 tokens instead of 1', loc='left')
+    fig.suptitle('At BF16 the premise holds: checking 64 rows is nearly free, and it returns five tokens',
+                 x=0.012, ha='left', fontsize=12.5, fontweight='bold', color=INK)
+    note(fig, 'Llama-3.1-8B-Instruct. Cost: Voyager db08440, 64x64 array, 64 GB/s, 1024-token prefix, one layer x32. '
+              'Yield: EAGLE-3 greedy, oracle replay on an A100, 16 MT-Bench first turns, 256-token cap.\n'
+              'Drafting cost is not in the left panel; with it, EAGLE-3 reaches 3.7x at 64 rows.')
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.86, bottom=0.2, wspace=0.18)
+    fig.savefig(HERE/'figE_bf16_premise.png', dpi=160)
+    plt.close(fig)
+    return cost, acc
+
+
 def main():
     nov = fig_arc()
     cur, feed2 = fig_ingest()
     table = fig_product()
     keep = fig_retention()
+    pcost, pacc = fig_premise()
     with open(HERE/'figure_numbers.csv', 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['figure', 'row', 'a', 'b', 'c', 'd'])
@@ -377,7 +434,10 @@ def main():
             w.writerow(['C', basis, f'quant={quant:.3f}', f'sd={sd:.3f}', f'total={total:.3f}', f'naive={naive:.3f}'])
         for label, method, bf, q, pct in keep:
             w.writerow(['D', f'{label} | {method}', f'bf16={bf:.3f}', f'four_bit={q:.3f}', f'kept_pct={pct:.1f}', ''])
-    print('wrote 4 figures + figure_numbers.csv to', HERE)
+        for n in sorted(pcost):
+            w.writerow(['E', f'bf16 @ 64 GB/s, N={n}', f'target_ms={pcost[n]:.2f}',
+                        f'tokens_per_pass={pacc[n]:.3f}' if n in pacc else '', '', ''])
+    print('wrote 5 figures + figure_numbers.csv to', HERE)
 
 
 if __name__ == '__main__':

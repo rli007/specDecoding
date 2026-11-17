@@ -223,6 +223,7 @@ New, in this folder (`python research/outline_20261116/make_figures.py`, numbers
 | `figB_ingest_law.png` | the verify step, and the 64 weights/cycle rule behind it |
 | `figC_speedups_do_not_multiply.png` | quantization × speculation vs the naive product, 7 bases |
 | `figD_retention_gpu_vs_sphinx.png` | 4-bit retention of the speculative speedup, GPU vs Sphinx |
+| `figE_bf16_premise.png` | at BF16, 64 rows cost 9% more than one and commit five tokens (used in `SLIDES.md`) |
 
 Existing, used above:
 
