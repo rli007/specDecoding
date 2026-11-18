@@ -3466,5 +3466,87 @@
         "mma+vector": 87
       }
     }
+  },
+  {
+    "name": "draft1b_bf16_n1",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_target.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/draft1b_bf16_n1",
+      "--kind",
+      "draft",
+      "--tokens",
+      "1",
+      "--precision",
+      "bf16",
+      "--bandwidth",
+      "64.0",
+      "--layers",
+      "1",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 31.768081415997585,
+    "status": "complete",
+    "summary": {
+      "kind": "draft",
+      "precision": "bf16",
+      "tokens": 1,
+      "latency_ms": 21.468045,
+      "extrapolated_full_model_ms": 89.60037,
+      "gemm_dispatch_counts": {
+        "mma": 1,
+        "vector": 18
+      }
+    }
+  },
+  {
+    "name": "draft1b_nf4_n1",
+    "command": [
+      "/opt/anaconda3/bin/python",
+      "-B",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/profile_target.py",
+      "--compiler-root",
+      "/Users/rli7/Desktop/specDecoding/scratch/voyager-compiler-main",
+      "--threads",
+      "1",
+      "--output",
+      "/Users/rli7/Desktop/specDecoding/research/fig2_sphinx_calibrated_20261103/runs_bw32/draft1b_nf4_n1",
+      "--kind",
+      "draft",
+      "--tokens",
+      "1",
+      "--precision",
+      "nf4",
+      "--bandwidth",
+      "64.0",
+      "--layers",
+      "1",
+      "--bandwidth",
+      "32.0"
+    ],
+    "env": {},
+    "exit_code": 0,
+    "wall_seconds": 34.24080916700768,
+    "status": "complete",
+    "summary": {
+      "kind": "draft",
+      "precision": "nf4",
+      "tokens": 1,
+      "latency_ms": 5.924464,
+      "extrapolated_full_model_ms": 29.388154,
+      "gemm_dispatch_counts": {
+        "mma": 1,
+        "vector": 16
+      }
+    }
   }
 ]
