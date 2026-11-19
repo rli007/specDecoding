@@ -54,6 +54,7 @@ from tools.dflash_tree_policies import load_costs  # noqa: E402
 import matplotlib  # noqa: E402
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.ticker  # noqa: E402,F401
 
 SURFACE, INK, INK2, GRID = '#fcfcfb', '#0b0b0b', '#52514e', '#e4e3df'
 BLUE, ORANGE, AQUA, VERIFY = '#2a78d6', '#eb6834', '#1baf7a', '#b9b8b2'
@@ -183,8 +184,9 @@ def footer(fig, text, y=0.01):
 
 
 def fig_acceptance(acc):
-    fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.9), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.0), sharey=True)
     for ax, (a, title) in zip(axes, (('bf16', 'BF16 target + drafter'), ('nf4', 'NF4/INT6 target + drafter (Sphinx)'))):
+        est = '\u2248' if a == 'nf4' else ''          # NF4 typical acceptance is an estimate
         dd = acc[(a, 'ddtree')]
         ax.plot([c['rows'] for c in dd], [c['tpr'] for c in dd], color=BLUE, marker='o', ms=4, label='DFlash + DDTree')
         ch = acc[(a, 'chain')][0]
@@ -194,28 +196,43 @@ def fig_acceptance(acc):
         d5 = [c for c in gr if c['depth'] == 5]
         ax.plot([c['rows'] for c in d5], [c['tpr'] for c in d5], color=ORANGE, marker='s', ms=5,
                 label='EAGLE-3 greedy, depth 5')
-        for c in gr:
-            if c['depth'] == 7:
-                ax.plot([c['rows']], [c['tpr']], color=ORANGE, marker='^', ms=9, ls='none', label='EAGLE-3 greedy, depth 7')
+        d7 = [c for c in gr if c['depth'] == 7]
+        for c in d7:
+            ax.plot([c['rows']], [c['tpr']], color=ORANGE, marker='^', ms=9, ls='none', label='EAGLE-3 greedy, depth 7')
         ty = sorted(acc[(a, 'typical')], key=lambda c: c['rows'])
         ax.plot([c['rows'] for c in ty], [c['tpr'] for c in ty], color=ORANGE, marker='s', ms=7, mfc=SURFACE, mew=2,
-                ls=(0, (4, 2)), label='EAGLE-3 typical, depth 7 (lossy)' + (', estimated' if a == 'nf4' else ''))
-        for c in ty + [ch, dd[-1]] + [x for x in gr if x['depth'] == 7]:
-            ax.annotate(f"{c['tpr']:.2f}", (c['rows'], c['tpr']), xytext=(6, 4), textcoords='offset points',
-                        color=INK, fontsize=8)
+                ls=(0, (4, 2)), label='EAGLE-3 typical, depth 7 (lossy)')
+        # direct labels: above the marker, except the chain point, which sits under the tree curve
+        for c in ty:
+            ax.annotate(f"{est}{c['tpr']:.2f}", (c['rows'], c['tpr']), xytext=(0, 9), textcoords='offset points',
+                        color=INK, fontsize=8.5, ha='center')
+        for c in d7 + [dd[-1]]:
+            ax.annotate(f"{c['tpr']:.2f}", (c['rows'], c['tpr']), xytext=(0, 9), textcoords='offset points',
+                        color=INK, fontsize=8.5, ha='center')
+        ax.annotate(f"{ch['tpr']:.2f}\n{ch['rows']} rows", (ch['rows'], ch['tpr']), xytext=(0, -11),
+                    textcoords='offset points', color=INK, fontsize=8.5, ha='center', va='top', linespacing=1.25)
+        # x: doublings only, so equal steps on the axis are equal factors in rows
         ax.set_xscale('log', base=2)
-        ax.set_xticks([4, 8, 13, 16, 24, 32, 64, 128], ['4', '8', '13', '16', '24', '32', '64', '128'])
-        ax.set_xlabel('verify rows N per step (log scale)')
+        ax.set_xlim(3.4, 152)
+        ax.set_xticks([4, 8, 16, 32, 64, 128], ['4', '8', '16', '32', '64', '128'])
+        ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+        # y: whole tokens labelled, half tokens as a fainter grid
+        ax.set_ylim(2.5, 7.25)
+        ax.set_yticks(range(3, 8))
+        ax.set_yticks([2.5 + i for i in range(5)], minor=True)
+        ax.grid(which='minor', axis='y', color=GRID, linewidth=0.5, alpha=0.6)
+        ax.tick_params(which='both', length=0, labelleft=True)
+        ax.set_xlabel('rows verified per step, N (each tick doubles)')
         ax.set_title(title, loc='left')
-    axes[0].set_ylabel('accepted tokens per step (incl. the target\'s own token)')
-    axes[0].legend(fontsize=8, loc='upper left')
+    axes[0].set_ylabel('accepted tokens per step\n(including the target\'s own token)')
+    axes[0].legend(fontsize=8.5, loc='upper left', borderaxespad=0.2)
     fig.suptitle('Accepted tokens per verification step', x=0.01, ha='left', fontweight='bold', color=INK, fontsize=12)
-    fig.tight_layout(rect=(0, 0.1, 1, 0.95))
+    fig.tight_layout(rect=(0, 0.1, 1, 0.95), w_pad=2.5)
     footer(fig, 'Llama-3.1-8B-Instruct, 16 held-out MT-Bench first turns, first 160 tokens. DFlash and EAGLE-3 greedy: '
                 'oracle replay, user-only prompt, each precision scored against its own greedy output. EAGLE-3 typical '
                 '(T=0.7, eps=0.09, alpha=0.3): live A100 run with EAGLE\'s system prompt; its same-run greedy control at '
-                f'64 rows, depth 7 is {acc["typical_greedy_live"]:.2f}. NF4 typical = BF16 value x the NF4/BF16 typical '
-                'ratio measured live on 16 other questions (x7, x8).')
+                f'64 rows, depth 7 is {acc["typical_greedy_live"]:.2f}. \u2248 = estimate: NF4 typical is the BF16 value '
+                'x the NF4/BF16 typical ratio measured live on 16 other questions (x7, x8).')
     return fig
 
 
