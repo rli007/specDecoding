@@ -1,0 +1,34 @@
+platform,precision,method,ms_per_output_token,plain_bf16_ms_per_token,relative_cost_vs_plain_bf16,decode_tokens_per_second,note,source
+Voyager,BF16,Plain decoding,261.695,261.695,1.0,3.8212422858671355,,research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,BF16,DFlash chain,87.78587648229654,261.695,0.3354511033160609,11.39135405456328,block 13 chain; oracle acceptance; modeled cost,research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,BF16,DFlash + DDTree,67.9727893915124,261.695,0.25974049711118824,14.711769355825016,"block 13, 56 rows; oracle acceptance; modeled cost",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,BF16,EAGLE-3 greedy,71.19691043419857,261.695,0.2720606447742547,14.045553295802316,"d5/K10, 60 rows; oracle acceptance; modeled cost",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,BF16,EAGLE-3 typical (lossy),57.018384351992005,261.695,0.21788106135765684,17.53820300881717,"d7/K10, 64 rows; oracle acceptance; modeled cost; different template; NF4 yield estimated if applicable",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,BF16,Standard SD,152.4183803264787,261.695,0.58242756004692,6.560888508708789,k=7; five-question separate cohort; BF16 acceptance reused for NF4 costs,research/method_comparison_20261112/numbers.csv
+Voyager,INT8,Plain decoding,140.404,261.695,0.5365177019048892,7.122304207857326,,research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,INT8,DFlash chain,48.906674889966645,261.695,0.18688425415069698,20.447106703734484,block 13 chain; oracle acceptance; modeled cost; acceptance borrowed from BF16,research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,INT8,DFlash + DDTree,39.14069628337963,261.695,0.14956608373633287,25.548855665723845,"block 13, 56 rows; oracle acceptance; modeled cost; acceptance borrowed from BF16",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,INT8,EAGLE-3 greedy,40.776601005522124,261.695,0.1558172720362335,24.523868477036036,"d5/K10, 40 rows; oracle acceptance; modeled cost; acceptance borrowed from BF16",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,INT8,EAGLE-3 typical (lossy),32.757946713301095,261.695,0.1251760511790485,30.52694385127497,"d7/K10, 64 rows; oracle acceptance; modeled cost; acceptance borrowed from BF16; different template; NF4 yield estimated if applicable",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,NF4/INT6,Plain decoding,77.614,261.695,0.2965818987752919,12.884273455819825,,research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,NF4/INT6,DFlash chain,48.766079085278704,261.695,0.1863470035166079,20.506057053536537,block 13 chain; oracle acceptance; modeled cost,research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,NF4/INT6,DFlash + DDTree,37.59706418830887,261.695,0.1436674915008268,26.59782144136027,"block 13, 40 rows; oracle acceptance; modeled cost",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,NF4/INT6,EAGLE-3 greedy,40.26894437144109,261.695,0.15387739303938205,24.83303239280353,"d5/K10, 40 rows; oracle acceptance; modeled cost",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,NF4/INT6,EAGLE-3 typical (lossy),32.05487804878049,261.695,0.12248945546831422,31.19649990488872,"d7/K10, 64 rows; oracle acceptance; modeled cost; different template; NF4 yield estimated if applicable",research/sphinx_vllm_methods_20261113/sphinx_numbers.csv
+Voyager,NF4/INT6,Standard SD,64.75487598049608,261.695,0.2474440703127537,15.442852524359651,k=7; five-question separate cohort; BF16 acceptance reused for NF4 costs,research/method_comparison_20261112/numbers.csv
+GPU,BF16,Plain decoding,11.372682815876264,11.372682815876264,1.0,87.93,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,BF16,EAGLE-3,4.396184112190618,11.372682815876264,0.38655646898492113,227.47,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,BF16,DFlash,4.383849896979527,11.372682815876264,0.38547192144140985,228.11000000000004,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,BF16,Standard SD,8.074283407347599,11.372682815876264,0.7099717400080745,123.85,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,FP8,Plain decoding,6.785181164337088,11.372682815876264,0.5966209797801602,147.38,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,FP8,EAGLE-3,3.074558032282859,11.372682815876264,0.27034588777863183,325.25,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,FP8,DFlash,2.928772258669166,11.372682815876264,0.2575269447047798,341.44,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,FP8,Standard SD,7.494566439331484,11.372682815876264,0.6589972270104175,133.43,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,INT8,Plain decoding,7.155635062611807,11.372682815876264,0.6291949910554563,139.75,Measured decode throughput; drafters BF16; INT8 backend confound,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,INT8,EAGLE-3,3.0583845612747345,11.372682815876264,0.26892375447288747,326.97,Measured decode throughput; drafters BF16; INT8 backend confound,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,INT8,DFlash,2.8492463743339886,11.372682815876264,0.2505342336951877,350.97,Measured decode throughput; drafters BF16; INT8 backend confound,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,INT8,Standard SD,14.494854326714018,11.372682815876264,1.2745325409479638,68.99,Measured decode throughput; drafters BF16; INT8 backend confound,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,NVFP4,Plain decoding,5.2485172938644835,11.372682815876264,0.4615021256495041,190.53,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,NVFP4,EAGLE-3,2.6632576968147434,11.372682815876264,0.23418024928092043,375.4800000000001,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,NVFP4,DFlash,2.5215593322910888,11.372682815876264,0.22172071208835548,396.58,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv
+GPU,NVFP4,Standard SD,9.061254077564335,11.372682815876264,0.7967560710402322,110.36,Measured decode throughput; drafters BF16,research/outline_20261116/cost_summary/gpu_source_summary.csv

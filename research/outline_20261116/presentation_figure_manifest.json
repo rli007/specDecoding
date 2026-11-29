@@ -1,0 +1,111 @@
+{
+  "figures": [
+    {
+      "id": "01_current_comparison",
+      "title": "One-pass tree drafting gives the best modeled time per token",
+      "purpose": "Core: compare cost per output token; avoids ranking by acceptance alone.",
+      "caption": "16 shared MT-Bench first turns, <=160 tokens, user-only template; oracle replay + Voyager db08440. Each method uses its in-sample best tested shape. NF4 acceptance is fake-quant measured; no controller, tree build, or KV gather. These are projections, not chip timings.",
+      "sources": [
+        "research/sphinx_vllm_methods_20261113/sphinx_numbers.csv"
+      ],
+      "png": "figures_20261117/01_current_comparison.png",
+      "svg": "figures_20261117/01_current_comparison.svg"
+    },
+    {
+      "id": "02_factor_decomposition",
+      "title": "The faster plain-decode baseline explains most of the lost multiplier",
+      "purpose": "Core: separate acceptance, baseline, and round-cost contributions.",
+      "caption": "Exact algebra at a FIXED block-13, 40-row DFlash tree; intermediate points are accounting substitutions, not measured configurations or causal ablations. S = accepted tokens x plain ms / round ms. Same 16 prompts; each precision uses its own reference. Cost omissions are unchanged.",
+      "sources": [
+        "research/sphinx_vllm_methods_20261113/sphinx_numbers.csv"
+      ],
+      "png": "figures_20261117/02_factor_decomposition.png",
+      "svg": "figures_20261117/02_factor_decomposition.svg"
+    },
+    {
+      "id": "03_absolute_vs_relative",
+      "title": "A larger speedup at lower bandwidth does not mean faster decoding",
+      "purpose": "Core: prevent misleading comparisons across different baselines.",
+      "caption": "DFlash block 13 + DDTree, best tested size on each basis; 16 prompts, oracle acceptance. INT8* borrows BF16 acceptance; 2x feed* is hypothetical, not RTL-calibrated. NF4 32 GB/s is slower in absolute terms despite its larger speculative multiplier. No end-to-end overhead.",
+      "sources": [
+        "research/sphinx_vllm_methods_20261113/sphinx_numbers.csv"
+      ],
+      "png": "figures_20261117/03_absolute_vs_relative.png",
+      "svg": "figures_20261117/03_absolute_vs_relative.svg"
+    },
+    {
+      "id": "04_tree_budget",
+      "title": "Choose a tree for its cost curve, not for its acceptance alone",
+      "purpose": "Core: hardware-aware tree selection.",
+      "caption": "Fixed block 13; same 16 prompts. BF16/64 chooses N=56; NF4/64 N=40; NF4/32 N=24. Stars are in-sample maxima among saved candidates, not statistically established unique optima. NF4 acceptance is fake-quant oracle replay. Overlapping acceptance curves are intentional.",
+      "sources": [
+        "research/sphinx_vllm_methods_20261113/sphinx_numbers.csv"
+      ],
+      "png": "figures_20261117/04_tree_budget.png",
+      "svg": "figures_20261117/04_tree_budget.svg"
+    },
+    {
+      "id": "05_negative_experiments",
+      "title": "Exploration narrowed the opportunity: useful predictions, not more work",
+      "purpose": "Core: include negative results and the lessons they support.",
+      "caption": "Separate studies: left, 12 quantized-reference prompts on the September 32 GB/s / vector64 basis (oracle, controller allowance included); right, BF16 proposal replay, 16 held-out prompts, 509 training cases. Do not compare absolute values across panels. Small adaptation studies do not disprove pretrained forecasting methods.",
+      "sources": [
+        "research2/specmquant_20260929/experiments/spare_rows/neural.json",
+        "research2/specmquant_20260929/experiments/future_features/results.json"
+      ],
+      "png": "figures_20261117/05_negative_experiments.png",
+      "svg": "figures_20261117/05_negative_experiments.svg"
+    },
+    {
+      "id": "06_quality_intervals",
+      "title": "The quality pilot is inconclusive; it does not establish equivalence",
+      "purpose": "Core: quality uncertainty and distinct numerical references.",
+      "caption": "Saved Nov 17 judgments, GPT-4o-2024-08-06; one pass, first turns truncated at 256 tokens. Intervals resample questions, not judge repetitions. NF4 has only two questions/category. BF16 typical N64 coding: -1.9 [-3.4,-0.5], exploratory among eight categories. Neither zero-crossing intervals nor similar means prove no loss.",
+      "sources": [
+        "research/typical_quality_20261117/summary.json"
+      ],
+      "png": "figures_20261117/06_quality_intervals.png",
+      "svg": "figures_20261117/06_quality_intervals.svg"
+    },
+    {
+      "id": "07_mvu_sensitivity",
+      "title": "An uncertain baseline changes the split between the two speedups",
+      "purpose": "Core: identify precisely what the unresolved MVU feed assumption changes.",
+      "caption": "Sensitivity calculation only: hold DFlash N40 round time (173.142 ms), acceptance (4.6052), and BF16 baseline (261.695 ms) fixed; vary NF4 plain time. The fixed 6.96x product is an algebraic identity, not proof total performance survives hardware repricing. Reprice ALL affected kernels if the feed contract changes.",
+      "sources": [
+        "research/sphinx_vllm_methods_20261113/sphinx_numbers.csv"
+      ],
+      "png": "figures_20261117/07_mvu_sensitivity.png",
+      "svg": "figures_20261117/07_mvu_sensitivity.svg"
+    },
+    {
+      "id": "08_overhead_sensitivity",
+      "title": "The current method lead is small enough that omitted work matters",
+      "purpose": "Core: motivate complete round accounting before declaring a winner.",
+      "caption": "Analytic ranking sensitivity, NOT measured controller cost. NF4/64, 16 prompts; DFlash N40 and EAGLE d5/K10 N40. Real comparison must add each method's controller, selection, KV gather and state work, divided by its own output yield. This one-sided perturbation is a useful error budget, not an overhead estimate.",
+      "sources": [
+        "research/sphinx_vllm_methods_20261113/sphinx_numbers.csv"
+      ],
+      "png": "figures_20261117/08_overhead_sensitivity.png",
+      "svg": "figures_20261117/08_overhead_sensitivity.svg"
+    },
+    {
+      "id": "09_ingest_mechanism",
+      "title": "Compression can move the bottleneck from DRAM to array weight delivery",
+      "purpose": "Core: state the hardware mechanism conditionally and quantitatively.",
+      "caption": "Voyager db08440; full-model layer extrapolation, not silicon timing. Nominal weight rates omit scale/metadata bytes. The array model loads 64 weights/cycle; MVU sustained feed is unresolved. The threshold organizes these points but is not an exact universal law; packing, dequantization and scheduling change magnitudes.",
+      "sources": [
+        "research/fig2_sphinx_calibrated_20261103/bandwidth.csv"
+      ],
+      "png": "figures_20261117/09_ingest_mechanism.png",
+      "svg": "figures_20261117/09_ingest_mechanism.svg"
+    }
+  ],
+  "source_sha256": {
+    "research/sphinx_vllm_methods_20261113/sphinx_numbers.csv": "4a3d3417a23ca183a0afe7f488bed73e09c4afb8df70f660f5bed07e64568280",
+    "research2/specmquant_20260929/experiments/spare_rows/neural.json": "8a48abb3fb37bf76b62577fdbe829ad8cc72809bd61077d998f4556d26902e8e",
+    "research2/specmquant_20260929/experiments/future_features/results.json": "fb0bf482811044b1154560f3a1d59194a536561b8aaa99344f7f50c0a518919b",
+    "research/typical_quality_20261117/summary.json": "48918470b277c07c5b6f874f762b334862f8a8a60fa1256f49fce87061bdde41",
+    "research/fig2_sphinx_calibrated_20261103/bandwidth.csv": "aa78ef06479aa6a96ebbf3790714278292920a34b6c36a318cead75feda09cdf"
+  }
+}

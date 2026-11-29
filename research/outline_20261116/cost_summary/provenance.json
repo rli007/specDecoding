@@ -1,0 +1,11 @@
+{
+  "definition": "(ms/output token) / (same-platform plain BF16 ms/output token)",
+  "voyager_bandwidth_gbs": 64,
+  "source_sha256": {
+    "research/sphinx_vllm_methods_20261113/sphinx_numbers.csv": "4a3d3417a23ca183a0afe7f488bed73e09c4afb8df70f660f5bed07e64568280",
+    "research/method_comparison_20261112/numbers.csv": "bcc74aa786c9f45821c063e804c3f0eb426a87de6102fc75be284921e1c77277",
+    "research/outline_20261116/cost_summary/gpu_source_summary.csv": "91eed81ca9c95b7daf76c58567fb08bac4b5ad6f18909b4e09382d7c1207e66c"
+  },
+  "rows": 33,
+  "no_2x_feed": true
+}

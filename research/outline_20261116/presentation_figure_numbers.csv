@@ -1,0 +1,293 @@
+figure,row,metric,value
+01_current_comparison,"BF16, 64 GB/s | DFlash chain",tokens_per_step,3.5671
+01_current_comparison,"BF16, 64 GB/s | DFlash chain",verify_ms,259.544
+01_current_comparison,"BF16, 64 GB/s | DFlash chain",step_ms,313.141
+01_current_comparison,"BF16, 64 GB/s | DFlash chain",tok_s,11.391
+01_current_comparison,"BF16, 64 GB/s | DFlash chain",plain_ms,261.695
+01_current_comparison,"BF16, 64 GB/s | DFlash chain",speedup,2.981
+01_current_comparison,"BF16, 64 GB/s | EAGLE-3 greedy",tokens_per_step,5.0622
+01_current_comparison,"BF16, 64 GB/s | EAGLE-3 greedy",verify_ms,283.287
+01_current_comparison,"BF16, 64 GB/s | EAGLE-3 greedy",step_ms,360.413
+01_current_comparison,"BF16, 64 GB/s | EAGLE-3 greedy",tok_s,14.046
+01_current_comparison,"BF16, 64 GB/s | EAGLE-3 greedy",plain_ms,261.695
+01_current_comparison,"BF16, 64 GB/s | EAGLE-3 greedy",speedup,3.6757
+01_current_comparison,"BF16, 64 GB/s | DFlash + DDTree",tokens_per_step,4.9319
+01_current_comparison,"BF16, 64 GB/s | DFlash + DDTree",verify_ms,281.638
+01_current_comparison,"BF16, 64 GB/s | DFlash + DDTree",step_ms,335.235
+01_current_comparison,"BF16, 64 GB/s | DFlash + DDTree",tok_s,14.712
+01_current_comparison,"BF16, 64 GB/s | DFlash + DDTree",plain_ms,261.695
+01_current_comparison,"BF16, 64 GB/s | DFlash + DDTree",speedup,3.85
+01_current_comparison,"NF4, 64 GB/s | DFlash chain",tokens_per_step,3.3584
+01_current_comparison,"NF4, 64 GB/s | DFlash chain",verify_ms,135.907
+01_current_comparison,"NF4, 64 GB/s | DFlash chain",step_ms,163.776
+01_current_comparison,"NF4, 64 GB/s | DFlash chain",tok_s,20.506
+01_current_comparison,"NF4, 64 GB/s | DFlash chain",plain_ms,77.614
+01_current_comparison,"NF4, 64 GB/s | DFlash chain",speedup,1.5916
+01_current_comparison,"NF4, 64 GB/s | EAGLE-3 greedy",tokens_per_step,4.566
+01_current_comparison,"NF4, 64 GB/s | EAGLE-3 greedy",verify_ms,145.273
+01_current_comparison,"NF4, 64 GB/s | EAGLE-3 greedy",step_ms,183.868
+01_current_comparison,"NF4, 64 GB/s | EAGLE-3 greedy",tok_s,24.833
+01_current_comparison,"NF4, 64 GB/s | EAGLE-3 greedy",plain_ms,77.614
+01_current_comparison,"NF4, 64 GB/s | EAGLE-3 greedy",speedup,1.9274
+01_current_comparison,"NF4, 64 GB/s | DFlash + DDTree",tokens_per_step,4.6052
+01_current_comparison,"NF4, 64 GB/s | DFlash + DDTree",verify_ms,145.273
+01_current_comparison,"NF4, 64 GB/s | DFlash + DDTree",step_ms,173.142
+01_current_comparison,"NF4, 64 GB/s | DFlash + DDTree",tok_s,26.597
+01_current_comparison,"NF4, 64 GB/s | DFlash + DDTree",plain_ms,77.614
+01_current_comparison,"NF4, 64 GB/s | DFlash + DDTree",speedup,2.0643
+02_factor_decomposition,fixed_40_rows,acceptance_ratio,0.9732037193575654
+02_factor_decomposition,fixed_40_rows,plain_time_ratio,0.2965818987752919
+02_factor_decomposition,fixed_40_rows,round_time_inverse_ratio,1.8891718935902324
+02_factor_decomposition,speedups,BF16,3.7859
+02_factor_decomposition,speedups,NF4,2.064377017250504
+03_absolute_vs_relative,"BF16, 64 GB/s",speedup,3.85
+03_absolute_vs_relative,"BF16, 64 GB/s",tok_s,14.712
+03_absolute_vs_relative,"BF16, 64 GB/s",plain_ms,261.695
+03_absolute_vs_relative,"BF16, 64 GB/s",verify_rows,56
+03_absolute_vs_relative,"INT8, 64 GB/s",speedup,3.5872
+03_absolute_vs_relative,"INT8, 64 GB/s",tok_s,25.549
+03_absolute_vs_relative,"INT8, 64 GB/s",plain_ms,140.404
+03_absolute_vs_relative,"INT8, 64 GB/s",verify_rows,56
+03_absolute_vs_relative,"NF4, 64 GB/s",speedup,2.0643
+03_absolute_vs_relative,"NF4, 64 GB/s",tok_s,26.597
+03_absolute_vs_relative,"NF4, 64 GB/s",plain_ms,77.614
+03_absolute_vs_relative,"NF4, 64 GB/s",verify_rows,40
+03_absolute_vs_relative,"NF4, 32 GB/s",speedup,3.3621
+03_absolute_vs_relative,"NF4, 32 GB/s",tok_s,22.714
+03_absolute_vs_relative,"NF4, 32 GB/s",plain_ms,148.015
+03_absolute_vs_relative,"NF4, 32 GB/s",verify_rows,24
+03_absolute_vs_relative,"NF4, 64 GB/s, 2x feed*",speedup,3.0027
+03_absolute_vs_relative,"NF4, 64 GB/s, 2x feed*",tok_s,38.688
+03_absolute_vs_relative,"NF4, 64 GB/s, 2x feed*",plain_ms,77.614
+03_absolute_vs_relative,"NF4, 64 GB/s, 2x feed*",verify_rows,24
+05_negative_experiments,N24_D5_K6_control,tokens_per_second,20.23522291727098
+05_negative_experiments,N24_D5_K6_control,tokens_per_step,4.2924528301886795
+05_negative_experiments,N24_D5_K6_longcopy60,tokens_per_second,19.934492355078614
+05_negative_experiments,N24_D5_K6_longcopy60,tokens_per_step,4.312796208530806
+05_negative_experiments,N24_D9_K4,tokens_per_second,18.291465665256233
+05_negative_experiments,N24_D9_K4,tokens_per_step,4.385542168674699
+05_negative_experiments,N24_D13_K4,tokens_per_second,16.316238825696733
+05_negative_experiments,N24_D13_K4,tokens_per_step,4.385542168674699
+05_negative_experiments,native,tokens_per_round,3.567062818336163
+05_negative_experiments,grid,tokens_per_round,2.2
+05_negative_experiments,normalized,tokens_per_round,2.1200807265388497
+05_negative_experiments,distilled,tokens_per_round,2.150460593654043
+05_negative_experiments,bank_qv,tokens_per_round,1.2717917675544794
+05_negative_experiments,bank_all,tokens_per_round,1.3263888888888888
+06_quality_intervals,eagle3-bf16-greedy-N64D7K10,n,48
+06_quality_intervals,eagle3-bf16-greedy-N64D7K10,mean,0.041666666666666664
+06_quality_intervals,eagle3-bf16-greedy-N64D7K10,lo,-0.4583333333333333
+06_quality_intervals,eagle3-bf16-greedy-N64D7K10,hi,0.5416666666666666
+06_quality_intervals,eagle3-bf16-typical-N64D7K10,n,64
+06_quality_intervals,eagle3-bf16-typical-N64D7K10,mean,-0.171875
+06_quality_intervals,eagle3-bf16-typical-N64D7K10,lo,-0.6875
+06_quality_intervals,eagle3-bf16-typical-N64D7K10,hi,0.359375
+06_quality_intervals,eagle3-bf16-typical-N32D7K4,n,64
+06_quality_intervals,eagle3-bf16-typical-N32D7K4,mean,0.109375
+06_quality_intervals,eagle3-bf16-typical-N32D7K4,lo,-0.359375
+06_quality_intervals,eagle3-bf16-typical-N32D7K4,hi,0.578125
+06_quality_intervals,llama31-nf4-plain,n,16
+06_quality_intervals,llama31-nf4-plain,mean,-0.3125
+06_quality_intervals,llama31-nf4-plain,lo,-0.9375
+06_quality_intervals,llama31-nf4-plain,hi,0.1875
+06_quality_intervals,eagle3-nf4-typical-N64D7K10,n,16
+06_quality_intervals,eagle3-nf4-typical-N64D7K10,mean,-0.25
+06_quality_intervals,eagle3-nf4-typical-N64D7K10,lo,-0.75
+06_quality_intervals,eagle3-nf4-typical-N64D7K10,hi,0.1875
+06_quality_intervals,eagle3-nf4-typical-N32D7K4,n,16
+06_quality_intervals,eagle3-nf4-typical-N32D7K4,mean,-0.3125
+06_quality_intervals,eagle3-nf4-typical-N32D7K4,lo,-1.4375
+06_quality_intervals,eagle3-nf4-typical-N32D7K4,hi,0.5625
+07_mvu_sensitivity,endpoints,plain_low,77.614
+07_mvu_sensitivity,endpoints,plain_high,140.0
+07_mvu_sensitivity,endpoints,product,6.960516882096775
+07_mvu_sensitivity,endpoints,spec_low,2.064363313349736
+07_mvu_sensitivity,endpoints,spec_high,3.7236950017904378
+08_overhead_sensitivity,tie,additional_dflash_round_ms,12.30454261936049
+08_overhead_sensitivity,tie,additional_ms_per_output,2.671880183132218
+08_overhead_sensitivity,tie,dflash_tok_s,26.597
+08_overhead_sensitivity,tie,eagle_tok_s,24.833
+09_ingest_mechanism,BF16 / 64 GB/s N=1,target_ms,261.695
+09_ingest_mechanism,BF16 / 64 GB/s N=2,target_ms,253.74
+09_ingest_mechanism,BF16 / 64 GB/s N=4,target_ms,254.817
+09_ingest_mechanism,BF16 / 64 GB/s N=8,target_ms,256.941
+09_ingest_mechanism,BF16 / 64 GB/s N=16,target_ms,261.107
+09_ingest_mechanism,BF16 / 64 GB/s N=24,target_ms,265.247
+09_ingest_mechanism,BF16 / 64 GB/s N=30,target_ms,268.341
+09_ingest_mechanism,BF16 / 64 GB/s N=32,target_ms,269.388
+09_ingest_mechanism,BF16 / 64 GB/s N=40,target_ms,273.498
+09_ingest_mechanism,BF16 / 64 GB/s N=50,target_ms,279.165
+09_ingest_mechanism,BF16 / 64 GB/s N=60,target_ms,283.287
+09_ingest_mechanism,NF4 / 64 GB/s N=1,target_ms,77.614
+09_ingest_mechanism,NF4 / 64 GB/s N=2,target_ms,132.117
+09_ingest_mechanism,NF4 / 64 GB/s N=4,target_ms,132.795
+09_ingest_mechanism,NF4 / 64 GB/s N=8,target_ms,134.112
+09_ingest_mechanism,NF4 / 64 GB/s N=16,target_ms,136.984
+09_ingest_mechanism,NF4 / 64 GB/s N=24,target_ms,139.973
+09_ingest_mechanism,NF4 / 64 GB/s N=30,target_ms,141.983
+09_ingest_mechanism,NF4 / 64 GB/s N=32,target_ms,142.632
+09_ingest_mechanism,NF4 / 64 GB/s N=40,target_ms,145.273
+09_ingest_mechanism,NF4 / 64 GB/s N=50,target_ms,148.596
+09_ingest_mechanism,NF4 / 64 GB/s N=60,target_ms,151.887
+09_ingest_mechanism,NF4 / 32 GB/s N=1,target_ms,148.015
+09_ingest_mechanism,NF4 / 32 GB/s N=2,target_ms,146.091
+09_ingest_mechanism,NF4 / 32 GB/s N=8,target_ms,150.8
+09_ingest_mechanism,NF4 / 32 GB/s N=24,target_ms,163.316
+09_ingest_mechanism,NF4 / 32 GB/s N=60,target_ms,194.48
+09_ingest_mechanism,bf16/32.0,nominal_weights_per_cycle,16.0
+09_ingest_mechanism,bf16/32.0,N2_N1_ratio,0.9500107793467716
+09_ingest_mechanism,bf16/64.0,nominal_weights_per_cycle,32.0
+09_ingest_mechanism,bf16/64.0,N2_N1_ratio,0.969602017615927
+09_ingest_mechanism,bf16/128.0,nominal_weights_per_cycle,64.0
+09_ingest_mechanism,bf16/128.0,N2_N1_ratio,0.9954777719101207
+09_ingest_mechanism,bf16/256.0,nominal_weights_per_cycle,128.0
+09_ingest_mechanism,bf16/256.0,N2_N1_ratio,1.8033917914132935
+09_ingest_mechanism,int8/64.0,nominal_weights_per_cycle,64.0
+09_ingest_mechanism,int8/64.0,N2_N1_ratio,0.9989815104982764
+09_ingest_mechanism,nf4/32.0,nominal_weights_per_cycle,64.0
+09_ingest_mechanism,nf4/32.0,N2_N1_ratio,0.987001317434044
+09_ingest_mechanism,nf4/64.0,nominal_weights_per_cycle,128.0
+09_ingest_mechanism,nf4/64.0,N2_N1_ratio,1.7022315561625478
+09_ingest_mechanism,nf4/128.0,nominal_weights_per_cycle,256.0
+09_ingest_mechanism,nf4/128.0,N2_N1_ratio,1.9245285818138655
+09_ingest_mechanism,nf4/256.0,nominal_weights_per_cycle,512.0
+09_ingest_mechanism,nf4/256.0,N2_N1_ratio,1.935304519841746
+09_ingest_mechanism,nvfp4/64.0,nominal_weights_per_cycle,128.0
+09_ingest_mechanism,nvfp4/64.0,N2_N1_ratio,1.2685488583712485
+09_ingest_mechanism,w4a16/64.0,nominal_weights_per_cycle,128.0
+09_ingest_mechanism,w4a16/64.0,N2_N1_ratio,1.567752302379125
+04_tree_budget,"BF16, 64 GB/s | N=4",tokens_per_step,2.9344
+04_tree_budget,"BF16, 64 GB/s | N=4",tok_s,9.514
+04_tree_budget,"BF16, 64 GB/s | N=4",speedup,2.4899
+04_tree_budget,"BF16, 64 GB/s | N=6",tokens_per_step,3.537
+04_tree_budget,"BF16, 64 GB/s | N=6",tok_s,11.429
+04_tree_budget,"BF16, 64 GB/s | N=6",speedup,2.9909
+04_tree_budget,"BF16, 64 GB/s | N=8",tokens_per_step,3.8131
+04_tree_budget,"BF16, 64 GB/s | N=8",tok_s,12.279
+04_tree_budget,"BF16, 64 GB/s | N=8",speedup,3.2133
+04_tree_budget,"BF16, 64 GB/s | N=10",tokens_per_step,3.9792
+04_tree_budget,"BF16, 64 GB/s | N=10",tok_s,12.771
+04_tree_budget,"BF16, 64 GB/s | N=10",speedup,3.3421
+04_tree_budget,"BF16, 64 GB/s | N=13",tokens_per_step,4.1769
+04_tree_budget,"BF16, 64 GB/s | N=13",tok_s,13.339
+04_tree_budget,"BF16, 64 GB/s | N=13",speedup,3.4907
+04_tree_budget,"BF16, 64 GB/s | N=16",tokens_per_step,4.332
+04_tree_budget,"BF16, 64 GB/s | N=16",tok_s,13.765
+04_tree_budget,"BF16, 64 GB/s | N=16",speedup,3.6023
+04_tree_budget,"BF16, 64 GB/s | N=20",tokens_per_step,4.4702
+04_tree_budget,"BF16, 64 GB/s | N=20",tok_s,14.112
+04_tree_budget,"BF16, 64 GB/s | N=20",speedup,3.693
+04_tree_budget,"BF16, 64 GB/s | N=24",tokens_per_step,4.5476
+04_tree_budget,"BF16, 64 GB/s | N=24",tok_s,14.263
+04_tree_budget,"BF16, 64 GB/s | N=24",speedup,3.7325
+04_tree_budget,"BF16, 64 GB/s | N=28",tokens_per_step,4.5974
+04_tree_budget,"BF16, 64 GB/s | N=28",tok_s,14.326
+04_tree_budget,"BF16, 64 GB/s | N=28",speedup,3.7491
+04_tree_budget,"BF16, 64 GB/s | N=32",tokens_per_step,4.6278
+04_tree_budget,"BF16, 64 GB/s | N=32",tok_s,14.328
+04_tree_budget,"BF16, 64 GB/s | N=32",speedup,3.7496
+04_tree_budget,"BF16, 64 GB/s | N=40",tokens_per_step,4.732
+04_tree_budget,"BF16, 64 GB/s | N=40",tok_s,14.467
+04_tree_budget,"BF16, 64 GB/s | N=40",speedup,3.7859
+04_tree_budget,"BF16, 64 GB/s | N=48",tokens_per_step,4.8188
+04_tree_budget,"BF16, 64 GB/s | N=48",tok_s,14.531
+04_tree_budget,"BF16, 64 GB/s | N=48",speedup,3.8026
+04_tree_budget,"BF16, 64 GB/s | N=56",tokens_per_step,4.9319
+04_tree_budget,"BF16, 64 GB/s | N=56",tok_s,14.712
+04_tree_budget,"BF16, 64 GB/s | N=56",speedup,3.85
+04_tree_budget,"BF16, 64 GB/s | N=64",tokens_per_step,4.9905
+04_tree_budget,"BF16, 64 GB/s | N=64",tok_s,14.71
+04_tree_budget,"BF16, 64 GB/s | N=64",speedup,3.8495
+04_tree_budget,"BF16, 64 GB/s | N=80",tokens_per_step,5.0505
+04_tree_budget,"BF16, 64 GB/s | N=80",tok_s,14.105
+04_tree_budget,"BF16, 64 GB/s | N=80",speedup,3.6913
+04_tree_budget,"NF4, 64 GB/s | N=4",tokens_per_step,2.8052
+04_tree_budget,"NF4, 64 GB/s | N=4",tok_s,17.46
+04_tree_budget,"NF4, 64 GB/s | N=4",speedup,1.3552
+04_tree_budget,"NF4, 64 GB/s | N=6",tokens_per_step,3.3689
+04_tree_budget,"NF4, 64 GB/s | N=6",tok_s,20.883
+04_tree_budget,"NF4, 64 GB/s | N=6",speedup,1.6208
+04_tree_budget,"NF4, 64 GB/s | N=8",tokens_per_step,3.7128
+04_tree_budget,"NF4, 64 GB/s | N=8",tok_s,22.921
+04_tree_budget,"NF4, 64 GB/s | N=8",speedup,1.779
+04_tree_budget,"NF4, 64 GB/s | N=10",tokens_per_step,3.8736
+04_tree_budget,"NF4, 64 GB/s | N=10",tok_s,23.809
+04_tree_budget,"NF4, 64 GB/s | N=10",speedup,1.8479
+04_tree_budget,"NF4, 64 GB/s | N=13",tokens_per_step,4.0798
+04_tree_budget,"NF4, 64 GB/s | N=13",tok_s,24.911
+04_tree_budget,"NF4, 64 GB/s | N=13",speedup,1.9335
+04_tree_budget,"NF4, 64 GB/s | N=16",tokens_per_step,4.1832
+04_tree_budget,"NF4, 64 GB/s | N=16",tok_s,25.376
+04_tree_budget,"NF4, 64 GB/s | N=16",speedup,1.9695
+04_tree_budget,"NF4, 64 GB/s | N=20",tokens_per_step,4.3441
+04_tree_budget,"NF4, 64 GB/s | N=20",tok_s,26.115
+04_tree_budget,"NF4, 64 GB/s | N=20",speedup,2.0269
+04_tree_budget,"NF4, 64 GB/s | N=24",tokens_per_step,4.4247
+04_tree_budget,"NF4, 64 GB/s | N=24",tok_s,26.363
+04_tree_budget,"NF4, 64 GB/s | N=24",speedup,2.0461
+04_tree_budget,"NF4, 64 GB/s | N=28",tokens_per_step,4.4615
+04_tree_budget,"NF4, 64 GB/s | N=28",tok_s,26.371
+04_tree_budget,"NF4, 64 GB/s | N=28",speedup,2.0468
+04_tree_budget,"NF4, 64 GB/s | N=32",tokens_per_step,4.499
+04_tree_budget,"NF4, 64 GB/s | N=32",tok_s,26.387
+04_tree_budget,"NF4, 64 GB/s | N=32",speedup,2.048
+04_tree_budget,"NF4, 64 GB/s | N=40",tokens_per_step,4.6052
+04_tree_budget,"NF4, 64 GB/s | N=40",tok_s,26.597
+04_tree_budget,"NF4, 64 GB/s | N=40",speedup,2.0643
+04_tree_budget,"NF4, 64 GB/s | N=48",tokens_per_step,4.6754
+04_tree_budget,"NF4, 64 GB/s | N=48",tok_s,26.595
+04_tree_budget,"NF4, 64 GB/s | N=48",speedup,2.0641
+04_tree_budget,"NF4, 64 GB/s | N=56",tokens_per_step,4.6958
+04_tree_budget,"NF4, 64 GB/s | N=56",tok_s,26.316
+04_tree_budget,"NF4, 64 GB/s | N=56",speedup,2.0425
+04_tree_budget,"NF4, 64 GB/s | N=64",tokens_per_step,4.7689
+04_tree_budget,"NF4, 64 GB/s | N=64",tok_s,26.297
+04_tree_budget,"NF4, 64 GB/s | N=64",speedup,2.041
+04_tree_budget,"NF4, 64 GB/s | N=80",tokens_per_step,4.8773
+04_tree_budget,"NF4, 64 GB/s | N=80",tok_s,22.463
+04_tree_budget,"NF4, 64 GB/s | N=80",speedup,1.7435
+04_tree_budget,"NF4, 32 GB/s | N=4",tokens_per_step,2.8052
+04_tree_budget,"NF4, 32 GB/s | N=4",tok_s,15.659
+04_tree_budget,"NF4, 32 GB/s | N=4",speedup,2.3178
+04_tree_budget,"NF4, 32 GB/s | N=6",tokens_per_step,3.3689
+04_tree_budget,"NF4, 32 GB/s | N=6",tok_s,18.642
+04_tree_budget,"NF4, 32 GB/s | N=6",speedup,2.7594
+04_tree_budget,"NF4, 32 GB/s | N=8",tokens_per_step,3.7128
+04_tree_budget,"NF4, 32 GB/s | N=8",tok_s,20.368
+04_tree_budget,"NF4, 32 GB/s | N=8",speedup,3.0148
+04_tree_budget,"NF4, 32 GB/s | N=10",tokens_per_step,3.8736
+04_tree_budget,"NF4, 32 GB/s | N=10",tok_s,21.073
+04_tree_budget,"NF4, 32 GB/s | N=10",speedup,3.1191
+04_tree_budget,"NF4, 32 GB/s | N=13",tokens_per_step,4.0798
+04_tree_budget,"NF4, 32 GB/s | N=13",tok_s,21.919
+04_tree_budget,"NF4, 32 GB/s | N=13",speedup,3.2443
+04_tree_budget,"NF4, 32 GB/s | N=16",tokens_per_step,4.1832
+04_tree_budget,"NF4, 32 GB/s | N=16",tok_s,22.198
+04_tree_budget,"NF4, 32 GB/s | N=16",speedup,3.2857
+04_tree_budget,"NF4, 32 GB/s | N=20",tokens_per_step,4.3441
+04_tree_budget,"NF4, 32 GB/s | N=20",tok_s,22.67
+04_tree_budget,"NF4, 32 GB/s | N=20",speedup,3.3555
+04_tree_budget,"NF4, 32 GB/s | N=24",tokens_per_step,4.4247
+04_tree_budget,"NF4, 32 GB/s | N=24",tok_s,22.714
+04_tree_budget,"NF4, 32 GB/s | N=24",speedup,3.3621
+04_tree_budget,"NF4, 32 GB/s | N=28",tokens_per_step,4.4615
+04_tree_budget,"NF4, 32 GB/s | N=28",tok_s,22.533
+04_tree_budget,"NF4, 32 GB/s | N=28",speedup,3.3352
+04_tree_budget,"NF4, 32 GB/s | N=32",tokens_per_step,4.499
+04_tree_budget,"NF4, 32 GB/s | N=32",tok_s,22.36
+04_tree_budget,"NF4, 32 GB/s | N=32",speedup,3.3097
+04_tree_budget,"NF4, 32 GB/s | N=40",tokens_per_step,4.6052
+04_tree_budget,"NF4, 32 GB/s | N=40",tok_s,22.111
+04_tree_budget,"NF4, 32 GB/s | N=40",speedup,3.2727
+04_tree_budget,"NF4, 32 GB/s | N=48",tokens_per_step,4.6754
+04_tree_budget,"NF4, 32 GB/s | N=48",tok_s,21.711
+04_tree_budget,"NF4, 32 GB/s | N=48",speedup,3.2135
+04_tree_budget,"NF4, 32 GB/s | N=56",tokens_per_step,4.6958
+04_tree_budget,"NF4, 32 GB/s | N=56",tok_s,21.112
+04_tree_budget,"NF4, 32 GB/s | N=56",speedup,3.1249
+04_tree_budget,"NF4, 32 GB/s | N=64",tokens_per_step,4.7689
+04_tree_budget,"NF4, 32 GB/s | N=64",tok_s,20.786
+04_tree_budget,"NF4, 32 GB/s | N=64",speedup,3.0766
+04_tree_budget,"NF4, 32 GB/s | N=80",tokens_per_step,4.8773
+04_tree_budget,"NF4, 32 GB/s | N=80",tok_s,18.472
+04_tree_budget,"NF4, 32 GB/s | N=80",speedup,2.7341
