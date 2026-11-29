@@ -27,3 +27,8 @@ scratch/pdf_audit/swift-cache/
 
 # Voyager compiler worktrees used by research/fig2_sphinx_calibrated_20261103 (README)
 scratch/voyager-compiler-*/
+
+# Portable presentation bundle: copies of repo files, rebuilt by
+# research/outline_20261116/build_presentation_package.py
+research/outline_20261116/research_presentation_40min/
+research/outline_20261116/research_presentation_40min.zip
