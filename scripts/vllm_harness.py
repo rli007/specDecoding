@@ -28,6 +28,14 @@ Examples (run from the repo root; prefix MODAL_PROFILE=ryan10035869):
   # full grid: {baseline, EAGLE-3, DFlash, draft-model SD} x {BF16, FP8, INT8, NVFP4}
   VLLM_GPU=RTX-PRO-6000 modal run scripts/vllm_harness.py::sweep
 
+  # the same grid for another target family (FAMILIES below), e.g. Qwen3-8B
+  VLLM_GPU=RTX-PRO-6000 modal run scripts/vllm_harness.py::sweep --family qwen3_8b
+
+  # one Qwen3 config. Qwen3's chat template thinks by default; the Qwen3-8B targets in
+  # FAMILIES run with thinking off unless --thinking on is passed
+  modal run scripts/vllm_harness.py::main --model Qwen/Qwen3-8B \
+      --spec dflash --draft z-lab/Qwen3-8B-DFlash-b16 --k 15
+
 Knobs:
   --quant        Target precision. Omit for the checkpoint's own dtype. Applied at
                  load time: fp8_per_tensor, fp8_per_block, mxfp4, bitsandbytes (NF4).
@@ -36,6 +44,9 @@ Knobs:
   --draft-quant  Same, but for the --spec draft_model drafter.
   --spec         vLLM speculative method: ngram, draft_model, eagle, eagle3, suffix, ...
   --k            Draft tokens proposed per step.
+  --thinking     on / off: passes enable_thinking to the chat template (Qwen3). Omitted, a
+                 model listed in FAMILIES gets its family's setting (Qwen3-8B: off) and any
+                 other model the template's own default.
   VLLM_GPU=...   Environment variable for the GPU type (default L4: 24 GB, native FP8).
 
 Results: run_logs/vllm/<tag>.json locally, plus a copy on the
@@ -46,6 +57,7 @@ specdecoding-results volume under vllm/ in case the connection drops
 import dataclasses
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -107,7 +119,7 @@ def run(config: dict, questions: list[str]) -> dict:
 
     # 2. Prompts in the model's chat format; greedy by default (lossless).
     tok = llm.get_tokenizer()
-    prompts = [{"prompt_token_ids": encode_chat(tok, q)} for q in questions]
+    prompts = [{"prompt_token_ids": encode_chat(tok, q, config.get("chat") or {})} for q in questions]
     params = SamplingParams(temperature=config["temperature"], max_tokens=config["max_tokens"])
 
     # 3. Warm up once, then time the real run. vLLM's metrics are running
@@ -152,11 +164,13 @@ def run(config: dict, questions: list[str]) -> dict:
     return result
 
 
-def encode_chat(tok, question: str) -> list[int]:
-    """Wrap one question in the model's chat format and tokenize it."""
+def encode_chat(tok, question: str, chat: dict | None = None) -> list[int]:
+    """Wrap one question in the model's chat format and tokenize it.
+    `chat` = extra chat-template arguments, e.g. {"enable_thinking": False} for Qwen3."""
     if getattr(tok, "chat_template", None):  # Llama-3-Instruct, Qwen, ...
         text = tok.apply_chat_template(
-            [{"role": "user", "content": question}], add_generation_prompt=True, tokenize=False
+            [{"role": "user", "content": question}], add_generation_prompt=True, tokenize=False,
+            **(chat or {}),
         )
         return tok.encode(text, add_special_tokens=False)  # template already has BOS
     # No template (e.g. Vicuna v1.3): same format as tools/run_medusa_mtbench.py.
@@ -218,7 +232,7 @@ def load_questions(path: str, n: int) -> list[str]:
 
 
 def make_config(model, quant="", spec="", draft="", k=5, draft_quant="",
-                max_tokens=256, temperature=0.0, tag="", linear_backend="") -> dict:
+                max_tokens=256, temperature=0.0, tag="", linear_backend="", chat=None) -> dict:
     if not tag:  # e.g. Llama-3.1-8B-Instruct_noquant_eagle3_EAGLE3-..._k5_<time>
         name = [model.split("/")[-1], quant or "noquant"]
         if spec:
@@ -228,6 +242,7 @@ def make_config(model, quant="", spec="", draft="", k=5, draft_quant="",
         tag=tag, model=model, quant=quant or None, spec=spec or None, draft=draft or None,
         k=k, draft_quant=draft_quant or None, max_tokens=max_tokens, temperature=temperature,
         linear_backend=linear_backend or None,
+        chat=chat or {},  # extra chat-template arguments (Qwen3: {"enable_thinking": False})
     )
 
 
@@ -251,10 +266,13 @@ def main(
     temperature: float = 0.0,
     linear_backend: str = "",
     questions: str = QUESTIONS,
+    thinking: str = "",
 ):
+    if thinking not in ("", "on", "off"):
+        raise ValueError("--thinking takes on or off")
     qs = load_questions(questions, num_prompts)
     config = make_config(model, quant, spec, draft, k, draft_quant, max_tokens, temperature,
-                         linear_backend=linear_backend)
+                         linear_backend=linear_backend, chat=chat_arguments(model, thinking))
     r = run.remote(config, qs)
     out = save_local(r)
     print(f"\n=== {config['tag']} on {GPU} ===")
@@ -272,6 +290,7 @@ def main(
 #   VLLM_GPU=RTX-PRO-6000 modal run scripts/vllm_harness.py::sweep
 # Rerun some configs into an existing sweep folder:
 #   ... ::sweep --only bf16_baseline,int8 --into sweep_20261113-101823
+# (add the folder's --family for any target but Llama; a mismatched folder is refused)
 
 # Precision = which target checkpoint. The quantized ones are all RedHatAI
 # llm-compressor checkpoints (weights AND activations quantized).
@@ -291,6 +310,44 @@ ALGOS = {
     "sd": ("draft_model", "meta-llama/Llama-3.2-1B-Instruct", 5),
 }
 
+# Qwen3-8B (wired 2026-11-28 from Hub cards and configs; not run yet). The quantized
+# targets are RedHatAI llm-compressor checkpoints again; there is no W8A8 INT8 one.
+QWEN3_8B_TARGETS = {
+    "bf16": "Qwen/Qwen3-8B",
+    "fp8": "RedHatAI/Qwen3-8B-FP8-dynamic",  # FP8 weights, FP8 activations with dynamic scales
+    "nvfp4": "RedHatAI/Qwen3-8B-NVFP4",  # W4A4 NVFP4
+}
+QWEN3_8B_ALGOS = {
+    "baseline": ("", "", 0),
+    "eagle3": ("eagle3", "AngelSlim/Qwen3-8B_eagle3", 5),  # the drafter tools/eagle3_search.py loads
+    "dflash": ("dflash", "z-lab/Qwen3-8B-DFlash-b16", 15),  # model card's k (block 16)
+    "sd": ("draft_model", "Qwen/Qwen3-0.6B", 5),  # smallest model sharing the tokenizer
+}
+# Family = one target model: its precisions, algorithms, kernel overrides and extra
+# chat-template arguments. Qwen3 answers in thinking mode unless told otherwise, and
+# its drafters were trained with thinking off.
+FAMILIES = {
+    "llama31_8b": dict(targets=TARGETS, algos=ALGOS, backends=BACKENDS, chat={}),
+    "qwen3_8b": dict(targets=QWEN3_8B_TARGETS, algos=QWEN3_8B_ALGOS, backends={},
+                     chat={"enable_thinking": False}),
+}
+
+
+def chat_arguments(model: str, thinking: str = "") -> dict:
+    """Chat-template arguments for a one-off run: --thinking on/off if given, otherwise
+    the family's own setting for a model listed above, otherwise none."""
+    if thinking:
+        return {"enable_thinking": thinking == "on"}
+    return next((f["chat"] for f in FAMILIES.values() if model in f["targets"].values()), {})
+
+
+def folder_family(folder: str) -> str | None:
+    """The family a sweep folder belongs to, read from its name (None = name does not say)."""
+    for key in FAMILIES:
+        if key != "llama31_8b" and folder.startswith(f"sweep_{key}_"):
+            return key
+    return "llama31_8b" if re.fullmatch(r"sweep_\d{8}-\d{6}", folder) else None
+
 
 @app.function(
     image=image,
@@ -309,18 +366,28 @@ def prefetch(repos: list[str]):
 
 @app.local_entrypoint()
 def sweep(num_prompts: int = 20, max_tokens: int = 256, questions: str = QUESTIONS,
-          only: str = "", into: str = ""):
+          only: str = "", into: str = "", family: str = "llama31_8b"):
+    if family not in FAMILIES:
+        raise ValueError(f"--family takes one of {sorted(FAMILIES)}")
+    fam = FAMILIES[family]
     qs = load_questions(questions, num_prompts)
-    folder = into or f"sweep_{time.strftime('%Y%m%d-%H%M%S')}"
+    prefix = "sweep_" if family == "llama31_8b" else f"sweep_{family}_"  # Llama folders keep their old names
+    folder = into or f"{prefix}{time.strftime('%Y%m%d-%H%M%S')}"
+    if into:  # run names repeat across families, so a folder holds one family: never mix or overwrite
+        held = {json.loads(f.read_text()).get("config", {}).get("model")
+                for f in (Path("run_logs/vllm") / into).glob("*.json")} - {None}
+        if folder_family(into) not in (None, family) or not held <= set(fam["targets"].values()):
+            raise ValueError(f"--into {into} is not a {family} sweep folder; pass the matching --family")
     wanted = [w for w in only.split(",") if w]  # "int8" matches every int8 run
     configs = []
-    for prec, model in TARGETS.items():
-        for algo, (method, drafter, k) in ALGOS.items():
+    for prec, model in fam["targets"].items():
+        for algo, (method, drafter, k) in fam["algos"].items():
             name = f"{prec}_{algo}"
             if wanted and not any(name.startswith(w) for w in wanted):
                 continue
             configs.append(make_config(model, spec=method, draft=drafter, k=k, max_tokens=max_tokens,
-                                       tag=f"{folder}/{name}", linear_backend=BACKENDS.get(prec, "")))
+                                       tag=f"{folder}/{name}", linear_backend=fam["backends"].get(prec, ""),
+                                       chat=fam["chat"]))
 
     prefetch.remote(sorted({c["model"] for c in configs} | {c["draft"] for c in configs if c["draft"]}))
     for c, r in zip(configs, run.starmap([(c, qs) for c in configs], return_exceptions=True)):
@@ -328,20 +395,21 @@ def sweep(num_prompts: int = 20, max_tokens: int = 256, questions: str = QUESTIO
             print(f"FAILED {c['tag']}: {str(r).splitlines()[0][:120]}")
         else:
             save_local(r)
-    summarize(Path("run_logs/vllm") / folder)
+    summarize(Path("run_logs/vllm") / folder, family)
 
 
-def summarize(folder: Path):
+def summarize(folder: Path, family: str = "llama31_8b"):
     """Table of every run saved in a sweep folder. Speedup uses decode-only tokens/s
     (prefill excluded) against the same precision's baseline."""
+    targets, algos = FAMILIES[family]["targets"], FAMILIES[family]["algos"]
     runs = {f.stem: json.loads(f.read_text()) for f in folder.glob("*.json")}
     cols = ["precision", "algo", "tokens_per_step", "draft_acceptance_rate",
             "decode_tok_s", "e2e_tok_s", "speedup", "startup_s"]
     lines = [",".join(cols)]
     print(f"\n{'precision':9} {'algo':9} {'tok/step':>8} {'acc.rate':>8} {'dec tok/s':>9} {'e2e tok/s':>9} {'speedup':>8}")
-    for prec in TARGETS:
+    for prec in targets:
         base = runs.get(f"{prec}_baseline", {}).get("decode_tokens_per_second")
-        for algo in ALGOS:
+        for algo in algos:
             r = runs.get(f"{prec}_{algo}")
             if r is None:
                 print(f"{prec:9} {algo:9} (missing or failed)")
