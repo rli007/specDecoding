@@ -1,0 +1,39 @@
+basis,rows_fitted,one_dispatch_pattern,quantity,unit,value,share_of_layer_pct,r_squared
+"NF4, 32 GB/s",8 16 24 32 60 64,True,"MLP projections (gate, up, down)","cycles per extra row, per layer",3452.8,13.2,0.9995
+"NF4, 32 GB/s",8 16 24 32 60 64,True,"attention matmuls (scores, values)","cycles per extra row, per layer",3674.8,14.0,0.9653
+"NF4, 32 GB/s",8 16 24 32 60 64,True,attention softmax,"cycles per extra row, per layer",12511.2,47.7,1.0
+"NF4, 32 GB/s",8 16 24 32 60 64,True,key and value quantize,"cycles per extra row, per layer",0.0,0.0,1.0
+"NF4, 32 GB/s",8 16 24 32 60 64,True,layer norms (two),"cycles per extra row, per layer",2171.8,8.3,0.9999
+"NF4, 32 GB/s",8 16 24 32 60 64,True,"q, k, v, o projections","cycles per extra row, per layer",1142.4,4.4,1.0
+"NF4, 32 GB/s",8 16 24 32 60 64,True,"rotary, cache update and other small kernels","cycles per extra row, per layer",3277.8,12.5,1.0
+"NF4, 32 GB/s",8 16 24 32 60 64,True,whole decoder layer,"cycles per extra row, per layer",26230.8,100.0,0.9993
+"NF4, 32 GB/s",8 16 24 32 60 64,True,full model,ms per extra row,0.8493,,0.9993
+"NF4, 32 GB/s",8 16 24 32 60 64,True,"full model, share of one plain step",percent per extra row,0.574,,
+"NF4, 32 GB/s",8 16 24 32 60 64,True,attention softmax read bytes,"bytes per extra row, per layer",131072.0,,1.0
+"NF4, 32 GB/s",8 16 24 32 60 64,True,attention softmax write bytes,"bytes per extra row, per layer",50176.0,,1.0
+"NF4, 32 GB/s",8 16 24 32 60 64,True,attention softmax bound label at the largest size,compiler label,compute,,
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"MLP projections (gate, up, down)","cycles per extra row, per layer",394.5,3.7,0.9369
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"attention matmuls (scores, values)","cycles per extra row, per layer",915.2,8.6,0.9598
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,attention softmax,"cycles per extra row, per layer",6306.1,59.3,1.0
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,key and value quantize,"cycles per extra row, per layer",0.0,0.0,1.0
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,layer norms (two),"cycles per extra row, per layer",1113.3,10.5,0.9999
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"q, k, v, o projections","cycles per extra row, per layer",255.7,2.4,0.8766
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"rotary, cache update and other small kernels","cycles per extra row, per layer",1647.6,15.5,1.0
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,whole decoder layer,"cycles per extra row, per layer",10632.3,100.0,0.9995
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,full model,ms per extra row,0.3412,,0.9995
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"full model, share of one plain step",percent per extra row,0.44,,
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,attention softmax read bytes,"bytes per extra row, per layer",131072.0,,1.0
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,attention softmax write bytes,"bytes per extra row, per layer",50176.0,,1.0
+"NF4, 64 GB/s",8 16 24 30 32 40 50 60 64,False,attention softmax bound label at the largest size,compiler label,compute,,
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"MLP projections (gate, up, down)","cycles per extra row, per layer",4079.0,25.7,0.9847
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"attention matmuls (scores, values)","cycles per extra row, per layer",1344.2,8.5,0.9746
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,attention softmax,"cycles per extra row, per layer",6332.9,39.9,1.0
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,layer norms (two),"cycles per extra row, per layer",1136.0,7.2,0.9998
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"q, k, v, o projections","cycles per extra row, per layer",1217.4,7.7,0.9999
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"rotary, cache update and other small kernels","cycles per extra row, per layer",1744.5,11.0,1.0
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,whole decoder layer,"cycles per extra row, per layer",15854.1,100.0,0.9993
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,full model,ms per extra row,0.5124,,0.9993
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,"full model, share of one plain step",percent per extra row,0.196,,
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,attention softmax read bytes,"bytes per extra row, per layer",131072.0,,1.0
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,attention softmax write bytes,"bytes per extra row, per layer",131072.0,,1.0
+"BF16, 64 GB/s",8 16 24 30 32 40 50 60 64,False,attention softmax bound label at the largest size,compiler label,compute,,

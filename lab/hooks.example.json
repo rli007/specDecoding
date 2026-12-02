@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "SessionStart": [
+      { "matcher": "startup|resume|compact", "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/lab/hook.py session-start", "timeout": 20 } ] }
+    ],
+    "PostToolUse": [
+      { "matcher": "Edit|Write", "hooks": [ { "type": "command", "command": "python3 \"$CLAUDE_PROJECT_DIR\"/lab/hook.py after-edit", "timeout": 30 } ] }
+    ]
+  }
+}

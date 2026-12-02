@@ -1,0 +1,86 @@
+{
+  "baseline": {
+    "rounds": 166,
+    "tokens": 741,
+    "round_ms": 194.79819,
+    "tokens_s": 22.915281819028948,
+    "target_20pct_tokens_s": 27.498338182834736
+  },
+  "fork": {
+    "rounds": 156,
+    "tokens_round": 4.75,
+    "mean_rows": 55.52564102564103,
+    "observed_row_range": [
+      34,
+      64
+    ],
+    "zero_added_cost_vs_base": 1.064102564102564,
+    "dynamic_staged_round_ms_excluding_proposal": 255.4235075819597,
+    "dynamic_staged_tokens_s_excluding_proposal": 18.596565543114043,
+    "fixed64_staged_ms_excluding_proposal": 262.81027957142857,
+    "fixed64_tokens_needed": 7.226845945580486,
+    "cheap_rounds": {
+      "prior_only_prior_anchors": 164,
+      "prior_only_oracle_anchor": 150,
+      "retrieval_plus_prior_prior_anchors": 165,
+      "retrieval_plus_prior_oracle_anchor": 154
+    }
+  },
+  "ffn": {
+    "original_32": {
+      "agreement_with_full": 1.0,
+      "agreement_with_sequential": 0.9203778907515903,
+      "teacher_kl": 0.0,
+      "reference_nll": 0.29590537086350394
+    },
+    "half_32": {
+      "agreement_with_full": 0.4979757179937221,
+      "agreement_with_sequential": 0.49257759872557505,
+      "teacher_kl": 2.294992515593566,
+      "reference_nll": 2.6823544787009235,
+      "round_ms": 147.35383799999997,
+      "equal_yield_speedup": 1.321975678706109
+    },
+    "paired_32": {
+      "agreement_with_full": 0.4642375134906949,
+      "agreement_with_sequential": 0.4601889390211839,
+      "teacher_kl": 2.573041315664325,
+      "reference_nll": 2.957481835696057,
+      "round_ms": 150.870638,
+      "equal_yield_speedup": 1.2911603780717094
+    },
+    "half_26": {
+      "agreement": 0.608636990973824,
+      "teacher_kl": 1.707678316254043,
+      "reference_nll": 2.04154189797709,
+      "round_ms": 156.24965399999996,
+      "equal_yield_speedup": 1.24671117671723,
+      "rounds": 105,
+      "output_tokens": 526,
+      "tokens_round": 5.0095238095238095,
+      "tokens_s": 32.06102337688255,
+      "throughput_vs_base": 1.3991110225080863,
+      "seconds_for_capped_outputs": 16.406213669999996,
+      "finished_within_cap": 3
+    },
+    "paired_26": {
+      "agreement": 0.595141704989831,
+      "teacher_kl": 1.6250809780981859,
+      "reference_nll": 1.9624701924973975,
+      "round_ms": 159.107054,
+      "equal_yield_speedup": 1.224321518768112,
+      "rounds": 133,
+      "output_tokens": 630,
+      "tokens_round": 4.7368421052631575,
+      "tokens_s": 29.771414819000782,
+      "throughput_vs_base": 1.299194792982143,
+      "seconds_for_capped_outputs": 21.161238182,
+      "finished_within_cap": 2
+    }
+  },
+  "bf16_gpu_median_mlp_ms": {
+    "original": 0.2821286392211914,
+    "half": 0.158854398727417,
+    "paired": 0.17454975128173827
+  }
+}

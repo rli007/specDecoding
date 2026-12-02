@@ -1,0 +1,51 @@
+{
+  "basis": "Estimate charging the entire app lifetime, including failed startups, at the requested resource rates. Excludes storage, egress and credits.",
+  "rates_url": "https://modal.com/pricing",
+  "gpu_task_usd_s": 0.0007912399999999999,
+  "cpu_task_usd_s": 2.198e-05,
+  "estimated_usd": 0.49111829999999995,
+  "apps": [
+    {
+      "app": "ap-Da5PcknmzmPor4iYJvNU1m",
+      "start": "2026-11-30 21:47:01-08:00",
+      "stop": "2026-11-30 21:50:46-08:00",
+      "seconds": 225.0,
+      "resource_usd": 0.178029
+    },
+    {
+      "app": "ap-XkSZAe66Lg5ZxWDjFVQKXX",
+      "start": "2026-11-30 21:41:45-08:00",
+      "stop": "2026-11-30 21:46:21-08:00",
+      "seconds": 276.0,
+      "resource_usd": 0.21838223999999998
+    },
+    {
+      "app": "ap-mUsW02c8rwup8P8z9NpX5V",
+      "start": "2026-11-30 21:44:30-08:00",
+      "stop": "2026-11-30 21:44:55-08:00",
+      "seconds": 25.0,
+      "resource_usd": 0.0005495
+    },
+    {
+      "app": "ap-lQv80HdK6XK0Mr9826NXUh",
+      "start": "2026-11-30 21:37:30-08:00",
+      "stop": "2026-11-30 21:38:58-08:00",
+      "seconds": 88.0,
+      "resource_usd": 0.06962911999999999
+    },
+    {
+      "app": "ap-2OchdrkQQEH5wsbp3mWxsW",
+      "start": "2026-11-30 21:37:04-08:00",
+      "stop": "2026-11-30 21:37:05-08:00",
+      "seconds": 1.0,
+      "resource_usd": 0.0007912399999999999
+    },
+    {
+      "app": "ap-NRUOqg1SfLBKpZf7u9d9cz",
+      "start": "2026-11-30 21:36:11-08:00",
+      "stop": "2026-11-30 21:36:41-08:00",
+      "seconds": 30.0,
+      "resource_usd": 0.023737199999999996
+    }
+  ]
+}

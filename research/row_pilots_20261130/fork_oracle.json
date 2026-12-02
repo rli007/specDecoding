@@ -1,0 +1,76 @@
+{
+  "per_question": {
+    "86": {
+      "tokens": 160,
+      "rounds": {
+        "base24": 42,
+        "wide64": 41,
+        "four_prior_full_features": 35,
+        "oracle_anchor_full_features": 29,
+        "oracle_anchor_dp": 29
+      }
+    },
+    "96": {
+      "tokens": 160,
+      "rounds": {
+        "base24": 38,
+        "wide64": 38,
+        "four_prior_full_features": 30,
+        "oracle_anchor_full_features": 25,
+        "oracle_anchor_dp": 25
+      }
+    },
+    "106": {
+      "tokens": 101,
+      "rounds": {
+        "base24": 21,
+        "wide64": 19,
+        "four_prior_full_features": 17,
+        "oracle_anchor_full_features": 14,
+        "oracle_anchor_dp": 14
+      }
+    },
+    "116": {
+      "tokens": 160,
+      "rounds": {
+        "base24": 39,
+        "wide64": 37,
+        "four_prior_full_features": 30,
+        "oracle_anchor_full_features": 24,
+        "oracle_anchor_dp": 24
+      }
+    },
+    "126": {
+      "tokens": 160,
+      "rounds": {
+        "base24": 26,
+        "wide64": 24,
+        "four_prior_full_features": 20,
+        "oracle_anchor_full_features": 16,
+        "oracle_anchor_dp": 16
+      }
+    }
+  },
+  "summary": {
+    "base24": {
+      "rounds": 166,
+      "tokens_per_round": 4.463855421686747
+    },
+    "wide64": {
+      "rounds": 159,
+      "tokens_per_round": 4.660377358490566
+    },
+    "four_prior_full_features": {
+      "rounds": 132,
+      "tokens_per_round": 5.613636363636363
+    },
+    "oracle_anchor_full_features": {
+      "rounds": 108,
+      "tokens_per_round": 6.861111111111111
+    },
+    "oracle_anchor_dp": {
+      "rounds": 108,
+      "tokens_per_round": 6.861111111111111
+    }
+  }
+}

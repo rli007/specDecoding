@@ -1,0 +1,942 @@
+# Check lines for the research log: [entry title], then one line per number that is tied to a file cell.
+# Tested by `python3 lab/check.py`. Syntax: the top of lab/check.py. Try one with: python3 lab/check.py --try 'LINE'
+
+[Compile campaign tooling and the run folders that price every study]
+160 = research/fig2_sphinx_calibrated_20261103/campaign.json :: [name=target_nf4_n160].command[12]
+
+[Target pass cost versus rows verified, on the calibrated compiler]
+77.61 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n1/summary.json :: extrapolated_full_model_ms
+132.12 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n2/summary.json :: extrapolated_full_model_ms
+1.70 = research/fig2_sphinx_calibrated_20261103/fig2_panel_b.csv :: where precision=nf4, N=2 -> ratio
+0.97 = research/fig2_sphinx_calibrated_20261103/fig2_panel_b.csv :: where precision=bf16, N=2 -> ratio
+0.98 = research/fig2_sphinx_calibrated_20261103/sept_vs_now.csv :: where precision=nf4, N=24 -> now_over_sept
+1.00 = research/fig2_sphinx_calibrated_20261103/sept_vs_now.csv :: where precision=bf16, N=1 -> now_over_sept
+
+[Memory bandwidth sweep of the one-row to two-row cost jump]
+0.99 = research/fig2_sphinx_calibrated_20261103/bandwidth.csv :: where precision=nf4, bandwidth=32.0, N=2 -> ratio
+32 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n2_bw32/summary.json :: hardware.dram_bandwidth
+1.70 = research/fig2_sphinx_calibrated_20261103/bandwidth.csv :: where precision=nf4, bandwidth=64.0, N=2 -> ratio
+64 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n2/summary.json :: hardware.dram_bandwidth
+256 = research/fig2_sphinx_calibrated_20261103/runs/target_bf16_n2_bw256/summary.json :: hardware.dram_bandwidth
+1.80 = research/fig2_sphinx_calibrated_20261103/bandwidth.csv :: where precision=bf16, bandwidth=256.0, N=2 -> ratio
+
+[Two-layer compile to check the one-layer cost scaling rule]
+77.61 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n1_layers2/summary.json :: extrapolated_full_model_ms
+139.97 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n24_layers2/summary.json :: extrapolated_full_model_ms
+24 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n24_layers2/summary.json :: tokens
+
+[First join of EAGLE-3 acceptance with calibrated costs at 64 GB/s]
+60 = research/fig2_sphinx_calibrated_20261103/fig1_bars.csv :: where precision=nf4, N=60 -> N
+3.46x = research/fig2_sphinx_calibrated_20261103/fig2_panel_c.csv :: where precision=bf16, method=eagle3, N=60 -> speedup
+1.92x = research/fig2_sphinx_calibrated_20261103/fig2_panel_c.csv :: where precision=nf4, method=eagle3, N=60 -> speedup
+3.37x = research/fig2_sphinx_calibrated_20261103/fig1_bars.csv :: where precision=nf4, N=60 -> quant_only_speedup
+6.46x = research/fig2_sphinx_calibrated_20261103/fig1_bars.csv :: where precision=nf4, N=60 -> total_speedup_vs_bf16_seq
+11.68x = research/fig2_sphinx_calibrated_20261103/fig1_bars.csv :: where precision=nf4, N=60 -> naive_product_if_multiplicative
+
+[EAGLE-3 acceptance at 30 to 60 tree rows by offline CPU replay]
+4.465 = research/fig2_sphinx_calibrated_20261103/acceptance.csv :: where method=eagle3, N=30, acceptance_precision=bf16 -> tokens_per_round
+4.772 = research/fig2_sphinx_calibrated_20261103/acceptance.csv :: where method=eagle3, N=60, acceptance_precision=bf16 -> tokens_per_round
+4.396 = research/fig2_sphinx_calibrated_20261103/acceptance.csv :: where method=eagle3, N=30, acceptance_precision=nf4_oracle -> tokens_per_round
+4.703 = research/fig2_sphinx_calibrated_20261103/acceptance.csv :: where method=eagle3, N=60, acceptance_precision=nf4_oracle -> tokens_per_round
+
+[EAGLE-3 accepted length at six precisions and six tree sizes]
+64 = research/fig2_sphinx_calibrated_20261103/acceptance_checkpoints.csv :: where N=64, acceptance_precision=bf16 -> N
+5.145 = research/fig2_sphinx_calibrated_20261103/acceptance_checkpoints.csv :: where N=64, acceptance_precision=bf16 -> tokens_per_round
+4.804 = research/fig2_sphinx_calibrated_20261103/acceptance_checkpoints.csv :: where N=64, acceptance_precision=nf4_oracle -> tokens_per_round
+3.553 = research/fig2_sphinx_calibrated_20261103/acceptance_checkpoints.csv :: where N=64, acceptance_precision=fp4_oracle -> tokens_per_round
+160 = research/fig2_sphinx_calibrated_20261103/acceptance_checkpoints.csv :: where N=160, acceptance_precision=bf16 -> N
+5.362 = research/fig2_sphinx_calibrated_20261103/acceptance_checkpoints.csv :: where N=160, acceptance_precision=bf16 -> tokens_per_round
+
+[Verification cost beyond 64 rows and best tree size at 64 GB/s]
+153.48 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n64_r256/summary.json :: extrapolated_full_model_ms
+64 = research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_panel_c.csv :: where precision=nf4, N=64 -> N
+225.03 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n96_r256/summary.json :: extrapolated_full_model_ms
+6.55x = research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_panel_c.csv :: where precision=nf4, N=64 -> speedup_vs_bf16_seq
+160 = research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_panel_c.csv :: where precision=nf4, N=160 -> N
+0.94x = research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_panel_c.csv :: where precision=nf4, N=160 -> speedup
+
+[Wider arrays for narrower numbers (iso-area) at 64 GB/s]
+16 = research/fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_table.csv :: where scenario="iso-area x2 (nf4 64x128)", precision=nf4, N=16 -> N
+1.76 = research/fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_table.csv :: where scenario="iso-array 64x64", precision=nf4, N=16 -> verify_ratio
+1.05 = research/fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_table.csv :: where scenario="iso-area x2 (nf4 64x128)", precision=nf4, N=16 -> verify_ratio
+6.55x = research/fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_table.csv :: where scenario="iso-array 64x64", precision=nf4, N=64 -> speedup_vs_bf16_seq
+9.37x = research/fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_table.csv :: where scenario="iso-area x2 (nf4 64x128)", precision=nf4, N=32 -> speedup_vs_bf16_seq
+
+[Tree depth and why rounds end at 64 rows, greedy matching]
+41.8% = research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/figure_data.json :: E_round_endings.D5.cap
+38% = research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/figure_data.json :: E_round_endings.D5.wrong
+
+[Typical acceptance on EAGLE-3: first live BF16 probe, 16 questions]
+5.187 = research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/figure_data.json :: B_tokens_vs_depth.N64_K10_bf16.greedy_live[0][1]
+6.057 = research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/figure_data.json :: B_tokens_vs_depth.N64_K10_bf16.typical_live[0][1]
+5.569 = research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/figure_data.json :: B_tokens_vs_depth.N64_K10_bf16.greedy_live[1][1]
+6.891 = research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/figure_data.json :: B_tokens_vs_depth.N64_K10_bf16.typical_live[1][1]
+
+[Best tree shapes under typical acceptance: 48-question screen plus held-out check]
+6.79 = research/fig2_sphinx_calibrated_20261103/out_typical/validation/arrangements.csv :: where name=N64_D7_K10, rule=typical -> tpr
+5.63 = research/fig2_sphinx_calibrated_20261103/out_typical/validation/arrangements.csv :: where name=N64_D7_K10, rule=greedy -> tpr
+1.21 = research/fig2_sphinx_calibrated_20261103/out_typical/validation/arrangements.csv :: where name=N64_D7_K10, rule=typical -> vs_greedy
+1.16 = research/fig2_sphinx_calibrated_20261103/out_typical/validation/arrangements.csv :: where name=N64_D7_K10, rule=typical -> vs_greedy_lo
+1.25 = research/fig2_sphinx_calibrated_20261103/out_typical/validation/arrangements.csv :: where name=N64_D7_K10, rule=typical -> vs_greedy_hi
+8.67x = research/fig2_sphinx_calibrated_20261103/out_typical/validation/arrangements.csv :: where name=N64_D7_K10, rule=typical -> x_bf16seq|NF4 64x64
+
+[Typical acceptance with a live NF4/INT6 target and drafter]
+6.30 = research/fig2_sphinx_calibrated_20261103/out_typical/nf4_live/arrangements.csv :: where name=N64_D7_K10, rule=typical -> tpr
+4.83 = research/fig2_sphinx_calibrated_20261103/out_typical/nf4_live/arrangements.csv :: where name=N64_D7_K10, rule=greedy -> tpr
+1.30 = research/fig2_sphinx_calibrated_20261103/out_typical/nf4_live/arrangements.csv :: where name=N64_D7_K10, rule=typical -> vs_greedy
+8.04x = research/fig2_sphinx_calibrated_20261103/out_typical/nf4_live/arrangements.csv :: where name=N64_D7_K10, rule=typical -> x_bf16seq|NF4 64x64
+16 = research/fig2_sphinx_calibrated_20261103/out_typical/nf4_live/arrangements.csv :: where name=N64_D7_K10, rule=greedy -> questions
+
+[EAGLE-3 costs and speedup at 32 GB/s, where NF4 matches the array]
+32 = research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig2_panel_c.csv :: where precision=nf4, N=32 -> N
+1.15 = research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig2_panel_c.csv :: where precision=nf4, N=32 -> verify_ratio
+1.84 = research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_panel_c.csv :: where precision=nf4, N=32 -> verify_ratio
+64 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n32_r256/summary.json :: hardware.dram_bandwidth
+3.11x = research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig2_panel_c.csv :: where precision=nf4, N=32 -> speedup
+10.92x = research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig2_panel_c.csv :: where precision=nf4, N=32 -> speedup_vs_bf16_seq
+
+[Wider arrays (iso-area) at 32 GB/s]
+10.92x = research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_table.csv :: where scenario="iso-array 64x64", precision=nf4, N=32 -> speedup_vs_bf16_seq
+11.12x = research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_table.csv :: where scenario="iso-area x2 (nf4 64x128)", precision=nf4, N=32 -> speedup_vs_bf16_seq
+10.65x = research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_table.csv :: where scenario="iso-area x4 (nf4 64x256)", precision=nf4, N=32 -> speedup_vs_bf16_seq
+32 = research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_table.csv :: where scenario="iso-area x2 (nf4 64x128)", precision=nf4, N=32 -> N
+4.79x = research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_table.csv :: where scenario="iso-array 64x64", precision=nvfp4, N=32 -> speedup_vs_bf16_seq
+4.12x = research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_table.csv :: where scenario="iso-area x4 (nf4 64x256)", precision=nvfp4, array=64x256, N=32 -> speedup_vs_bf16_seq
+
+[Hypothetical doubled array weight feed for NF4 at 64 GB/s]
+83.42 = research/fig2_sphinx_calibrated_20261103/runs_feed2/target_nf4_n2_r256/summary.json :: extrapolated_full_model_ms
+132.12 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n2/summary.json :: extrapolated_full_model_ms
+32 = research/fig2_sphinx_calibrated_20261103/runs_feed2/target_nf4_n32_r256/summary.json :: tokens
+95.95 = research/fig2_sphinx_calibrated_20261103/runs_feed2/target_nf4_n32_r256/summary.json :: extrapolated_full_model_ms
+142.63 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n32_r256/summary.json :: extrapolated_full_model_ms
+64 = research/fig2_sphinx_calibrated_20261103/runs_feed2/target_nf4_n64_r256/summary.json :: tokens
+
+[Best DFlash + DDTree tree size and speedup on each hardware basis]
+20 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> rows
+3.31x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> speedup
+22.4 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> tok_s
+40/48 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s", block=10, rule=ddtree -> rows
+2.04x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s", block=10, rule=ddtree -> speedup
+26.3 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s", block=10, rule=ddtree -> tok_s
+
+[Five-fold cross-validation of DFlash tree results on 80 prompts]
+3.31x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> speedup
+3.36x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> heldout16_speedup
+2.04x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s", block=10, rule=ddtree -> speedup
+2.09x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s", block=10, rule=ddtree -> heldout16_speedup
+3.84x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="BF16, 64 GB/s", block=13, rule=ddtree -> speedup
+3.85x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="BF16, 64 GB/s", block=13, rule=ddtree -> heldout16_speedup
+
+[DFlash acceptance measured with the 4-bit Sphinx target and drafter]
+3.49 = research/dflash_ddtree_opt_20261112/policies.json :: acceptance[156].all80_tokens_per_round
+3.30 = research/dflash_ddtree_opt_20261112/nf4_acceptance/policies.json :: acceptance[52].all80_tokens_per_round
+4.54 = research/dflash_ddtree_opt_20261112/policies.json :: acceptance[164].all80_tokens_per_round
+4.34 = research/dflash_ddtree_opt_20261112/nf4_acceptance/policies.json :: acceptance[60].all80_tokens_per_round
+3.45x = research/dflash_ddtree_opt_20261112/table_bf16_acceptance.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> speedup
+3.31x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> speedup
+
+[DFlash + DDTree against the best EAGLE-3 tree on the same 16 prompts]
+3.36x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> heldout16_speedup
+3.07x = research/dflash_ddtree_opt_20261112/eagle3_reference.csv :: where basis="NF4, 32 GB/s", acceptance=nf4, best=True -> speedup
+4.69 = research/dflash_ddtree_opt_20261112/eagle3_reference.csv :: where basis="NF4, 32 GB/s", acceptance=bf16, config="EAGLE-3 d5/K10, 30 rows" -> tokens_per_round_heldout16
+4.40 = research/dflash_ddtree_opt_20261112/eagle3_reference.csv :: where basis="NF4, 32 GB/s", acceptance=nf4, config="EAGLE-3 d5/K10, 30 rows" -> tokens_per_round_heldout16
+
+[Hypothetical doubled weight feed into the array, NF4 at 64 GB/s]
+83.4 = research/fig2_sphinx_calibrated_20261103/runs_feed2/target_nf4_n2_r256/summary.json :: extrapolated_full_model_ms
+132.1 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n2/summary.json :: extrapolated_full_model_ms
+2.04x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s", block=10, rule=ddtree -> speedup
+2.95x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s, 2x feed*", block=13, rule=ddtree -> speedup
+20 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s, 2x feed*", block=13, rule=ddtree -> rows
+38.0 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s, 2x feed*", block=13, rule=ddtree -> tok_s
+
+[Tree-building rules: plain DDTree against calibrated, fixed and per-round-size trees]
+2.62x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=chain -> speedup
+3.31x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> speedup
+3.30x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=cal -> speedup
+3.29x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=adaptive -> speedup
+3.03x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=static -> speedup
+
+[DFlash draft block size: 5, 8, 10, 13 or 17 tokens]
+3.43x = research/dflash_ddtree_opt_20261112/table_bf16_acceptance.csv :: where basis="NF4, 32 GB/s", block=10, rule=ddtree -> speedup
+3.45x = research/dflash_ddtree_opt_20261112/table_bf16_acceptance.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> speedup
+3.39x = research/dflash_ddtree_opt_20261112/table_bf16_acceptance.csv :: where basis="NF4, 32 GB/s", block=17, rule=ddtree -> speedup
+3.35x = research/dflash_ddtree_opt_20261112/table_bf16_acceptance.csv :: where basis="NF4, 32 GB/s", block=8, rule=ddtree -> speedup
+2.99x = research/dflash_ddtree_opt_20261112/table_bf16_acceptance.csv :: where basis="NF4, 32 GB/s", block=5, rule=ddtree -> speedup
+
+[Chat template check: user-only prompt against EAGLE-3's system prompt]
+3.90x = research/dflash_ddtree_opt_20261112/template_comparison.json :: system_bf16.best["BF16, 64 GB/s"].dflash.speedup
+3.82x = research/dflash_ddtree_opt_20261112/template_comparison.json :: system_bf16.best["BF16, 64 GB/s"].eagle3.speedup
+3.26x = research/dflash_ddtree_opt_20261112/template_comparison.json :: system_nf4.best["NF4, 32 GB/s"].dflash.speedup
+3.03x = research/dflash_ddtree_opt_20261112/template_comparison.json :: system_nf4.best["NF4, 32 GB/s"].eagle3.speedup
+
+[INT8 target priced with borrowed BF16 acceptance]
+3.61x = research/dflash_ddtree_opt_20261112/table.csv :: where basis="INT8, 64 GB/s", block=13, rule=cal -> speedup
+25.7 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="INT8, 64 GB/s", block=13, rule=cal -> tok_s
+26.3 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 64 GB/s", block=10, rule=ddtree -> tok_s
+13.4 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="INT8, 32 GB/s", block=13, rule=cal -> tok_s
+22.4 = research/dflash_ddtree_opt_20261112/table.csv :: where basis="NF4, 32 GB/s", block=13, rule=ddtree -> tok_s
+
+[Drafting over a 32k or 64k low-id vocabulary (FR-Spec style)]
+8.2 = research/dflash_cost_sweep_20261112/drafter_costs.csv :: where bandwidth_gbs=64.0, precision=nf4, block=13, carry=5 -> lm_head_logsoftmax_ms
+27.9 = research/dflash_cost_sweep_20261112/drafter_costs.csv :: where bandwidth_gbs=64.0, precision=nf4, block=13, carry=5 -> pass_ms
+
+[Saved DFlash candidate lists and the offline tree-policy search tool]
+11,523 = research/dflash_ddtree_opt_20261112/policies.json :: meta.tokens_all80
+11,565 = research/dflash_ddtree_opt_20261112/nf4_acceptance/policies.json :: meta.tokens_all80
+36 = research/dflash_ddtree_opt_20261112/policies.json :: meta.seconds
+3.567 = research/dflash_ddtree_opt_20261112/policies.json :: acceptance[156].heldout16_tokens_per_round
+
+[DFlash draft trees built from one drafter pass with the DDTree rule]
+4.177 = research/dflash_tree_replay_20261112/replay.csv :: where split=heldout, tree=ddtree, rows=13 -> tokens_per_round
+3.567 = research/dflash_tree_replay_20261112/replay.csv :: where split=heldout, tree=chain -> tokens_per_round
+4.955 = research/dflash_tree_replay_20261112/replay.csv :: where split=heldout, tree=ddtree, rows=60 -> tokens_per_round
+2.14x = research/dflash_tree_replay_20261112/replay.csv :: where split=heldout, tree=ddtree, rows=60 -> nf4_speedup_vs_ar
+1.69x = research/dflash_tree_replay_20261112/replay.csv :: where split=heldout, tree=chain -> nf4_speedup_vs_ar
+3.85x = research/dflash_tree_replay_20261112/replay.csv :: where split=heldout, tree=ddtree, rows=60 -> bf16_speedup_vs_ar
+
+[DFlash tree against EAGLE-3 trees on the same 16 prompts]
+4.531 = research/dflash_tree_replay_20261112/matched.json :: eagle3[rows=24].tokens_per_round
+4.548 = research/dflash_tree_replay_20261112/matched.json :: eagle3[rows=24].dflash_tokens_per_round
+5.062 = research/dflash_tree_replay_20261112/matched.json :: eagle3[rows=60].tokens_per_round
+4.955 = research/dflash_tree_replay_20261112/matched.json :: eagle3[rows=60].dflash_tokens_per_round
+
+[Cost of one DFlash drafter pass across block size, precision and bandwidth]
+27.9 = research/dflash_cost_sweep_20261112/drafter_costs.csv :: where bandwidth_gbs=64.0, precision=nf4, block=13, carry=5 -> pass_ms
+53.6 = research/dflash_cost_sweep_20261112/drafter_costs.csv :: where bandwidth_gbs=64.0, precision=bf16, block=13, carry=5 -> pass_ms
+31.5 = research/dflash_cost_sweep_20261112/drafter_costs.csv :: where bandwidth_gbs=32.0, precision=nf4, block=13, carry=5 -> pass_ms
+
+[DFlash chain and tree speedup at 32 GB/s against 64 GB/s]
+3.46x = research/dflash_cost_sweep_20261112/dflash_pricing.csv :: where bandwidth=32.0, precision=nf4, method=DFlash + DDTree, rows=24 -> speedup
+2.14x = research/dflash_cost_sweep_20261112/dflash_pricing.csv :: where bandwidth=64.0, precision=nf4, method=DFlash + DDTree, rows=60 -> speedup
+24 = research/dflash_cost_sweep_20261112/dflash_pricing.csv :: where bandwidth=32.0, precision=nf4, method=DFlash + DDTree, speedup=3.4555 -> rows
+1.70 = research/fig2_sphinx_calibrated_20261103/fig2_panel_b.csv :: where precision=nf4, bandwidth=64.0, N=2 -> ratio
+
+[Early comparison of standard speculative decoding, DFlash and EAGLE-3 at 64 GB/s]
+2.14x = research/method_comparison_20261112/numbers.csv :: where method=DFlash + DDTree, precision=nf4 -> speedup
+2.16x = research/method_comparison_20261112/numbers.csv :: where method="EAGLE-3, greedy", precision=nf4 -> speedup
+1.69x = research/method_comparison_20261112/numbers.csv :: where method=DFlash chain, precision=nf4 -> speedup
+2.58x = research/method_comparison_20261112/numbers.csv :: where method="EAGLE-3, typical", precision=nf4 -> speedup
+1.20x = research/method_comparison_20261112/numbers.csv :: where method=Standard SD, precision=nf4 -> speedup
+
+[DFlash chain, DDTree and EAGLE-3 greedy priced on seven accelerator bases]
+3.36x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> speedup
+24 = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> verify_rows
+3.07x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=EAGLE-3 greedy, chosen=True -> speedup
+2.67x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash chain, chosen=True -> speedup
+2.06x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 64 GB/s", method=DFlash + DDTree, chosen=True -> speedup
+3.85x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="BF16, 64 GB/s", method=DFlash + DDTree, chosen=True -> speedup
+
+[Cost of one speculative step split into target verification and drafting]
+163.3ms = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> verify_ms
+148.0ms = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> plain_ms
+194.8ms = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> step_ms
+77.6ms = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 64 GB/s", method=DFlash + DDTree, chosen=True -> plain_ms
+145.3ms = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 64 GB/s", method=DFlash + DDTree, chosen=True -> verify_ms
+132.8ms = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 64 GB/s", method=DFlash + DDTree, config="block 13, 4 rows" -> verify_ms
+
+[EAGLE-3 typical acceptance (lossy) priced on the same seven bases]
+6.80 = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="BF16, 64 GB/s", method="EAGLE-3 typical (lossy)", chosen=True -> tokens_per_step
+4.59x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="BF16, 64 GB/s", method="EAGLE-3 typical (lossy)", chosen=True -> speedup
+3.73x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method="EAGLE-3 typical (lossy)", chosen=True -> speedup
+3.36x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> speedup
+
+[vLLM GPU sweep of three speculative methods at four target precisions]
+2.59x = run_logs/vllm/sweep_20261113-101823/summary.csv :: where precision=bf16, algo=eagle3 -> speedup
+2.59x = run_logs/vllm/sweep_20261113-101823/summary.csv :: where precision=bf16, algo=dflash -> speedup
+1.97x = run_logs/vllm/sweep_20261113-101823/summary.csv :: where precision=nvfp4, algo=eagle3 -> speedup
+2.08x = run_logs/vllm/sweep_20261113-101823/summary.csv :: where precision=nvfp4, algo=dflash -> speedup
+1.41x = run_logs/vllm/sweep_20261113-101823/summary.csv :: where precision=bf16, algo=sd -> speedup
+0.58x = run_logs/vllm/sweep_20261113-101823/summary.csv :: where precision=nvfp4, algo=sd -> speedup
+
+[Judge scores for EAGLE-3 typical acceptance against plain greedy decoding]
+-0.17 = research/typical_quality_20261117/summary.json :: paired[model=eagle3-bf16-typical-N64D7K10].mean
++0.11 = research/typical_quality_20261117/summary.json :: paired[model=eagle3-bf16-typical-N32D7K4].mean
++0.04 = research/typical_quality_20261117/summary.json :: paired[model=eagle3-bf16-greedy-N64D7K10].mean
+
+[First judge scores for the NF4/INT6 quantized target against BF16]
+16 = research/typical_quality_20261117/summary.json :: paired[model=llama31-nf4-plain].n
+-0.31 = research/typical_quality_20261117/summary.json :: paired[model=llama31-nf4-plain].mean
+-0.94 = research/typical_quality_20261117/summary.json :: paired[model=llama31-nf4-plain].lo
++0.19 = research/typical_quality_20261117/summary.json :: paired[model=llama31-nf4-plain].hi
+-0.25 = research/typical_quality_20261117/summary.json :: paired[model=eagle3-nf4-typical-N64D7K10].mean
+-0.31 = research/typical_quality_20261117/summary.json :: paired[model=eagle3-nf4-typical-N32D7K4].mean
+
+[Project outline for a 40-minute talk: story, dead ends, next steps]
+6.96x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=07_mvu_sensitivity, row=endpoints, metric=product -> value
+
+[Figure catalog and gallery for the talk, plus a cost-per-token summary]
+114 = research/outline_20261116/validation.json :: charts
+9 = research/outline_20261116/validation.json :: new_figures
+262 = research/outline_20261116/validation.json :: raw_schedule_svgs
+489 = research/outline_20261116/validation.json :: checked_local_links
+0.144 = research/outline_20261116/cost_summary/cost_summary_numbers.csv :: where platform=Voyager, precision=NF4/INT6, method="DFlash + DDTree" -> relative_cost_vs_plain_bf16
+0.222 = research/outline_20261116/cost_summary/cost_summary_numbers.csv :: where platform=GPU, precision=NVFP4, method=DFlash -> relative_cost_vs_plain_bf16
+
+[Chain speculative decoding with a 1B drafter, re-priced on calibrated costs]
+2.02x = research/sd_sensitivity_20261128/curves.csv :: where method="Chain SD (1B draft)", knob=k, value=4, precision=bf16, gb_s=64 -> speedup
+1.35x = research/sd_sensitivity_20261128/curves.csv :: where method="Chain SD (1B draft)", knob=k, value=5, precision=nf4, gb_s=64 -> speedup
+1.87x = research/sd_sensitivity_20261128/curves.csv :: where method="Chain SD (1B draft)", knob=k, value=4, precision=nf4, gb_s=32 -> speedup
+15.8 = research/sd_sensitivity_20261128/marginal.csv :: where method="Chain SD (1B draft)", knob=k, precision=nf4, gb_s=64, from=3, to=4 -> ms_per_unit
+16 = research/sd_sensitivity_20261128/curves.csv :: where method="Chain SD (1B draft)", knob=k, value=16, precision=nf4, gb_s=64 -> value
+1.01x = research/sd_sensitivity_20261128/curves.csv :: where method="Chain SD (1B draft)", knob=k, value=16, precision=nf4, gb_s=64 -> speedup
+
+[Why the BF16 speculative multiplier does not carry over to NF4]
+2.06x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=01_current_comparison, row="NF4, 64 GB/s | DFlash + DDTree", metric=speedup -> value
+6.96x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=07_mvu_sensitivity, row=endpoints, metric=product -> value
+0.973 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=02_factor_decomposition, row=fixed_40_rows, metric=acceptance_ratio -> value
+0.297 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=02_factor_decomposition, row=fixed_40_rows, metric=plain_time_ratio -> value
+1.889 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=02_factor_decomposition, row=fixed_40_rows, metric=round_time_inverse_ratio -> value
+
+[How much speculative speedup survives 4-bit: Sphinx bases against a GPU]
+3.85x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=01_current_comparison, row="BF16, 64 GB/s | DFlash + DDTree", metric=speedup -> value
+2.06x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=01_current_comparison, row="NF4, 64 GB/s | DFlash + DDTree", metric=speedup -> value
+3.90x = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="BF16, 32 GB/s", method="DFlash + DDTree", chosen=True -> speedup
+3.36x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=03_absolute_vs_relative, row="NF4, 32 GB/s", metric=speedup -> value
+2.59x = research/outline_20261116/cost_summary/gpu_source_summary.csv :: where precision=bf16, algo=dflash -> speedup
+2.08x = research/outline_20261116/cost_summary/gpu_source_summary.csv :: where precision=nvfp4, algo=dflash -> speedup
+
+[Where the one-to-two-row verification jump appears: 64 weights per cycle]
+64 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=09_ingest_mechanism, row=nf4/32.0, metric=nominal_weights_per_cycle -> value
+77.61 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=09_ingest_mechanism, row="NF4 / 64 GB/s N=1", metric=target_ms -> value
+132.12 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=09_ingest_mechanism, row="NF4 / 64 GB/s N=2", metric=target_ms -> value
+1.70 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=09_ingest_mechanism, row=nf4/64.0, metric=N2_N1_ratio -> value
+
+[How much uncharged round cost would erase DFlash's lead over EAGLE-3]
+26.60 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=08_overhead_sensitivity, row=tie, metric=dflash_tok_s -> value
+24.83 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=08_overhead_sensitivity, row=tie, metric=eagle_tok_s -> value
+12.3 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=08_overhead_sensitivity, row=tie, metric=additional_dflash_round_ms -> value
+2.67 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=08_overhead_sensitivity, row=tie, metric=additional_ms_per_output -> value
+
+[How an uncertain one-row baseline shifts the split between the two speedups]
+77.61 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=07_mvu_sensitivity, row=endpoints, metric=plain_low -> value
+140 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=07_mvu_sensitivity, row=endpoints, metric=plain_high -> value
+2.06x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=07_mvu_sensitivity, row=endpoints, metric=spec_low -> value
+3.72x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=07_mvu_sensitivity, row=endpoints, metric=spec_high -> value
+6.96x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=07_mvu_sensitivity, row=endpoints, metric=product -> value
+
+[Relative speedup against absolute throughput across precision and bandwidth]
+2.06x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=03_absolute_vs_relative, row="NF4, 64 GB/s", metric=speedup -> value
+3.36x = research/outline_20261116/presentation_figure_numbers.csv :: where figure=03_absolute_vs_relative, row="NF4, 32 GB/s", metric=speedup -> value
+26.60 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=03_absolute_vs_relative, row="NF4, 64 GB/s", metric=tok_s -> value
+22.71 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=03_absolute_vs_relative, row="NF4, 32 GB/s", metric=tok_s -> value
+25.55 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=03_absolute_vs_relative, row="INT8, 64 GB/s", metric=tok_s -> value
+38.69 = research/outline_20261116/presentation_figure_numbers.csv :: where figure=03_absolute_vs_relative, row="NF4, 64 GB/s, 2x feed*", metric=tok_s -> value
+
+[EAGLE-3 depth sweep: does drafting deeper than five levels pay?]
+5 = research/eagle3_depth_sweep_20261119/table.csv :: where basis=A, gb_s=64, N=32, depth=5 -> depth
+1.91x = research/eagle3_depth_sweep_20261119/table.csv :: where basis=A, gb_s=64, N=32, depth=5 -> speedup
+1.84x = research/eagle3_depth_sweep_20261119/table.csv :: where basis=A, gb_s=64, N=32, depth=7 -> speedup
+7 = research/eagle3_depth_sweep_20261119/table.csv :: where basis=A, gb_s=64, N=32, depth=7 -> depth
+1.73x = research/eagle3_depth_sweep_20261119/table.csv :: where basis=A, gb_s=64, N=32, depth=9 -> speedup
+9 = research/eagle3_depth_sweep_20261119/table.csv :: where basis=A, gb_s=64, N=32, depth=9 -> depth
+
+[Which speculative-decoding knob matters most on Sphinx]
+6.47 = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=D, precision=nf4, gb_s=64, from=3, to=5 -> ms_per_unit
+5 = research/sd_sensitivity_20261128/summary.csv :: where method=EAGLE-3, knob=D, precision=nf4, gb_s=64 -> best_value
+0.33 = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=N, precision=nf4, gb_s=64, from=32, to=40 -> ms_per_unit
+64 = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=N, precision=nf4, gb_s=64, from=64, to=96 -> from
+2.24 = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=N, precision=nf4, gb_s=64, from=64, to=96 -> ms_per_unit
+
+[Tree size sensitivity: flat plateau, then a cliff past the array]
+1.92x = research/sd_sensitivity_20261128/summary.csv :: where method=EAGLE-3, knob=N, precision=nf4, gb_s=64 -> best_speedup
+2.03x = research/sd_sensitivity_20261128/summary.csv :: where method="DFlash + DDTree", knob=N, precision=nf4, gb_s=64 -> best_speedup
+1.44x = research/sd_sensitivity_20261128/curves.csv :: where method=EAGLE-3, knob=N, value=96, precision=nf4, gb_s=64 -> speedup
+96 = research/sd_sensitivity_20261128/curves.csv :: where method=EAGLE-3, knob=N, value=96, precision=nf4, gb_s=64 -> N
+1.71x = research/sd_sensitivity_20261128/curves.csv :: where method="DFlash + DDTree", knob=N, value=80, precision=nf4, gb_s=64 -> speedup
+80 = research/sd_sensitivity_20261128/curves.csv :: where method="DFlash + DDTree", knob=N, value=80, precision=nf4, gb_s=64 -> N
+
+[Depth and chain draft length: gain and cost of each extra pass]
+5 = research/sd_sensitivity_20261128/summary.csv :: where method=EAGLE-3, knob=D, precision=nf4, gb_s=64 -> best_value
++7.2% = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=D, precision=nf4, gb_s=64, from=3, to=5 -> tokens_pct_per_unit
++3.8% = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=D, precision=nf4, gb_s=64, from=3, to=5 -> round_time_pct_per_unit
++1.5% = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=D, precision=nf4, gb_s=64, from=5, to=7 -> tokens_pct_per_unit
++3.6% = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=D, precision=nf4, gb_s=64, from=5, to=7 -> round_time_pct_per_unit
+1.35x = research/sd_sensitivity_20261128/summary.csv :: where method="Chain SD (1B draft)", knob=k, precision=nf4, gb_s=64 -> best_speedup
+
+[EAGLE-3 width and DFlash block length are nearly free]
+4 = research/sd_sensitivity_20261128/curves.csv :: where method=EAGLE-3, knob=K, value=4, precision=nf4, gb_s=64 -> width
+0.98 = research/sd_sensitivity_20261128/curves.csv :: where method=EAGLE-3, knob=K, value=4, precision=nf4, gb_s=64 -> vs_baseline
+10 = research/sd_sensitivity_20261128/summary.csv :: where method="DFlash + DDTree", knob=block, precision=nf4, gb_s=64 -> best_value
+2.13x = research/sd_sensitivity_20261128/summary.csv :: where method="DFlash + DDTree", knob=block, precision=nf4, gb_s=64 -> best_speedup
+5 = research/sd_sensitivity_20261128/summary.csv :: where method="DFlash + DDTree", knob=block, precision=nf4, gb_s=64 -> worst_value
+1.81x = research/sd_sensitivity_20261128/summary.csv :: where method="DFlash + DDTree", knob=block, precision=nf4, gb_s=64 -> worst_speedup
+
+[How the best knob settings move with bandwidth and precision]
+5 = research/sd_sensitivity_20261128/summary.csv :: where method=EAGLE-3, knob=D, precision=nf4, gb_s=32 -> best_value
+0.88 = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=N, precision=nf4, gb_s=32, from=32, to=40 -> ms_per_unit
+0.33 = research/sd_sensitivity_20261128/marginal.csv :: where method=EAGLE-3, knob=N, precision=nf4, gb_s=64, from=32, to=40 -> ms_per_unit
+32 = research/sd_sensitivity_20261128/summary.csv :: where method=EAGLE-3, knob=N, precision=nf4, gb_s=32 -> best_value
+20 = research/sd_sensitivity_20261128/summary.csv :: where method="DFlash + DDTree", knob=N, precision=nf4, gb_s=32 -> best_value
+4 = research/sd_sensitivity_20261128/summary.csv :: where method="Chain SD (1B draft)", knob=k, precision=nf4, gb_s=32 -> best_value
+
+[Ceiling of perfect row selection for 64-row EAGLE-3 trees]
++6.5% = research/make_rows_pay_20261130/selector_bound.csv :: where basis=nf4, depth=5 -> gain_pct
++12.9% = research/make_rows_pay_20261130/selector_bound.csv :: where basis=nf4, depth=9 -> gain_pct
+5.04 = research/make_rows_pay_20261130/selector_bound.csv :: where basis=nf4, depth=5 -> perfect_select
+5.03 = research/make_rows_pay_20261130/rows_curve.csv :: where basis=nf4, depth=5, N=256 -> tokens_per_round
+
+[Why accepted EAGLE-3 paths stop, today and under perfect selection]
+29.2% = research/make_rows_pay_20261130/stop_reasons.csv :: where basis=nf4, depth=5, selection=actual_64 -> cut_by_rows_pct
+32.8% = research/make_rows_pay_20261130/stop_reasons.csv :: where basis=nf4, depth=5, selection=actual_64 -> max_depth_pct
+
+[What typical acceptance adds over greedy on the same EAGLE-3 trees]
++10.6% = research/make_rows_pay_20261130/typical_gain.csv :: where run=typval_typical, tree=N64_D5_K10 -> gain_pct
++26.0% = research/make_rows_pay_20261130/typical_gain.csv :: where run=typsweep_3, tree=N32_D11_K2 -> gain_pct
++21.2% = research/make_rows_pay_20261130/typical_gain.csv :: where run=typval_nf4_typical, tree=N64_D7_K10 -> gain_pct
++22.6% = research/make_rows_pay_20261130/typical_gain.csv :: where run=typval_nf4_typical, tree=N32_D7_K4 -> gain_pct
+6.1% = research/make_rows_pay_20261130/typical_gain.csv :: where run=typval_typical, tree=N64_D5_K10 -> relaxed_pct_of_output
+9.7% = research/make_rows_pay_20261130/typical_gain.csv :: where run=typval_nf4_typical, tree=N64_D7_K10 -> relaxed_pct_of_output
+
+[Oracle ceiling for row selection in DFlash + DDTree trees]
+4.71 = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=ddtree_64 -> tokens_per_round
+6.28 = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=perfect_top10 -> tokens_per_round
++33.5% = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=perfect_top10 -> vs_ddtree_64_pct
++70.9% = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=perfect_top32 -> vs_ddtree_64_pct
+79.4% = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=ddtree_64 -> cut_by_rows_pct
++5.9% = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=ddtree_128 -> vs_ddtree_64_pct
+
+[Small previous-token scorer for choosing DFlash tree rows]
++2.66% = research/make_rows_pay_20261130/rerank_results.csv :: where basis=nf4, variant=prev1, rows=24 -> gain_pct
++3.76% = research/make_rows_pay_20261130/rerank_results.csv :: where basis=nf4, variant=prev1, rows=64 -> gain_pct
+3.30x = research/make_rows_pay_20261130/rerank_results.csv :: where basis=nf4, variant=baseline, rows=24 -> speedup NF4, 32 GB/s
+3.39x = research/make_rows_pay_20261130/rerank_results.csv :: where basis=nf4, variant=prev1, rows=24 -> speedup NF4, 32 GB/s
+45.4% = research/make_rows_pay_20261130/rerank_accuracy.csv :: where basis=nf4, variant=prev1, position=5 -> top1_pct
+39.4% = research/make_rows_pay_20261130/rerank_accuracy.csv :: where basis=nf4, variant=baseline, position=5 -> top1_pct
+
+[What one extra verified tree row costs, by kernel]
+0.85 = research/row_price_20261130/row_price.csv :: where basis="NF4, 32 GB/s", quantity=full model -> value
+0.57% = research/row_price_20261130/row_price.csv :: where basis="NF4, 32 GB/s", quantity="full model, share of one plain step" -> value
+47.7% = research/row_price_20261130/row_price.csv :: where basis="NF4, 32 GB/s", quantity=attention softmax -> share_of_layer_pct
+12,511 = research/row_price_20261130/row_price.csv :: where basis="NF4, 32 GB/s", quantity=attention softmax -> value
+6,306 = research/row_price_20261130/row_price.csv :: where basis="NF4, 64 GB/s", quantity=attention softmax -> value
+6,333 = research/row_price_20261130/row_price.csv :: where basis="BF16, 64 GB/s", quantity=attention softmax -> value
+
+[Speedup available from removing the per-row verification cost]
+3.36x = research/row_price_20261130/levers.csv :: where rows=24, case=as priced today -> speedup
+3.53x = research/row_price_20261130/levers.csv :: where rows=24, case=softmax per-row cost removed -> speedup
+3.74x = research/row_price_20261130/levers.csv :: where rows=24, case=every per-row cost removed -> speedup
+3.08x = research/row_price_20261130/levers.csv :: where rows=64, case=as priced today -> speedup
+3.46x = research/row_price_20261130/levers.csv :: where rows=64, case=softmax per-row cost removed -> speedup
+4.01x = research/row_price_20261130/levers.csv :: where rows=64, case=every per-row cost removed -> speedup
+
+[Ceiling for deferring the deep layers of target verification]
++43.3% = research/deferred_verify_20261130/bound.csv :: where shallow_layers=16, shallow_rounds_per_catch_up=3, agreement_per_token=1.0 -> gain_over_baseline_pct
++20.2% = research/deferred_verify_20261130/bound.csv :: where shallow_layers=16, shallow_rounds_per_catch_up=3, agreement_per_token=0.975 -> gain_over_baseline_pct
+97.5% = research/deferred_verify_20261130/bound.csv :: where shallow_layers=16, shallow_rounds_per_catch_up=3, agreement_per_token=0.975 -> agreement_per_token * 100
++1.3% = research/deferred_verify_20261130/bound.csv :: where shallow_layers=16, shallow_rounds_per_catch_up=3, agreement_per_token=0.95 -> gain_over_baseline_pct
+95% = research/deferred_verify_20261130/bound.csv :: where shallow_layers=16, shallow_rounds_per_catch_up=3, agreement_per_token=0.95 -> agreement_per_token * 100
+-26.8% = research/deferred_verify_20261130/bound.csv :: where shallow_layers=16, shallow_rounds_per_catch_up=3, agreement_per_token=0.9 -> gain_over_baseline_pct
+
+[Staged fork: pick new tree branches from layer-8 target states during verification]
+4.75 = research/row_pilots_20261130/summary.json :: fork.tokens_round
+4.46 = research/row_pilots_20261130/fork_oracle.json :: summary.base24.tokens_per_round
+1.06 = research/row_pilots_20261130/summary.json :: fork.zero_added_cost_vs_base
+
+[Best-case fork extensions with full target features and hindsight anchor choice]
+4.46 = research/row_pilots_20261130/fork_oracle.json :: summary.base24.tokens_per_round
+4.66 = research/row_pilots_20261130/fork_oracle.json :: summary.wide64.tokens_per_round
+5.61 = research/row_pilots_20261130/fork_oracle.json :: summary.four_prior_full_features.tokens_per_round
+6.86 = research/row_pilots_20261130/fork_oracle.json :: summary.oracle_anchor_full_features.tokens_per_round
+
+[Cheap fork proposals from a layer-2 nearest-neighbour lookup table]
+165 = research/row_pilots_20261130/summary.json :: fork.cheap_rounds.retrieval_plus_prior_prior_anchors
+164 = research/row_pilots_20261130/summary.json :: fork.cheap_rounds.prior_only_prior_anchors
+166 = research/row_pilots_20261130/summary.json :: baseline.rounds
+154 = research/row_pilots_20261130/summary.json :: fork.cheap_rounds.retrieval_plus_prior_oracle_anchor
+150 = research/row_pilots_20261130/summary.json :: fork.cheap_rounds.prior_only_oracle_anchor
+1,167 = research/row_pilots_20261130/cheap_fork.json :: key_shape[0]
+
+[Cost of two input views through shared half-width feed-forward weights]
+194.80 = research/row_pilots_20261130/summary.json :: baseline.round_ms
+150.87 = research/row_pilots_20261130/summary.json :: ffn.paired_32.round_ms
+1.29 = research/row_pilots_20261130/summary.json :: ffn.paired_32.equal_yield_speedup
+1.32 = research/row_pilots_20261130/summary.json :: ffn.half_32.equal_yield_speedup
+0.175 = research/row_pilots_20261130/summary.json :: bf16_gpu_median_mlp_ms.paired
+0.159 = research/row_pilots_20261130/summary.json :: bf16_gpu_median_mlp_ms.half
+
+[First repair of half-width feed-forward layers with fitted diagonal vectors]
+49.8% = research/row_pilots_20261130/summary.json :: ffn.half_32.agreement_with_full * 100
+46.4% = research/row_pilots_20261130/summary.json :: ffn.paired_32.agreement_with_full * 100
+2.29 = research/row_pilots_20261130/summary.json :: ffn.half_32.teacher_kl
+2.57 = research/row_pilots_20261130/summary.json :: ffn.paired_32.teacher_kl
+
+[Folded ridge repair of half-width feed-forward layers, 26 of 32 layers]
+60.9% = research/row_pilots_20261130/summary.json :: ffn.half_26.agreement * 100
+59.5% = research/row_pilots_20261130/summary.json :: ffn.paired_26.agreement * 100
+32.06 = research/row_pilots_20261130/summary.json :: ffn.half_26.tokens_s
+29.77 = research/row_pilots_20261130/summary.json :: ffn.paired_26.tokens_s
+22.92 = research/row_pilots_20261130/summary.json :: baseline.tokens_s
+
+[Choosing the draft tree before verification by retrieving similar past positions]
+138 = research/sphinx_quality_20261130/root_tree.json :: test.selected.rounds
+138 = research/sphinx_quality_20261130/root_tree.json :: test.baseline24.rounds
+132 = research/sphinx_quality_20261130/root_tree.json :: test.selected64.rounds
+132 = research/sphinx_quality_20261130/root_tree.json :: test.baseline64.rounds
+292 = research/sphinx_quality_20261130/root_tree.json :: validation["(24, 0.12)"].rounds
+291 = research/layer_contribution_20261130/summary.json :: branch.validation.plain.24.rounds
+
+[Replacing eight consecutive target layers with one small fitted patch]
+57.0% = research/sphinx_quality_20261130/summary.json :: modes.block_skip.agreement * 100
+66.8% = research/sphinx_quality_20261130/summary.json :: modes.block_repair.agreement * 100
+23.28 = research/sphinx_quality_20261130/summary.json :: modes.block_repair.matched_tokens_s
+23.55 = research/sphinx_quality_20261130/summary.json :: modes.block_repair.baseline_matched_tokens_s
+22.15 = research/sphinx_quality_20261130/summary.json :: modes.live_block.matched_tokens_s
+23.78 = research/sphinx_quality_20261130/summary.json :: modes.live_block.baseline_matched_tokens_s
+
+[Removing eight separated target layers, each with its own fitted patch]
+62.7% = research/sphinx_quality_20261130/summary.json :: modes.spaced_skip.agreement * 100
+47.2% = research/sphinx_quality_20261130/summary.json :: modes.spaced_repair.agreement * 100
+19.66 = research/sphinx_quality_20261130/summary.json :: modes.live_spaced.matched_tokens_s
+23.78 = research/sphinx_quality_20261130/summary.json :: modes.live_spaced.baseline_matched_tokens_s
+
+[Protecting the opening: full target for three rounds, then a pruned target]
+23.94 = research/sphinx_quality_20261130/summary.json :: modes.live_block_opening.matched_tokens_s
+23.78 = research/sphinx_quality_20261130/summary.json :: modes.live_block_opening.baseline_matched_tokens_s
+21.01 = research/sphinx_quality_20261130/summary.json :: modes.live_spaced_opening.matched_tokens_s
+23.96 = research/sphinx_quality_20261130/summary.json :: modes.live_spaced_opening.baseline_matched_tokens_s
+
+[Dropping thirteen feed-forward layers, with and without a repair folded into attention]
+28.28 = research/sphinx_quality_20261130/summary.json :: modes.attention_skip.matched_tokens_s
+23.19 = research/sphinx_quality_20261130/summary.json :: modes.attention_skip.baseline_matched_tokens_s
+76% = research/sphinx_quality_20261130/summary.json :: modes.attention_skip.mean_repeated_4gram_fraction * 100
+40.9% = research/sphinx_quality_20261130/summary.json :: modes.attention_skip.agreement * 100
+47.2% = research/sphinx_quality_20261130/summary.json :: modes.attention_fold.agreement * 100
+1.04x = research/sphinx_quality_20261130/summary.json :: modes.attention_fold.matched_speedup
+
+[Best-case routing of each request to the fastest policy that still passes]
+1.00x = research/sphinx_quality_20261130/routing_bound.json :: oracle_speedup
+974 = research/sphinx_quality_20261130/routing_bound.json :: questions.107.reference_ms
+25 = research/sphinx_quality_20261130/routing_bound.json :: questions.107.horizon
+1524 = research/sphinx_quality_20261130/summary.json :: modes.live_spaced_opening.q.107.matched_ms
+
+[Live 24-row tree verification against sequential decoding: token equality and baseline]
+3 = research/sphinx_quality_20261130/summary.json :: modes.live_original.q.89.full_target_sequential_common_prefix
+27 = research/sphinx_quality_20261130/summary.json :: modes.live_original.q.119.full_target_sequential_common_prefix
+633 = research/sphinx_quality_20261130/root_tree.json :: test.baseline24.tokens
+23.78 = research/sphinx_quality_20261130/summary.json :: modes.live_original.matched_tokens_s
+4.63 = research/sphinx_quality_20261130/summary.json :: modes.live_original.matched_tokens / 133
+23.55 = research/sphinx_quality_20261130/summary.json :: modes.original.matched_tokens_s
+
+[Compiled cost of a repair patch and of a layer without feed-forward]
+0.058 = research/sphinx_quality_20261130/summary.json :: patch_ms
+194.798 = research/sphinx_quality_20261130/summary.json :: base_ms
+155.82 = research/sphinx_quality_20261130/summary.json :: attention_ms
+156.189 = research/sphinx_quality_20261130/summary.json :: skip_ms
+
+[Depth at which the target's token choice becomes readable, by draft outcome]
+27 = research/layer_contribution_20261130/summary.json :: causal.edges.accepted.median_stable_depth
+31 = research/layer_contribution_20261130/summary.json :: causal.edges.boundary.median_stable_depth
+86.1% = research/layer_contribution_20261130/summary.json :: causal.edges.accepted.agrees_with_final_readout[30] * 100
+66.9% = research/layer_contribution_20261130/summary.json :: causal.edges.boundary.agrees_with_final_readout[30] * 100
+41.6% = research/layer_contribution_20261130/summary.json :: causal.edges.accepted.agrees_with_final_readout[23] * 100
+28.6% = research/layer_contribution_20261130/summary.json :: causal.edges.boundary.agrees_with_final_readout[23] * 100
+
+[Halving single attention or feed-forward outputs: which change the target's decision]
+0.090 = research/layer_contribution_20261130/summary.json :: causal.interventions.all.mean_kl.ffn_31
+0.138 = research/layer_contribution_20261130/summary.json :: causal.interventions.boundary.mean_kl.ffn_31
+0.048 = research/layer_contribution_20261130/summary.json :: causal.interventions.accepted.mean_kl.ffn_31
+0.013 = research/layer_contribution_20261130/summary.json :: causal.interventions.all.mean_kl.attn_27
+6 = research/layer_contribution_20261130/summary.json :: causal.interventions.all.flip_count.attn_27
+
+[Using two to eight early target layers to choose extra tree rows]
+22.03 = research/layer_contribution_20261130/summary.json :: branch.test.policies["2_0.5_32"].tok_s
+23.55 = research/layer_contribution_20261130/summary.json :: branch.test.plain.24.tok_s
+
+[Practical ceiling for a branch scorer: full target scores assumed free]
+5.75 = research/layer_contribution_20261130/summary.json :: branch.test.policies["32_1.0_32"].tokens_per_round
+28.60 = research/layer_contribution_20261130/summary.json :: branch.teacher_at_draft_time.test.32.tok_s_if_teacher_free_before_verification
+2.45 = research/layer_contribution_20261130/summary.json :: branch.teacher_at_draft_time.test.32.extra_ms_available_at_target_rate
+
+[Rescaling the target feature blocks that the frozen DFlash drafter reads]
+138 = research/layer_contribution_20261130/summary.json :: taps.test.original.24.rounds
+16 = research/layer_contribution_20261130/taps.json :: design.depths[2]
+30 = research/layer_contribution_20261130/taps.json :: design.depths[4]
+143 = research/layer_contribution_20261130/summary.json :: taps.test["depth16_x0.5"].24.rounds
+9 = research/layer_contribution_20261130/taps.json :: design.depths[1]
+132 = research/layer_contribution_20261130/summary.json :: taps.test.original.64.rounds
+
+[Ideal row compaction: verify only the rows on the committed path]
+7.5% = research/layer_contribution_20261130/summary.json :: compaction.64.committed_row_fraction * 100
+26.67 = research/layer_contribution_20261130/summary.json :: compaction.64.perfect_compaction_tok_s_by_full_width_layers.0
+23.55 = research/layer_contribution_20261130/summary.json :: compaction.24.plain_tok_s
+25.79 = research/layer_contribution_20261130/summary.json :: compaction.64.perfect_compaction_tok_s_by_full_width_layers.4
+25.53 = research/layer_contribution_20261130/summary.json :: compaction.24.perfect_compaction_tok_s_by_full_width_layers.0
+
+[Ideal whole-round early exit using the target's ordinary output head]
+30.18 = research/layer_contribution_20261130/summary.json :: compaction.24.oracle_shared_exit_mean_depth
+32 = research/layer_contribution_20261130/cost24_r256.json :: extrapolated_layers
+24.66 = research/layer_contribution_20261130/summary.json :: compaction.24.oracle_shared_exit_tok_s
+23.55 = research/layer_contribution_20261130/summary.json :: compaction.24.plain_tok_s
+21.79 = research/layer_contribution_20261130/summary.json :: compaction.64.oracle_shared_exit_tok_s
+
+[Cost table for the layer study and a matched 24-row recompile]
+256 = research/layer_contribution_20261130/cost24_r256.json :: residual_length
+24 = research/layer_contribution_20261130/cost24_r256.json :: tokens
+163.31619 = research/layer_contribution_20261130/cost24_r256.json :: extrapolated_full_model_ms
+128 = research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n24_bw32/summary.json :: residual_length
+31.482 = research/dflash_cost_sweep_20261112/drafter_costs.csv :: where bandwidth_gbs=32.0, precision=nf4, block=13 -> pass_ms
+194.80 = research/layer_contribution_20261130/cost.json :: round.24
+
+[Quantization gain for plain decoding versus 60-row verification (compile campaign)]
+77.43 = research/specmquant_20260929/components.csv :: where name=target_nf4_n1 -> total_ms
+154.39 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60 -> total_ms
+
+[Verification cost versus row count: one step, then nearly flat]
+77.43 = research/specmquant_20260929/components.csv :: where name=target_nf4_n1 -> total_ms
+137.24 = research/specmquant_20260929/components.csv :: where name=target_nf4_n7 -> total_ms
+142.66 = research/specmquant_20260929/components.csv :: where name=target_nf4_n24 -> total_ms
+154.39 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60 -> total_ms
+
+[Break-even tokens per round for standard speculative decoding and EAGLE-3]
+231.20 = research/specmquant_20260929/rounds.json :: [4].round_ms
+2.986 = research/specmquant_20260929/rounds.json :: [4].break_even_committed_tokens
+193.92 = research/specmquant_20260929/rounds.json :: [5].round_ms
+2.505 = research/specmquant_20260929/rounds.json :: [5].break_even_committed_tokens
+2.093 = research/specmquant_20260929/rounds.json :: [1].break_even_committed_tokens
+1.383 = research/specmquant_20260929/rounds.json :: [2].break_even_committed_tokens
+
+[Where the time goes in a target pass and an EAGLE-3 round]
+154.39 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60 -> total_ms
+91.97 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60 -> FFN projections + fused tails
+22.83 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60 -> Attention products + softmax
+10.82 = research/specmquant_20260929/components.csv :: where name=target_nf4_n7 -> Attention products + softmax
+
+[Hardware what-ifs: more bandwidth, a wider vector unit, a narrower array]
+136.579 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60_bw256 -> total_ms
+163.246 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60_vu256 -> total_ms
+164.435 = research/specmquant_20260929/components.csv :: where name=target_nf4_n7_array8x64 -> total_ms
+
+[8-bit weight format (MXINT8) compile attempt]
+1 = research/specmquant_20260929/verification.json :: failed_diagnostics
+18 = research/specmquant_20260929/verification.json :: successful_profiles
+
+[Roofline progress summary: bytes versus counts, and dependence on memory speed]
+64 = research/specmquant_20260929/runs/target_nf4_n60/summary.json :: hardware.dram_bandwidth
+
+[Seven-token cap of depth-five EAGLE-3 trees and the bar for doubling speed]
+7 = research2/specmquant_20260929/briefing/spare_rows_diagnostics.json :: candidates[name=N24_D5_K6].max_committed_tokens
+24.5% = research2/specmquant_20260929/briefing/spare_rows_diagnostics.json :: candidates[name=N24_D5_K6].fraction_at_seven * 100
+33.3% = research2/specmquant_20260929/briefing/spare_rows_diagnostics.json :: candidates[name=N60_D5_K10].fraction_at_seven * 100
+
+[Research note: ways to spend spare rows on useful future work]
+24.709 = research2/specmquant_20260929/briefing/spare_rows_diagnostics.json :: twofold_target.max_ms_per_committed_token
+49.419 = research2/specmquant_20260929/briefing/spare_rows_diagnostics.json :: candidates[name=N24_D5_K6].ms_per_token
+
+[Deeper EAGLE-3 trees at the same 24 nodes]
+4.292 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[0].all.tokens_per_step
+4.386 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[3].all.tokens_per_step
+20.235 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[0].all.tokens_per_second
+18.291 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[3].all.tokens_per_second
+
+[Copied-span branches added to the EAGLE-3 tree in spare rows]
+424 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[0].all.steps
+422 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[1].all.steps
+4.292 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[0].all.tokens_per_step
+4.313 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[1].all.tokens_per_step
+19.934 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[1].all.tokens_per_second
+
+[Prefix lookup alone as the proposer: 48 settings]
+1.248 = research2/specmquant_20260929/experiments/spare_rows/offline.json :: selected.all.tokens_per_step
+1.268 = research2/specmquant_20260929/experiments/spare_rows/offline.json :: selected.heldout.tokens_per_step
+4.292 = research2/specmquant_20260929/experiments/spare_rows/offline.json :: baseline.all.tokens_per_step
+8.06 = research2/specmquant_20260929/experiments/spare_rows/offline.json :: selected.all.target_only_tps
+20.235 = research2/specmquant_20260929/experiments/spare_rows/offline.json :: baseline.all.tokens_per_second
+
+[Fixed forecast endpoints and a perfect-extension ceiling on the old EAGLE-3 traces]
+58.8% = research2/specmquant_20260929/experiments/spare_rows/offline.json :: endpoints.length_only_coverage_upper_bounds[slots=3].heldout_length_coverage * 100
+68.0% = research2/specmquant_20260929/experiments/spare_rows/offline.json :: endpoints.length_only_coverage_upper_bounds[slots=4].heldout_length_coverage * 100
+
+[Shared-backbone forecasting pilot: the target predicts ahead in spare rows]
+1.918 = research2/specmquant_20260929/experiments/spare_rows/forecast.json :: heldout.4.tokens_per_round
+69.4% = research2/specmquant_20260929/experiments/spare_rows/forecast.json :: heldout.4.prefix_survival[0] * 100
+21.2% = research2/specmquant_20260929/experiments/spare_rows/forecast.json :: heldout.4.prefix_survival[1] * 100
+1.18% = research2/specmquant_20260929/experiments/spare_rows/forecast.json :: heldout.4.prefix_survival[2] * 100
+
+[Persistent Jacobi refinement by the target, with no drafter]
+1.026 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=32].all.tokens_per_round
+1.036 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=16].all.tokens_per_round
+9 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=8].all.greedy_equal_turns
+8 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=16].all.greedy_equal_turns
+6 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=32].all.greedy_equal_turns
+12 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=8].all.turns
+
+[All-endpoint forecast grid with a late conditional head (DPara-style)]
+3.567 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.grid_initial.summary.native_heldout
+2.200 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.grid_initial.summary.heldout
+2.120 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.grid_normalized.summary.heldout
+2.150 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.grid_distilled.summary.heldout
+
+[Shared-target future-feature bank riding the verification pass]
+1.272 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.bank_qv.summary.heldout
+1.326 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.bank_all.summary.heldout
+3.567 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.bank_all.summary.native_heldout
+
+[Target cost at 37 and 61 rows for the forecast-bank layouts]
+176.488 = research2/specmquant_20260929/experiments/future_features/target_N37.json :: extrapolated_full_model_ms
+37 = research2/specmquant_20260929/experiments/future_features/target_N37.json :: tokens
+197.568 = research2/specmquant_20260929/experiments/future_features/target_N61.json :: extrapolated_full_model_ms
+61 = research2/specmquant_20260929/experiments/future_features/target_N61.json :: tokens
+
+[Medusa tokens per step at tree sizes 4 to 64, greedy and typical]
+1.74 = voyager_out/medusa_combined_current.csv :: where tree_nodes=4 -> tokens_per_step
+2.40 = voyager_out/medusa_combined_current.csv :: where tree_nodes=64 -> tokens_per_step
+
+[Early compiler sweeps of verification cost against tree width]
+5.888 = voyager_out/milestone1/decode_sweep.csv :: where size=1 -> ms
+6.671 = voyager_out/milestone1/decode_sweep.csv :: where size=64 -> ms
+64 = voyager_out/milestone1/decode_sweep.csv :: where label=decode_N64 -> size
+12.462 = voyager_out/m1_probe/decode_sweep.csv :: where size=128 -> ms
+128 = voyager_out/m1_probe/decode_sweep.csv :: where label=decode_N128 -> size
+
+[Medusa speedup once the five heads are compiled and charged]
+1.872x = voyager_out/medusa_combined_current.csv :: where tree_nodes=32 -> speedup_current_extrapolated
+32 = voyager_out/medusa_combined_current.csv :: where tokens_per_step=2.28 -> tree_nodes
+1.881x = voyager_out/medusa_combined_current.csv :: where tree_nodes=32 -> speedup_selected_p1_extrapolated
+
+[Full-model BF16 Vicuna decode cost and Medusa heads at one position]
+219.623 = voyager_out/vicuna_bf16_decode_ctx512_20260813-220519/result.json :: latency_ms
+23.788 = voyager_out/medusa_p1_bf16_sweep_ctx512_20260813-231923/heads_p1.json :: latency_ms
+64 = voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N064/latency_sweep.csv :: where status=complete -> tree_nodes
+244.709 = voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N064/latency_sweep.csv :: where tree_nodes=64 -> target_ms
+128 = voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N128/latency_sweep.csv :: where status=complete -> tree_nodes
+334.613 = voyager_out/medusa_p1_bf16_selected_isolated_ctx512_20260813/N128/latency_sweep.csv :: where tree_nodes=128 -> target_ms
+
+[Quantized against full-precision Medusa step cost at selected tree sizes]
+74.003 = voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/comparison.json :: baselines.sphinx_quantized_ms
+2.968x = voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/comparison.json :: baselines.quantization_speedup
+6.281 = voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/comparison.json :: heads.sphinx_quantized_ms
+
+[Draft-model speculative decoding projected on Sphinx for two model pairs]
+2.51 = voyager_out/vicuna_assisted_sphinx_ctx512_20260816/comparison.json :: acceptance.tokens_per_step
+2.214x = voyager_out/vicuna_assisted_sphinx_ctx512_20260816/comparison.json :: results[configuration=standard_speculative_bf16].speedup_vs_matching_baseline
+1.328x = voyager_out/vicuna_assisted_sphinx_ctx512_20260816/comparison.json :: results[configuration=standard_speculative_sphinx_quantized].speedup_vs_matching_baseline
+4.80 = voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/comparison.json :: acceptance.tokens_per_step
+2.606x = voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/comparison.json :: results[configuration=standard_speculative_bf16].speedup_vs_matching_baseline
+1.740x = voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/comparison.json :: results[configuration=standard_speculative_sphinx_quantized].speedup_vs_matching_baseline
+
+[Official EAGLE-1 on Vicuna: acceptance and Sphinx cost projection]
+3.609 = voyager_out/followups_steps1_3_ctx512_20260816/comparison.json :: runs.official_eagle1_512.tokens_per_step
+2.630x = voyager_out/followups_steps1_3_ctx512_20260816/component_breakdown.csv :: where method=official_eagle1, precision=bf16 -> speedup_vs_matching_normal
+1.563x = voyager_out/followups_steps1_3_ctx512_20260816/component_breakdown.csv :: where method=official_eagle1, precision=sphinx_quantized -> speedup_vs_matching_normal
+
+[Official Medusa-2 and EAGLE-3 acceptance with Sphinx cost projections]
+2.889 = voyager_out/followups_steps1_3_ctx512_20260816/component_breakdown.csv :: where method=official_medusa2, precision=bf16 -> tokens_per_step
+2.36x = voyager_out/followups_steps1_3_ctx512_20260816/component_breakdown.csv :: where method=official_medusa2, precision=bf16 -> speedup_vs_matching_normal
+1.39x = voyager_out/followups_steps1_3_ctx512_20260816/component_breakdown.csv :: where method=official_medusa2, precision=sphinx_quantized -> speedup_vs_matching_normal
+
+[Recompiling the August best points on a newer compiler revision]
+-0.04% = voyager_out/recompile_best_4c6579f/comparison.csv :: where method="Standard SD", metric=throughput -> delta_percent
+25.249 = voyager_out/recompile_best_4c6579f/comparison.csv :: where method="Standard SD", metric=throughput -> old
+25.238 = voyager_out/recompile_best_4c6579f/comparison.csv :: where method="Standard SD", metric=throughput -> new
++0.58% = voyager_out/recompile_best_4c6579f/comparison.csv :: where method=EAGLE3, metric=throughput -> delta_percent
+28.209 = voyager_out/recompile_best_4c6579f/comparison.csv :: where method=EAGLE3, metric=throughput -> old
+28.374 = voyager_out/recompile_best_4c6579f/comparison.csv :: where method=EAGLE3, metric=throughput -> new
+
+[Where the compiler counts key-value cache traffic as context grows]
+0 = voyager_out/compiler_campaign_20260831/02_kv_context/context_sweep.csv :: where precision=bf16, context_length=2048, nodes=60 -> dram_kv_bytes
+
+[Small off-the-shelf drafters for Llama-2-7B chain speculative decoding]
+5.049 = voyager_out/llama2_draft_sweep_ctx512_20260901/comparison.json :: runs[2].tokens_per_step
+2.534x = voyager_out/llama2_draft_sweep_ctx512_20260901/comparison.json :: runs[2].projection.sphinx_quantized.speedup
+4.285x = voyager_out/llama2_draft_sweep_ctx512_20260901/comparison.json :: runs[2].projection.bf16.speedup
+
+[Longer drafts and repeated-text lookup for Llama-2-7B]
+8.245 = voyager_out/llama2_throughput_breadth_ctx512_20260902/comparison.json :: runs[tag=assisted_k14_hybrid_n64_g4_m3].tokens_per_step
+3.854x = voyager_out/llama2_throughput_breadth_ctx512_20260902/comparison.json :: runs[tag=assisted_k14_hybrid_n64_g4_m3].projection.sphinx_quantized.speedup
+53.2 = voyager_out/llama2_throughput_breadth_ctx512_20260902/comparison.json :: runs[tag=assisted_k14_hybrid_n64_g4_m3].projection.sphinx_quantized.tokens_per_second
+
+[Drafter choices for the base Llama-3.1-8B target]
+25.98 = voyager_out/llama31_draft_breadth_ctx512_20260904/comparison.json :: one_b_results[7].tokens_per_second
+1.791x = voyager_out/llama31_draft_breadth_ctx512_20260904/comparison.json :: one_b_results[7].speedup_vs_normal
+10.17 = voyager_out/llama31_draft_breadth_ctx512_20260904/comparison.json :: one_b_results[0].tokens_per_second
+2.530x = voyager_out/llama31_draft_breadth_ctx512_20260904/comparison.json :: one_b_results[0].speedup_vs_normal
+
+[Drafter and draft length for the Llama-3.1-8B-Instruct target]
+19.42 = voyager_out/llama31_instruct_draft_breadth_ctx512_20260904/comparison.json :: winners.sphinx_quantized.tokens_per_second
+1.339x = voyager_out/llama31_instruct_draft_breadth_ctx512_20260904/comparison.json :: winners.sphinx_quantized.speedup_vs_normal
+8.08 = voyager_out/llama31_instruct_draft_breadth_ctx512_20260904/comparison.json :: winners.bf16.tokens_per_second
+2.009x = voyager_out/llama31_instruct_draft_breadth_ctx512_20260904/comparison.json :: winners.bf16.speedup_vs_normal
+
+[Audit of acceptance after native quantization and a two-bit cache]
+6.684 = scratch/repo_review_20260907/acceptance_audit.json :: pairs.llama2_7b_mxnf4_attn_head_int6_kivi.neural_tokens_per_step
+6.275 = voyager_out/llama2_throughput_breadth_ctx512_20260902/comparison.json :: runs[tag=assisted_k14].tokens_per_step
+6.132 = scratch/repo_review_20260907/acceptance_audit.json :: pairs.llama31_8b_mxnf4_attn_head_int6_kivi.neural_tokens_per_step
+7.250 = voyager_out/llama31_draft_breadth_ctx512_20260904/comparison.json :: one_b_results[7].tokens_per_step
+
+[Matched search over drafter, drafter precision and draft-length policy for chains]
+35.32 = voyager_out/standard_sd_search_20260907/recommendations.json :: llama2.training_selected.tokens_per_second
+
+[Trees of guesses from a conventional drafter versus a chain]
+34.15 = voyager_out/standard_sd_tree_search_20260907/comparison.json :: jack160.selected.all.tokens_per_second
+35.32 = voyager_out/standard_sd_tree_search_20260907/comparison.json :: jack160.chain_controls.training_selected.all.tokens_per_second
+
+[Efficiency audit: unused cache slots, hardware flags and wasted drafting]
+2048 = voyager_out/repo_efficiency_20260907/native_N17/summary.json :: cache_slots
+1152 = voyager_out/repo_efficiency_20260907/cache1152/summary.json :: cache_slots
+172.65 = voyager_out/repo_efficiency_20260907/analysis.json :: probes.native_N17.extrapolated_full_model_ms
+157.41 = voyager_out/repo_efficiency_20260907/analysis.json :: probes.cache1152.extrapolated_full_model_ms
+
+[Stopping a chain draft when the drafter looks unsure]
+37.19 = voyager_out/standard_sd_stopping_20260907/jack160.json :: finalists[0].all.tokens_per_second
+35.32 = voyager_out/standard_sd_stopping_20260907/jack160.json :: baseline.all.tokens_per_second
+18.49 = voyager_out/standard_sd_stopping_20260907/llama1b.json :: finalists[0].all.tokens_per_second
+16.56 = voyager_out/standard_sd_stopping_20260907/llama1b.json :: baseline.all.tokens_per_second
+
+[Keeping the drafter at sixteen-bit while the target stays four-bit]
+14.93 = voyager_out/standard_sd_search_20260907/policy_search/jack160_bf16/costs.json :: draft_ms.1
+4.85 = voyager_out/standard_sd_search_20260907/policy_search/jack160_mxnf4_int6/costs.json :: draft_ms.1
+
+[EAGLE-3 tree size search and the live quantized verification check that failed]
+24 = voyager_out/eagle3_search_20260907/selected_config.json :: parameters.total_token
++3.6% = voyager_out/eagle3_search_20260907/comparison.json :: all_gain * 100
++2.3% = voyager_out/eagle3_search_20260907/comparison.json :: heldout_gain * 100
+
+[Fixed draft length sweep for the Qwama drafter on the legacy cost basis]
+31.55 = voyager_out/qwama_llama31_k_sweep_ctx512_20260908/comparison.json :: combined_results[15].tokens_per_second
+12 = voyager_out/qwama_llama31_k_sweep_ctx512_20260908/comparison.json :: winner_k.combined.sphinx_quantized
+
+[Qwama chain speculative decoding with acceptance measured on the quantized drafter]
+17.20 = voyager_out/qwama_standard_sd_20260908/policy_search/qwama_mxnf4_attn_head_int6_quantized/all_policies.json :: training_selected.tokens_per_second
+2.572x = voyager_out/qwama_standard_sd_20260908/policy_search/qwama_mxnf4_attn_head_int6_quantized/all_policies.json :: training_selected.speedup
+16.26 = voyager_out/qwama_standard_sd_20260908/diverse5_quantized.json :: results[0].tokens_per_second
+
+[Frozen chain speculative decoding policies checked on a five-category question set]
+33.39 = voyager_out/standard_sd_search_20260907/policy_search/jack160_mxnf4_int6/summary.json :: best_fixed.tokens_per_second
+28.67 = voyager_out/standard_sd_diverse5_20260908/jack160_mxnf4_int6.json :: results[82].tokens_per_second
+16.56 = voyager_out/standard_sd_search_20260907/policy_search/llama1b_mxnf4_int6/summary.json :: training_selected.tokens_per_second
+15.68 = voyager_out/standard_sd_diverse5_20260908/llama1b_mxnf4_int6.json :: results[2].tokens_per_second
+
+[Reference tables for fixed-length chain speculative decoding across four drafter pairs]
+28.29 = voyager_out/standard_sd_search_20260907/policy_search/jack160_mxnf4_attn_head_int6/summary.json :: best_fixed.tokens_per_second
+29.97 = voyager_out/standard_sd_search_20260907/policy_search/amd135_mxnf4_attn_head_int6/summary.json :: best_fixed.tokens_per_second
+16.35 = voyager_out/standard_sd_search_20260907/policy_search/qwama_mxnf4_attn_head_int6/summary.json :: best_fixed.tokens_per_second
+14.66 = voyager_out/standard_sd_search_20260907/policy_search/llama1b_mxnf4_attn_head_int6/summary.json :: best_fixed.tokens_per_second
+
+[Whether masked speculative values change committed quantized values, and two isolation fixes]
+178 = voyager_out/research_directions_20260923/experiments.json :: scale_isolation.unsafe_committed_changes
+256 = voyager_out/research_directions_20260923/experiments.json :: scale_isolation.tensor_cases
+177 = voyager_out/research_directions_20260923/experiments.json :: scale_isolation.unsafe_output_changes
+
+[Ceiling on the gain from removing draft caps at cache fold boundaries]
+5.22% = voyager_out/research_directions_20260923/experiments.json :: boundary[1].gain_percent
+7.26% = voyager_out/research_directions_20260923/experiments.json :: boundary[3].gain_percent
+3.33% = voyager_out/research_directions_20260923/experiments.json :: boundary[5].gain_percent
+2.86% = voyager_out/research_directions_20260923/experiments.json :: boundary[7].gain_percent
+
+[Restoring one drafter layer to higher activation precision, a small diagnostic]
+72.19% = voyager_out/research_directions_20260923/layer_summary.json :: metrics_by_mode.fp32.heldout.agreement * 100
+70.31% = voyager_out/research_directions_20260923/layer_summary.json :: metrics_by_mode.a8.heldout.agreement * 100
+63.13% = voyager_out/research_directions_20260923/layer_summary.json :: metrics_by_mode.a4.heldout.agreement * 100
+
+[Switching drafter activations from four-bit to six-bit using saved traces]
+4.849807 = voyager_out/research_directions_20260923/experiments.json :: precision_pairs[model=jack160].draft_n1_ms[0]
+4.851067 = voyager_out/research_directions_20260923/experiments.json :: precision_pairs[model=jack160].draft_n1_ms[1]
+271 = voyager_out/research_directions_20260923/experiments.json :: precision_pairs[model=jack160].counts.rescued
+92 = voyager_out/research_directions_20260923/experiments.json :: precision_pairs[model=jack160].counts.harmed
+34.247 = voyager_out/research_directions_20260923/experiments.json :: precision_pairs[model=jack160].selection.nf4_activations.heldout.tokens_per_second
+40.022 = voyager_out/research_directions_20260923/experiments.json :: precision_pairs[model=jack160].selection.int6_activations.heldout.tokens_per_second
+
+[Ideal roofline grid of best draft length across bandwidth, compute and bits]
+64 = voyager_out/research_directions_20260923/experiments.json :: roofline.rows[21].bandwidth_gbs
+1024 = voyager_out/research_directions_20260923/experiments.json :: roofline.rows[29].bandwidth_gbs
+6 = voyager_out/research_directions_20260923/experiments.json :: roofline.rows[21].selected_k
+3 = voyager_out/research_directions_20260923/experiments.json :: roofline.rows[29].selected_k
+
+[Compiler sensitivity of verification time to bandwidth, array, vector width and buffering]
+76.905 = voyager_out/research_directions_20260923/compiler/campaign.json :: [name=nf4_baseline_N1].summary.extrapolated_full_model_ms
+144.855 = voyager_out/research_directions_20260923/compiler/campaign.json :: [name=nf4_baseline_N8].summary.extrapolated_full_model_ms
+
+[Sharing quantization scales across tree branches: exact, but saves almost nothing]
+14 = voyager_out/research_novelty_20260923/summary.json :: scale.cases
+2 = voyager_out/research_novelty_20260923/summary.json :: scale.unsafe_argmax_flips
+196 = voyager_out/research_novelty_20260923/summary.json :: scale.nodes
+
+[Backup candidates from running the output head at two precisions]
+896 = voyager_out/research_novelty_20260923/summary.json :: branches.jack160.splits.all_eval.n
+700 = voyager_out/research_novelty_20260923/summary.json :: branches.jack160.splits.all_eval.variants.extrapolate_0
+
+[A short high-precision burst leaves a lasting mark on the drafter cache]
+76 = voyager_out/research_novelty_20260923/summary.json :: memory.splits.all_eval.policies.pulse_kv8.postpulse_argmax_changes
+392 = voyager_out/research_novelty_20260923/summary.json :: memory.splits.all_eval.n
+
+[Matched Sphinx cost campaign: quantization helps decoding more than verification]
+77.43 = research/specmquant_20260929/components.csv :: where name=target_nf4_n1 -> total_ms
+137.24 = research/specmquant_20260929/components.csv :: where name=target_nf4_n7 -> total_ms
+154.39 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60 -> total_ms
+
+[Hardware and layout controls for the matched Sphinx cost campaign]
+136.579 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60_bw256 -> total_ms
+163.246 = research/specmquant_20260929/components.csv :: where name=target_nf4_n60_vu256 -> total_ms
+
+[Filling spare verification rows with tokens copied from earlier text]
+1.248 = research2/specmquant_20260929/experiments/spare_rows/offline.json :: selected.all.tokens_per_step
+1.268 = research2/specmquant_20260929/experiments/spare_rows/offline.json :: selected.heldout.tokens_per_step
+
+[Deeper EAGLE-3 trees and reserved long paths in spare rows]
+4.386 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[3].all.tokens_per_step
+20.235 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[0].all.tokens_per_second
+18.291 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[3].all.tokens_per_second
+16.316 = research2/specmquant_20260929/experiments/spare_rows/neural.json :: candidates[6].all.tokens_per_second
+
+[Forecasting future tokens in spare rows of the frozen target (small pilot)]
+1.918 = research2/specmquant_20260929/experiments/spare_rows/forecast.json :: heldout.4.tokens_per_round
+69.4% = research2/specmquant_20260929/experiments/spare_rows/forecast.json :: heldout.4.prefix_survival[0] * 100
+21.2% = research2/specmquant_20260929/experiments/spare_rows/forecast.json :: heldout.4.prefix_survival[1] * 100
+
+[Jacobi decoding: the target refines its own guesses, no drafter]
+1.026 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=32].all.tokens_per_round
+1.036 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=16].all.tokens_per_round
+9 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=8].all.greedy_equal_turns
+12 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=8].all.turns
+6 = research2/specmquant_20260929/experiments/spare_rows/jacobi.json :: candidates[horizon=32].all.greedy_equal_turns
+
+[Forecasting the next draft before verification ends: endpoint grid and shared-target bank]
+3.567 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.grid_initial.summary.native_heldout
+2.200 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.grid_initial.summary.heldout
+1.326 = research2/specmquant_20260929/experiments/future_features/results.json :: runs.bank_all.summary.heldout
+
+[Cost of a target pass with forecast rows packed in]
+176.488 = research2/specmquant_20260929/experiments/future_features/target_N37.json :: extrapolated_full_model_ms
+37 = research2/specmquant_20260929/experiments/future_features/target_N37.json :: tokens
+197.568 = research2/specmquant_20260929/experiments/future_features/target_N61.json :: extrapolated_full_model_ms
+61 = research2/specmquant_20260929/experiments/future_features/target_N61.json :: tokens
+
+[Where chain and tree speculative decoding with small drafters wastes tokens]
+35.67 = deliverables/sd_acceptance_20261013/data/branch_ablations.csv :: where model=jack160, ablation=cap_tree_spine_at_4, split=all -> tokens_per_second
+
+[EAGLE-3 acceptance and unused work: compact tree against large tree]
+14.32% = deliverables/eagle_acceptance_20261013/data/summary.csv :: where dataset=final/N24_D5_K6 -> node_utilization * 100
+6.47% = deliverables/eagle_acceptance_20261013/data/summary.csv :: where dataset=final/N60_D5_K10 -> node_utilization * 100
+20.24 = deliverables/eagle_acceptance_20261013/data/summary.csv :: where dataset=final/N24_D5_K6 -> tokens_per_second
+19.53 = deliverables/eagle_acceptance_20261013/data/summary.csv :: where dataset=final/N60_D5_K10 -> tokens_per_second
+
+[Two compiler commits give the same Llama-2-7B verification cost (September check)]
+138.101 = voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6/summary.json :: points[tokens=1].extrapolated_full_model_ms
+142.876 = voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6/summary.json :: points[tokens=6].extrapolated_full_model_ms
+142.870 = voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6_upstream_67a0e90/summary.json :: points[tokens=6].extrapolated_full_model_ms
+64 = voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6/summary.json :: points[name=llama_verify_K64].tokens
+215.203 = voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6/summary.json :: points[tokens=64].extrapolated_full_model_ms
+215.197 = voyager_out/llama2_7b_spec_verify_32gbs_1p75m_mxnf4_attn_head_int6_upstream_67a0e90/summary.json :: points[tokens=64].extrapolated_full_model_ms
+
+[Inventory of raw logs and partial jobs with no report of their own]
+3,454 = deliverables/research_map_20261027/inventory_manifest.json :: file_count
+65 = deliverables/research_map_20261027/ledger_validation.json :: covered_groups
+
+[First-divergence margins in saved quantized verification traces]
+3 = research/sphinx_quality_20261130/summary.json :: modes.live_original.q.89.full_target_sequential_common_prefix
+0.625 = research/layer_contribution_20261130/causal.json :: trace_89.fixed_margin[31][3]
+15 = research/sphinx_quality_20261130/summary.json :: modes.live_original.q.97.full_target_sequential_common_prefix
+0.250 = research/layer_contribution_20261130/causal.json :: trace_97.fixed_margin[31][15]
+27 = research/sphinx_quality_20261130/summary.json :: modes.live_original.q.119.full_target_sequential_common_prefix
+0.125 = research/layer_contribution_20261130/causal.json :: trace_119.fixed_margin[31][27]
+23 = research/sphinx_quality_20261130/summary.json :: modes.live_original.q.127.full_target_sequential_common_prefix
+0.000 = research/layer_contribution_20261130/causal.json :: trace_127.fixed_margin[31][23]
+
+[When forecast rows can repay a draft pass on the balanced array]
+base: 194.80 = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> step_ms
+v: 197.95 = research/fig2_sphinx_calibrated_20261103/runs_bw32/target_nf4_n64_r256/summary.json :: extrapolated_full_model_ms
+draft: _ = research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_nf4_b13_c5/summary.json :: latency_ms
+y: _ = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> tokens_per_step
+5.40 = calc :: 1.2 * y * v / base
+5.82 = calc :: 1.2 * y * (v + draft / 2) / base
+6.25 = calc :: 1.2 * y * (v + draft) / base

@@ -1,0 +1,66 @@
+{
+  "fit_ids": [
+    81,
+    91,
+    101,
+    111,
+    121,
+    131,
+    141,
+    151
+  ],
+  "questions": {
+    "86": {
+      "prior_only_prior_anchors": 41,
+      "prior_only_oracle_anchor": 38,
+      "retrieval_plus_prior_prior_anchors": 41,
+      "retrieval_plus_prior_oracle_anchor": 39
+    },
+    "96": {
+      "prior_only_prior_anchors": 38,
+      "prior_only_oracle_anchor": 34,
+      "retrieval_plus_prior_prior_anchors": 38,
+      "retrieval_plus_prior_oracle_anchor": 36
+    },
+    "106": {
+      "prior_only_prior_anchors": 21,
+      "prior_only_oracle_anchor": 19,
+      "retrieval_plus_prior_prior_anchors": 21,
+      "retrieval_plus_prior_oracle_anchor": 19
+    },
+    "116": {
+      "prior_only_prior_anchors": 38,
+      "prior_only_oracle_anchor": 35,
+      "retrieval_plus_prior_prior_anchors": 39,
+      "retrieval_plus_prior_oracle_anchor": 38
+    },
+    "126": {
+      "prior_only_prior_anchors": 26,
+      "prior_only_oracle_anchor": 24,
+      "retrieval_plus_prior_prior_anchors": 26,
+      "retrieval_plus_prior_oracle_anchor": 22
+    }
+  },
+  "first_tap_config": {
+    "dflash_config": {
+      "mask_token_id": 128002,
+      "target_layer_ids": [
+        1,
+        8,
+        15,
+        22,
+        29
+      ]
+    }
+  },
+  "key_shape": [
+    1167,
+    128
+  ],
+  "value_shape": [
+    1167,
+    10,
+    8
+  ],
+  "elapsed_seconds": 16.931880548
+}

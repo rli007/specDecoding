@@ -1,0 +1,86 @@
+---
+key: tss
+title: TSS: Target-Side Sparsification for Speculative Decoding in Domain-Specific Large Language Models
+authors: Haibo Hu, Lianming Huang, Qiao Li et al.
+year: 2026
+id: arXiv:2609.26100
+url: https://arxiv.org/abs/2609.26100
+identity: verified 2026-11-30
+depth: read
+checked: 2026-11-30
+bears_on: verification
+one_line: Proposes TSS, a framework that skips selected target-model layers during speculative-decoding verification using domain-specific skip configurations.
+---
+
+
+## What it does
+
+Corrected by the second reader: The algorithm, 20/80 split, 5% tolerances, domain-to-configuration map, controller behaviour, dense fallback and 9.4% to 17.5% skip range are all supported. One part conflicts with Appendix A Table 3, which lists the selection rule as 'Triple-win (main)' (score, accept and tok/s all at least native) and the final ranking as accept first, then fewer skips, then tok/s. The summary's 'lowest measured verification cost' follows Algorithm 1 line 28 only. Also, the page never decomposes the throughput gain between higher accept length and a cheaper verifier; it says both happen, so the causal attribution in the summary is the paper's framing, not a measured split. (The first reader had written: TSS keeps the draft model, the candidate proposal and the accept/reject logic unchanged, and sparsifies only the target verifier by bypassing selected whole transformer blocks during verification. Offline, on a calibration set of 20% of each domain's prompts, a breadth-first search over skip sets (Algorithm 1) keeps configurations whose acceptance and task metric stay within a 5% tolerance of the dense target, then picks the feasible configuration with the lowest measured verification cost. The result is stored as a domain-to-configuration map. At runtime a controller looks up the request's domain and, for each block index, skips the block so its input passes straight through, avoiding that block's attention and feed-forward computation. All target weights stay loaded, so switching domains needs no separate pruned model, and unsupported domains fall back to the full dense target. The paper's stated speed mechanism is fewer layers executed per verify step, and it reports the skipped-layer fraction (9.4% to 17.5%), not the compute or bytes saved. Gains are reported as higher accepted length per verify step and higher end-to-end tokens/s, which rise because the accept length rises and the verifier is somewhat cheaper.)
+
+## Setup
+
+Targets: lmsys/vicuna-7b-v1.3 (32 layers, hidden 4096) and meta-llama/Llama-2-13b-chat-hf (40 layers, hidden 5120); both loaded in float16, no other precision was tested (Appendix A, Table 3). Drafters: EAGLE-Vicuna-7B-v1.3, a one-layer autoregressive draft head, in the original EAGLE configuration (not EAGLE-3), with total_token=60; and SAMD with Token Recycle drafting, tree config token_recycle_4_15 (Appendix A, Models). Hardware: 8x NVIDIA GeForce RTX 4090 (24 GB each), dual Xeon Platinum 8470Q host, 754 GB RAM, Ubuntu 22.04 (Appendix A, Hardware and Software). Software: PyTorch 2.11; CUDA 12.8/13.0; Hugging Face Transformers 4.46 for the EAGLE stack and 4.57 for the SAMD stack; no serving engine named. Decoding: greedy (temperature 0), max 96 new tokens (Table 3). Search settings: beam width 3, early barrier 2, latter barrier 0, tolerances 5%, seed 42, 16 selection prompts per domain (32 for Llama QA), 64 held-out test prompts, 80-prompt pool per domain (Table 3). Datasets (Spec-Bench): translation (BLEU), summarization (ROUGE-L), open-domain QA (token F1), RAG (token F1), MMLU (accuracy). Baselines: native dense speculative decoding; for layer selection, SLEB, random search, GM-Skip (greedy), accept-only and metric-only search (Table 2, Section 5.3). No comparison to other speculative-decoding systems appears in the experiments.
+
+## Numbers
+
+- Translation, Vicuna-7B + EAGLE: accept length 2.70 to 4.53; BLEU 0.131 to 0.237; 75.6 to 127.3 tok/s; 1.68x; skip {3,25,30} = 9.4% of 32 layers: Native EAGLE vs EAGLE+TSS, end-to-end throughput and accept length, on the dense-target native baseline (Table 1 (Section 5.2 text and Abstract repeat 2.70 to 4.53 and 1.68x))
+- QA, Vicuna-7B + EAGLE: accept 2.93 to 3.97; token F1 0.042 to 0.064; 80.0 to 113.7 tok/s; 1.42x; 15.6% of layers skipped: Native EAGLE vs EAGLE+TSS on open-domain QA (Table 1)
+- MMLU, Vicuna-7B + EAGLE: accept 3.12 to 3.96; accuracy 0.281 to 0.328; 67.5 to 90.8 tok/s; 1.35x; 15.6% skipped: Native EAGLE vs EAGLE+TSS on MMLU (Table 1)
+- Summarization 1.07x (accept 3.93 to 4.01); RAG 1.28x (accept 3.24 to 4.03); both Vicuna-7B + EAGLE: Native EAGLE vs EAGLE+TSS throughput gains on the remaining two domains (Table 1)
+- Llama-2-13B + SAMD Token Recycle: translation 1.29x (accept 2.69 to 2.89; BLEU 0.208 to 0.212; 38.3 to 49.6 tok/s; 15.0% skipped); summarization 1.16x; QA 1.30x (accept 2.53 to 2.74; F1 0.120 to 0.129); MMLU 1.21x (accuracy 0.359 to 0.422; accept 3.96 to 4.08; 58.6 to 70.8 tok/s; 17.5% skipped): SAMD (dense) vs SAMD+TSS on the 40-layer Llama-2-13B target; the only non-Vicuna result (Table 1 and Section 5.2 text)
+- Averaged over all Table 1 settings: about 1.31x throughput and about 20% higher accept length: Paper's aggregate gain over the native (dense) baseline (Section 5.2, Main Results (final paragraph))
+- Translation, Llama-2-13B-class setting in Table 2 is Vicuna-7B + EAGLE: TSS 4.528 accept, 0.237 BLEU, 127.3 tok/s; SLEB 3.477 / 0.129 / 101.5; random 3.382 / 0.140 / 100.3; GM-Skip 2.995 / 0.109 / 91.1; accept-only 3.769 / 0.126 / 107.9; metric-only 3.029 / 0.139 / 91.1: Layer-selection strategy comparison on Translation (Vicuna-7B + EAGLE): TSS vs the layer-selection baselines, the strongest throughput baseline being accept-only search (Table 2, Section 5.3)
+- MMLU, layer-selection comparison: TSS 3.955 accept, 0.328 accuracy, 90.8 tok/s; accept-only 4.023 accept, 0.219 accuracy, 88.0 tok/s; SLEB 3.488 / 0.296 / 84.0; GM-Skip 2.889 / 0.311 / 70.4; random 3.539 / 0.132 / 84.9; metric-only 3.001 / 0.265 / 74.1: Same comparison on MMLU; accept-only has the highest accept length but much lower accuracy (Table 2, Section 5.3 text)
+- RAG, sensitivity: at -20% tolerance accept 4.428 and F1 0.0826; at -5% (the chosen setting) accept 4.027 and F1 0.1091: Maximizing accept length can lower task quality (Vicuna-7B + EAGLE) (Table 4, Appendix A (Sensitivity))
+- Single case, 7B translation: BLEU 0.142 to 0.101 under TSS (sb_translation_192): A per-request quality loss from the sparse verifier, at the domain level the aggregate still gains (Table 5 and Table 6, Appendix A (Qualitative Case Analysis))
+- Skip counts: 3 to 7 blocks per configuration; sparsity 9.4% (3/32), 15.6% (5/32) for Vicuna; 15.0% (6/40), 17.5% (7/40) for Llama-2-13B: Fraction of target transformer blocks bypassed per domain (Table 1, Section 4 (Domain-to-Configuration Mapping, R_d definition))
+- Calibration and test split: 16 selection prompts per domain (32 for Llama QA), 64 held-out test prompts, 80-prompt pool per domain: Size of the offline search data (Vicuna-7B and Llama-2-13B) (Table 3, Appendix A)
+
+## Limits the paper states
+
+- The paper has no separate limitations section. Limits it states in the text: gains are framed at the domain level and it says TSS "does not claim universal per-request improvement" (Appendix A, Qualitative Case Analysis); some individual requests get worse (7B translation BLEU 0.142 to 0.101, Table 6).
+- Maximizing acceptance alone can lower task quality; the authors pick the -5% tolerance because looser tolerances trade accuracy for small accept gains (Table 4, Appendix A).
+- The benefit varies by architecture: the paper says Vicuna-7B with EAGLE shows larger gains than Llama-2-13B with SAMD (Section 5.2).
+- Search uses a small calibration set (16 to 32 prompts per domain), and the skip set is fixed per domain for the whole request (Section 4, Skip Controller).
+- Decoding is greedy only (temperature 0) with max 96 new tokens; sampling was not tested (Table 3). Float16 only; no quantized target was tested.
+- Unsupported domains fall back to the dense target, so the method only covers the domains it was calibrated on (Section 4, Skip Controller).
+- Not stated as a limitation, but observed by us: the paper measures tokens/s and accept length, not weight bytes read per pass, and it does not separate the latency of the skip controller from the saved compute.
+
+## Answers to our questions
+
+- 1. Passes over target weights per round; does the method reduce target work per accepted token? Not stated as a pass count. The method runs one target verification per round with some whole blocks bypassed (the skipped block passes its input through, avoiding its attention and feed-forward compute, Section 4, Skip Controller). It reduces work per verify step by 9.4% to 17.5% of blocks, but the paper does not quantify compute or bytes saved. It does not use partial or periodic verification, and it does not change precision (float16 only). All target parameters stay loaded. (Section 4 (Domain-Aware Skip Controller); Table 1; Table 3; Appendix A (Models))
+- 2. How many candidate tokens (tree nodes or rows) does one verification pass check, and how are they chosen? Not stated as a verified-row count. The draft budget is EAGLE total_token=60; SAMD uses the Token Recycle tree config token_recycle_4_15. The draft model and proposal process are unchanged by TSS. The paper changes only the target's skipped layers, not the candidate selection. (Table 3; Appendix A (Models; Evaluation Protocol); Section 5.1)
+- 3. Is the output identical to the target's own greedy or sampled output (lossless), or approximate? How is quality measured and how much is lost? Approximate, not lossless. The sparse verifier is a different target (layers removed), and the paper's own examples show outputs changing (Table 6, Table 7). Greedy decoding is the only mode tested. Quality is measured with the Spec-Bench task metrics: BLEU (translation), ROUGE-L (summarization), token F1 (QA and RAG), accuracy (MMLU), on 64 held-out prompts per domain. Losses are reported only per request or per tolerance setting (Table 4 RAG at -20%: F1 0.0826 vs 0.1091 at -5%; Table 6 translation BLEU 0.142 to 0.101). The aggregate metric in Table 1 is equal or higher in all rows. (Section 5.1 (Experimental Setup); Section 5.2; Table 4; Table 5; Table 6; Appendix A (Qualitative Case Analysis))
+- 4. What is the drafter (size, passes per round, extra parameters), and how much does drafting cost relative to the target? Drafter for the Vicuna setting: EAGLE-Vicuna-7B-v1.3, a one-layer autoregressive draft head (original EAGLE, not EAGLE-3). For the Llama setting: SAMD with Token Recycle drafting. TSS adds no parameters to the draft and does not change it. Drafting passes per round and drafting cost relative to the target are not stated. (Appendix A (Models); Section 5.1; Section 4)
+- 5. Which target models, quantization formats and hardware were measured? Any result on Llama-3.1-8B or a 4-bit target? Targets: Vicuna-7B-v1.3 and Llama-2-13B-chat, both float16 only. Hardware: 8x RTX 4090 24 GB, dual Xeon Platinum 8470Q, 754 GB RAM. No Llama-3.1-8B result and no 4-bit or other quantized result appears on the page. (Appendix A (Models; Hardware and Software); Table 3 (Precision float16))
+- 6. What is the headline gain over its strongest baseline, and which baseline is that? The headline gain (translation: accept 2.70 to 4.53, 1.68x throughput, BLEU 0.131 to 0.237) is against native dense EAGLE, the paper's own unmodified baseline, not a stronger draft-side method. Against the layer-selection baselines on translation (Table 2), the strongest throughput baseline is accept-only search at 107.9 tok/s, and TSS reaches 127.3 tok/s. On MMLU accept-only has a higher accept length (4.023 vs 3.955) but much lower accuracy (0.219 vs 0.328). No comparison against other speculative-decoding systems is reported. (Abstract; Table 1; Table 2; Section 5.3)
+- 7. Does the paper say how verification cost grows with the number of tokens verified at once, or does it treat verification as one flat cost? Not stated. The paper defines a target verification cost C_d(S) and says it is measured on the calibration set, but gives no units or dependence on the number of verified tokens. Its cost is skipped layers and end-to-end tokens/s. It does not model per-row cost. (Section 4 (Problem Formulation, C_d definition; Algorithm 1 step 16); Table 1)
+- Is there a statement that the method skips selected target layers according to task domain? Yes. Skip sets are chosen per domain offline (Domain-to-Configuration Mapping) and applied at runtime by domain lookup; unsupported domains run the dense target. (Section 4 (Domain-to-Configuration Mapping; Domain-Aware Skip Controller); Table 1)
+
+## The repo's earlier statements, checked against the paper
+
+- **confirmed**: TSS skips selected verifier layers according to task domain. (Section 4 (Domain-to-Configuration Mapping) says TSS 'does not use a single global skip mask' and builds a per-domain configuration map. Table 1 lists different skip sets per domain (e.g. Translation {3,25,30}, QA {6,8,19,21,27} for Vicuna-7B). The skip set is chosen offline on each domain's calibration split and applied by a domain lookup at runtime (Section 4, Skip Controller). The note that this claim was cited next to experiment 2 (skipped target layers) is a citation context, not a claim the paper makes.)
+- **corrected by the second reader**: the first reader's summary of the method (The algorithm, 20/80 split, 5% tolerances, domain-to-configuration map, controller behaviour, dense fallback and 9.4% to 17.5% skip range are all supported. One part conflicts with Appendix A Table 3, which lists the selection rule as 'Triple-win (main)' (score, accept and tok/s all at least native) and the final ranking as accept first, then fewer skips, then tok/s. The summary's 'lowest measured verification cost' follows Algorithm 1 line 28 only. Also, the page never decomposes the throughput gain between higher accept length and a cheaper verifier; it says both happen, so the causal attribution in the summary is the paper's framing, not a measured split.)
+
+## What it means for us
+
+The method removes whole target blocks in a per-domain fixed set (3 to 7 blocks of 32 or 40, 9.4% to 17.5%), so in principle it cuts the layers, and so the weight bytes, read per verify pass, but the paper measures only tokens/s and accept length, not weight traffic, and it tests fp16 only, so nothing here applies directly to a 4-bit target. It keeps the draft and the accept/reject rule unchanged, but the sparse target produces different greedy outputs, so the acceptance rule's exactness guarantee does not carry over to the sparse verifier, and any quality check must use task metrics. The paper gives no tree-row count, no drafter cost, and no verification-cost model, so none of the group's questions on rows per pass, drafting cost, or cost vs verified tokens can be answered from it.
+
+## What the repo recorded before verification
+
+Copied from the repo's own documents on 2026-11-30. None of it has been checked against the paper.
+
+- Names used: TSS
+- As recorded (venue, year): not recorded
+- Repo says: 'TSS skips selected verifier layers according to task domain.' Cited again beside experiment 2 (skipped target layers).
+- How the repo got this: no per-paper statement (Nov 30 update header only)
+
+## Cited in
+
+- deliverables/dse_framing_20261027/related_work_index_2026-10-29.md
+
+## Source log
+
+- 2026-11-30: seeded from the repo's own documents; no page was opened.
+- 2026-12-01: arXiv returned this title for 2609.26100 (lab/fetch.py); nothing was read.
+- 2026-11-30: full text read at https://arxiv.org/html/2609.26100v1; a second reader confirmed 12 of 12 numbers; sections seen: The first WebFetch returned the page truncated at about 40,000 of 85,903 characters, with a model-extracted summary of the rest. I then re-read the page from offset 39956 and got the remaining verbatim text to the end of the page. Everything reported below comes from verbatim text, not the summary. Sections seen, in order: Abstract; Introduction; Related Work (Speculative Decoding and Draft-Side Optimization; Layer Skipping and Sparse LLM Inference); Motivation (I: Speculative Acceptance Is Domain-Dependent; II: Target Layers Exhibit Domain-Specific Overthinking); Method (Problem Formulation with Algorithm 1; Acceptance- and Metric-Aware Breadth-First Search; Domain-to-Configuration Mapping with Table 1; Domain-Aware Skip Controller); Experiments (Experimental Setup; Main Results with Table 1; Search Algorithm Ablation with Table 2; Case Study); Conclusion; References (list only); Appendix A (Models; Hardware and Software; Evaluation Protocol with Table 3; Sensitivity to Acceptance and Metric Tolerances with Table 4; Qualitative Case Analysis with Tables 5 to 7). Figures 1 to 5 appear only as captions and image references, so no figure data was read. The page says experimental costs and hardware are detailed in a technical supplement, which is not on this page and was not read. Notes: the page text contains no instructions addressed to the reader.

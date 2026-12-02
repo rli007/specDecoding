@@ -1,0 +1,7 @@
+basis,decoder,rows,tokens_per_round,acceptance,case,round_ms,speedup,tokens_per_s
+"NF4, 32 GB/s","DFlash + DDTree, block 13",24,4.4247,"16 MT-Bench first turns, NF4 target, oracle replay",as priced today,194.798,3.3621,22.714
+"NF4, 32 GB/s","DFlash + DDTree, block 13",24,4.4247,"16 MT-Bench first turns, NF4 target, oracle replay",softmax per-row cost removed,185.59,3.5289,23.841
+"NF4, 32 GB/s","DFlash + DDTree, block 13",24,4.4247,"16 MT-Bench first turns, NF4 target, oracle replay",every per-row cost removed,175.264,3.7368,25.246
+"NF4, 32 GB/s","DFlash + DDTree, block 13",64,4.7689,"16 MT-Bench first turns, NF4 target, oracle replay",as priced today,229.43,3.0766,20.786
+"NF4, 32 GB/s","DFlash + DDTree, block 13",64,4.7689,"16 MT-Bench first turns, NF4 target, oracle replay",softmax per-row cost removed,204.207,3.4566,23.353
+"NF4, 32 GB/s","DFlash + DDTree, block 13",64,4.7689,"16 MT-Bench first turns, NF4 target, oracle replay",every per-row cost removed,175.924,4.0124,27.108

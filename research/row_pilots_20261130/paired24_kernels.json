@@ -1,0 +1,428 @@
+{
+  "hardware": {
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "vector_unit_width": 128,
+    "matrix_vector_unit_width": 128,
+    "accumulator_width": null,
+    "frequency": 1.0,
+    "input_buffer_size": 512,
+    "weight_buffer_size": 1152,
+    "accum_buffer_size": 512,
+    "double_buffered_accum_buffer": true,
+    "scratchpad_size": 2097152,
+    "scratchpad_offset": 0,
+    "num_banks": 16,
+    "bank_width": 128,
+    "double_buffered_l2": true,
+    "dram_size": 16.0,
+    "dram_bandwidth": 32.0,
+    "dram_access_latency": 100.0,
+    "dram_energy_per_bit": 6.25
+  },
+  "total_cycles": 12331905,
+  "kernels": [
+    {
+      "kernel": "copy_",
+      "start": 0,
+      "end": 202,
+      "span": 202,
+      "read_bytes": 8,
+      "write_bytes": 8
+    },
+    {
+      "kernel": "embedding",
+      "start": 202,
+      "end": 12796,
+      "span": 12594,
+      "read_bytes": 196800,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "to_2",
+      "start": 12796,
+      "end": 13002,
+      "span": 206,
+      "read_bytes": 96,
+      "write_bytes": 96
+    },
+    {
+      "kernel": "pad_default",
+      "start": 13002,
+      "end": 13717,
+      "span": 715,
+      "read_bytes": 96,
+      "write_bytes": 16384
+    },
+    {
+      "kernel": "matmul",
+      "start": 13717,
+      "end": 15753,
+      "span": 2036,
+      "read_bytes": 32768,
+      "write_bytes": 16384
+    },
+    {
+      "kernel": "slice_tensor",
+      "start": 15753,
+      "end": 16337,
+      "span": 584,
+      "read_bytes": 6144,
+      "write_bytes": 6144
+    },
+    {
+      "kernel": "transpose",
+      "start": 16337,
+      "end": 16921,
+      "span": 584,
+      "read_bytes": 6144,
+      "write_bytes": 6144
+    },
+    {
+      "kernel": "cat",
+      "start": 16921,
+      "end": 17697,
+      "span": 776,
+      "read_bytes": 6144,
+      "write_bytes": 12288
+    },
+    {
+      "kernel": "cos",
+      "start": 17697,
+      "end": 18865,
+      "span": 1168,
+      "read_bytes": 12288,
+      "write_bytes": 12288
+    },
+    {
+      "kernel": "mul",
+      "start": 18865,
+      "end": 20033,
+      "span": 1168,
+      "read_bytes": 12288,
+      "write_bytes": 12288
+    },
+    {
+      "kernel": "sin",
+      "start": 20033,
+      "end": 21201,
+      "span": 1168,
+      "read_bytes": 12288,
+      "write_bytes": 12288
+    },
+    {
+      "kernel": "mul_1",
+      "start": 21201,
+      "end": 22369,
+      "span": 1168,
+      "read_bytes": 12288,
+      "write_bytes": 12288
+    },
+    {
+      "kernel": "to_5",
+      "start": 22369,
+      "end": 22953,
+      "span": 584,
+      "read_bytes": 6144,
+      "write_bytes": 6144
+    },
+    {
+      "kernel": "to_6",
+      "start": 22953,
+      "end": 23537,
+      "span": 584,
+      "read_bytes": 6144,
+      "write_bytes": 6144
+    },
+    {
+      "kernel": "model_model_layers_0_input_layernorm_fused",
+      "start": 23537,
+      "end": 52237,
+      "span": 28700,
+      "read_bytes": 204800,
+      "write_bytes": 50688
+    },
+    {
+      "kernel": "model_model_layers_0_self_attn_q_proj_fused",
+      "start": 52237,
+      "end": 351214,
+      "span": 298977,
+      "read_bytes": 8701440,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "model_model_layers_0_self_attn_k_proj_fused",
+      "start": 351214,
+      "end": 433460,
+      "span": 82246,
+      "read_bytes": 2213376,
+      "write_bytes": 49152
+    },
+    {
+      "kernel": "model_model_layers_0_self_attn_v_proj_fused",
+      "start": 433460,
+      "end": 515706,
+      "span": 82246,
+      "read_bytes": 2213376,
+      "write_bytes": 49152
+    },
+    {
+      "kernel": "slice_1",
+      "start": 515706,
+      "end": 522050,
+      "span": 6344,
+      "read_bytes": 98304,
+      "write_bytes": 98304
+    },
+    {
+      "kernel": "slice_2",
+      "start": 522050,
+      "end": 528394,
+      "span": 6344,
+      "read_bytes": 98304,
+      "write_bytes": 98304
+    },
+    {
+      "kernel": "neg",
+      "start": 528394,
+      "end": 534938,
+      "span": 6544,
+      "read_bytes": 98304,
+      "write_bytes": 98304
+    },
+    {
+      "kernel": "cat_1",
+      "start": 534938,
+      "end": 547526,
+      "span": 12588,
+      "read_bytes": 196608,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "mul_5",
+      "start": 547526,
+      "end": 560506,
+      "span": 12980,
+      "read_bytes": 202752,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "mul_4_fused",
+      "start": 560506,
+      "end": 577882,
+      "span": 17376,
+      "read_bytes": 399360,
+      "write_bytes": 75264
+    },
+    {
+      "kernel": "slice_3",
+      "start": 577882,
+      "end": 579618,
+      "span": 1736,
+      "read_bytes": 24576,
+      "write_bytes": 24576
+    },
+    {
+      "kernel": "slice_4",
+      "start": 579618,
+      "end": 581354,
+      "span": 1736,
+      "read_bytes": 24576,
+      "write_bytes": 24576
+    },
+    {
+      "kernel": "neg_1",
+      "start": 581354,
+      "end": 583290,
+      "span": 1936,
+      "read_bytes": 24576,
+      "write_bytes": 24576
+    },
+    {
+      "kernel": "cat_2",
+      "start": 583290,
+      "end": 586662,
+      "span": 3372,
+      "read_bytes": 49152,
+      "write_bytes": 49152
+    },
+    {
+      "kernel": "mul_7",
+      "start": 586662,
+      "end": 590426,
+      "span": 3764,
+      "read_bytes": 55296,
+      "write_bytes": 49152
+    },
+    {
+      "kernel": "add_3",
+      "start": 590426,
+      "end": 590766,
+      "span": 340,
+      "read_bytes": 192,
+      "write_bytes": 192
+    },
+    {
+      "kernel": "mul_6_fused",
+      "start": 590766,
+      "end": 595888,
+      "span": 5122,
+      "read_bytes": 104448,
+      "write_bytes": 18816
+    },
+    {
+      "kernel": "index_copy__default",
+      "start": 595888,
+      "end": 597346,
+      "span": 1458,
+      "read_bytes": 18624,
+      "write_bytes": 18432
+    },
+    {
+      "kernel": "index_copy__default_1",
+      "start": 597346,
+      "end": 597676,
+      "span": 330,
+      "read_bytes": 576,
+      "write_bytes": 384
+    },
+    {
+      "kernel": "index_copy__1",
+      "start": 597676,
+      "end": 601054,
+      "span": 3378,
+      "read_bytes": 49344,
+      "write_bytes": 49152
+    },
+    {
+      "kernel": "quantize_mx_default_9",
+      "start": 601054,
+      "end": 792054,
+      "span": 191000,
+      "read_bytes": 4194304,
+      "write_bytes": 1605632
+    },
+    {
+      "kernel": "matmul_mx_default_fused",
+      "start": 792054,
+      "end": 980895,
+      "span": 188841,
+      "read_bytes": 1779200,
+      "write_bytes": 3145728
+    },
+    {
+      "kernel": "softmax_fused",
+      "start": 980895,
+      "end": 1288683,
+      "span": 307788,
+      "read_bytes": 3145728,
+      "write_bytes": 1204224
+    },
+    {
+      "kernel": "matmul_mx_default_1_fused",
+      "start": 1288683,
+      "end": 1483492,
+      "span": 194809,
+      "read_bytes": 2809856,
+      "write_bytes": 50688
+    },
+    {
+      "kernel": "model_model_layers_0_self_attn_o_proj_fused",
+      "start": 1483492,
+      "end": 1790213,
+      "span": 306721,
+      "read_bytes": 8898048,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "model_model_layers_0_post_attention_layernorm",
+      "start": 1790213,
+      "end": 1819697,
+      "span": 29484,
+      "read_bytes": 204800,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "mul_11",
+      "start": 1819697,
+      "end": 1832741,
+      "span": 13044,
+      "read_bytes": 204800,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "quantize_mx_default_6",
+      "start": 1832741,
+      "end": 1851413,
+      "span": 18672,
+      "read_bytes": 393216,
+      "write_bytes": 101376
+    },
+    {
+      "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+      "start": 1851413,
+      "end": 2373296,
+      "span": 521883,
+      "read_bytes": 15240192,
+      "write_bytes": 688128
+    },
+    {
+      "kernel": "model_model_layers_0_mlp_up_proj_fused",
+      "start": 2373296,
+      "end": 2906897,
+      "span": 533601,
+      "read_bytes": 15928320,
+      "write_bytes": 177408
+    },
+    {
+      "kernel": "model_model_layers_0_mlp_down_proj",
+      "start": 2906897,
+      "end": 3425516,
+      "span": 518619,
+      "read_bytes": 15316224,
+      "write_bytes": 393216
+    },
+    {
+      "kernel": "mul_14",
+      "start": 3425516,
+      "end": 3438560,
+      "span": 13044,
+      "read_bytes": 204800,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "mul_13_fused",
+      "start": 3438560,
+      "end": 3457948,
+      "span": 19388,
+      "read_bytes": 401408,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "add_8",
+      "start": 3457948,
+      "end": 3476980,
+      "span": 19032,
+      "read_bytes": 393216,
+      "write_bytes": 196608
+    },
+    {
+      "kernel": "model_model_norm_fused",
+      "start": 3476980,
+      "end": 3505872,
+      "span": 28892,
+      "read_bytes": 204800,
+      "write_bytes": 75264
+    },
+    {
+      "kernel": "model_lm_head",
+      "start": 3505872,
+      "end": 12331905,
+      "span": 8826033,
+      "read_bytes": 270951936,
+      "write_bytes": 6156288
+    }
+  ]
+}

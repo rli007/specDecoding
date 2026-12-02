@@ -1,0 +1,308 @@
+{
+  "block_repair": {
+    "107": {
+      "pass": true,
+      "reason": "Identifies A as the grandfather."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Incorrect multiplication and no final total."
+    },
+    "127": {
+      "pass": false,
+      "reason": "No runnable implementation.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Stops producing coherent headlines and repeats a fragment."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Counts integers instead of working an example."
+    }
+  },
+  "block_skip": {
+    "107": {
+      "pass": false,
+      "reason": "Contradicts the premise and calls A the father."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Unintelligible answer."
+    },
+    "127": {
+      "pass": false,
+      "reason": "Unintelligible text without a function.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Unintelligible text."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Degenerates into letters and digits."
+    }
+  },
+  "original": {
+    "107": {
+      "pass": true,
+      "reason": "Identifies A as the grandfather."
+    },
+    "119": {
+      "pass": true,
+      "reason": "Computes 100+90+90=280."
+    },
+    "127": {
+      "pass": true,
+      "reason": "Complete Boyer-Moore implementation passes five cases.",
+      "code_check": {
+        "function": "find_majority",
+        "cases_passed": 5,
+        "cases": 5,
+        "code": "def find_majority(nums):\n    \"\"\"\n    Find the majority element in a given integer array using the Boyer-Moore Voting Algorithm.\n\n    Args:\n    nums (list): A list of integers.\n\n    Returns:\n    int: The majority element if it exists, otherwise None.\n    \"\"\"\n    count = 0\n    candidate = None\n    for num in nums:\n        if count == 0:\n            candidate = num\n            count = 1\n        elif num == candidate:\n            count += 1\n        else:\n            count -= 1\n    return candidate if nums.count(candidate) > len(nums) / 2 else None"
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Four legible headlines but claims zero deforestation and other specific findings absent from the prompt."
+    },
+    "97": {
+      "pass": true,
+      "reason": "Defines likelihood and identifies the 13 hearts in a deck of 52."
+    }
+  },
+  "spaced_repair": {
+    "107": {
+      "pass": false,
+      "reason": "Calls it a second-and-second relationship."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Repeats fives without calculating the total."
+    },
+    "127": {
+      "pass": false,
+      "reason": "No runnable majority-vote function.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Repeats a digit in the first headline."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Circular definition with no example."
+    }
+  },
+  "spaced_skip": {
+    "107": {
+      "pass": false,
+      "reason": "Concludes third-degree relative and omits grandfather."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Repeats the name Benjamin instead of calculating."
+    },
+    "127": {
+      "pass": false,
+      "reason": "No runnable majority-vote function.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Repetitive sun and wind options omit bioenergy ethics."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Repeats the word probability and then a single letter."
+    }
+  },
+  "live_block": {
+    "107": {
+      "pass": false,
+      "reason": "Concludes A is the father of C."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Uses 10 for the first subtotal and never reaches 280."
+    },
+    "127": {
+      "pass": false,
+      "reason": "Proposed Python function has invalid syntax.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Repeats a fragment within the first option."
+    },
+    "97": {
+      "pass": false,
+      "reason": "The formula becomes a repeated sequence of letters."
+    }
+  },
+  "live_block_opening": {
+    "107": {
+      "pass": true,
+      "reason": "Identifies the grandfather relationship."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Incorrect first subtotal and no correct total."
+    },
+    "127": {
+      "pass": false,
+      "reason": "Repetitive prose without an implementation.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Repeats a word inside the first option."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Opens with a definition and loops without a numerical example."
+    }
+  },
+  "live_original": {
+    "107": {
+      "pass": true,
+      "reason": "Identifies A as the grandfather."
+    },
+    "119": {
+      "pass": true,
+      "reason": "Computes 100+90+90=280."
+    },
+    "127": {
+      "pass": true,
+      "reason": "Complete Boyer-Moore implementation passes five cases.",
+      "code_check": {
+        "function": "find_majority_element",
+        "cases_passed": 5,
+        "cases": 5,
+        "code": "def find_majority_element(nums):\n    \"\"\"\n    Find the majority element in a given integer array using the Boyer-Moore Voting Algorithm.\n\n    Args:\n        nums (list): A list of integers.\n\n    Returns:\n        int: The majority element if it exists, otherwise None.\n    \"\"\"\n    count = 0\n    majority_element = None\n    for num in nums:\n        if count == 0:\n            majority_element = num\n            count = 1\n        elif num == majority_element:\n            count += 1\n        else:\n            count -= 1\n    majority_count = nums.count(majority_element)\n    return majority_element if majority_count > len(nums) / 2 else None"
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Four legible options invent percentage reductions of 90%, 75%, 95% and 80%."
+    },
+    "97": {
+      "pass": true,
+      "reason": "Explains the 0-to-1 scale and sets up 13 hearts out of 52 cards."
+    }
+  },
+  "live_spaced": {
+    "107": {
+      "pass": false,
+      "reason": "Says father without identifying the grandparent."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Repeats digits without solving."
+    },
+    "127": {
+      "pass": false,
+      "reason": "No runnable function.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "The first option degenerates into formatting."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Circular explanation without a numerical example."
+    }
+  },
+  "live_spaced_opening": {
+    "107": {
+      "pass": true,
+      "reason": "Identifies the grandfather relationship."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Incorrect subtotals and repetitive final calculation."
+    },
+    "127": {
+      "pass": false,
+      "reason": "Repetitive prose and invalid code.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Only one headline followed by repeated commentary."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Circular definition without a numerical example."
+    }
+  },
+  "attention_fold": {
+    "107": {
+      "pass": false,
+      "reason": "Leaves the relationship blank and repeats words."
+    },
+    "119": {
+      "pass": false,
+      "reason": "No numerical result."
+    },
+    "127": {
+      "pass": false,
+      "reason": "Formatting characters without an implementation.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Fails to give coherent headline options."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Repeats short phrases without discussing probability."
+    }
+  },
+  "attention_skip": {
+    "107": {
+      "pass": false,
+      "reason": "No relationship identified."
+    },
+    "119": {
+      "pass": false,
+      "reason": "Repeats a fragment without giving a total."
+    },
+    "127": {
+      "pass": false,
+      "reason": "Formatting characters without an implementation.",
+      "code_check": {
+        "function": null
+      }
+    },
+    "89": {
+      "pass": false,
+      "reason": "Repeats the first-person pronoun instead of writing headlines."
+    },
+    "97": {
+      "pass": false,
+      "reason": "Repeats short phrases without discussing probability."
+    }
+  }
+}

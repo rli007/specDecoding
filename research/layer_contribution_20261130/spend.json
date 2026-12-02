@@ -1,0 +1,43 @@
+{
+  "estimated_new_usd": 0.73901816,
+  "prior_usd": 1.5262465199999997,
+  "cumulative_usd": 2.2652646799999996,
+  "budget_usd": 5,
+  "basis": "Full app lifetimes valued at requested A100-80GB, 2 CPU and 32 GiB RAM rates; compute estimate before storage, egress and credits.",
+  "rates_url": "https://modal.com/pricing",
+  "usd_per_second": 0.0007912399999999999,
+  "apps": [
+    {
+      "phase": "startup failure",
+      "app_id": "ap-CsQCpO1mLy2gHgpDHEry70",
+      "start": "2026-11-30T22:34:19-08:00",
+      "stop": "2026-11-30T22:35:41-08:00",
+      "seconds": 82.0,
+      "usd": 0.06488168
+    },
+    {
+      "phase": "causal",
+      "app_id": "ap-vJvOHL0P92FuhoiuCDVPNR",
+      "start": "2026-11-30T22:35:57-08:00",
+      "stop": "2026-11-30T22:40:03-08:00",
+      "seconds": 246.0,
+      "usd": 0.19464504
+    },
+    {
+      "phase": "branch",
+      "app_id": "ap-lFIzbWgcNGU1VGDt4m1LF8",
+      "start": "2026-11-30T22:39:42-08:00",
+      "stop": "2026-11-30T22:46:30-08:00",
+      "seconds": 408.0,
+      "usd": 0.32282592
+    },
+    {
+      "phase": "taps",
+      "app_id": "ap-vUyfFOOBHf7UeqfF41SOQi",
+      "start": "2026-11-30T22:45:07-08:00",
+      "stop": "2026-11-30T22:48:25-08:00",
+      "seconds": 198.0,
+      "usd": 0.15666551999999997
+    }
+  ]
+}

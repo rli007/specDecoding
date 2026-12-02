@@ -1,0 +1,54 @@
+{
+  "questions": {
+    "89": {
+      "horizon": 45,
+      "mode": "live_original",
+      "eligible": [
+        "live_original"
+      ],
+      "reference_ms": 1947.9819,
+      "routed_ms": 1947.9819
+    },
+    "97": {
+      "horizon": 118,
+      "mode": "live_original",
+      "eligible": [
+        "live_original"
+      ],
+      "reference_ms": 4869.954750000002,
+      "routed_ms": 4869.954750000002
+    },
+    "107": {
+      "horizon": 25,
+      "mode": "live_original",
+      "eligible": [
+        "live_block_opening",
+        "live_original",
+        "live_spaced_opening"
+      ],
+      "reference_ms": 973.99095,
+      "routed_ms": 973.99095
+    },
+    "119": {
+      "horizon": 35,
+      "mode": "live_original",
+      "eligible": [
+        "live_original"
+      ],
+      "reference_ms": 1363.58733,
+      "routed_ms": 1363.58733
+    },
+    "127": {
+      "horizon": 160,
+      "mode": "live_original",
+      "eligible": [
+        "live_original"
+      ],
+      "reference_ms": 6428.340270000005,
+      "routed_ms": 6428.340270000005
+    }
+  },
+  "reference_ms": 15583.855200000005,
+  "routed_ms": 15583.855200000005,
+  "oracle_speedup": 1.0
+}
