@@ -1,0 +1,248 @@
+{
+  "89": {
+    "3c3e896194": [
+      false,
+      "Four legible headlines but claims zero deforestation and other specific findings absent from the prompt."
+    ],
+    "6b88e329a0": [
+      false,
+      "Four legible options invent percentage reductions of 90%, 75%, 95% and 80%."
+    ],
+    "8ac82b6bf7": [
+      false,
+      "Stops producing coherent headlines and repeats a fragment."
+    ],
+    "a1a2f15b44": [
+      false,
+      "The first option degenerates into formatting."
+    ],
+    "a8a893e84f": [
+      false,
+      "Unintelligible text."
+    ],
+    "f08301c5a1": [
+      false,
+      "Repeats a fragment within the first option."
+    ],
+    "fdf2c85843": [
+      false,
+      "Repetitive sun and wind options omit bioenergy ethics."
+    ],
+    "b38b9d2dc5": [
+      false,
+      "Only one headline followed by repeated commentary."
+    ],
+    "fe82c58a60": [
+      false,
+      "Repeats a word inside the first option."
+    ],
+    "e4d57456c0": [
+      false,
+      "Repeats a digit in the first headline."
+    ],
+    "188a4478e0": [
+      false,
+      "Repeats the first-person pronoun instead of writing headlines."
+    ],
+    "fd4f8c1ed4": [
+      false,
+      "Fails to give coherent headline options."
+    ]
+  },
+  "97": {
+    "4f883e7a51": [
+      true,
+      "Defines likelihood and identifies the 13 hearts in a deck of 52."
+    ],
+    "5a9b6bf6b5": [
+      false,
+      "The formula becomes a repeated sequence of letters."
+    ],
+    "635e55173b": [
+      false,
+      "Circular explanation without a numerical example."
+    ],
+    "7195629748": [
+      false,
+      "Degenerates into letters and digits."
+    ],
+    "80ed2b50de": [
+      true,
+      "Explains the 0-to-1 scale and sets up 13 hearts out of 52 cards."
+    ],
+    "b9530428c6": [
+      false,
+      "Counts integers instead of working an example."
+    ],
+    "db732afe1d": [
+      false,
+      "Repeats the word probability and then a single letter."
+    ],
+    "e72d1eddf8": [
+      false,
+      "Opens with a definition and loops without a numerical example."
+    ],
+    "fc815eb354": [
+      false,
+      "Circular definition without a numerical example."
+    ],
+    "c088c08685": [
+      false,
+      "Circular definition with no example."
+    ],
+    "772f78a8f2": [
+      false,
+      "Repeats short phrases without discussing probability."
+    ],
+    "cc0d8971eb": [
+      false,
+      "Repeats short phrases without discussing probability."
+    ]
+  },
+  "107": {
+    "39dd56fca3": [
+      false,
+      "Says father without identifying the grandparent."
+    ],
+    "41e2ad9616": [
+      true,
+      "Identifies A as the grandfather."
+    ],
+    "433892c710": [
+      true,
+      "Identifies A as the grandfather."
+    ],
+    "9cd74a21c2": [
+      false,
+      "Contradicts the premise and calls A the father."
+    ],
+    "cfafce5ebc": [
+      false,
+      "Concludes A is the father of C."
+    ],
+    "bbd3f263e4": [
+      true,
+      "Identifies the grandfather relationship."
+    ],
+    "fb482e06dd": [
+      true,
+      "Identifies the grandfather relationship."
+    ],
+    "8f9f8876fd": [
+      false,
+      "Calls it a second-and-second relationship."
+    ],
+    "a0e20a0b8c": [
+      false,
+      "Concludes third-degree relative and omits grandfather."
+    ],
+    "273660cb67": [
+      false,
+      "No relationship identified."
+    ],
+    "b0852e737b": [
+      false,
+      "Leaves the relationship blank and repeats words."
+    ]
+  },
+  "119": {
+    "1b8e5c4904": [
+      true,
+      "Computes 100+90+90=280."
+    ],
+    "39e6608b1c": [
+      false,
+      "Incorrect multiplication and no final total."
+    ],
+    "4978c28f65": [
+      false,
+      "Uses 10 for the first subtotal and never reaches 280."
+    ],
+    "65f605a7e6": [
+      false,
+      "Unintelligible answer."
+    ],
+    "e77f5a53b9": [
+      false,
+      "Repeats digits without solving."
+    ],
+    "efe3c093f6": [
+      true,
+      "Computes 100+90+90=280."
+    ],
+    "85e12d8ac1": [
+      false,
+      "Incorrect subtotals and repetitive final calculation."
+    ],
+    "da410f4529": [
+      false,
+      "Incorrect first subtotal and no correct total."
+    ],
+    "60e3a9ac65": [
+      false,
+      "Repeats the name Benjamin instead of calculating."
+    ],
+    "8180f228b3": [
+      false,
+      "Repeats fives without calculating the total."
+    ],
+    "a4808e7ea3": [
+      false,
+      "Repeats a fragment without giving a total."
+    ],
+    "ca98e843dc": [
+      false,
+      "No numerical result."
+    ]
+  },
+  "127": {
+    "70c7764775": [
+      true,
+      "Complete Boyer-Moore implementation passes five cases."
+    ],
+    "8508aab148": [
+      false,
+      "Proposed Python function has invalid syntax."
+    ],
+    "a8c467f058": [
+      false,
+      "No runnable implementation."
+    ],
+    "c248c8fd9b": [
+      true,
+      "Complete Boyer-Moore implementation passes five cases."
+    ],
+    "d3a6a71643": [
+      false,
+      "Unintelligible text without a function."
+    ],
+    "54da4d42ac": [
+      false,
+      "Repetitive prose and invalid code."
+    ],
+    "78029b5a92": [
+      false,
+      "Repetitive prose without an implementation."
+    ],
+    "972fb519d7": [
+      false,
+      "No runnable function."
+    ],
+    "502d0fbc78": [
+      false,
+      "No runnable majority-vote function."
+    ],
+    "ddc0946685": [
+      false,
+      "No runnable majority-vote function."
+    ],
+    "ddecb4523d": [
+      false,
+      "Formatting characters without an implementation."
+    ],
+    "e31658d4e5": [
+      false,
+      "Formatting characters without an implementation."
+    ]
+  }
+}

@@ -1,267 +1,168 @@
-# Research outline: quantization × speculative decoding on Sphinx
+# When is speculation worth it?
 
-2026-11-16 · built from the repo as of `bf05e0b` (branch `dflash-tree-sphinx`)
+## Quantization and decoding choices on Sphinx — 40-minute research-group presentation
 
-Every latency here is a **Voyager cost-model estimate** unless it says "measured". Nothing
-is silicon timing. Acceptance (tokens per step) is measured on GPUs or by replay.
+Revised November 17, 2026, from repository snapshot `5f1b4e1`. Replaces the November 16 draft. **35 minutes of prepared material + 5 minutes of discussion; 24 main slides.** A 40-minute speaking variant is provided in [SLIDES.md](SLIDES.md).
 
-## 1. The question and the answer so far
+**Research question:** How do accelerator execution costs, numerical precision, and workload determine the best decoding configuration on Sphinx, and can a small, auditable set of measurements support recommendations under latency, memory, quality, and eventually energy constraints?
 
-**Research question** (from `deliverables/dse_framing_20261027/`, scoped on Nov 3):
+**Working answer:** Optimize committed tokens per complete round, not candidate count or acceptance alone. Quantization changes both the baseline and the relative cost of verification and drafting. On the current Sphinx cost basis, that changes which trees and drafters are attractive. The repo has substantial exploration and a plausible mechanism; a validated end-to-end configuration recommender remains the next deliverable.
 
-> How do accelerator architecture, numerical precision, and workload determine the most
-> efficient decoding configuration on Sphinx, and can we explain and recommend that
-> configuration from a small set of measurements?
+**Opening:** “I started with a simple premise: if single-token decoding leaves the matrix array underused, we should spend that spare capacity checking several future tokens. The experiments show that whether those extra tokens are cheap depends on precision, engine mapping, and how we generate them.”
 
-**The answer the repo supports today, in three sentences:**
+## 1. Narrative and timing
 
-1. On Sphinx's 4-bit (NF4/INT6) basis at 64 GB/s, quantization and speculative decoding
-   do **not** multiply: quantization gives 3.4x, speculation gives 3.9x at BF16, and
-   together they give 7.0x, not 13x.
-2. The cause is one hardware rate. The 64×64 array takes in weights at 64 weights per
-   cycle. Once DRAM delivers faster than that (4-bit weights at 64 GB/s), any pass that
-   checks 2 or more rows waits on the array's own weight fill, so verification stops
-   being free.
-3. Change that rate ratio (INT8 weights, 32 GB/s DRAM, or a 2x array feed) and the
-   multiplier comes back: speculation is worth 3.0–3.7x again instead of 2.1x, with the
-   same models and the same drafter.
+| Act | Slides | Time | Question answered |
+|---|---|---:|---|
+| Motivation, objective, scope | 1–5 | 6 min | What are we trying to choose? |
+| Methods and current evidence | 6–10 | 8 min | What have we explored, and what do the current comparisons say? |
+| Hardware explanation and configuration choice | 11–15 | 8.5 min | Why does quantization change the payoff? |
+| Negative results, quality, correctness | 16–20 | 8 min | What did not work, and what could invalidate the ranking? |
+| Research plan and decisions | 21–24 | 4.5 min | What is the bounded next contribution? |
+| Discussion | — | 5 min | Resolve hardware contract, numerical target, and scope. |
 
-Terms used below:
+Make the talk an investigation, not a chronological directory tour. Each experiment should change a decision. Detailed method implementations, historical leaderboards, GPU comparisons, and hardware redesign belong in backup.
 
-| term | meaning |
-|---|---|
-| **row** (N) | one token position checked in a target pass. Plain decoding is N=1. |
-| **step / round** | one draft + one target verification pass. |
-| **tokens per step** | tokens committed per step, including the target's own free token. |
-| **basis** | one full hardware + precision setting (e.g. NF4, 64 GB/s). |
-| **NF4/INT6** | Sphinx's scheme: 4-bit codebook weights, 6-bit activations. |
-| **oracle replay** | acceptance scored against a saved sequential reference, not a live tree pass. |
+## 2. The objective that unifies the repo
 
-Speedup is always `tokens per step ÷ (step time ÷ plain-decode time)`. The repo measures
-the numerator on GPUs and gets the denominator from Voyager.
+For each fixed configuration/workload, compute:
 
-## 2. The story, in six steps
+`time/token = sum(complete round times) / sum(committed output tokens)`
 
-### Step 1. Premise: plain decoding wastes the chip (Jul–Aug)
+`speedup = plain time/token × sum(committed tokens) / sum(round times)`
 
-One decoded token streams every weight from DRAM but uses ~3% of the matrix unit.
-Speculative decoding checks N tokens against one weight load, so the idle arithmetic
-should buy tokens for free up to a ridge point N\* (`CLAUDE.md` §6).
+For constant round costs, `S = A × Tplain / Tround`. Complete round time includes draft, verification, carry, state maintenance, selection and control; any overlap must be justified by dependencies. Aggregate total time and tokens before dividing, rather than averaging per-round ratios. `A` includes the pending root/correction under the run's stated convention; do not count it twice.
 
-- Built: from-scratch decoders with no `generate()` call, so every tensor op is visible
-  (`decoders/`), and a run-count pipeline that logs each model forward.
-- First compiler sweep agreed: cost was flat to N≈64 (`voyager_out/milestone1_64gbs/`).
-- **What changed later:** that sweep priced plain decoding on a 64-lane fallback. With
-  the 128-lane vector unit from the Sphinx deck, plain decoding got faster and the
-  "free" region turned into a step. That step is the rest of the story.
+The three levers are useful predictions, round execution cost, and the numerical/hardware configuration. Reference equivalence, target quality, peak memory and energy coverage constrain the feasible choices. The November scope explicitly retains those outputs; currently only latency has substantial comparative coverage.
 
-### Step 2. Measured every major method on the same cost model (Aug–Nov)
+## 3. What has been explored
 
-Six methods now have acceptance + compiled cost: Medusa-1/2, standard draft-model SD,
-EAGLE-1, EAGLE-3, DFlash chain, and DFlash + DDTree (ten rows across two bases).
-
-![Project arc](figA_project_arc.png)
-
-**Figure A (new).** Each method at its fastest shape, BF16 target (gray) vs Sphinx
-NF4/INT6 target (blue). Better drafters keep moving the gray dot right (1.97x → 3.85x).
-The blue dot barely moves (1.19x → 2.06x). Compare within a group, not across.
-
-### Step 3. The surprise: the two speedups do not multiply (Sep–Nov)
-
-![Speedups do not multiply](figC_speedups_do_not_multiply.png)
-
-**Figure C (new).** Solid = quantization alone. Hatched = added by DFlash + DDTree. Black
-line = what you would get if the two multiplied.
-
-| basis | quantization | speculation | total | if multiplied |
-|---|---:|---:|---:|---:|
-| NF4, 64 GB/s | 3.37x | 2.06x | **7.0x** | 13.0x |
-| INT8, 64 GB/s | 1.86x | 3.59x | 6.7x | 7.2x |
-| NF4, 64 GB/s, 2x feed (hypothetical) | 3.37x | 3.00x | 10.1x | 13.0x |
-| NF4, 32 GB/s | 3.51x | 3.36x | 11.8x | 13.7x |
-
-Two things to notice. INT8 nearly ties NF4 in total throughput at 64 GB/s (6.7x vs 7.0x)
-despite twice the weight bytes (its acceptance is borrowed from BF16, see §4 item 4). And
-the same NF4 model at *half* the bandwidth keeps most of the product (11.8x of 13.7x).
-
-The original SpecMQuant-style view of the same result, for EAGLE-3:
-
-![Quantization alone vs quantization + EAGLE-3](../fig2_sphinx_calibrated_20261103/fig1_clean.png)
-
-### Step 4. The mechanism: the array's weight-ingest rate (Sep 23 → Nov 3)
-
-![Ingest law](figB_ingest_law.png)
-
-**Figure B (new).** Left: an NF4 target pass costs 78 ms for 1 row and 132 ms for 2 rows,
-then only +21 ms more out to 64 rows. At 32 GB/s, or with a 2x array feed, the step is
-gone. Right: the size of that step for every precision and bandwidth compiled, plotted
-against how many weights DRAM delivers per cycle. All eleven points fall on one rule:
-**no step at or below 64 weights/cycle, a step above it.**
-
-Why: a 1-row pass runs on the vector unit, which the compiler feeds at the DRAM rate. A
-2+ row pass runs on the 64×64 array, which shifts in one row of 64 weights per cycle
-regardless of precision. BF16 at 64 GB/s delivers 32 weights/cycle, so DRAM is the limit
-either way and extra rows are free. NF4 at 64 GB/s delivers 128, so the array waits on
-its own fill.
-
-Supporting figures that already exist:
-
-![Verify cost vs rows](../method_comparison_20261112/fig3_verify_cost_vs_rows.png)
-
-![Verify/decode ratio by bandwidth](../fig2_sphinx_calibrated_20261103/bandwidth.png)
-
-![Iso-area arrays](../fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_plain.png)
-
-The iso-area figure asks the design question: spend the area saved by narrower
-multipliers on a wider array (64×128 for NF4) and the total rises from ~6.5x to ~9x.
-
-**The one assumption this rests on.** The 1-row price assumes the vector unit really is
-fed at the DRAM rate. The HLS source reads as one 256-bit weight channel, which would be
-64 weights/cycle, the same as the array. If that is the real chip, plain NF4 decoding is
-slower than modeled, the step disappears, and the 7.0x total is split as roughly
-"2x from quantization × 3.5x from speculation" instead (my estimate, pricing a 1-row
-pass at the 2-row cost; not compiled). **The total survives either way;
-the split does not.** This is the first question for the mentor.
-
-### Step 5. Which configuration wins, per basis (Nov 10–13)
-
-![Speedup by basis](../sphinx_vllm_methods_20261113/fig3_speedup_by_basis.png)
-
-![Cost per step by part](../sphinx_vllm_methods_20261113/fig2_cost_per_step_by_part.png)
-
-![Accepted tokens per step](../sphinx_vllm_methods_20261113/fig1_accepted_tokens_per_step.png)
-
-Findings (`research/dflash_ddtree_opt_20261112/README.md`):
-
-- **DFlash + DDTree leads EAGLE-3 on every basis:** +2–6% at BF16, +5–10% at NF4, on
-  identical prompts under both prompt templates.
-- **The reason is cost, not acceptance.** At equal tree size EAGLE-3 accepts slightly
-  more. DFlash drafts in one pass (27.9 ms at NF4) where EAGLE-3 needs 5–7 sequential
-  passes plus a carry (38.6 ms at depth 5).
-- **DFlash is more robust to quantization:** NF4/INT6 costs it 2–4% of acceptance,
-  against 5.5–8% for EAGLE-3.
-- **The hardware basis moves the best tree.** 40–48 rows at NF4/64 GB/s. 20–28 rows at
-  32 GB/s or with a 2x feed.
-- **Software tuning is exhausted** on today's basis: the first config tried is within
-  0.5% of the best of 125. What remains is the hardware rate from step 4.
-- Typical (lossy) acceptance lifts EAGLE-3 by ~25% over its greedy result. A first judge
-  pass (2026-11-17, `../typical_quality_20261117/`) finds no quality loss within ±0.5
-  points on 64 questions, with a possible drop on coding. Its NF4 values are estimates.
-
-### Step 6. Is this a Sphinx effect or a general one? (Nov 13)
-
-![Retention, GPU vs Sphinx](figD_retention_gpu_vs_sphinx.png)
-
-**Figure D (new).** Share of the BF16 speculative speedup that survives a 4-bit target.
-A measured GPU keeps about three quarters. Sphinx at 64 GB/s keeps half. Sphinx at
-32 GB/s or with the 2x feed looks like the GPU again. So the general effect (a faster
-baseline leaves speculation less to win) is real everywhere, and the ingest step is an
-extra, Sphinx-specific penalty on top.
-
-![vLLM GPU sweep](../sphinx_vllm_methods_20261113/fig4_vllm_throughput_speedup.png)
-
-Also from the GPU run: draft-model SD falls *below* 1x once the target is quantized
-(1.41x → 0.58x), which matches the Sphinx model's ranking of standard SD last.
-
-## 3. What is solid and what is not
-
-| claim | evidence | status |
+| Workstream | Evidence | What it contributed |
 |---|---|---|
-| Greedy tree decoding matches plain greedy at BF16 | Medusa char-identical on the test prompt; official EAGLE-3 matches on 27/40 turns | measured; the mismatched turns are not yet debugged |
-| Acceptance curves per method and tree size | 80 MT-Bench first turns (DFlash), 16 held-out for matched pairs | measured by oracle replay; ≤160 tokens; shapes picked in-sample |
-| NF4/INT6 acceptance loss (2–8%) | fake-quant targets on Modal, both methods | measured, but fake-quant and no KIVI |
-| Target-pass cost vs N, 5 precisions, 4 bandwidths | Voyager `db08440` (RTL-calibrated array path) | modeled; one layer ×32; random weights |
-| The 1→2 row step at NF4/64 GB/s | survives the calibrated compiler (77.6 → 132.1 ms) | modeled; **depends on the unconfirmed vector-unit feed rate** |
-| 2x feed result (10.1x) | env-gated compiler patch | hypothetical; not RTL-calibrated |
-| Quantized tree verification is lossless | 6/6 live runs diverged (shared INT6 scale groups) | **not established**; rankings use oracle replay |
-| NF4 target answer quality | 0/80 answers identical to BF16, "coherent" by eye | **not measured** |
-| Energy, peak memory | none | **not started** |
-| Controller, tree build, KV gather, KIVI costs | excluded from every number | **not modeled** |
-| GPU cross-check | vLLM, 5 questions, chains only, BF16 drafters | measured, small and not matched to Sphinx |
+| Inspectable decoding/instrumentation | Manual chain, lookup, Medusa/EAGLE paths; official-method traces; component logging | Exposed proposal, verification, carry and commit work. Correctness evidence is specific to each path. |
+| Early method/model screens | Vicuna Medusa-1/2 and EAGLE-1; Llama-2 and Llama-3.1 small-drafter searches | Better acceptance can lose to serial drafting/head costs. Historical models and cost bases prevent one global leaderboard. |
+| Quantization semantics | Scale isolation, canonical cache state, layer/activation precision, precision-diverse branches, KV refinement | Numerical state and branch isolation must be specified; an attention mask alone is insufficient. |
+| Acceptance/tree anatomy | EAGLE size/depth/width, branch attribution, early stopping, draft precision | Useful side branches, diminishing returns, and the cost of sequential draft passes. |
+| Spare-capacity ideas | Lookup branches, deeper trees, Jacobi, shared-target forecasts, endpoint grids | More work did not achieve the hoped-for gain; conditional prediction quality became the limitation. |
+| Hardware costs | September mapping audit; November compiler `db08440`; precision/bandwidth/array/feed sweeps | Dispatch-related verification jump and an unresolved MVU-feed assumption. |
+| Parallel drafting | DFlash chain + DDTree, matched EAGLE comparison, template checks, 80-prompt DFlash policy search | Current latency-only configuration evidence. |
+| Quality and execution checks | November 17 judge pilot; November 13 vLLM sweep | Preliminary quality coverage; qualitative GPU cross-check without matched cross-hardware causality. |
 
-## 4. Next steps, in order
+The [49-family historical ledger](../../deliverables/research_map_20261027/experiment_ledger.md) covers work through October; November campaigns extend it. Forty-nine families are not forty-nine independent validation studies.
 
-Each item says what "done" looks like. Items 1–3 can each change the headline; do them
-before adding more methods.
+## 4. Current findings: one compatible comparison first
 
-1. **Settle the vector-unit weight feed with the mentor / Jeffrey.**
-   Ask for the filled-in `Calibration` rows for an NF4 linear at N=1 (vector unit) and
-   N≥2 (array). *Done when* the 1-row price is confirmed or re-priced, and Figures B and C
-   are regenerated on the answer.
-2. **Freeze one manifest** (roadmap milestone 1): hardware, model revisions, precision
-   presets, prompt splits. Pilot cells: {BF16, NF4/INT6} × {plain, chain SD k=4, EAGLE-3,
-   DFlash + DDTree}. Compile the missing N=5 target. *Done when* every cell has a cost
-   source, an acceptance source, and a stated uncertainty.
-3. **Close the exactness gap.** Quantized tree verification diverges because sibling rows
-   share INT6 scale groups. Try per-row scales, timeboxed to a week; otherwise label
-   quantized rows "oracle" in the paper. *Done when* each cell is marked lossless or not.
-4. **Measure what the fast configs cost in quality.** Judge the NF4/INT6 and INT8 targets
-   on MT-Bench against BF16. Measure INT8 acceptance (now borrowed from BF16), since
-   INT8 may beat NF4 outright at 64 GB/s. *Done when* Figure C has a quality column.
-5. **Add the excluded costs:** controller and tree build, KV gather, KIVI, peak memory
-   (the DFlash drafter streams 841 MB at NF4), and whatever energy coverage exists.
-   *Done when* the comparison table has no silent zeros.
-6. **Scale the acceptance evidence:** 80 questions × 2 turns with confidence intervals,
-   tree shapes chosen on a selection split and scored on a held-out split.
-7. **Build the frontier and test recommendations** (roadmap milestones 4–5): the
-   non-dominated configs for latency, memory and quality, checked on held-out questions.
-8. **Only then, extensions:** PARD-2 acceptance, precision by execution unit (INT8
-   target for verification), drafting during verification on the idle DRAM window.
+Main numbers come from [sphinx_numbers.csv](../sphinx_vllm_methods_20261113/sphinx_numbers.csv): Llama-3.1-8B-Instruct, 16 shared MT-Bench first turns, up to 160 tokens, user-only template, oracle proposal replay, Voyager `db08440`. Shapes are selected on these same 16 prompts. “Held out” describes their origin in an earlier experiment, **not an untouched final evaluation set for this ranking**.
 
-**Framing decision still open.** The repo holds two paper framings: a mechanism paper
-("Counts versus Bytes", Oct 28) and a configuration-selection framework (Nov 3). The
-evidence now favors leading with the mechanism (Figures B and C) and presenting the
-framework as how it was found. Worth raising with Prof. Raina alongside item 1.
+| Target basis, 64 GB/s | DFlash chain | EAGLE-3 tree | DFlash + DDTree |
+|---|---:|---:|---:|
+| BF16: modeled tokens/s | 11.39 | 14.05 | **14.71** |
+| BF16: speedup vs BF16 plain | 2.98× | 3.68× | **3.85×** |
+| NF4/INT6: modeled tokens/s | 20.51 | 24.83 | **26.60** |
+| NF4/INT6: speedup vs NF4 plain | 1.59× | 1.93× | **2.06×** |
 
-## 5. Figure index
+![Modeled components per output token](figures_20261117/01_current_comparison.png)
 
-New, in this folder (`python research/outline_20261116/make_figures.py`, numbers in
-`figure_numbers.csv`):
+Costs include the saved target and drafter/carry terms, but **not complete deployed round costs**: controller, tree building, KV gather, and other state work remain excluded. NF4 acceptance is fake-quant oracle acceptance, not certified live verification. Standard SD in the nearby summary uses five questions and reused acceptance; explain it in the methods/history rather than adding it to this matched chart.
 
-| file | point |
-|---|---|
-| `figA_project_arc.png` | every method loses a third to a half of its speedup at NF4/INT6 |
-| `figB_ingest_law.png` | the verify step, and the 64 weights/cycle rule behind it |
-| `figC_speedups_do_not_multiply.png` | quantization × speculation vs the naive product, 7 bases |
-| `figD_retention_gpu_vs_sphinx.png` | 4-bit retention of the speculative speedup, GPU vs Sphinx |
-| `figE_bf16_premise.png` | at BF16, 64 rows cost 9% more than one and commit five tokens (used in `SLIDES.md`) |
-| `figF_drafter_cost_vs_yield.png` | the drafter design space: drafting ms vs tokens per step, with equal-speedup lines (used in `SLIDES.md`) |
+At NF4 N40, DFlash and EAGLE share the 145.273 ms target-pass cost. Drafting/carry is 27.869 versus 38.595 ms. Oracle yields are close: 4.6052 versus 4.5660. This clean local comparison shows why cost matters; it does not imply DFlash always accepts more. EAGLE often yields more at other matched shapes, especially BF16.
 
-Existing, used above:
+### Why the two independent speedup claims do not transfer
 
-| file | point |
-|---|---|
-| `../fig2_sphinx_calibrated_20261103/fig1_clean.png` | quantization-only vs + EAGLE-3 |
-| `../fig2_sphinx_calibrated_20261103/fig2_clean.png` | accepted length, verify/decode ratio, speedup vs tree size |
-| `../fig2_sphinx_calibrated_20261103/bandwidth.png` | verify/decode ratio per precision and bandwidth |
-| `../fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_plain.png` | precision-scaled arrays at equal area |
-| `../method_comparison_20261112/fig3_verify_cost_vs_rows.png` | target pass ms vs rows, BF16 and NF4 |
-| `../sphinx_vllm_methods_20261113/fig1_accepted_tokens_per_step.png` | acceptance vs rows, BF16 and NF4 |
-| `../sphinx_vllm_methods_20261113/fig2_cost_per_step_by_part.png` | step cost split into verify and drafting |
-| `../sphinx_vllm_methods_20261113/fig3_speedup_by_basis.png` | speedup and tokens/s, 4 methods × 7 bases |
-| `../sphinx_vllm_methods_20261113/fig4_vllm_throughput_speedup.png` | measured GPU sweep |
+NF4 plain is 3.372× faster than BF16 plain. DFlash + DDTree adds 2.064× over NF4 plain: **6.960× over BF16 plain**. Reusing the **BF16** speculative multiplier of 3.850× would predict 12.981×. The multiplier changes with the operating point; correctly matched quantization and speculation speedups still multiply by definition.
 
-Existing, supporting detail (not embedded):
+![Fixed-shape decomposition](figures_20261117/02_factor_decomposition.png)
 
-| folder | what is there |
-|---|---|
-| `../dflash_ddtree_opt_20261112/` | `figA`–`figE`: acceptance by block, speedup by basis, config ladder, BF16 vs NF4 acceptance, prompt templates |
-| `../dflash_cost_sweep_20261112/` | drafter cost vs block size; DFlash speedup at 32 vs 64 GB/s |
-| `../dflash_tree_replay_20261112/` | first DFlash tree replay and matched EAGLE-3 comparison |
-| `../fig2_sphinx_calibrated_20261103/out_acceptance_figs/` | `A`–`G`: tokens vs nodes and depth, accepted-length shares, why rounds end, by category |
-| `../fig2_sphinx_calibrated_20261103/out_typical/` | `H`–`J`: typical acceptance vs depth |
-| `../fig2_sphinx_calibrated_20261103/out_checkpoints*/` | the same Figure 1/2 out to N=160, and at 32 GB/s |
-| `../../deliverables/eagle_acceptance_20261013/figures/` | EAGLE-3 acceptance anatomy (8 figures) |
-| `../../deliverables/eagle_branch_analysis_20261014/figures/` | which branches earn tokens; budget what-ifs |
-| `../../deliverables/sd_acceptance_20261013/figures/` | standard SD acceptance anatomy (8 figures) |
-| `../specmquant_20260929/`, `../../research2/specmquant_20260929/briefing/` | Sept 29 operator and phase breakdowns (pre-calibration compiler) |
-| `../../docs/plots/quant_sd_interaction_fig1_style.png` | Sept 23 first interaction plot (pre-calibration) |
+The new N40 decomposition holds tree shape fixed: acceptance ratio **0.973**, plain-time ratio **0.297**, inverse round-time ratio **1.889**. Their product explains speedup retention. Intermediate points are algebraic substitutions, not measured configurations or causal ablations. This separates acceptance from cost instead of blaming the whole loss on either one.
 
-## 6. Caveats that travel with every number
+### A mechanism: compression moves the weight-delivery bottleneck
 
-Seeded random weights for cost. One decoder layer compiled and extrapolated ×32. Dense
-attention over a 2048-slot cache. No KIVI, prefill, sampling, tree construction, KV
-gather or host overhead. Quantized acceptance is fake-quant oracle replay. Batch 1,
-greedy. Figure A's August group predates the calibrated compiler and reuses BF16
-acceptance for its quantized rows; its EAGLE-1 row uses the Oct 14 correction
-(2.74x / 1.63x), which `docs/eagle1_sphinx_results.md` does not yet reflect.
+![Dispatch and rate analysis](figures_20261117/09_ingest_mechanism.png)
+
+NF4/64 target time rises from **77.614 ms at N1 to about 132.12 ms at N2**, then about 153.48 ms at N64. BF16 has no comparable jump: about 261.70→253.74 ms. Linear projections switch from the matrix-vector path to the matrix array.
+
+The current array model fills one 64-weight row/cycle. At 1 GHz and 64 GB/s, nominal DRAM delivery is 32 BF16 weights/cycle or 128 four-bit weights/cycle. Compression can make array delivery, rather than DRAM bytes, limiting. Metadata, packing, dequantization and scheduling affect the magnitudes: this is an explanation of the saved points, not an exact universal law.
+
+**The hardware uncertainty belongs beside the mechanism.** The compiler permits MVU NF4 consumption faster than the HLS channel description appears to support. Obtain filled calibration rows for representative N1 and N≥2 linears, including sustained feed, precision, layout and tile sizes. Until then, all NF4-sequential-relative speedups inherit an uncertain baseline.
+
+![Baseline sensitivity](figures_20261117/07_mvu_sensitivity.png)
+
+This sensitivity holds speculative round cost, acceptance and BF16 baseline fixed while varying NF4 sequential cost. The split changes while the 6.96× total stays constant **by construction**. This is narrower than the old draft's “the total survives either way”: actual hardware repricing must check every affected kernel and may change speculative round costs too.
+
+### Configuration choice, not just a mechanism
+
+![Tree-size decision](figures_20261117/04_tree_budget.png)
+
+The fixed block-13 table chooses N56 at BF16/64, N40 at NF4/64, and N24 at NF4/32 or hypothetical 2× feed. These are best tested points, not uniquely established optima. Show the curves and plateau. The separate 80-prompt cross-validated DFlash search supports about **2.04× / 26.3 tokens/s** at NF4/64; that is a different protocol from the 16-prompt **2.06× / 26.6** summary.
+
+![Relative versus absolute performance](figures_20261117/03_absolute_vs_relative.png)
+
+At 32 GB/s, the NF4 multiplier rises 2.06×→3.36×, but output drops **26.60→22.71 tokens/s**. Slower memory is not a performance improvement. INT8 is an interesting near-tie at **25.55 tokens/s**, but this table borrows its acceptance from BF16. The **38.69 tokens/s** 2× feed point is hypothetical architecture sensitivity, outside the core fixed-Sphinx deliverable.
+
+## 5. What unsuccessful experiments taught us
+
+![Separate negative-result studies](figures_20261117/05_negative_experiments.png)
+
+**Depth and copying:** On the October spare-row comparison, depth 9 improves mean committed tokens about 2.2% but reduces modeled throughput about 9.6%; depth 13 is worse. Copied spans save only two rounds, 424→422, and reduce throughput. These findings concern the tested workload and historical basis, not all lookup/editing workloads.
+
+**Forecasting:** The best endpoint-grid adaptation reaches 2.20 useful tokens/round versus 3.567 for frozen DFlash on the same 16 held-out prompts. Shared-target banks reach about 1.27–1.33. The grid needs **38.3% lower complete round latency just to tie** its control, an algebraic requirement rather than demonstrated overlap. Endpoint coverage did not fix prediction after the unknown correction token. The next informative test is known-bonus versus hidden-/late-bonus conditioning with a capable predictor. Small adaptation studies do not disprove a substantially pretrained method.
+
+**Precision/state:** Activation-precision rescue helps particular small drafters, but effects are model-dependent. Canonical state factoring passes small controlled equivalence checks; its saving is about 1.60% of encoding work, not total decoder time. Precision-diverse proposals show no established improvement; commit-time KV refinement does not beat the best selected baseline in its cost screen. These experiments motivate explicit numerical contracts and cost accounting.
+
+Replace “software tuning is exhausted” with: **the tested DFlash block/tree-rule family is near a plateau on this workload and cost basis**. New predictors, corrected numerical semantics, other workloads, or complete state costs could change the result.
+
+## 6. Correctness, quality and throughput are different questions
+
+| Question | Evidence now | Consequence |
+|---|---|---|
+| Does live speculation reproduce its own sequential numerical target? | Six saved quantized tree checks diverged. Masked values can change shared INT6 scales. Historical BF16/FP16 checks also have mismatches. | Oracle replay does not certify an exact decoder. The scale defect is demonstrated, but not isolated as the cause of every divergence. |
+| Is NF4 target quality acceptable vs BF16? | Nov 17: paired difference −0.31, 95% interval [−0.94,+0.19], 16 questions. | Now preliminarily measured, but too uncertain for a tight quality constraint. |
+| Is typical acceptance an acceptable lossy option? | BF16 N64: −0.17 [−0.69,+0.36]; N32: +0.11 [−0.36,+0.58], 64 questions. | Inconclusive overall, not equivalent quality. Coding decline is exploratory and needs task-based checks. |
+| Does the method lead survive omitted state/control work? | DFlash 26.60 vs EAGLE 24.83 tokens/s before omitted work. | A modest differential cost can reverse the ranking. |
+
+![Paired quality uncertainty](figures_20261117/06_quality_intervals.png)
+
+The study uses a single judge pass and first turns truncated at 256 tokens. Compare paired differences, not unmatched raw means. Question-bootstrap intervals do not capture all judge/systematic uncertainty. Typical acceptance is a separate lossy operating point, not distribution-preserving speculative sampling.
+
+![Overhead error budget](figures_20261117/08_overhead_sensitivity.png)
+
+Charging only DFlash about **12.3 extra ms/round**, or **2.67 ms/output token**, ties the current EAGLE projection. This is a one-sided sensitivity, not an estimate of actual controller or KV cost. Both methods need complete accounting.
+
+## 7. Next steps: a bounded, validated configuration evaluator
+
+Keep the [November 3 scope](../../deliverables/dse_framing_20261027/dse_vision_and_roadmap_2026-11-03.md). Lead with the mechanism as the strongest current finding; hardware redesign is an extension, not the promised contribution.
+
+| Priority | Deliverable | Completion criterion | Why it matters |
+|---|---|---|---|
+| P0: Freeze/audit | Manifest: model/tokenizer revisions, complete precision/cache rules, context/shapes, compiler/hardware, provenance, new evaluation split. Pilot: plain/chain/EAGLE/DFlash-tree × BF16/NF4. | Every row has compatible behavior/cost evidence and explicit unknowns. Check whether the proposed chain-k4 N5 compile is still missing. Previously inspected prompts become development data. | Prevents false rankings from incompatible cohorts or quantizers. |
+| P0: Hardware anchor | N1 MVU and N≥2 matrix calibration; representative layout and layer-extrapolation checks. | Sustained feed confirmed, or uncertainty bracket retained. | Separates physical penalty from model/baseline pricing. |
+| P0: Numerical validity | Scale isolation, state commit/rollback, rejection, EOS and cache-boundary tests. | Live paths pass against the declared numerical reference, or failures are localized. A changed quantizer becomes a new target preset needing new quality measurements. | Converts oracle tuning into a candidate exact decoder. |
+| P1: Complete comparison | Draft/verify/carry/selection/control/KV costs; peak live memory; target quality; available energy components. | Auditable table with unknown terms, no silent zeros; uncertainty smaller than a claimed ranking margin. | Establishes feasibility and reliable ordering. |
+| P1: Precision/quality | Measure INT8 acceptance/quality; expand NF4 quality; executable coding/math checks; recollect acceptance after numerical fixes. | Paired evidence supports a predeclared quality tolerance. Typical remains separately labeled. | Determines the feasible precision choices. |
+| P2: Recommendations | Freeze candidates, select on development data, evaluate on genuinely untouched questions and longer/multiturn cases. | Regret vs best feasible tested configuration, uncertainty, infeasible queries and evaluation cost reported. | Tests usefulness beyond retrospective plots. |
+
+Latency and peak memory can form the first complete frontier. Include total energy only with adequate coverage; streamed bytes are not peak storage, and traffic is not energy. Unsupported energy queries remain explicit. Native KIVI and long-context behavior need separate validation from floating-KV results.
+
+Only after those gates: known-bonus forecasting ablation, selected-layer/operator precision, context/KV sensitivity, calibrated overlap, then possibly another accelerator. No paid evaluations are needed just to prepare this presentation.
+
+## 8. Three decisions for the group
+
+1. Who can confirm or measure sustained MVU weight delivery for the exact NF4 layout alongside matrix calibration rows?
+2. Must the first deliverable preserve the existing quantizer exactly, or may it evaluate a new branch-isolated preset with separately measured quality?
+3. Agree on one validated fixed-Sphinx latency/memory/quality comparison and recommendation test before further methods or hardware changes; identify available energy inputs.
+
+**Closing:** “The repo has moved from asking how many tokens we can propose to asking which useful tokens are worth their complete execution cost. The next step is to make that choice valid and testable on a fixed numerical and hardware contract.”
+
+## 9. Revision decisions and deliverables
+
+Changes from the draft: 43 main slides became 24; restored configuration-selection scope; replaced mixed-era leaderboard with compatible November numbers; separated measurements/replay/models/sensitivities; incorporated the new quality pilot and negative results; qualified the claims about multiplication, MVU baseline, INT8 acceptance, software-search saturation and quality equivalence.
+
+- [SLIDES.md](SLIDES.md): timing, speaker notes, transitions, backup slides and anticipated questions.
+- [PRESENTATION.html](PRESENTATION.html): readable outline and slide notes with embedded core images.
+- [FIGURE_CATALOG.md](FIGURE_CATALOG.md), [FIGURE_GALLERY.html](FIGURE_GALLERY.html): all charts in the research/report figure collections, with current/historical/caution labels.
+- [presentation_figure_numbers.csv](presentation_figure_numbers.csv), [presentation_figure_manifest.json](presentation_figure_manifest.json): new plotted values, source paths and hashes.
+- [make_presentation_assets.py](make_presentation_assets.py), [build_presentation_package.py](build_presentation_package.py): local regeneration, no cloud jobs.
+
+Principal evidence: [current-method protocol](../sphinx_vllm_methods_20261113/README.md), [DFlash policy search](../dflash_ddtree_opt_20261112/README.md), [hardware campaign](../fig2_sphinx_calibrated_20261103/README.md), [quality study](../typical_quality_20261117/README.md), [acceptance/correctness audit](../../deliverables/eagle_acceptance_20261013/report.md), [branch analysis](../../deliverables/eagle_branch_analysis_20261014/report.md), [spare rows](../../research2/specmquant_20260929/experiments/spare_rows/README.md), [future features](../../research2/specmquant_20260929/experiments/future_features/README.md), [historical ledger](../../deliverables/research_map_20261027/experiment_ledger.md).
+
+All new quantitative figures are derived from saved repository data. This revision did not run new model evaluations, GPU timing, judge calls, or hardware measurements.

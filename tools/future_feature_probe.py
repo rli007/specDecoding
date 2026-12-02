@@ -20,12 +20,14 @@ from torch.nn import functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.eagle3_search import TARGET, write_json
+from tools.eagle3_search import write_json
+from tools.sd_targets import DEFAULT, TARGETS, get
 from tools.shared_backbone_probe import DraftLinear
 
-DRAFT = 'z-lab/LLaMA3.1-8B-Instruct-DFlash-UltraChat'
-REVISION = 'd3af30def9601abdd10810aba220d692f0e803f0'
-TARGET_REVISION = '0e9e39f249a16976918f6564b8830bc894c89659'
+# The Llama pair, kept under these names; main() takes --target (tools/sd_targets.py).
+LLAMA = TARGETS[DEFAULT]
+TARGET, TARGET_REVISION = LLAMA.target, LLAMA.target_revision
+DRAFT, REVISION = LLAMA.dflash, LLAMA.dflash_revision
 
 
 def split(qid):
@@ -326,23 +328,25 @@ def quantize_sphinx(target, draft, maps, compile_kernel=True):
 SYSTEM_PROMPT = 'You are a helpful assistant.'   # tools/eagle3_search.py --prompt-format system
 
 
-def prompt_ids(tokenizer, question, prompt_format):
-    """user_only: E43's prompts. system: built exactly as tools/eagle3_search.py does by default."""
+def prompt_ids(tokenizer, question, prompt_format, template_kwargs=None):
+    """user_only: E43's prompts. system: built exactly as tools/eagle3_search.py does by default.
+    template_kwargs: the target's extra chat-template arguments (Qwen3: thinking off)."""
+    extra = template_kwargs or {}
     if prompt_format == 'system':
         text = tokenizer.apply_chat_template([{'role': 'system', 'content': SYSTEM_PROMPT},
                                               {'role': 'user', 'content': question}],
-                                             tokenize=False, add_generation_prompt=True)
+                                             tokenize=False, add_generation_prompt=True, **extra)
         return tokenizer(text, add_special_tokens=False, return_tensors='pt').input_ids
     out = tokenizer.apply_chat_template([{'role': 'user', 'content': question}],
-                                        add_generation_prompt=True, return_tensors='pt')
+                                        add_generation_prompt=True, return_tensors='pt', **extra)
     return out['input_ids'] if hasattr(out, 'keys') else out   # transformers 5 returns a BatchEncoding
 
 
 def prepare(target, draft, tokenizer, prompts, directory, max_tokens, limit, quantize='none',
-            prompt_format='user_only', question_ids=None):
+            prompt_format='user_only', question_ids=None, spec=LLAMA):
     directory.mkdir(parents=True, exist_ok=True)
-    manifest = {'target': TARGET, 'target_revision': target.config._commit_hash, 'draft': DRAFT,
-                'draft_revision': REVISION, 'max_tokens': max_tokens, 'limit': limit,
+    manifest = {'target': spec.target, 'target_revision': target.config._commit_hash, 'draft': spec.dflash,
+                'draft_revision': spec.dflash_revision, 'max_tokens': max_tokens, 'limit': limit,
                 'prompts_sha256': hashlib.sha256(prompts.read_bytes()).hexdigest(), 'records': []}
     if quantize != 'none':
         manifest['quantize'] = quantize   # references and features come from the quantized target
@@ -350,6 +354,8 @@ def prepare(target, draft, tokenizer, prompts, directory, max_tokens, limit, qua
         manifest['prompt_format'] = prompt_format
     if question_ids:
         manifest['question_ids'] = sorted(question_ids)
+    if spec.template_kwargs:
+        manifest['template_kwargs'] = spec.template_kwargs
     if (directory/'manifest.json').exists():
         old = json.loads((directory/'manifest.json').read_text())
         if any(old.get(k) != manifest[k] for k in manifest if k != 'records'):
@@ -360,7 +366,7 @@ def prepare(target, draft, tokenizer, prompts, directory, max_tokens, limit, qua
         qid = item['question_id']
         path = directory/f'{qid}.pt'
         if not path.exists():
-            ids = prompt_ids(tokenizer, item['turns'][0], prompt_format).to(target.device)
+            ids = prompt_ids(tokenizer, item['turns'][0], prompt_format, spec.template_kwargs).to(target.device)
             if ids.shape[1] > 1024:
                 raise ValueError('Unexpected long prompt; do not silently truncate it')
             tokens, parts, cache = [], [], None
@@ -374,7 +380,7 @@ def prepare(target, draft, tokenizer, prompts, directory, max_tokens, limit, qua
                     incoming = out.logits[:, -1:].argmax(-1)
                     token = int(incoming.item())
                     tokens.append(token)
-                    if token in (128001, 128009):
+                    if token in spec.stop_ids:
                         break
             record = {'question_id':qid, 'split':split(qid), 'category':item['category'],
                       'prompt_ids':ids[0].tolist(), 'tokens':tokens, 'features':torch.cat(parts, 1)}
@@ -652,22 +658,34 @@ def main():
     parser.add_argument('--prompt-format',choices=('user_only','system'),default='user_only',
                         help="system = EAGLE's default template (system: 'You are a helpful assistant.')")
     parser.add_argument('--question-ids',default='',help='comma list; overrides --limit for prepare')
+    parser.add_argument('--target',choices=sorted(TARGETS),default=DEFAULT,
+                        help='target + DFlash drafter pair from tools/sd_targets.py')
     args = parser.parse_args()
+    spec = get(args.target)
+    if args.phase == 'bank' and spec.key != DEFAULT:
+        raise ValueError("The future bank seeds its mask rows from a Llama reserved token; only the default target is wired")
     torch.manual_seed(17); random.seed(17); torch.set_num_threads(2)
     if not torch.cuda.is_available():
         raise RuntimeError('Use Modal for the 8B experiment; CPU unit tests cover mechanics')
     from transformers import AutoModel, AutoModelForCausalLM, AutoTokenizer
     attention = 'eager' if args.quantize != 'none' else 'sdpa'
-    target = AutoModelForCausalLM.from_pretrained(TARGET, revision=TARGET_REVISION, torch_dtype=torch.bfloat16,
+    target = AutoModelForCausalLM.from_pretrained(spec.target, revision=spec.target_revision, torch_dtype=torch.bfloat16,
                 device_map='cuda', attn_implementation=attention).eval().requires_grad_(False)
-    tokenizer = AutoTokenizer.from_pretrained(TARGET, revision=TARGET_REVISION)
-    draft = AutoModel.from_pretrained(DRAFT, revision=REVISION, trust_remote_code=True,
+    tokenizer = AutoTokenizer.from_pretrained(spec.target, revision=spec.target_revision)
+    draft = AutoModel.from_pretrained(spec.dflash, revision=spec.dflash_revision, trust_remote_code=True,
                 torch_dtype=torch.bfloat16, device_map='cuda', attn_implementation=attention).eval().requires_grad_(False)
+    shape = lambda c: (c.vocab_size, c.hidden_size)
+    if shape(draft.config) != shape(target.config) or draft.config.num_target_layers != target.config.num_hidden_layers:
+        raise ValueError(f'{spec.dflash} was not built for the shape of {spec.target}')
+    manifest_file = args.data/'manifest.json'
+    if manifest_file.exists() and json.loads(manifest_file.read_text()).get('target', TARGET) != spec.target:
+        raise ValueError('The data stage holds references from another target')
     quantization = quantize_sphinx(target, draft, args.quantization_maps) if args.quantize == 'sphinx' else None
     args.output.mkdir(parents=True,exist_ok=True)
     metadata = {'status':'running', 'phase':args.phase, 'precision':'BF16', 'oracle_replay':True,
                 'source_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-                'draft_revision':REVISION,'target_revision':target.config._commit_hash,
+                'target':spec.target,'draft':spec.dflash,
+                'draft_revision':spec.dflash_revision,'target_revision':target.config._commit_hash,
                 'steps':args.steps,'horizon':args.horizon,'configuration':vars(args).copy()}
     import transformers
     metadata.update(torch_version=str(torch.__version__), transformers_version=transformers.__version__,
@@ -682,13 +700,14 @@ def main():
     if args.phase in ('topk', 'prepare_topk'):
         if args.phase == 'prepare_topk':
             prepare(target,draft,tokenizer,args.prompts,args.data,args.max_tokens,args.limit,args.quantize,
-                    args.prompt_format,{int(q) for q in args.question_ids.split(',')} if args.question_ids else None)
+                    args.prompt_format,{int(q) for q in args.question_ids.split(',')} if args.question_ids else None,
+                    spec=spec)
         records = load_records(args.data)
         records = records if args.question_ids else records[:args.limit]
         horizons = [int(h) for h in args.topk_horizons.split(',')]
         started = time.monotonic()
         lists = topk_lists(records,target,draft,horizons,args.topk_k,parts=args.output/'topk_parts')
-        torch.save({'k':args.topk_k,'horizons':horizons,'draft':DRAFT,'draft_revision':REVISION,
+        torch.save({'k':args.topk_k,'horizons':horizons,'draft':spec.dflash,'draft_revision':spec.dflash_revision,
                     'quantize':args.quantize,
                     'data_manifest_sha256':hashlib.sha256((args.data/'manifest.json').read_bytes()).hexdigest(),
                     'records':lists}, args.output/'topk.pt')
@@ -696,7 +715,7 @@ def main():
                         topk_seconds=time.monotonic()-started,
                         data_manifest_sha256=hashlib.sha256((args.data/'manifest.json').read_bytes()).hexdigest())
     elif args.phase == 'prepare':
-        prepare(target,draft,tokenizer,args.prompts,args.data,args.max_tokens,args.limit,args.quantize)
+        prepare(target,draft,tokenizer,args.prompts,args.data,args.max_tokens,args.limit,args.quantize,spec=spec)
         records = load_records(args.data)
         cases = make_cases(records,target,draft,args.horizon,args.data)
         metadata['data_manifest_sha256'] = hashlib.sha256((args.data/'manifest.json').read_bytes()).hexdigest()

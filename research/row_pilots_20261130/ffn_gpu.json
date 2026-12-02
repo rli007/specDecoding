@@ -1,0 +1,181 @@
+{
+  "per_question": {
+    "86": {
+      "teacher_tokens": 160,
+      "metrics": {
+        "original": {
+          "agreement_with_full": 1.0,
+          "agreement_with_sequential": 0.8500000238418579,
+          "teacher_kl": 0.0,
+          "reference_nll": 0.5049686431884766,
+          "text": "The marketplace was a kaleidoscope of colors, a symphony of sounds, and a medley of scents that assaulted the senses and left a lasting impression. As you stepped through the entrance, the aroma of freshly baked naan and roasting spices wafted through the air, mingling with the pungent smell of fresh fish and the sweet scent of exotic flowers. The cacophony of vendors calling out their wares - \"Fresh mangoes! Fresh coconuts! Fresh vegetables!\" - created a dizzying din that was both overwhelming and exhilarating. The sounds of clinking metal and the chatter of haggling customers filled the air, punctuated by the occasional blast of a horn or the clang of a hammer on metal. The vibrant stalls, a riot of colors",
+          "output_tokens": 160,
+          "ended": false
+        },
+        "half": {
+          "agreement_with_full": 0.34375,
+          "agreement_with_sequential": 0.3187499940395355,
+          "teacher_kl": 3.534709930419922,
+          "reference_nll": 4.222969055175781,
+          "text": "**The bustling marketplace**\n\n**The bustling marketplace**\n\n**The bustling market**\n\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**The bustling**\n**the bustling**\n\n**The bustling**\n\n**The bustling**\n\n**the bustling**\n\n**the bustling**\n\n**the bustling**\n\n**the market**\n\n**the market**\n\n**the market**\n\n**the bustling**\n\n**the market**\n\n**the bustling**\n\n**the market**\n\n**the bustling**\n\n**the market**\n\n**the bustling**\n\n**the market**\n\n**the bustling**\n\n**the market**\n\n**the bustling**\n\n**the market**\n\n**the bustling**\n\n**the market**\n\n**",
+          "output_tokens": 160,
+          "ended": false
+        },
+        "paired": {
+          "agreement_with_full": 0.30000001192092896,
+          "agreement_with_sequential": 0.30000001192092896,
+          "teacher_kl": 3.9711387157440186,
+          "reference_nll": 4.670958995819092,
+          "text": "Journal, the 26  of the 202             \n         \n   \n  \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n",
+          "output_tokens": 160,
+          "ended": false
+        }
+      }
+    },
+    "96": {
+      "teacher_tokens": 160,
+      "metrics": {
+        "original": {
+          "agreement_with_full": 1.0,
+          "agreement_with_sequential": 0.9312500357627869,
+          "teacher_kl": 0.0,
+          "reference_nll": 0.29358547925949097,
+          "text": "As a machine learning engineer, I'd be happy to explain language models in a way that's easy to understand.\n\n**What is a language model?**\n\nA language model is a type of machine learning model that's designed to understand and generate human language. It's like a super-smart dictionary that can predict the next word in a sentence, given the context of the previous words. Language models are trained on vast amounts of text data, such as books, articles, and conversations, to learn patterns and relationships between words.\n\n**How is a language model trained?**\n\nLanguage models are typically trained on **unlabeled data**, which means the text data doesn't have any labels or annotations. For example, a dataset of book chapters or articles might not have any explicit labels like \"this sentence is",
+          "output_tokens": 160,
+          "ended": false
+        },
+        "half": {
+          "agreement_with_full": 0.48125001788139343,
+          "agreement_with_sequential": 0.48125001788139343,
+          "teacher_kl": 2.1778383255004883,
+          "reference_nll": 2.5736072063446045,
+          "text": "Language model. That's a simple definition. \nA language model is a machine learning model that is trained using labeled or unlabeled data. \nIn other words, a language model is a machine learning model that is trained using labeled or unlabeled data. \nIn the simplest definition, a language model is a machine learning model that is trained using labeled or unlabeled data. \nIn the simplest definition, a language model is a machine machine that is trained using labeled or un labeled data. \nIn the simplest definition, a language model is a machine learning model that is trained using labeled or un labeled data. \nIn the simplest definition, a language model is a machine learning model that is trained using labeled or un lated data. \nIn the simplest definition, a language",
+          "output_tokens": 160,
+          "ended": false
+        },
+        "paired": {
+          "agreement_with_full": 0.40625,
+          "agreement_with_sequential": 0.40625,
+          "teacher_kl": 2.621737480163574,
+          "reference_nll": 2.982156753540039,
+          "text": "## **What is a language model?**\n\nA language model is a machine that is trained to be a language, such as a machine that is a language, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine, or a machine that is a machine,",
+          "output_tokens": 160,
+          "ended": false
+        }
+      }
+    },
+    "106": {
+      "teacher_tokens": 101,
+      "metrics": {
+        "original": {
+          "agreement_with_full": 1.0,
+          "agreement_with_sequential": 0.9306930303573608,
+          "teacher_kl": 0.0,
+          "reference_nll": 0.2943686842918396,
+          "text": "If the first two statements are true, then the third statement is uncertain.\n\nStatement 1: Oranges cost more than apples.\nStatement 2: Oranges cost less than bananas.\n\nFrom statement 1, we know oranges cost more than apples.\nFrom statement 2, we know oranges cost less than bananas.\n\nWe can't determine the relationship between bananas and apples from the given statements. So, the third statement \"Bananas cost more than apples and bananas cost more than oranges\" is uncertain.",
+          "output_tokens": 101,
+          "ended": true
+        },
+        "half": {
+          "agreement_with_full": 0.6831682920455933,
+          "agreement_with_sequential": 0.6732673048973083,
+          "teacher_kl": 1.2290953397750854,
+          "reference_nll": 1.585647702217102,
+          "text": "If the first two statements are true, then the third statement is true, false, or uncertain.\n`` \nIf the first two statements are true, then the third statement is true, false, or uncertain. \n`` \nIf the first two statements are true, then the third statement is true, false, or uncertain. \n`` \n",
+          "output_tokens": 69,
+          "ended": true
+        },
+        "paired": {
+          "agreement_with_full": 0.6831682920455933,
+          "agreement_with_sequential": 0.6633663177490234,
+          "teacher_kl": 1.5035735368728638,
+          "reference_nll": 1.7791364192962646,
+          "text": "assistant\n1. On the first two statements, the third statement is is that the first two statements are are true, then the third statement is is that the first two statements are are true, then the third statement is that the first two statements are are true, then the third statement is that the first two statements are are true, then the third statement is that the first two are are true, then the third statement is that the first two are are true, then the third statement is that the first two are are true, then the third statement is that the first two are are true, then the third message is that the first two are are true, then the third message is that the first two are are true, then the third message is that the first two are are true, then the",
+          "output_tokens": 160,
+          "ended": false
+        }
+      }
+    },
+    "116": {
+      "teacher_tokens": 160,
+      "metrics": {
+        "original": {
+          "agreement_with_full": 1.0,
+          "agreement_with_sequential": 0.9312500357627869,
+          "teacher_kl": 0.0,
+          "reference_nll": 0.2614426612854004,
+          "text": "We are given two equations:\n\n1. x + y = 4z\n2. xy = 4z^2\n\nWe need to express x - y in terms of z.\n\nFirst, let's try to eliminate y from the first equation. We can do this by rearranging the equation:\n\nx + y = 4z\ny = 4z - x\n\nNow, substitute this expression for y into the second equation:\n\nxy = 4z^2\nx(4z - x) = 4z^2\n\nExpand the equation:\n\n4xz - x^2 = 4z^2\n\nNow, we have an equation with only x and z. Rearrange it to isolate x:\n\n-x^2 + 4xz = 4z^2",
+          "output_tokens": 160,
+          "ended": false
+        },
+        "half": {
+          "agreement_with_full": 0.45000001788139343,
+          "agreement_with_sequential": 0.4437499940395355,
+          "teacher_kl": 2.375171184539795,
+          "reference_nll": 2.800532817840576,
+          "text": "x = y = z\n  = z\n  = z\n  = z\n  = z\n = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = = =",
+          "output_tokens": 160,
+          "ended": false
+        },
+        "paired": {
+          "agreement_with_full": 0.4375,
+          "agreement_with_sequential": 0.42500001192092896,
+          "teacher_kl": 2.2690017223358154,
+          "reference_nll": 2.6998326778411865,
+          "text": "x = 4, x =        ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***",
+          "output_tokens": 160,
+          "ended": false
+        }
+      }
+    },
+    "126": {
+      "teacher_tokens": 160,
+      "metrics": {
+        "original": {
+          "agreement_with_full": 1.0,
+          "agreement_with_sequential": 0.9625000357627869,
+          "teacher_kl": 0.0,
+          "reference_nll": 0.12459473311901093,
+          "text": "**Median of Two Sorted Arrays**\n================================\n\nThe following function finds the median of two sorted arrays of different sizes with O(1) space complexity and O(n) time complexity.\n\n```python\ndef findMedianSortedArrays(nums1, nums2):\n    \"\"\"\n    Find the median of two sorted arrays of different sizes.\n\n    Args:\n        nums1 (list): The first sorted array.\n        nums2 (list): The second sorted array.\n\n    Returns:\n        float: The median of the two arrays.\n    \"\"\"\n    # Merge the two sorted arrays\n    merged = []\n    i, j = 0, 0\n    while i < len(nums1) and j < len(nums2):\n        if nums1[i] < nums2[j]:\n            merged.append(nums1[i])\n",
+          "output_tokens": 160,
+          "ended": false
+        },
+        "half": {
+          "agreement_with_full": 0.6000000238418579,
+          "agreement_with_sequential": 0.612500011920929,
+          "teacher_kl": 1.765098214149475,
+          "reference_nll": 1.8246049880981445,
+          "text": "Given the function, the following solution is to the median of two two different sizes with O(1) space and O(n) time complexity:\n\n## ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **",
+          "output_tokens": 160,
+          "ended": false
+        },
+        "paired": {
+          "agreement_with_full": 0.574999988079071,
+          "agreement_with_sequential": 0.581250011920929,
+          "teacher_kl": 2.105388879776001,
+          "reference_nll": 2.2208094596862793,
+          "text": "## First function\n          ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** ** **",
+          "output_tokens": 160,
+          "ended": false
+        }
+      }
+    }
+  },
+  "gpu_mlp_ms": {
+    "0": {
+      "original": 0.3017932891845703,
+      "half": 0.158854398727417,
+      "paired": 0.17648000717163087
+    },
+    "15": {
+      "original": 0.2821286392211914,
+      "half": 0.15838720321655272,
+      "paired": 0.17454975128173827
+    },
+    "31": {
+      "original": 0.2805926322937012,
+      "half": 0.15928832054138184,
+      "paired": 0.17403776168823243
+    }
+  }
+}

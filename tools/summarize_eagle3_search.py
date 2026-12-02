@@ -7,7 +7,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
-from tools.eagle3_search import TRAIN,HELDOUT,write_json
+from tools.eagle3_search import TARGET,TRAIN,HELDOUT,write_json
 from tools.standard_sd_search import interpolate
 
 
@@ -76,6 +76,9 @@ def summarize(stage,cost_root):
     for path in sorted(Path(stage).glob('*.json')):
         data=json.loads(path.read_text())
         if not isinstance(data,dict) or data.get('status')!='complete' or 'records' not in data:continue
+        # Cost tables and transfer sizes are compiled for the Llama target only (tools/sd_targets.py).
+        if data.get('target',TARGET)!=TARGET:
+            raise ValueError(f"{path} is a {data['target']} trace; the cost tables are for {TARGET} only")
         costs=load_costs(cost_root,data['precision'])
         records=data['records']
         row={'config':data['config'],'precision':data['precision'],

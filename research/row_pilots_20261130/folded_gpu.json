@@ -1,0 +1,284 @@
+{
+  "full_width_layers": [
+    17,
+    6,
+    19,
+    8,
+    18,
+    20
+  ],
+  "calibration": [
+    {
+      "single_validation_nmse": 0.338142067193985,
+      "paired_validation_nmse": 0.3331698775291443,
+      "outputs_using_second_view": 2712
+    },
+    {
+      "single_validation_nmse": 0.24659445881843567,
+      "paired_validation_nmse": 0.24389944970607758,
+      "outputs_using_second_view": 1552
+    },
+    {
+      "single_validation_nmse": 0.31705597043037415,
+      "paired_validation_nmse": 0.31333988904953003,
+      "outputs_using_second_view": 1838
+    },
+    {
+      "single_validation_nmse": 0.2851061224937439,
+      "paired_validation_nmse": 0.2818566560745239,
+      "outputs_using_second_view": 1455
+    },
+    {
+      "single_validation_nmse": 0.3373367190361023,
+      "paired_validation_nmse": 0.33271828293800354,
+      "outputs_using_second_view": 1616
+    },
+    {
+      "single_validation_nmse": 0.36098018288612366,
+      "paired_validation_nmse": 0.35507112741470337,
+      "outputs_using_second_view": 1993
+    },
+    {
+      "single_validation_nmse": 0.3894358277320862,
+      "paired_validation_nmse": 0.38223695755004883,
+      "outputs_using_second_view": 1901
+    },
+    {
+      "single_validation_nmse": 0.3705957531929016,
+      "paired_validation_nmse": 0.36430811882019043,
+      "outputs_using_second_view": 1937
+    },
+    {
+      "single_validation_nmse": 0.3744506239891052,
+      "paired_validation_nmse": 0.36815622448921204,
+      "outputs_using_second_view": 1824
+    },
+    {
+      "single_validation_nmse": 0.35836222767829895,
+      "paired_validation_nmse": 0.3522171676158905,
+      "outputs_using_second_view": 1780
+    },
+    {
+      "single_validation_nmse": 0.35790562629699707,
+      "paired_validation_nmse": 0.351289838552475,
+      "outputs_using_second_view": 1968
+    },
+    {
+      "single_validation_nmse": 0.33542120456695557,
+      "paired_validation_nmse": 0.33065202832221985,
+      "outputs_using_second_view": 1381
+    },
+    {
+      "single_validation_nmse": 0.3257523477077484,
+      "paired_validation_nmse": 0.3211316764354706,
+      "outputs_using_second_view": 1656
+    },
+    {
+      "single_validation_nmse": 0.3514876663684845,
+      "paired_validation_nmse": 0.3446517586708069,
+      "outputs_using_second_view": 1920
+    },
+    {
+      "single_validation_nmse": 0.32849210500717163,
+      "paired_validation_nmse": 0.32450762391090393,
+      "outputs_using_second_view": 1276
+    },
+    {
+      "single_validation_nmse": 0.3585219383239746,
+      "paired_validation_nmse": 0.3516486585140228,
+      "outputs_using_second_view": 1936
+    },
+    {
+      "single_validation_nmse": 0.34320101141929626,
+      "paired_validation_nmse": 0.3364163935184479,
+      "outputs_using_second_view": 1705
+    },
+    {
+      "single_validation_nmse": 0.40981408953666687,
+      "paired_validation_nmse": 0.40145644545555115,
+      "outputs_using_second_view": 1786
+    },
+    {
+      "single_validation_nmse": 0.37442225217819214,
+      "paired_validation_nmse": 0.36677008867263794,
+      "outputs_using_second_view": 1924
+    },
+    {
+      "single_validation_nmse": 0.37501072883605957,
+      "paired_validation_nmse": 0.3686656653881073,
+      "outputs_using_second_view": 1746
+    },
+    {
+      "single_validation_nmse": 0.3717772960662842,
+      "paired_validation_nmse": 0.3667294681072235,
+      "outputs_using_second_view": 1518
+    },
+    {
+      "single_validation_nmse": 0.3576139211654663,
+      "paired_validation_nmse": 0.3528214693069458,
+      "outputs_using_second_view": 1191
+    },
+    {
+      "single_validation_nmse": 0.35421091318130493,
+      "paired_validation_nmse": 0.348527729511261,
+      "outputs_using_second_view": 1556
+    },
+    {
+      "single_validation_nmse": 0.3352946639060974,
+      "paired_validation_nmse": 0.33058059215545654,
+      "outputs_using_second_view": 1235
+    },
+    {
+      "single_validation_nmse": 0.3470412492752075,
+      "paired_validation_nmse": 0.3426322638988495,
+      "outputs_using_second_view": 1287
+    },
+    {
+      "single_validation_nmse": 0.3446229100227356,
+      "paired_validation_nmse": 0.34075894951820374,
+      "outputs_using_second_view": 1043
+    },
+    {
+      "single_validation_nmse": 0.3229176700115204,
+      "paired_validation_nmse": 0.31977590918540955,
+      "outputs_using_second_view": 973
+    },
+    {
+      "single_validation_nmse": 0.27935388684272766,
+      "paired_validation_nmse": 0.2766972780227661,
+      "outputs_using_second_view": 841
+    },
+    {
+      "single_validation_nmse": 0.24281781911849976,
+      "paired_validation_nmse": 0.2407325953245163,
+      "outputs_using_second_view": 806
+    },
+    {
+      "single_validation_nmse": 0.23063848912715912,
+      "paired_validation_nmse": 0.22785456478595734,
+      "outputs_using_second_view": 977
+    },
+    {
+      "single_validation_nmse": 0.13196402788162231,
+      "paired_validation_nmse": 0.12924852967262268,
+      "outputs_using_second_view": 1391
+    },
+    {
+      "single_validation_nmse": 0.04187598451972008,
+      "paired_validation_nmse": 0.04030086472630501,
+      "outputs_using_second_view": 2238
+    }
+  ],
+  "questions": {
+    "86": {
+      "paired": {
+        "teacher_tokens": 160,
+        "agreement": 0.34375,
+        "teacher_kl": 3.0897533893585205,
+        "reference_nll": 3.793668270111084,
+        "text": "The marketplace was a vibrant and bustling place, with a variety of sensory details that created a unique experience for the senses. The sounds of the marketplace, such as the smell of the vendors and the visual elements of the different cultures, created a unique experience for the senses. The smells of the marketplace, such as the different types of food and the various types of food, created a unique experience for the senses. The visual elements of the different cultures, such as the various types of food and the different types of food, created a unique experience for the senses.",
+        "output_tokens": 113,
+        "ended": true,
+        "replay_rounds": 33
+      },
+      "half": {
+        "teacher_tokens": 160,
+        "agreement": 0.38750001788139343,
+        "teacher_kl": 3.357834577560425,
+        "reference_nll": 4.06262731552124,
+        "text": "The bustling marketplace was a hub of activity, a place of vibrant sounds and smells. The air was filled with the sweet fragrance of the perfumes, the perfumes that perfumed the perfumes. The perfumes that perfumed the perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perfumes perf",
+        "output_tokens": 160,
+        "ended": false,
+        "replay_rounds": 33
+      }
+    },
+    "96": {
+      "paired": {
+        "teacher_tokens": 160,
+        "agreement": 0.4937500059604645,
+        "teacher_kl": 1.930588722229004,
+        "reference_nll": 2.3311192989349365,
+        "text": "A language model is a type of machine learning that refers to a specific type of machine learning. It is a type of machine learning that is used to create a specific type of machine learning. The language model is a type of machine learning that is used to create a specific type of machine learning.\n\nThe language model is a type of machine learning that is used to create a specific type of machine learning. It is a type of machine learning that is used to create a specific type of machine learning.\n\nThe language model is a type of machine learning that is used to create a specific type of machine learning. It is a type of machine learning that is used to create a specific type of machine learning.\n\nThe language model is a type of machine learning that is used to create a specific type of machine learning.",
+        "output_tokens": 160,
+        "ended": false,
+        "replay_rounds": 26
+      },
+      "half": {
+        "teacher_tokens": 160,
+        "agreement": 0.48750001192092896,
+        "teacher_kl": 2.0755670070648193,
+        "reference_nll": 2.460993528366089,
+        "text": "This is a question about the type of a language model. The answer is a language model.",
+        "output_tokens": 20,
+        "ended": true,
+        "replay_rounds": 9
+      }
+    },
+    "106": {
+      "paired": {
+        "teacher_tokens": 101,
+        "agreement": 0.7821782231330872,
+        "teacher_kl": 0.9657805562019348,
+        "reference_nll": 1.1545215845108032,
+        "text": "The third statement may be true, false, or uncertain.\nThe third statement may be true, false, or uncertain.\nThe third statement may be true, false, or uncertain.",
+        "output_tokens": 37,
+        "ended": true,
+        "replay_rounds": 12
+      },
+      "half": {
+        "teacher_tokens": 101,
+        "agreement": 0.7425742745399475,
+        "teacher_kl": 1.1000124216079712,
+        "reference_nll": 1.2163389921188354,
+        "text": "The assistant is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a machine that is a.",
+        "output_tokens": 142,
+        "ended": true,
+        "replay_rounds": 23
+      }
+    },
+    "116": {
+      "paired": {
+        "teacher_tokens": 160,
+        "agreement": 0.675000011920929,
+        "teacher_kl": 0.8669232726097107,
+        "reference_nll": 1.1659982204437256,
+        "text": "The given equations are:\nx + y = 4z\nx + y = 4z^2\n\nWe have to find the value of x + y in the given equations.\nThe value of x + y is not equal to 4z and 4z^2.\nThe value of x + y is not equal to 4z and 4z^2.\nThe value of x + y is not equal to 4z and 4z^2.\nThe value of x + y is not equal to 4z and 4z^2.\nThe value of x + y is not equal to 4z and 4z^2.\nThe value of x + y is not equal to 4z and 4z^2.\nThe value",
+        "output_tokens": 160,
+        "ended": false,
+        "replay_rounds": 31
+      },
+      "half": {
+        "teacher_tokens": 160,
+        "agreement": 0.675000011920929,
+        "teacher_kl": 0.958282470703125,
+        "reference_nll": 1.3094842433929443,
+        "text": "A \u00d7 B \u00d7 C = 4 \u00d7 C, A \u00d7 B \u00d7 C = 4 \u00d7 C, x/y = 4z, x*y = 4z^2, express x-y in z",
+        "output_tokens": 44,
+        "ended": true,
+        "replay_rounds": 16
+      }
+    },
+    "126": {
+      "paired": {
+        "teacher_tokens": 160,
+        "agreement": 0.75,
+        "teacher_kl": 1.029241919517517,
+        "reference_nll": 1.0691125392913818,
+        "text": "The function to find the median of two arrays is:\n- A function to find the median of two arrays is:\n  A function to find the median of two arrays is:\n    A function to find the median of two arrays is:\n      A function to find the median of two arrays is:\n        A function to find the median of two arrays is:\n          A function to find the median of two arrays is:\n            A function to find the median of two arrays is:\n              A function to find the median of two arrays is:\n                A function to find the median of two arrays is:\n                  A function to find the median of two arrays is:\n            A function to find the median of two arrays is:\n              A function to find the median of two arrays is:\n                A function to find",
+        "output_tokens": 160,
+        "ended": false,
+        "replay_rounds": 31
+      },
+      "half": {
+        "teacher_tokens": 160,
+        "agreement": 0.800000011920929,
+        "teacher_kl": 0.822618305683136,
+        "reference_nll": 0.8539718389511108,
+        "text": "The given code is a representation of the median of two sorted arrays of different sizes with O(1) space complexity and O(n) time complexity.\n\nThe median of two sorted arrays of different sizes is a representation of the median of two sorted arrays of different sizes with O(1) space complexity and O(n) time complexity.\n\nThe median of two sorted arrays of different sizes is a representation of the median of two sorted arrays of different sizes with O(1) space complexity and O(n) time complexity.\n\nThe median of two sorted arrays of different sizes is a representation of the median of two sorted arrays of different sizes with O(1) space complexity and O(n) time complexity.\n\nThe median of two sorted arrays of different sizes is a representation of the median of two sorted arrays of different sizes",
+        "output_tokens": 160,
+        "ended": false,
+        "replay_rounds": 24
+      }
+    }
+  }
+}

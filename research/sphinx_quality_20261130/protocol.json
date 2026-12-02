@@ -1,0 +1,31 @@
+{
+  "test": [
+    89,
+    97,
+    107,
+    119,
+    127
+  ],
+  "fit_last_digits": [
+    1,
+    3,
+    4,
+    8
+  ],
+  "validation_last_digit": 5,
+  "depth_removed": 8,
+  "rank": 64,
+  "generation_cap": 384,
+  "matched_prefix_cap": 160,
+  "target_relative_throughput": 1.2,
+  "quality_screen": {
+    "89": "Four distinct coherent bioenergy headlines addressing ethics and avoiding unsupported specific discoveries.",
+    "97": "Explains probability in accessible terms and gives a correct numerical example.",
+    "107": "Identifies A as C's grandfather.",
+    "119": "Gives the final total of 280 dollars.",
+    "127": "Produces a runnable Boyer-Moore majority-vote function passing fixed integer-array tests."
+  },
+  "pilot_pass": "At least as many rubric passes as the original, no newly failed original pass, and at least 1.2x matched-prefix projected throughput. Report total answer times and censoring separately.",
+  "removed_ffns": 13,
+  "ffn_count_selection": "Smallest whole number giving at least 24% throughput headroom at unchanged yield in the matched compile. Chosen before any FFN quality results."
+}

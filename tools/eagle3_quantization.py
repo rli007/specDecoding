@@ -134,7 +134,9 @@ class AttentionTorch:
 def install(module, quantizer, activation='int6', weight='nf4_6', attention='int6', head='int6'):
     """Quantize ``module`` in place: ``weight`` for every Linear weight;
     ``activation`` on every Linear input except the ``head`` kind on lm_head;
-    ``attention`` on both operands of the two attention matmuls.
+    ``attention`` on both operands of the two attention matmuls, whether they
+    sit in the attention module's forward (Llama, the EAGLE drafter) or in a
+    module-level ``eager_attention_forward`` it calls (Qwen3).
     ``activation=None`` quantizes weights only."""
     counts = {'linears':0,'attention_modules':0,'weight_elements':0}
     _, _, qmax, scale_name, _, uses_global = KINDS[weight]
@@ -157,6 +159,16 @@ def install(module, quantizer, activation='int6', weight='nf4_6', attention='int
             original = child.forward.__func__
             namespace = dict(original.__globals__)
             namespace['torch'] = AttentionTorch(quantizer, attention)
+            # Qwen3-style attention keeps both matmuls in a module-level helper, where
+            # the override above cannot reach them: re-bind the helper as well. One a
+            # caller already patched (future_feature_probe.quantize_sphinx) is kept.
+            helper = namespace.get('eager_attention_forward')
+            if isinstance(helper, types.FunctionType) and not isinstance(
+                    helper.__globals__.get('torch'), AttentionTorch):
+                rebound = types.FunctionType(helper.__code__, {**helper.__globals__, 'torch': namespace['torch']},
+                                             helper.__name__, helper.__defaults__, helper.__closure__)
+                rebound.__kwdefaults__ = helper.__kwdefaults__
+                namespace['eager_attention_forward'] = rebound
             replacement = types.FunctionType(original.__code__, namespace, original.__name__,
                                              original.__defaults__, original.__closure__)
             replacement.__kwdefaults__ = original.__kwdefaults__

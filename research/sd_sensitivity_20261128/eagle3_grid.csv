@@ -1,0 +1,93 @@
+method,knob,value,precision,gb_s,N,depth,width,block,tokens_per_round,verify_ms,draft_ms,round_ms,plain_ms,speedup,vs_baseline,vs_baseline_ci95,questions,rounds_scored,estimator,flag
+EAGLE-3,grid,,nf4,64,24,5,6,,4.3026,139.9726,38.2869,178.2595,77.6144,1.8734,,,12,423,exact free-run replay,
+EAGLE-3,grid,,nf4,64,28,5,6,,4.375,141.3132,38.2869,179.6,77.6144,1.8907,,,12,416,exact free-run replay,target interp 24-30
+EAGLE-3,grid,,nf4,64,30,5,6,,4.375,141.9834,38.2869,180.2703,77.6144,1.8836,,,12,416,exact free-run replay,
+EAGLE-3,grid,,nf4,64,30,5,10,,4.3961,141.9834,38.5946,180.578,77.6144,1.8895,,,12,414,exact free-run replay,
+EAGLE-3,grid,,nf4,64,32,3,10,,3.8972,142.6319,25.6462,168.2781,77.6144,1.7975,,,12,467,exact free-run replay,
+EAGLE-3,grid,,nf4,64,32,5,10,,4.4608,142.6319,38.5946,181.2265,77.6144,1.9104,,,12,408,exact free-run replay,
+EAGLE-3,grid,,nf4,64,32,7,10,,4.596,142.6319,51.5429,194.1748,77.6144,1.8371,,,12,396,exact free-run replay,
+EAGLE-3,grid,,nf4,64,32,9,10,,4.6193,142.6319,64.4912,207.1231,77.6144,1.731,,,12,394,exact free-run replay,
+EAGLE-3,grid,,nf4,64,40,5,6,,4.4938,145.2733,38.2869,183.5602,77.6144,1.9001,,,12,405,exact free-run replay,
+EAGLE-3,grid,,nf4,64,40,5,10,,4.55,145.2733,38.5946,183.8679,77.6144,1.9206,,,12,400,exact free-run replay,
+EAGLE-3,grid,,nf4,64,48,3,10,,4.0,147.9316,25.6462,173.5779,77.6144,1.7886,,,12,455,exact free-run replay,target interp 40-50
+EAGLE-3,grid,,nf4,64,48,5,10,,4.6193,147.9316,38.5946,186.5262,77.6144,1.9221,,,12,394,exact free-run replay,target interp 40-50
+EAGLE-3,grid,,nf4,64,48,7,10,,4.8404,147.9316,51.5429,199.4745,77.6144,1.8834,,,12,376,exact free-run replay,target interp 40-50
+EAGLE-3,grid,,nf4,64,48,9,10,,4.9057,147.9316,64.4912,212.4228,77.6144,1.7924,,,12,371,exact free-run replay,target interp 40-50
+EAGLE-3,grid,,nf4,64,50,5,6,,4.5729,148.5962,38.2869,186.8831,77.6144,1.8992,,,12,398,exact free-run replay,
+EAGLE-3,grid,,nf4,64,50,5,10,,4.631,148.5962,38.5946,187.1908,77.6144,1.9202,,,12,393,exact free-run replay,
+EAGLE-3,grid,,nf4,64,60,5,6,,4.6429,151.8871,38.2869,190.174,77.6144,1.8949,,,12,392,exact free-run replay,
+EAGLE-3,grid,,nf4,64,60,5,10,,4.7028,151.8871,38.5946,190.4817,77.6144,1.9162,,,12,387,exact free-run replay,
+EAGLE-3,grid,,nf4,64,64,3,10,,4.127,153.4803,25.6462,179.1265,77.6144,1.7882,,,12,441,exact free-run replay,
+EAGLE-3,grid,,nf4,64,64,5,10,,4.7396,153.4803,38.5946,192.0749,77.6144,1.9152,,,12,384,exact free-run replay,
+EAGLE-3,grid,,nf4,64,64,7,10,,5.0276,153.4803,51.5429,205.0232,77.6144,1.9033,,,12,362,exact free-run replay,
+EAGLE-3,grid,,nf4,64,64,9,10,,5.0556,153.4803,64.4912,217.9715,77.6144,1.8002,,,12,360,exact free-run replay,
+EAGLE-3,grid,,nf4,32,24,5,6,,4.3026,163.3162,43.5349,206.8511,148.0155,3.0788,,,12,423,exact free-run replay,frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,nf4,32,28,5,6,,4.375,166.5188,43.5349,210.0537,148.0155,3.0829,,,12,416,exact free-run replay,target interp 24-32; frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,nf4,32,30,5,6,,4.375,168.1201,43.5349,211.655,148.0155,3.0595,,,12,416,exact free-run replay,target interp 24-32; frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,nf4,32,30,5,10,,4.3961,168.1201,43.8736,211.9937,148.0155,3.0694,,,12,414,exact free-run replay,target interp 24-32
+EAGLE-3,grid,,nf4,32,32,3,10,,3.8972,169.7214,29.4554,199.1768,148.0155,2.8962,,,12,467,exact free-run replay,
+EAGLE-3,grid,,nf4,32,32,5,10,,4.4608,169.7214,43.8736,213.595,148.0155,3.0912,,,12,408,exact free-run replay,
+EAGLE-3,grid,,nf4,32,32,7,10,,4.596,169.7214,58.2918,228.0131,148.0155,2.9835,,,12,396,exact free-run replay,
+EAGLE-3,grid,,nf4,32,32,9,10,,4.6193,169.7214,72.71,242.4313,148.0155,2.8203,,,12,394,exact free-run replay,
+EAGLE-3,grid,,nf4,32,40,5,6,,4.4938,176.7952,43.5349,220.3301,148.0155,3.0189,,,12,405,exact free-run replay,target interp 32-60; frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,nf4,32,40,5,10,,4.55,176.7952,43.8736,220.6688,148.0155,3.052,,,12,400,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,nf4,32,48,3,10,,4.0,183.869,29.4554,213.3244,148.0155,2.7754,,,12,455,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,nf4,32,48,5,10,,4.6193,183.869,43.8736,227.7426,148.0155,3.0022,,,12,394,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,nf4,32,48,7,10,,4.8404,183.869,58.2918,242.1608,148.0155,2.9586,,,12,376,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,nf4,32,48,9,10,,4.9057,183.869,72.71,256.5789,148.0155,2.83,,,12,371,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,nf4,32,50,5,6,,4.5729,185.6374,43.5349,229.1723,148.0155,2.9535,,,12,398,exact free-run replay,target interp 32-60; frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,nf4,32,50,5,10,,4.631,185.6374,43.8736,229.511,148.0155,2.9866,,,12,393,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,nf4,32,60,5,6,,4.6429,194.4797,43.5349,238.0146,148.0155,2.8873,,,12,392,exact free-run replay,frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,nf4,32,60,5,10,,4.7028,194.4797,43.8736,238.3533,148.0155,2.9204,,,12,387,exact free-run replay,
+EAGLE-3,grid,,nf4,32,64,3,10,,4.127,197.948,29.4554,227.4034,148.0155,2.6862,,,12,441,exact free-run replay,
+EAGLE-3,grid,,nf4,32,64,5,10,,4.7396,197.948,43.8736,241.8216,148.0155,2.901,,,12,384,exact free-run replay,
+EAGLE-3,grid,,nf4,32,64,7,10,,5.0276,197.948,58.2918,256.2398,148.0155,2.9042,,,12,362,exact free-run replay,
+EAGLE-3,grid,,nf4,32,64,9,10,,5.0556,197.948,72.71,270.6579,148.0155,2.7647,,,12,360,exact free-run replay,
+EAGLE-3,grid,,bf16,64,24,5,6,,4.325,265.2473,76.6364,341.8837,261.6952,3.3106,,,6,160,exact free-run replay,
+EAGLE-3,grid,,bf16,64,28,5,6,,4.325,267.3096,76.6364,343.946,261.6952,3.2907,,,6,160,exact free-run replay,target interp 24-30
+EAGLE-3,grid,,bf16,64,30,5,6,,4.3522,268.3407,76.6364,344.9771,261.6952,3.3015,,,6,159,exact free-run replay,
+EAGLE-3,grid,,bf16,64,30,5,10,,4.4645,268.3407,77.1259,345.4666,261.6952,3.3819,,,6,155,exact free-run replay,
+EAGLE-3,grid,,bf16,64,32,3,10,,3.9318,269.3882,51.9211,321.3093,261.6952,3.2023,,,6,176,exact free-run replay,
+EAGLE-3,grid,,bf16,64,32,5,3,,4.2716,269.3882,76.2675,345.6556,261.6952,3.234,,,6,162,exact free-run replay,frontier cost: linear in width from the K=4/6/10 compiles (no compile below 4 rows; a 1-row pass may be cheaper)
+EAGLE-3,grid,,bf16,64,32,5,4,,4.3797,269.3882,76.3901,345.7783,261.6952,3.3147,,,6,158,exact free-run replay,
+EAGLE-3,grid,,bf16,64,32,5,10,,4.4645,269.3882,77.1259,346.5141,261.6952,3.3717,,,6,155,exact free-run replay,
+EAGLE-3,grid,,bf16,64,32,7,10,,4.6133,269.3882,102.3307,371.7189,261.6952,3.2478,,,6,150,exact free-run replay,
+EAGLE-3,grid,,bf16,64,32,9,10,,4.6757,269.3882,127.5356,396.9237,261.6952,3.0827,,,6,148,exact free-run replay,
+EAGLE-3,grid,,bf16,64,40,5,6,,4.4935,273.4981,76.6364,350.1345,261.6952,3.3585,,,6,154,exact free-run replay,
+EAGLE-3,grid,,bf16,64,40,5,10,,4.5526,273.4981,77.1259,350.6241,261.6952,3.3979,,,6,152,exact free-run replay,
+EAGLE-3,grid,,bf16,64,48,3,10,,4.0706,278.0316,51.9211,329.9526,261.6952,3.2285,,,6,170,exact free-run replay,target interp 40-50
+EAGLE-3,grid,,bf16,64,48,5,10,,4.7075,278.0316,77.1259,355.1575,261.6952,3.4687,,,6,147,exact free-run replay,target interp 40-50
+EAGLE-3,grid,,bf16,64,48,7,10,,4.8392,278.0316,102.3307,380.3623,261.6952,3.3294,,,6,143,exact free-run replay,target interp 40-50
+EAGLE-3,grid,,bf16,64,48,9,10,,4.9784,278.0316,127.5356,405.5671,261.6952,3.2124,,,6,139,exact free-run replay,target interp 40-50
+EAGLE-3,grid,,bf16,64,50,5,6,,4.5828,279.1649,76.6364,355.8013,261.6952,3.3707,,,6,151,exact free-run replay,
+EAGLE-3,grid,,bf16,64,50,5,10,,4.7075,279.1649,77.1259,356.2908,261.6952,3.4576,,,6,147,exact free-run replay,
+EAGLE-3,grid,,bf16,64,60,5,6,,4.6757,283.287,76.6364,359.9234,261.6952,3.3996,,,6,148,exact free-run replay,
+EAGLE-3,grid,,bf16,64,60,5,10,,4.7724,283.287,77.1259,360.4129,261.6952,3.4652,,,6,145,exact free-run replay,
+EAGLE-3,grid,,bf16,64,64,3,10,,4.119,285.6624,51.9211,337.5835,261.6952,3.1931,,,6,168,exact free-run replay,
+EAGLE-3,grid,,bf16,64,64,5,10,,4.7397,285.6624,77.1259,362.7883,261.6952,3.419,,,6,146,exact free-run replay,
+EAGLE-3,grid,,bf16,64,64,7,10,,5.0145,285.6624,102.3307,387.9931,261.6952,3.3822,,,6,138,exact free-run replay,
+EAGLE-3,grid,,bf16,64,64,9,10,,5.1642,285.6624,127.5356,413.198,261.6952,3.2707,,,6,134,exact free-run replay,
+EAGLE-3,grid,,bf16,32,24,5,6,,4.325,516.3205,150.095,666.4155,519.5122,3.3716,,,6,160,exact free-run replay,frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,bf16,32,28,5,6,,4.325,520.6918,150.095,670.7868,519.5122,3.3496,,,6,160,exact free-run replay,target interp 24-32; frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,bf16,32,30,5,6,,4.3522,522.8775,150.095,672.9725,519.5122,3.3598,,,6,159,exact free-run replay,target interp 24-32; frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,bf16,32,30,5,10,,4.4645,522.8775,151.0555,673.933,519.5122,3.4415,,,6,155,exact free-run replay,target interp 24-32
+EAGLE-3,grid,,bf16,32,32,3,10,,3.9318,525.0632,101.7044,626.7676,519.5122,3.259,,,6,176,exact free-run replay,
+EAGLE-3,grid,,bf16,32,32,5,3,,4.2716,525.0632,149.3746,674.4378,519.5122,3.2904,,,6,162,exact free-run replay,frontier cost: linear in width from the K=4/6/10 compiles (no compile below 4 rows; a 1-row pass may be cheaper)
+EAGLE-3,grid,,bf16,32,32,5,4,,4.3797,525.0632,149.6148,674.6779,519.5122,3.3725,,,6,158,exact free-run replay,frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,bf16,32,32,5,10,,4.4645,525.0632,151.0555,676.1187,519.5122,3.4304,,,6,155,exact free-run replay,
+EAGLE-3,grid,,bf16,32,32,7,10,,4.6133,525.0632,200.4065,725.4697,519.5122,3.3036,,,6,150,exact free-run replay,
+EAGLE-3,grid,,bf16,32,32,9,10,,4.6757,525.0632,249.7576,774.8208,519.5122,3.135,,,6,148,exact free-run replay,
+EAGLE-3,grid,,bf16,32,40,5,6,,4.4935,534.2764,150.095,684.3714,519.5122,3.4111,,,6,154,exact free-run replay,target interp 32-60; frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,bf16,32,40,5,10,,4.5526,534.2764,151.0555,685.3319,519.5122,3.4511,,,6,152,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,bf16,32,48,3,10,,4.0706,543.4896,101.7044,645.1941,519.5122,3.2776,,,6,170,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,bf16,32,48,5,10,,4.7075,543.4896,151.0555,694.5451,519.5122,3.5211,,,6,147,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,bf16,32,48,7,10,,4.8392,543.4896,200.4065,743.8962,519.5122,3.3795,,,6,143,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,bf16,32,48,9,10,,4.9784,543.4896,249.7576,793.2473,519.5122,3.2605,,,6,139,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,bf16,32,50,5,6,,4.5828,545.793,150.095,695.8879,519.5122,3.4213,,,6,151,exact free-run replay,target interp 32-60; frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,bf16,32,50,5,10,,4.7075,545.793,151.0555,696.8484,519.5122,3.5095,,,6,147,exact free-run replay,target interp 32-60
+EAGLE-3,grid,,bf16,32,60,5,6,,4.6757,557.3095,150.095,707.4045,519.5122,3.4338,,,6,148,exact free-run replay,frontier cost: linear in width from the K=4/6/10 compiles
+EAGLE-3,grid,,bf16,32,60,5,10,,4.7724,557.3095,151.0555,708.365,519.5122,3.5001,,,6,145,exact free-run replay,
+EAGLE-3,grid,,bf16,32,64,3,10,,4.119,567.857,101.7044,669.5614,519.5122,3.196,,,6,168,exact free-run replay,
+EAGLE-3,grid,,bf16,32,64,5,10,,4.7397,567.857,151.0555,718.9125,519.5122,3.4251,,,6,146,exact free-run replay,
+EAGLE-3,grid,,bf16,32,64,7,10,,5.0145,567.857,200.4065,768.2635,519.5122,3.3909,,,6,138,exact free-run replay,
+EAGLE-3,grid,,bf16,32,64,9,10,,5.1642,567.857,249.7576,817.6146,519.5122,3.2813,,,6,134,exact free-run replay,

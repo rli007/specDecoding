@@ -62,11 +62,14 @@ def fold_of(q):
 
 # --------------------------------------------------------------------------- data
 
-def load_records(paths):
+def load_records(paths, drafter=None):
+    """``drafter``: require every file to hold top-k lists from this DFlash checkpoint."""
     import torch
     records = {}
     for path in paths:
         data = torch.load(path, weights_only=True)
+        if drafter and data.get('draft', drafter) != drafter:
+            raise ValueError(f"{path} holds top-k lists from {data['draft']}, not {drafter}")
         for q, e in data['records'].items():
             r = records.setdefault(int(q), {'tokens': e['tokens'], 'split': e['split'], 'h': {}})
             assert r['tokens'] == e['tokens'], f'reference mismatch for q{q} in {path}'
@@ -355,7 +358,11 @@ def main():
                     help='draft only over token ids < cap (needs dflash_block_<p>_b<block>_c5_v<cap> compiles)')
     args = ap.parse_args()
     started = time.monotonic()
-    records = load_records([p for p in args.topk if p.exists()])
+    # Every cost table below is compiled for the Llama-3.1-8B target and its drafter;
+    # another target's top-k lists (tools/sd_targets.py) must not be priced with them.
+    sys.path.insert(0, str(ROOT))
+    from tools.sd_targets import DEFAULT, TARGETS
+    records = load_records([p for p in args.topk if p.exists()], drafter=TARGETS[DEFAULT].dflash)
     if args.vocab_cap:
         cap_vocab(records, args.vocab_cap)
     qids = sorted(records)

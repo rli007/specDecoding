@@ -1,0 +1,45 @@
+{
+  "hardware": {
+    "pe_array_size": [
+      64,
+      64
+    ],
+    "vector_unit_width": 128,
+    "matrix_vector_unit_width": 128,
+    "accumulator_width": null,
+    "frequency": 1.0,
+    "input_buffer_size": 512,
+    "weight_buffer_size": 1152,
+    "accum_buffer_size": 512,
+    "double_buffered_accum_buffer": true,
+    "scratchpad_size": 2097152,
+    "scratchpad_offset": 0,
+    "num_banks": 16,
+    "bank_width": 128,
+    "double_buffered_l2": true,
+    "dram_size": 16.0,
+    "dram_bandwidth": 32.0,
+    "dram_access_latency": 100.0,
+    "dram_energy_per_bit": 6.25
+  },
+  "kernels": [
+    {
+      "kernel": "model_model_layers_0_mlp_gate_proj_fused",
+      "span": 521883,
+      "read_bytes": 15240192,
+      "write_bytes": 688128
+    },
+    {
+      "kernel": "model_model_layers_0_mlp_up_proj_fused",
+      "span": 533601,
+      "read_bytes": 15928320,
+      "write_bytes": 177408
+    },
+    {
+      "kernel": "model_model_layers_0_mlp_down_proj_fused",
+      "span": 536328,
+      "read_bytes": 15886848,
+      "write_bytes": 393216
+    }
+  ]
+}

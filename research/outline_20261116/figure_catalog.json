@@ -1,0 +1,1502 @@
+{
+  "charts": [
+    {
+      "number": 1,
+      "path": "research/outline_20261116/figures_20261117/01_current_comparison.png",
+      "relative_path": "figures_20261117/01_current_comparison.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: compare cost per output token; avoids ranking by acceptance alone.",
+      "caution": "16 shared MT-Bench first turns, <=160 tokens, user-only template; oracle replay + Voyager db08440. Each method uses its in-sample best tested shape. NF4 acceptance is fake-quant measured; no controller, tree build, or KV gather. These are projections, not chip timings.",
+      "companions": [
+        "figures_20261117/01_current_comparison.svg"
+      ],
+      "sha256": "28d6231cef9892d4af0c5321c2bac5a7dc8caabea5557d808f333622f35d76f6"
+    },
+    {
+      "number": 2,
+      "path": "research/outline_20261116/figures_20261117/02_factor_decomposition.png",
+      "relative_path": "figures_20261117/02_factor_decomposition.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: separate acceptance, baseline, and round-cost contributions.",
+      "caution": "Exact algebra at a FIXED block-13, 40-row DFlash tree; intermediate points are accounting substitutions, not measured configurations or causal ablations. S = accepted tokens x plain ms / round ms. Same 16 prompts; each precision uses its own reference. Cost omissions are unchanged.",
+      "companions": [
+        "figures_20261117/02_factor_decomposition.svg"
+      ],
+      "sha256": "0778ad8e974a3bf7e60f298ae12a6e6f9630ffce75d96ae26aa8a631b9d83d57"
+    },
+    {
+      "number": 3,
+      "path": "research/outline_20261116/figures_20261117/03_absolute_vs_relative.png",
+      "relative_path": "figures_20261117/03_absolute_vs_relative.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: prevent misleading comparisons across different baselines.",
+      "caution": "DFlash block 13 + DDTree, best tested size on each basis; 16 prompts, oracle acceptance. INT8* borrows BF16 acceptance; 2x feed* is hypothetical, not RTL-calibrated. NF4 32 GB/s is slower in absolute terms despite its larger speculative multiplier. No end-to-end overhead.",
+      "companions": [
+        "figures_20261117/03_absolute_vs_relative.svg"
+      ],
+      "sha256": "bebaebb1da29ac6a703eccb8450f77836a1baab140fbd89e3e784ea093d62e94"
+    },
+    {
+      "number": 4,
+      "path": "research/outline_20261116/figures_20261117/04_tree_budget.png",
+      "relative_path": "figures_20261117/04_tree_budget.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: hardware-aware tree selection.",
+      "caution": "Fixed block 13; same 16 prompts. BF16/64 chooses N=56; NF4/64 N=40; NF4/32 and hypothetical 2x feed N=24. Stars are in-sample maxima among saved candidates, not statistically established unique optima. NF4 acceptance is fake-quant oracle replay. Overlapping acceptance curves are intentional.",
+      "companions": [
+        "figures_20261117/04_tree_budget.svg"
+      ],
+      "sha256": "d3a3850ee637d484e43438f157b16b4f9806793005871e6bc8244aa7f2e24ac4"
+    },
+    {
+      "number": 5,
+      "path": "research/outline_20261116/figures_20261117/05_negative_experiments.png",
+      "relative_path": "figures_20261117/05_negative_experiments.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: include negative results and the lessons they support.",
+      "caution": "Separate studies: left, 12 quantized-reference prompts on the September 32 GB/s / vector64 basis (oracle, controller allowance included); right, BF16 proposal replay, 16 held-out prompts, 509 training cases. Do not compare absolute values across panels. Small adaptation studies do not disprove pretrained forecasting methods.",
+      "companions": [
+        "figures_20261117/05_negative_experiments.svg"
+      ],
+      "sha256": "9a624def73de7699ab6c65a153298f07cebc82435462d14ecf390138f193d978"
+    },
+    {
+      "number": 6,
+      "path": "research/outline_20261116/figures_20261117/06_quality_intervals.png",
+      "relative_path": "figures_20261117/06_quality_intervals.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: quality uncertainty and distinct numerical references.",
+      "caution": "Saved Nov 17 judgments, GPT-4o-2024-08-06; one pass, first turns truncated at 256 tokens. Intervals resample questions, not judge repetitions. NF4 has only two questions/category. BF16 typical N64 coding: -1.9 [-3.4,-0.5], exploratory among eight categories. Neither zero-crossing intervals nor similar means prove no loss.",
+      "companions": [
+        "figures_20261117/06_quality_intervals.svg"
+      ],
+      "sha256": "de03b97b8caa9a6b4469705e5a2a45f5af653ae9f64fad350cb9253114b4f7e4"
+    },
+    {
+      "number": 7,
+      "path": "research/outline_20261116/figures_20261117/07_mvu_sensitivity.png",
+      "relative_path": "figures_20261117/07_mvu_sensitivity.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: identify precisely what the unresolved MVU feed assumption changes.",
+      "caution": "Sensitivity calculation only: hold DFlash N40 round time (173.142 ms), acceptance (4.6052), and BF16 baseline (261.695 ms) fixed; vary NF4 plain time. The fixed 6.96x product is an algebraic identity, not proof total performance survives hardware repricing. Reprice ALL affected kernels if the feed contract changes.",
+      "companions": [
+        "figures_20261117/07_mvu_sensitivity.svg"
+      ],
+      "sha256": "5e3298d120ce52775d7636b972763e62446f0f47c1a12c73c227be85ec3127ee"
+    },
+    {
+      "number": 8,
+      "path": "research/outline_20261116/figures_20261117/08_overhead_sensitivity.png",
+      "relative_path": "figures_20261117/08_overhead_sensitivity.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: motivate complete round accounting before declaring a winner.",
+      "caution": "Analytic ranking sensitivity, NOT measured controller cost. NF4/64, 16 prompts; DFlash N40 and EAGLE d5/K10 N40. Real comparison must add each method's controller, selection, KV gather and state work, divided by its own output yield. This one-sided perturbation is a useful error budget, not an overhead estimate.",
+      "companions": [
+        "figures_20261117/08_overhead_sensitivity.svg"
+      ],
+      "sha256": "71f5167f570411f76bcbda486b6268ce484cdbc527c86641baebd27a4885740e"
+    },
+    {
+      "number": 9,
+      "path": "research/outline_20261116/figures_20261117/09_ingest_mechanism.png",
+      "relative_path": "figures_20261117/09_ingest_mechanism.png",
+      "status": "Core \u00b7 new",
+      "point": "Core: state the hardware mechanism conditionally and quantitatively.",
+      "caution": "Voyager db08440; full-model layer extrapolation, not silicon timing. Nominal weight rates omit scale/metadata bytes. The array model loads 64 weights/cycle; MVU sustained feed is unresolved. The threshold organizes these points but is not an exact universal law; packing, dequantization and scheduling change magnitudes.",
+      "companions": [
+        "figures_20261117/09_ingest_mechanism.svg"
+      ],
+      "sha256": "b3ccd8ecb1ecc3cbeede3c1b729b0ecffe47ac7e78709f260ba499f6bea52fde"
+    },
+    {
+      "number": 10,
+      "path": "research/outline_20261116/figE_bf16_premise.png",
+      "relative_path": "figE_bf16_premise.png",
+      "status": "Core \u00b7 existing",
+      "point": "figE bf16 premise",
+      "caution": "BF16 premise: cost flatness and yield; acceptance cohort differs from the new matched 16-prompt method chart.",
+      "companions": [],
+      "sha256": "28f0f6855480004d861e893240913229cadf0e05174ea2116ac9709a21531362"
+    },
+    {
+      "number": 11,
+      "path": "deliverables/eagle_acceptance_20261013/figures/01_accepted_length_frequency.png",
+      "relative_path": "../../deliverables/eagle_acceptance_20261013/figures/01_accepted_length_frequency.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/eagle_acceptance_20261013/figures/01_accepted_length_frequency.svg"
+      ],
+      "sha256": "586dfb40193d2ac6c31246f01124fc7b5cd344cc0f0264fce4fffd976536eccb"
+    },
+    {
+      "number": 12,
+      "path": "deliverables/eagle_acceptance_20261013/figures/02_candidate_work_and_cost.png",
+      "relative_path": "../../deliverables/eagle_acceptance_20261013/figures/02_candidate_work_and_cost.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/eagle_acceptance_20261013/figures/02_candidate_work_and_cost.svg"
+      ],
+      "sha256": "ee4d5cc3372ec62cfc1ca10eb5e0463fb762012d386209eeac68cf0388ba5b7e"
+    },
+    {
+      "number": 13,
+      "path": "deliverables/eagle_acceptance_20261013/figures/03_depth_usage.png",
+      "relative_path": "../../deliverables/eagle_acceptance_20261013/figures/03_depth_usage.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/eagle_acceptance_20261013/figures/03_depth_usage.svg"
+      ],
+      "sha256": "ae575c5bed34460a3a2ad9bc7d06fd212d143404090f7d7417f9b1d521ca8353"
+    },
+    {
+      "number": 14,
+      "path": "deliverables/eagle_acceptance_20261013/figures/04_prompt_and_category_effects.png",
+      "relative_path": "../../deliverables/eagle_acceptance_20261013/figures/04_prompt_and_category_effects.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/eagle_acceptance_20261013/figures/04_prompt_and_category_effects.svg"
+      ],
+      "sha256": "e77e302eee68472f5842a926835405d8f0219efc220ce8d7535272cbefb22e8b"
+    },
+    {
+      "number": 15,
+      "path": "deliverables/eagle_acceptance_20261013/figures/05_deeper_trees_and_copying.png",
+      "relative_path": "../../deliverables/eagle_acceptance_20261013/figures/05_deeper_trees_and_copying.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/eagle_acceptance_20261013/figures/05_deeper_trees_and_copying.svg"
+      ],
+      "sha256": "3faf6b846ba0c4f7e258192b4636c7683edfcca499619b2cc93caf50f2b2caec"
+    },
+    {
+      "number": 16,
+      "path": "deliverables/eagle_acceptance_20261013/figures/06_exact_early_stopping.png",
+      "relative_path": "../../deliverables/eagle_acceptance_20261013/figures/06_exact_early_stopping.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/eagle_acceptance_20261013/figures/06_exact_early_stopping.svg"
+      ],
+      "sha256": "366b8272e4ed883b9c8b04c56ab87817c4cc99b1fb8e29fdd6a90ec2f0bfcf08"
+    },
+    {
+      "number": 17,
+      "path": "deliverables/eagle_acceptance_20261013/figures/07_drafter_precision.png",
+      "relative_path": "../../deliverables/eagle_acceptance_20261013/figures/07_drafter_precision.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/eagle_acceptance_20261013/figures/07_drafter_precision.svg"
+      ],
+      "sha256": "02bcc3e9e79141b4fff255c015f6c717dac4fcdb8e6134a9c13beadf8bbfbde2"
+    },
+    {
+      "number": 18,
+      "path": "deliverables/eagle_acceptance_20261013/figures/08_topology_and_depth_tradeoff.png",
+      "relative_path": "../../deliverables/eagle_acceptance_20261013/figures/08_topology_and_depth_tradeoff.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/eagle_acceptance_20261013/figures/08_topology_and_depth_tradeoff.svg"
+      ],
+      "sha256": "1e0eb175f1e9b286e4eec525f7a8d4a5623ae16db6fa82ba37bcb8c8034d83a9"
+    },
+    {
+      "number": 19,
+      "path": "deliverables/eagle_branch_analysis_20261014/figures/01_rank_attribution.png",
+      "relative_path": "../../deliverables/eagle_branch_analysis_20261014/figures/01_rank_attribution.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Branch coverage, waste and budget",
+      "caution": "Twelve quantized-reference prompts; approximate CPU replay (87.5% round-length match); historical cost basis.",
+      "companions": [
+        "../../deliverables/eagle_branch_analysis_20261014/figures/01_rank_attribution.svg"
+      ],
+      "sha256": "22e6a980e593a2417d55ca5e2f8075acf49e03a740537764122844131d61de53"
+    },
+    {
+      "number": 20,
+      "path": "deliverables/eagle_branch_analysis_20261014/figures/02_waste_and_stop_reasons.png",
+      "relative_path": "../../deliverables/eagle_branch_analysis_20261014/figures/02_waste_and_stop_reasons.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Branch coverage, waste and budget",
+      "caution": "Twelve quantized-reference prompts; approximate CPU replay (87.5% round-length match); historical cost basis.",
+      "companions": [
+        "../../deliverables/eagle_branch_analysis_20261014/figures/02_waste_and_stop_reasons.svg"
+      ],
+      "sha256": "fb2edc5c800ef62043cecadb50853cb6896e5fe5ab00d96fa92f56604c836e80"
+    },
+    {
+      "number": 21,
+      "path": "deliverables/eagle_branch_analysis_20261014/figures/03_bf16_margins.png",
+      "relative_path": "../../deliverables/eagle_branch_analysis_20261014/figures/03_bf16_margins.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Branch coverage, waste and budget",
+      "caution": "Twelve quantized-reference prompts; approximate CPU replay (87.5% round-length match); historical cost basis.",
+      "companions": [
+        "../../deliverables/eagle_branch_analysis_20261014/figures/03_bf16_margins.svg"
+      ],
+      "sha256": "1d9e5bb04188ea26a7adadc9c36efc230e1ad910761853eea8d614d6b5a09f46"
+    },
+    {
+      "number": 22,
+      "path": "deliverables/eagle_branch_analysis_20261014/figures/04_budget_whatif.png",
+      "relative_path": "../../deliverables/eagle_branch_analysis_20261014/figures/04_budget_whatif.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Branch coverage, waste and budget",
+      "caution": "Twelve quantized-reference prompts; approximate CPU replay (87.5% round-length match); historical cost basis.",
+      "companions": [
+        "../../deliverables/eagle_branch_analysis_20261014/figures/04_budget_whatif.svg"
+      ],
+      "sha256": "f958a394e356ef088448caf78ef05e47b3cb5cd7009cd4b2cf229b66545e8afe"
+    },
+    {
+      "number": 23,
+      "path": "deliverables/eagle_branch_analysis_20261014/figures/05_category_budget_whatif.png",
+      "relative_path": "../../deliverables/eagle_branch_analysis_20261014/figures/05_category_budget_whatif.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Branch coverage, waste and budget",
+      "caution": "Twelve quantized-reference prompts; approximate CPU replay (87.5% round-length match); historical cost basis.",
+      "companions": [
+        "../../deliverables/eagle_branch_analysis_20261014/figures/05_category_budget_whatif.svg"
+      ],
+      "sha256": "2707265e842e17b471cf3bc201d7816133f4c730745bb05714c3e9d5b25a16f4"
+    },
+    {
+      "number": 24,
+      "path": "deliverables/sd_acceptance_20261013/figures/01_accepted_length_frequency.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/01_accepted_length_frequency.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/01_accepted_length_frequency.svg"
+      ],
+      "sha256": "5db8ab529110fbc893faed11a392ec28edab1b18db2e14bd8b17e80ea6d69cd7"
+    },
+    {
+      "number": 25,
+      "path": "deliverables/sd_acceptance_20261013/figures/02_proposal_utilization.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/02_proposal_utilization.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/02_proposal_utilization.svg"
+      ],
+      "sha256": "dc80c3042e6f944309d9839216dbddb7ec897944dad8a302d0717e4e5244f3e2"
+    },
+    {
+      "number": 26,
+      "path": "deliverables/sd_acceptance_20261013/figures/03_costs_and_question_effects.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/03_costs_and_question_effects.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/03_costs_and_question_effects.svg"
+      ],
+      "sha256": "6724bda1928f5ae59ef756a4b05fd28c86acdc41d7dc9c0dfc0aff7656a4420e"
+    },
+    {
+      "number": 27,
+      "path": "deliverables/sd_acceptance_20261013/figures/04_tree_usage_jack160.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/04_tree_usage_jack160.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/04_tree_usage_jack160.svg"
+      ],
+      "sha256": "ebaee00f4b61a9f5b943996cefb91fa8cd9f2c97018c0d93506c3fd9959204f8"
+    },
+    {
+      "number": 28,
+      "path": "deliverables/sd_acceptance_20261013/figures/04_tree_usage_jack68.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/04_tree_usage_jack68.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/04_tree_usage_jack68.svg"
+      ],
+      "sha256": "fab06cd705453f9293459f7813e0a7c35ca074fabd0050ae864f480de5fe7166"
+    },
+    {
+      "number": 29,
+      "path": "deliverables/sd_acceptance_20261013/figures/04_tree_usage_llama1b.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/04_tree_usage_llama1b.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/04_tree_usage_llama1b.svg"
+      ],
+      "sha256": "3271c1ed03dfd8297364e572421d3662913a6726b220cb1702532350ea3fab13"
+    },
+    {
+      "number": 30,
+      "path": "deliverables/sd_acceptance_20261013/figures/05_side_node_contributions.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/05_side_node_contributions.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/05_side_node_contributions.svg"
+      ],
+      "sha256": "be46c905eaee43bff66861a52d9ced490f1857d41688b682a46cfbddf5c5b6be"
+    },
+    {
+      "number": 31,
+      "path": "deliverables/sd_acceptance_20261013/figures/06_branch_removal_ablation.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/06_branch_removal_ablation.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/06_branch_removal_ablation.svg"
+      ],
+      "sha256": "e184f0309fc6c06a9d1139ce0c69513a8c9f28d616e1df28b77f27abff5c5c45"
+    },
+    {
+      "number": 32,
+      "path": "deliverables/sd_acceptance_20261013/figures/07_horizon_and_diverse_workload.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/07_horizon_and_diverse_workload.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/07_horizon_and_diverse_workload.svg"
+      ],
+      "sha256": "550ca458f9fc69c4fa3b9acdcd258e2d992109b5c790686d8cfd696e4f7003f6"
+    },
+    {
+      "number": 33,
+      "path": "deliverables/sd_acceptance_20261013/figures/08_stop_causes.png",
+      "relative_path": "../../deliverables/sd_acceptance_20261013/figures/08_stop_causes.png",
+      "status": "Backup \u00b7 historical",
+      "point": "Acceptance and proposal-cost anatomy",
+      "caution": "Historical workload/hardware basis. Distinguish accepted drafts from committed tokens; oracle checks do not certify live exactness.",
+      "companions": [
+        "../../deliverables/sd_acceptance_20261013/figures/08_stop_causes.svg"
+      ],
+      "sha256": "c6bb8fa14b1c45854719a4b981807f87304a151de504d5a89b704e090934c3f9"
+    },
+    {
+      "number": 34,
+      "path": "docs/plots/quant_sd_interaction_fig1_style.png",
+      "relative_path": "../../docs/plots/quant_sd_interaction_fig1_style.png",
+      "status": "Historical",
+      "point": "Earlier algorithm / quantization exploration",
+      "caution": "Historical model, workload and compiler basis; consult neighboring report and the experiment ledger before comparing numbers.",
+      "companions": [],
+      "sha256": "569dbfa7004c9fd06a1442972221b5bdb2beda0b7415da460cce4c36356d9753"
+    },
+    {
+      "number": 35,
+      "path": "research/dflash_cost_sweep_20261112/figA_drafter_cost_vs_block.png",
+      "relative_path": "../dflash_cost_sweep_20261112/figA_drafter_cost_vs_block.png",
+      "status": "Backup \u00b7 current",
+      "point": "Parallel drafter cost and bandwidth",
+      "caution": "Compiler projection; any projected speedup needs its own acceptance source. Not live accelerator throughput.",
+      "companions": [],
+      "sha256": "b75a00137b30d717f5a8b7c6684984f207eeef06fe7c53badd3d4262be8bb335"
+    },
+    {
+      "number": 36,
+      "path": "research/dflash_cost_sweep_20261112/figB_dflash_speedup_32_vs_64.png",
+      "relative_path": "../dflash_cost_sweep_20261112/figB_dflash_speedup_32_vs_64.png",
+      "status": "Backup \u00b7 current",
+      "point": "Parallel drafter cost and bandwidth",
+      "caution": "Compiler projection; any projected speedup needs its own acceptance source. Not live accelerator throughput.",
+      "companions": [],
+      "sha256": "3cfcf95739635ad4e25aabd31a97316ab027c5f16c1cd67ddadf322d0fdb3f4b"
+    },
+    {
+      "number": 37,
+      "path": "research/dflash_ddtree_opt_20261112/figA_acceptance_by_block.png",
+      "relative_path": "../dflash_ddtree_opt_20261112/figA_acceptance_by_block.png",
+      "status": "Backup \u00b7 current",
+      "point": "DFlash policy, block-size, precision and template study",
+      "caution": "Separate 80-prompt cross-validated DFlash search and 16-prompt method/template comparisons. Check actual table/cohort; not a unique universal optimum.",
+      "companions": [],
+      "sha256": "a9d411da7f3a6a2e566e2e5b71c6891b75f4a1edcef4bfb6ede0a8648843f0c1"
+    },
+    {
+      "number": 38,
+      "path": "research/dflash_ddtree_opt_20261112/figB_speedup_by_basis.png",
+      "relative_path": "../dflash_ddtree_opt_20261112/figB_speedup_by_basis.png",
+      "status": "Backup \u00b7 current",
+      "point": "DFlash policy, block-size, precision and template study",
+      "caution": "Separate 80-prompt cross-validated DFlash search and 16-prompt method/template comparisons. Check actual table/cohort; not a unique universal optimum. Original caption may retain stale borrowed-NF4 wording; README/table specify updated NF4 oracle acceptance.",
+      "companions": [],
+      "sha256": "7e13e65602ce84114e91b11db57e5a79fab0bcfd11e8756178555c4b28c2937c"
+    },
+    {
+      "number": 39,
+      "path": "research/dflash_ddtree_opt_20261112/figC_ladder.png",
+      "relative_path": "../dflash_ddtree_opt_20261112/figC_ladder.png",
+      "status": "Backup \u00b7 current",
+      "point": "DFlash policy, block-size, precision and template study",
+      "caution": "Separate 80-prompt cross-validated DFlash search and 16-prompt method/template comparisons. Check actual table/cohort; not a unique universal optimum. Saved ladder and current generator use measured NF4 oracle acceptance for NF4 groups; the README description of a BF16-only ladder is stale.",
+      "companions": [],
+      "sha256": "d53825c189e8b637d2e646e9a5954365c3a20be8dbbb09f8f49a3aedff51776a"
+    },
+    {
+      "number": 40,
+      "path": "research/dflash_ddtree_opt_20261112/figD_acceptance_bf16_vs_nf4.png",
+      "relative_path": "../dflash_ddtree_opt_20261112/figD_acceptance_bf16_vs_nf4.png",
+      "status": "Backup \u00b7 current",
+      "point": "DFlash policy, block-size, precision and template study",
+      "caution": "Separate 80-prompt cross-validated DFlash search and 16-prompt method/template comparisons. Check actual table/cohort; not a unique universal optimum.",
+      "companions": [],
+      "sha256": "1f6b399c6e25827a3c1e3c6bb0b4c4d558ba71ea8129f6064cc9af15e42ecf29"
+    },
+    {
+      "number": 41,
+      "path": "research/dflash_ddtree_opt_20261112/figE_templates.png",
+      "relative_path": "../dflash_ddtree_opt_20261112/figE_templates.png",
+      "status": "Backup \u00b7 current",
+      "point": "DFlash policy, block-size, precision and template study",
+      "caution": "Separate 80-prompt cross-validated DFlash search and 16-prompt method/template comparisons. Check actual table/cohort; not a unique universal optimum.",
+      "companions": [],
+      "sha256": "16a7c0bb1c08339dc75681504d7b8687cebfe9f6f63667179f158a68a72a9998"
+    },
+    {
+      "number": 42,
+      "path": "research/dflash_tree_replay_20261112/cmp1_headline_speedup.png",
+      "relative_path": "../dflash_tree_replay_20261112/cmp1_headline_speedup.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "f4f6c2091c9ea354c4a129a8b85f652328f92ba978a13dd7b99a7c60785ba72b"
+    },
+    {
+      "number": 43,
+      "path": "research/dflash_tree_replay_20261112/cmp2_speedup_vs_rows.png",
+      "relative_path": "../dflash_tree_replay_20261112/cmp2_speedup_vs_rows.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "d82f609bbb3ff5f6a8c081d3a7ff9d3ef322159fc5e2a05d75d6027f3a15176b"
+    },
+    {
+      "number": 44,
+      "path": "research/dflash_tree_replay_20261112/cmp3_acceptance.png",
+      "relative_path": "../dflash_tree_replay_20261112/cmp3_acceptance.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "6df8be954a988e1b07c8969641500a2294920e3ae276548a203629c1ef6a03e8"
+    },
+    {
+      "number": 45,
+      "path": "research/dflash_tree_replay_20261112/cmp4_ms_per_token.png",
+      "relative_path": "../dflash_tree_replay_20261112/cmp4_ms_per_token.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "512e42805fda60a4b113789b00386e78a2d898541f05c8cadbdd41e63f6da8fa"
+    },
+    {
+      "number": 46,
+      "path": "research/dflash_tree_replay_20261112/fig1_verify_cost.png",
+      "relative_path": "../dflash_tree_replay_20261112/fig1_verify_cost.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "2046626cdad5a8528b427346fb63c9de20051b167f868df226b40ac8087ee836"
+    },
+    {
+      "number": 47,
+      "path": "research/dflash_tree_replay_20261112/fig2_acceptance.png",
+      "relative_path": "../dflash_tree_replay_20261112/fig2_acceptance.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "6649b674cf792924c3d8a8c8d2cb6aa4ac1a99cf99badcb66c16aa58164df307"
+    },
+    {
+      "number": 48,
+      "path": "research/dflash_tree_replay_20261112/fig3_speedup.png",
+      "relative_path": "../dflash_tree_replay_20261112/fig3_speedup.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "897f71493dcb0d3ec590ca79c01e509fe9d22f0c61327d637ab95535b30b7caf"
+    },
+    {
+      "number": 49,
+      "path": "research/dflash_tree_replay_20261112/fig4_round_breakdown.png",
+      "relative_path": "../dflash_tree_replay_20261112/fig4_round_breakdown.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "4bf66d2b97ad94163768642f845ee9f1d24593e2a4450c87075c0c6670949707"
+    },
+    {
+      "number": 50,
+      "path": "research/fig2_sphinx_calibrated_20261103/bandwidth.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/bandwidth.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "3e94bf0ad23e4f9212363ae8e38257f5bfaa4c706dd081850973c1e0c6c0566d"
+    },
+    {
+      "number": 51,
+      "path": "research/fig2_sphinx_calibrated_20261103/fig1.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/fig1.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "39a6d2b141d6be64b143296648b47a0a0a215ff2b83240d620b0847e0702cee1"
+    },
+    {
+      "number": 52,
+      "path": "research/fig2_sphinx_calibrated_20261103/fig1_clean.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/fig1_clean.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "f283b15b633ef7e98a75e0feff68036dd69ca1dc8af5f895ffe3bde86a80df6c"
+    },
+    {
+      "number": 53,
+      "path": "research/fig2_sphinx_calibrated_20261103/fig2.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/fig2.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "440c20f67db9f25b6585904153e2e5d18944328dc24b0069f761f7fa9bfbb567"
+    },
+    {
+      "number": 54,
+      "path": "research/fig2_sphinx_calibrated_20261103/fig2_clean.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/fig2_clean.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "00eef9e7b931a920a352744a2861fae6a5fb74940064d00f811703f4f8f40448"
+    },
+    {
+      "number": 55,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/A_tokens_vs_nodes.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_acceptance_figs/A_tokens_vs_nodes.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "fa1785635893549fceb64c0ac46100da70c56c9c7a64003092557fcf9967f9a9"
+    },
+    {
+      "number": 56,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/B_tokens_vs_depth_iso_nodes.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_acceptance_figs/B_tokens_vs_depth_iso_nodes.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "188898673882e1c845e6337b080f28a820e874b3f453053fd5f3f2a10dc4654e"
+    },
+    {
+      "number": 57,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/C_accepted_length_share_greedy_vs_typical.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_acceptance_figs/C_accepted_length_share_greedy_vs_typical.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "305c568878b7d02186e9049e24babc5c398dde5249f4b35e02f8496e8fa626e9"
+    },
+    {
+      "number": 58,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/D_accepted_length_share_by_precision.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_acceptance_figs/D_accepted_length_share_by_precision.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "8f8a8ca29706e23714d9afb385f02311b127c0be07850909ded3a363c22869cc"
+    },
+    {
+      "number": 59,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/E_why_rounds_end_by_depth.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_acceptance_figs/E_why_rounds_end_by_depth.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "d2c204fe1e756903dcf12976e68765939b00634df716a51ff5d011c832eb942b"
+    },
+    {
+      "number": 60,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/F_reach_and_hit_rate_by_level.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_acceptance_figs/F_reach_and_hit_rate_by_level.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "fa6c27cfc0cdd9f8ea8b45298343a646eb1c1a104572d7d7ddfabc2bbda16a6b"
+    },
+    {
+      "number": 61,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_acceptance_figs/G_tokens_by_category_greedy_vs_typical.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_acceptance_figs/G_tokens_by_category_greedy_vs_typical.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "cf4290396096b5d1a1e23220b11664c88e92c6e2ae67d7f746f4f351b7f2252c"
+    },
+    {
+      "number": 62,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints/bandwidth.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints/bandwidth.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "5cacb195ccde20e54297e5db951fd3654769f84a2049a4019b2cb2ea0ec88ac5"
+    },
+    {
+      "number": 63,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig1.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints/fig1.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "5f134ddedc4d3c4137eaa3f6a8fac838539202fc8677668c71e5af2e944eaa74"
+    },
+    {
+      "number": 64,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig1_clean.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints/fig1_clean.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "366f95043cf8a0c4cb5091904bec85b49ce0d331abc876f3e92a32723790dd64"
+    },
+    {
+      "number": 65,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig1_plain.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints/fig1_plain.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "934b0c41a1212e50ebd48f544751662bb1b570d2132b99550472b6171b5d81be"
+    },
+    {
+      "number": 66,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig2.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints/fig2.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "7cc87ade5ed6ba81553f8611db54c436af3716df89a434a3c2b79b6af1aa44ca"
+    },
+    {
+      "number": 67,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_clean.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_clean.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "32d7a756d1b4bfa2f2b62cc5a41a2d0c726fa96768627ac6a03766ba86490a2b"
+    },
+    {
+      "number": 68,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_plain.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints/fig2_plain.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "02daa79841923631fce0eabbbcd4452c3fb694e6730c2ddad971993c3e8f2b45"
+    },
+    {
+      "number": 69,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/bandwidth.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/bandwidth.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "9477d1ed3701fecb0bacdb49028dce8e71fc5c871ccd52897b44903b8a43c484"
+    },
+    {
+      "number": 70,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig1.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig1.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "0b5a303e4ee3f728e05c11a63a2335fc3fa16033345077af218eb3a1e3b772f6"
+    },
+    {
+      "number": 71,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig1_plain.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig1_plain.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "f0604b9ced65085129ad89fc665f910e903b0ee4da479e96d27137a68d529612"
+    },
+    {
+      "number": 72,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig2.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig2.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "ab6d58f93621be87653b11722fe602a01dad5e9e9b0c3558a0cddc35e9599374"
+    },
+    {
+      "number": 73,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig2_plain.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_checkpoints_bw32/fig2_plain.png",
+      "status": "Backup \u00b7 current",
+      "point": "Calibrated-compiler cost and precision sweeps",
+      "caution": "Compiler db08440, layer extrapolation; MVU feed unresolved. Original acceptance sources vary; use cost curves for mechanism and matched November table for ranking.",
+      "companions": [],
+      "sha256": "5fea38fa337b778f0bb4cebab5c65275e2a73a36988fddbe3540aa10358df82b"
+    },
+    {
+      "number": 74,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_isoarea/isoarea.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_isoarea/isoarea.png",
+      "status": "Backup \u00b7 hypothetical",
+      "point": "Array geometry / area sensitivity",
+      "caution": "Area scaling proxy and modeled architecture; not synthesized silicon or a validated physical equal-area comparison.",
+      "companions": [],
+      "sha256": "6e3a19c12804f18a735c1d98971ba86428707e37c468f917ec127e2dab02bb9b"
+    },
+    {
+      "number": 75,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_clean.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_clean.png",
+      "status": "Backup \u00b7 hypothetical",
+      "point": "Array geometry / area sensitivity",
+      "caution": "Area scaling proxy and modeled architecture; not synthesized silicon or a validated physical equal-area comparison.",
+      "companions": [],
+      "sha256": "3b06e2fa70f736830484ec09eb776b00d1bec596ca860da293005f8a95914781"
+    },
+    {
+      "number": 76,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_plain.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_isoarea/isoarea_plain.png",
+      "status": "Backup \u00b7 hypothetical",
+      "point": "Array geometry / area sensitivity",
+      "caution": "Area scaling proxy and modeled architecture; not synthesized silicon or a validated physical equal-area comparison.",
+      "companions": [],
+      "sha256": "a9c2c521bcaefb1e0533a1068747ba3a267b2553426b6061702e7a0cdab7dab3"
+    },
+    {
+      "number": 77,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea.png",
+      "status": "Backup \u00b7 hypothetical",
+      "point": "Array geometry / area sensitivity",
+      "caution": "Area scaling proxy and modeled architecture; not synthesized silicon or a validated physical equal-area comparison.",
+      "companions": [],
+      "sha256": "f0342972e9ba492e7a2277553de5f6c3845392211cb096cee94b01f6cfb5cfd7"
+    },
+    {
+      "number": 78,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_clean.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_clean.png",
+      "status": "Backup \u00b7 hypothetical",
+      "point": "Array geometry / area sensitivity",
+      "caution": "Area scaling proxy and modeled architecture; not synthesized silicon or a validated physical equal-area comparison.",
+      "companions": [],
+      "sha256": "c070a2085ba67ed372685f8dbb79a0736c4c89df3a67e0ade9dc39987700170a"
+    },
+    {
+      "number": 79,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_plain.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_isoarea_bw32/isoarea_plain.png",
+      "status": "Backup \u00b7 hypothetical",
+      "point": "Array geometry / area sensitivity",
+      "caution": "Area scaling proxy and modeled architecture; not synthesized silicon or a validated physical equal-area comparison.",
+      "companions": [],
+      "sha256": "7443c6fff36fa977e87f1acfbafe97b9419143ec41a35317f038c399c22bd4ab"
+    },
+    {
+      "number": 80,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_typical/H_typical_tokens_vs_depth.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_typical/H_typical_tokens_vs_depth.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "9a607ffcaba81f1f80cab2bb9eacbf2aa4722d897e58bbb8d8f57a91941611f7"
+    },
+    {
+      "number": 81,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_typical/I_typical_throughput_vs_depth.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_typical/I_typical_throughput_vs_depth.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "4eeb03e7a03908fef576ec207e8fe30c59fe0800d4c21cce86fed5fd329e0d4d"
+    },
+    {
+      "number": 82,
+      "path": "research/fig2_sphinx_calibrated_20261103/out_typical/J_typical_over_greedy_ratio.png",
+      "relative_path": "../fig2_sphinx_calibrated_20261103/out_typical/J_typical_over_greedy_ratio.png",
+      "status": "Backup \u00b7 behavior",
+      "point": "Acceptance anatomy / depth / precision",
+      "caution": "Check original cohort and live versus oracle status; typical is lossy. Do not silently substitute these yields into the 16-prompt current comparison.",
+      "companions": [],
+      "sha256": "9d3b810591bb27ff6b21c1b1701ebe94560d44b3984903b0a3c1178ea04d8dd9"
+    },
+    {
+      "number": 83,
+      "path": "research/method_comparison_20261112/fig1_acceptance_vs_rows.png",
+      "relative_path": "../method_comparison_20261112/fig1_acceptance_vs_rows.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "0f43d8a08d78e541d209c3b72da7194789c67da7cc2b1b38fd9729f95065ce89"
+    },
+    {
+      "number": 84,
+      "path": "research/method_comparison_20261112/fig2_accept_length_distribution.png",
+      "relative_path": "../method_comparison_20261112/fig2_accept_length_distribution.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "5302b2c6b5c265c9e9cf50112cb581ffb55b993de5b5e6547c83d9fa4d92c5b6"
+    },
+    {
+      "number": 85,
+      "path": "research/method_comparison_20261112/fig3_verify_cost_vs_rows.png",
+      "relative_path": "../method_comparison_20261112/fig3_verify_cost_vs_rows.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "c0fff5591467f89f15787606fd80234bd2e6b5c9acda06920bb5064535029b0b"
+    },
+    {
+      "number": 86,
+      "path": "research/method_comparison_20261112/fig4_round_cost_breakdown.png",
+      "relative_path": "../method_comparison_20261112/fig4_round_cost_breakdown.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "3a75e475e71f6c3e45f9e1edb44252302b312d696827aada204aa323ca93c50f"
+    },
+    {
+      "number": 87,
+      "path": "research/method_comparison_20261112/fig5_speedup.png",
+      "relative_path": "../method_comparison_20261112/fig5_speedup.png",
+      "status": "Caution \u00b7 superseded",
+      "point": "Early November method comparison",
+      "caution": "Pre-matched update: some NF4 rows borrow BF16 acceptance and method prompt templates/cohorts differ. Use the Nov 13 matched table for current ranking.",
+      "companions": [],
+      "sha256": "015137bfdd41f1a82532e7f37ef74155bf160bfcbe030a3c94e1ad6affab2cc8"
+    },
+    {
+      "number": 88,
+      "path": "research/outline_20261116/figA_project_arc.png",
+      "relative_path": "figA_project_arc.png",
+      "status": "Historical",
+      "point": "figA project arc",
+      "caution": "Mixed models, compiler eras and acceptance conventions; exploration history, not a matched leaderboard.",
+      "companions": [],
+      "sha256": "70904edc1a089b1f1ccdc3e5b717bc6a1bed1375300c5c704a7f0b11c23a2227"
+    },
+    {
+      "number": 89,
+      "path": "research/outline_20261116/figB_ingest_law.png",
+      "relative_path": "figB_ingest_law.png",
+      "status": "Backup \u00b7 current",
+      "point": "figB ingest law",
+      "caution": "Read as a model trend, not a universal law; nominal rates omit metadata and MVU feed is unresolved.",
+      "companions": [],
+      "sha256": "f285eb87d857a3b3ffc22ebbc3ef53cb4294603772787487565cbbb01f2670a7"
+    },
+    {
+      "number": 90,
+      "path": "research/outline_20261116/figC_speedups_do_not_multiply.png",
+      "relative_path": "figC_speedups_do_not_multiply.png",
+      "status": "Backup \u00b7 current",
+      "point": "figC speedups do not multiply",
+      "caution": "Matched speedups do multiply. The BF16 speculative multiplier does not transfer unchanged. Baselines differ with bandwidth.",
+      "companions": [],
+      "sha256": "47796c47713e6a7cc0f61efb435f2469ed0c08e5388acb4ce961b96fa6bf4599"
+    },
+    {
+      "number": 91,
+      "path": "research/outline_20261116/figD_retention_gpu_vs_sphinx.png",
+      "relative_path": "figD_retention_gpu_vs_sphinx.png",
+      "status": "Caution \u00b7 unmatched",
+      "point": "figD retention gpu vs sphinx",
+      "caution": "GPU and Sphinx differ in workload, checkpoints, precision, chain/tree execution and cost measurement; not a causal architecture comparison.",
+      "companions": [],
+      "sha256": "69c086606979dabf670b5bd50c64479847af6bb40cb4fcdda807d759b4b460b4"
+    },
+    {
+      "number": 92,
+      "path": "research/outline_20261116/figF_drafter_cost_vs_yield.png",
+      "relative_path": "figF_drafter_cost_vs_yield.png",
+      "status": "Backup \u00b7 mixed",
+      "point": "figF drafter cost vs yield",
+      "caution": "Equal-speedup lines assume a common verification cost; standard SD has five questions, typical differs in template/contract and NF4 is estimated.",
+      "companions": [],
+      "sha256": "935862dcb406c284c3174b6e54d448d3d729e0beb825c61caa6018340ffbbfa1"
+    },
+    {
+      "number": 93,
+      "path": "research/specmquant_20260929/figure1.png",
+      "relative_path": "../specmquant_20260929/figure1.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [],
+      "sha256": "c15af5c88bf1bd244b7b78dc263e1b78af5d5f70876ed2100126e0622e02ba21"
+    },
+    {
+      "number": 94,
+      "path": "research/specmquant_20260929/figure1_v2.png",
+      "relative_path": "../specmquant_20260929/figure1_v2.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [],
+      "sha256": "7af4a87b0c5b333b12fdaa9b53021c887f095c247ccdfb9d1cf6c71ab5c03081"
+    },
+    {
+      "number": 95,
+      "path": "research/specmquant_20260929/figure2.png",
+      "relative_path": "../specmquant_20260929/figure2.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [],
+      "sha256": "0ab2179bbbed9648fc3a2861ea89c8108da6bc927c2ae79b7450b850a1a29048"
+    },
+    {
+      "number": 96,
+      "path": "research/specmquant_20260929/operator_breakdown.png",
+      "relative_path": "../specmquant_20260929/operator_breakdown.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [
+        "../specmquant_20260929/operator_breakdown.svg",
+        "../specmquant_20260929/operator_breakdown.pdf"
+      ],
+      "sha256": "cd599fa1bd57b4ececf8dcb21ca46dc4ae9e0c49eb02f0edf0e8f5cc04490150"
+    },
+    {
+      "number": 97,
+      "path": "research/specmquant_20260929/phase_breakdown.png",
+      "relative_path": "../specmquant_20260929/phase_breakdown.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [
+        "../specmquant_20260929/phase_breakdown.svg",
+        "../specmquant_20260929/phase_breakdown.pdf"
+      ],
+      "sha256": "2fbfb6c341ca6814c9b320a93c0e333ea7e63525527233109330bd895bcca792"
+    },
+    {
+      "number": 98,
+      "path": "research/sphinx_vllm_methods_20261113/fig1_accepted_tokens_per_step.png",
+      "relative_path": "../sphinx_vllm_methods_20261113/fig1_accepted_tokens_per_step.png",
+      "status": "Backup \u00b7 current",
+      "point": "Matched November methods and bases",
+      "caution": "Sixteen shared prompts; in-sample shape choice. Oracle fake-quant NF4; INT8 borrows BF16; typical uses different prompt template and estimated NF4 yield. State/control costs excluded.",
+      "companions": [],
+      "sha256": "96711d8f374aeadfc07321f582f2369b95045d9ac8d03e0a28c00ddfb57cb41e"
+    },
+    {
+      "number": 99,
+      "path": "research/sphinx_vllm_methods_20261113/fig2_cost_per_step_by_part.png",
+      "relative_path": "../sphinx_vllm_methods_20261113/fig2_cost_per_step_by_part.png",
+      "status": "Backup \u00b7 current",
+      "point": "Matched November methods and bases",
+      "caution": "Sixteen shared prompts; in-sample shape choice. Oracle fake-quant NF4; INT8 borrows BF16; typical uses different prompt template and estimated NF4 yield. State/control costs excluded.",
+      "companions": [],
+      "sha256": "6714853c651dd85cbed1ea95c017abed599737d25ce6a3781134d7388b091fa4"
+    },
+    {
+      "number": 100,
+      "path": "research/sphinx_vllm_methods_20261113/fig3_speedup_by_basis.png",
+      "relative_path": "../sphinx_vllm_methods_20261113/fig3_speedup_by_basis.png",
+      "status": "Backup \u00b7 current",
+      "point": "Matched November methods and bases",
+      "caution": "Sixteen shared prompts; in-sample shape choice. Oracle fake-quant NF4; INT8 borrows BF16; typical uses different prompt template and estimated NF4 yield. State/control costs excluded.",
+      "companions": [],
+      "sha256": "af21930ed05c49270c4fe8f2e476c7e25c7e14696364ebc9e154a0a7b976152c"
+    },
+    {
+      "number": 101,
+      "path": "research/sphinx_vllm_methods_20261113/fig4_vllm_throughput_speedup.png",
+      "relative_path": "../sphinx_vllm_methods_20261113/fig4_vllm_throughput_speedup.png",
+      "status": "Backup \u00b7 GPU",
+      "point": "Measured vLLM execution check",
+      "caution": "Five questions, chains, RTX PRO 6000 despite stale L4 label; BF16 drafters. Different checkpoints from Sphinx; INT8 kernel confound.",
+      "companions": [],
+      "sha256": "3a14a523b8096d5e9ecc95694ef0eaecaee7c08b6a23460093068dfa632c927f"
+    },
+    {
+      "number": 102,
+      "path": "research/sphinx_vllm_methods_20261113/fig5_vllm_acceptance.png",
+      "relative_path": "../sphinx_vllm_methods_20261113/fig5_vllm_acceptance.png",
+      "status": "Backup \u00b7 GPU",
+      "point": "Measured vLLM execution check",
+      "caution": "Five questions, chains, RTX PRO 6000 despite stale L4 label; BF16 drafters. Different checkpoints from Sphinx; INT8 kernel confound.",
+      "companions": [],
+      "sha256": "e5832f4a90530081554d10ddd6922dfaff615aa4acca1cc1352f6adce0405c7c"
+    },
+    {
+      "number": 103,
+      "path": "research/typical_quality_20261117/fig_quality_overview.png",
+      "relative_path": "../typical_quality_20261117/fig_quality_overview.png",
+      "status": "Backup \u00b7 current",
+      "point": "Target / typical quality pilot",
+      "caution": "Paired question bootstrap; single judge, truncated answers. Not equivalence. Overview speed/quality joins are not a complete matched feasible frontier.",
+      "companions": [],
+      "sha256": "b2b638395a2940a29bc85222bb597cca33248790246210d4683cd9cf3825835d"
+    },
+    {
+      "number": 104,
+      "path": "research/typical_quality_20261117/fig_quality_paired.png",
+      "relative_path": "../typical_quality_20261117/fig_quality_paired.png",
+      "status": "Backup \u00b7 current",
+      "point": "Target / typical quality pilot",
+      "caution": "Paired question bootstrap; single judge, truncated answers. Not equivalence. Overview speed/quality joins are not a complete matched feasible frontier.",
+      "companions": [],
+      "sha256": "68d3df1dcec047bbb4b2a79ac933e87d2da744c394a6b8bd9b9a7d3bed4e99e2"
+    },
+    {
+      "number": 105,
+      "path": "research2/specmquant_20260929/briefing/a_category_time.png",
+      "relative_path": "../../research2/specmquant_20260929/briefing/a_category_time.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [
+        "../../research2/specmquant_20260929/briefing/a_category_time.svg",
+        "../../research2/specmquant_20260929/briefing/a_category_time.pdf"
+      ],
+      "sha256": "a76428bbf79c742649d14c5960c94b8a08e4f4273db7f523a5ea4471fb51ca62"
+    },
+    {
+      "number": 106,
+      "path": "research2/specmquant_20260929/briefing/b_utilization.png",
+      "relative_path": "../../research2/specmquant_20260929/briefing/b_utilization.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [
+        "../../research2/specmquant_20260929/briefing/b_utilization.svg",
+        "../../research2/specmquant_20260929/briefing/b_utilization.pdf"
+      ],
+      "sha256": "403aced664292605bff50165aea222d52fc7ba90cbe32def80429d2b1aad0826"
+    },
+    {
+      "number": 107,
+      "path": "research2/specmquant_20260929/briefing/c_resource_busy.png",
+      "relative_path": "../../research2/specmquant_20260929/briefing/c_resource_busy.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [
+        "../../research2/specmquant_20260929/briefing/c_resource_busy.svg",
+        "../../research2/specmquant_20260929/briefing/c_resource_busy.pdf"
+      ],
+      "sha256": "e25b798461458d3857c798fc3a7a0422afcdfbfb191344b04b8aeebb710fa0b8"
+    },
+    {
+      "number": 108,
+      "path": "research2/specmquant_20260929/briefing/d_gate_timeline.png",
+      "relative_path": "../../research2/specmquant_20260929/briefing/d_gate_timeline.png",
+      "status": "Historical",
+      "point": "Operator, phase, utilization and schedule diagnosis",
+      "caution": "Pre-calibration compiler/basis. Resource reservation is not useful utilization; old occupancy alone does not demonstrate feasible overlap.",
+      "companions": [
+        "../../research2/specmquant_20260929/briefing/d_gate_timeline.svg",
+        "../../research2/specmquant_20260929/briefing/d_gate_timeline.pdf"
+      ],
+      "sha256": "12f9ab583154cbe0f00f5dec44082a83e5f0284e4f9e152fe3c47b6cbabac6e2"
+    },
+    {
+      "number": 109,
+      "path": "voyager_out/eagle3_search_20260907/search_results.png",
+      "relative_path": "../../voyager_out/eagle3_search_20260907/search_results.png",
+      "status": "Historical",
+      "point": "Earlier algorithm / quantization exploration",
+      "caution": "Historical model, workload and compiler basis; consult neighboring report and the experiment ledger before comparing numbers.",
+      "companions": [
+        "../../voyager_out/eagle3_search_20260907/search_results.svg"
+      ],
+      "sha256": "c44d51b20a5e4288ec57c1f02fb1b791591036f5860ae7921e842afa212644fe"
+    },
+    {
+      "number": 110,
+      "path": "voyager_out/research_directions_20260923/research_probes.png",
+      "relative_path": "../../voyager_out/research_directions_20260923/research_probes.png",
+      "status": "Historical",
+      "point": "Earlier algorithm / quantization exploration",
+      "caution": "Historical model, workload and compiler basis; consult neighboring report and the experiment ledger before comparing numbers.",
+      "companions": [
+        "../../voyager_out/research_directions_20260923/research_probes.pdf"
+      ],
+      "sha256": "afd9eff2e4352b6fe6865e9fc7f4e5e7a6f1ae0ddb8bcb56524e0c802d70c29e"
+    },
+    {
+      "number": 111,
+      "path": "voyager_out/research_novelty_20260923/novelty_screen.png",
+      "relative_path": "../../voyager_out/research_novelty_20260923/novelty_screen.png",
+      "status": "Historical",
+      "point": "Earlier algorithm / quantization exploration",
+      "caution": "Historical model, workload and compiler basis; consult neighboring report and the experiment ledger before comparing numbers.",
+      "companions": [
+        "../../voyager_out/research_novelty_20260923/novelty_screen.pdf"
+      ],
+      "sha256": "c2385e362c44437ccb33c7cc5e6465bb70ea396d50d7cf18fbff0483c7fb44e3"
+    },
+    {
+      "number": 112,
+      "path": "voyager_out/standard_sd_tree_search_20260907/tree_jack160.png",
+      "relative_path": "../../voyager_out/standard_sd_tree_search_20260907/tree_jack160.png",
+      "status": "Historical",
+      "point": "Earlier algorithm / quantization exploration",
+      "caution": "Historical model, workload and compiler basis; consult neighboring report and the experiment ledger before comparing numbers.",
+      "companions": [
+        "../../voyager_out/standard_sd_tree_search_20260907/tree_jack160.svg"
+      ],
+      "sha256": "e3b3012d40a3d4d90327d1c0f8f698ba145535303638cf5caa609a079d7928fe"
+    },
+    {
+      "number": 113,
+      "path": "voyager_out/standard_sd_tree_search_20260907/tree_jack68.png",
+      "relative_path": "../../voyager_out/standard_sd_tree_search_20260907/tree_jack68.png",
+      "status": "Historical",
+      "point": "Earlier algorithm / quantization exploration",
+      "caution": "Historical model, workload and compiler basis; consult neighboring report and the experiment ledger before comparing numbers.",
+      "companions": [
+        "../../voyager_out/standard_sd_tree_search_20260907/tree_jack68.svg"
+      ],
+      "sha256": "cd766caaf973d2fda5ec5e1e1e5a4e4db8657e6953f772b3206bf2f57f1fea76"
+    },
+    {
+      "number": 114,
+      "path": "voyager_out/standard_sd_tree_search_20260907/tree_llama1b.png",
+      "relative_path": "../../voyager_out/standard_sd_tree_search_20260907/tree_llama1b.png",
+      "status": "Historical",
+      "point": "Earlier algorithm / quantization exploration",
+      "caution": "Historical model, workload and compiler basis; consult neighboring report and the experiment ledger before comparing numbers.",
+      "companions": [
+        "../../voyager_out/standard_sd_tree_search_20260907/tree_llama1b.svg"
+      ],
+      "sha256": "5be6c521f6171a8bac77d548d02230ff2dca0ef724d1a69c657691d367531f62"
+    }
+  ],
+  "raw_schedule_svgs": [
+    "voyager_out/compiler_campaign_20260831/02_kv_context/bf16/ctx2048/N006/decode_N6.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/bf16/ctx2048/N060/decode_N60.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx0128/N001/decode_N1.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx0128/N006/decode_N6.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx0128/N060/decode_N60.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx1024/N001/decode_N1.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx1024/N006/decode_N6.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx1024/N060/decode_N60.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx2048/N001/decode_N1.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx2048/N006/decode_N6.svg",
+    "voyager_out/compiler_campaign_20260831/02_kv_context/sphinx_quantized/ctx2048/N060/decode_N60.svg",
+    "voyager_out/compiler_recheck_4c6579f/quant_ctx0128_N001/decode_N1.svg",
+    "voyager_out/eagle1_target_quant_ctx512_20260816/N026/L1/decode_N26.svg",
+    "voyager_out/eagle1_target_quant_ctx512_20260816/N026/L2/decode_N26.svg",
+    "voyager_out/eagle3_drafter_bf16_ctx512_20260816/eagle3_carry_P1.svg",
+    "voyager_out/eagle3_drafter_bf16_ctx512_20260816/eagle3_carry_P2.svg",
+    "voyager_out/eagle3_drafter_bf16_ctx512_20260816/eagle3_carry_P3.svg",
+    "voyager_out/eagle3_drafter_bf16_ctx512_20260816/eagle3_carry_P4.svg",
+    "voyager_out/eagle3_drafter_bf16_ctx512_20260816/eagle3_carry_P5.svg",
+    "voyager_out/eagle3_drafter_bf16_ctx512_20260816/eagle3_carry_P6.svg",
+    "voyager_out/eagle3_drafter_bf16_ctx512_20260816/eagle3_carry_P7.svg",
+    "voyager_out/eagle3_drafter_bf16_ctx512_20260816/eagle3_frontier_P10.svg",
+    "voyager_out/eagle3_drafter_quant_ctx512_20260816/eagle3_carry_P1.svg",
+    "voyager_out/eagle3_drafter_quant_ctx512_20260816/eagle3_carry_P2.svg",
+    "voyager_out/eagle3_drafter_quant_ctx512_20260816/eagle3_carry_P3.svg",
+    "voyager_out/eagle3_drafter_quant_ctx512_20260816/eagle3_carry_P4.svg",
+    "voyager_out/eagle3_drafter_quant_ctx512_20260816/eagle3_carry_P5.svg",
+    "voyager_out/eagle3_drafter_quant_ctx512_20260816/eagle3_carry_P6.svg",
+    "voyager_out/eagle3_drafter_quant_ctx512_20260816/eagle3_carry_P7.svg",
+    "voyager_out/eagle3_drafter_quant_ctx512_20260816/eagle3_frontier_P10.svg",
+    "voyager_out/eagle3_target_ctx512_20260816/probes/target/bf16/N60/L1/decode_N60.svg",
+    "voyager_out/eagle3_target_ctx512_20260816/probes/target/bf16/N60/L2/decode_N60.svg",
+    "voyager_out/eagle3_target_ctx512_20260816/probes/target/sphinx_quantized/N60/L1/decode_N60.svg",
+    "voyager_out/eagle3_target_ctx512_20260816/probes/target/sphinx_quantized/N60/L2/decode_N60.svg",
+    "voyager_out/eagle_drafter/eagle_draft_P1.svg",
+    "voyager_out/eagle_drafter/eagle_draft_P2.svg",
+    "voyager_out/eagle_drafter/eagle_draft_P3.svg",
+    "voyager_out/eagle_drafter/eagle_draft_P4.svg",
+    "voyager_out/eagle_drafter/eagle_draft_P8.svg",
+    "voyager_out/eagle_drafter_fp16_ctx512_20260816/eagle_draft_P1.svg",
+    "voyager_out/eagle_drafter_fp16_ctx512_20260816/eagle_draft_P2.svg",
+    "voyager_out/eagle_drafter_fp16_ctx512_20260816/eagle_draft_P3.svg",
+    "voyager_out/eagle_drafter_fp16_ctx512_20260816/eagle_draft_P4.svg",
+    "voyager_out/eagle_drafter_fp16_ctx512_20260816/eagle_draft_P8.svg",
+    "voyager_out/eagle_drafter_fp16_p5p6_ctx512_20260816/eagle_draft_P5.svg",
+    "voyager_out/eagle_drafter_fp16_p5p6_ctx512_20260816/eagle_draft_P6.svg",
+    "voyager_out/eagle_drafter_quant_p5p6_ctx512_20260816/eagle_draft_P5.svg",
+    "voyager_out/eagle_drafter_quant_p5p6_ctx512_20260816/eagle_draft_P6.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/amd135/bf16/L1/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/amd135/bf16/L2/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/amd135/sphinx_quantized/L1/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/amd135/sphinx_quantized/L2/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/jack160/bf16/L1/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/jack160/bf16/L2/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/jack160/sphinx_quantized/L1/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/jack160/sphinx_quantized/L2/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/jack68/bf16/L1/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/jack68/bf16/L2/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/jack68/sphinx_quantized/L1/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/jack68/sphinx_quantized/L2/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1/decode_N9.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1_N15_N33/decode_N15.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1_N15_N33/decode_N33.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1_N65/decode_N65.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L1_N97/decode_N97.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2/decode_N9.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2_N15_N33/decode_N15.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2_N15_N33/decode_N33.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2_N65/decode_N65.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/bf16/L2_N97/decode_N97.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1/decode_N9.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N15_N33/decode_N15.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N15_N33/decode_N33.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N4_N6/decode_N4.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N4_N6/decode_N6.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N65/decode_N65.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L1_N97/decode_N97.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2/decode_N1.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2/decode_N9.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N15_N33/decode_N15.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N15_N33/decode_N33.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N4_N6/decode_N4.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N4_N6/decode_N6.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N65/decode_N65.svg",
+    "voyager_out/llama2_draft_sweep_ctx512_20260901/target_proxy/sphinx_quantized/L2_N97/decode_N97.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N11/L1/decode_N11.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N11/L2/decode_N11.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N13/L1/decode_N13.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N13/L2/decode_N13.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N19/L1/decode_N19.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N19/L2/decode_N19.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N33/L1/decode_N33.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N33/L2/decode_N33.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N9/L1/decode_N9.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/bf16/N9/L2/decode_N9.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N11/L1/decode_N11.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N11/L2/decode_N11.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N13/L1/decode_N13.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N13/L2/decode_N13.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N19/L1/decode_N19.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N19/L2/decode_N19.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N33/L1/decode_N33.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N33/L2/decode_N33.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N9/L1/decode_N9.svg",
+    "voyager_out/llama_assisted_k_sweep_ctx512_20260814/probes/target/sphinx_quantized/N9/L2/decode_N9.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/draft/bf16/N1/L1/decode_N1.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/draft/bf16/N1/L2/decode_N1.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/draft/sphinx_quantized/N1/L1/decode_N1.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/draft/sphinx_quantized/N1/L2/decode_N1.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N1/L1/decode_N1.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N1/L2/decode_N1.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N2/L1/decode_N2.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N2/L2/decode_N2.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N3/L1/decode_N3.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N3/L2/decode_N3.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N4/L1/decode_N4.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N4/L2/decode_N4.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N5/L1/decode_N5.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N5/L2/decode_N5.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N6/L1/decode_N6.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/bf16/N6/L2/decode_N6.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N1/L1/decode_N1.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N1/L2/decode_N1.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N2/L1/decode_N2.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N2/L2/decode_N2.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N3/L1/decode_N3.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N3/L2/decode_N3.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N4/L1/decode_N4.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N4/L2/decode_N4.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N5/L1/decode_N5.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N5/L2/decode_N5.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N6/L1/decode_N6.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814-004300/probes/target/sphinx_quantized/N6/L2/decode_N6.svg",
+    "voyager_out/llama_assisted_sphinx_ctx512_20260814_smoke/target_quant_N1_L1_offline/decode_N1.svg",
+    "voyager_out/m1_probe/decode_N128.svg",
+    "voyager_out/m1_probe/decode_N128_prelowered.svg",
+    "voyager_out/m1_probe/decode_N96.svg",
+    "voyager_out/m1_probe/decode_N96_prelowered.svg",
+    "voyager_out/m1_quick/decode_N1.svg",
+    "voyager_out/m1_quick/decode_N1_prelowered.svg",
+    "voyager_out/m1_quick/decode_N64.svg",
+    "voyager_out/m1_quick/decode_N64_prelowered.svg",
+    "voyager_out/milestone1/decode_N1.svg",
+    "voyager_out/milestone1/decode_N16.svg",
+    "voyager_out/milestone1/decode_N16_prelowered.svg",
+    "voyager_out/milestone1/decode_N1_prelowered.svg",
+    "voyager_out/milestone1/decode_N2.svg",
+    "voyager_out/milestone1/decode_N24.svg",
+    "voyager_out/milestone1/decode_N24_prelowered.svg",
+    "voyager_out/milestone1/decode_N2_prelowered.svg",
+    "voyager_out/milestone1/decode_N32.svg",
+    "voyager_out/milestone1/decode_N32_prelowered.svg",
+    "voyager_out/milestone1/decode_N4.svg",
+    "voyager_out/milestone1/decode_N40.svg",
+    "voyager_out/milestone1/decode_N40_prelowered.svg",
+    "voyager_out/milestone1/decode_N48.svg",
+    "voyager_out/milestone1/decode_N48_prelowered.svg",
+    "voyager_out/milestone1/decode_N4_prelowered.svg",
+    "voyager_out/milestone1/decode_N64.svg",
+    "voyager_out/milestone1/decode_N64_prelowered.svg",
+    "voyager_out/milestone1/decode_N8.svg",
+    "voyager_out/milestone1/decode_N8_prelowered.svg",
+    "voyager_out/milestone1_64gbs/decode_N1.svg",
+    "voyager_out/milestone1_64gbs/decode_N128.svg",
+    "voyager_out/milestone1_64gbs/decode_N16.svg",
+    "voyager_out/milestone1_64gbs/decode_N2.svg",
+    "voyager_out/milestone1_64gbs/decode_N24.svg",
+    "voyager_out/milestone1_64gbs/decode_N32.svg",
+    "voyager_out/milestone1_64gbs/decode_N4.svg",
+    "voyager_out/milestone1_64gbs/decode_N40.svg",
+    "voyager_out/milestone1_64gbs/decode_N48.svg",
+    "voyager_out/milestone1_64gbs/decode_N64.svg",
+    "voyager_out/milestone1_64gbs/decode_N8.svg",
+    "voyager_out/milestone1_64gbs/decode_N96.svg",
+    "voyager_out/milestone1_64gbs_current/decode_N1.svg",
+    "voyager_out/milestone1_64gbs_current/decode_N16.svg",
+    "voyager_out/milestone1_64gbs_current/decode_N32.svg",
+    "voyager_out/milestone1_64gbs_current/decode_N4.svg",
+    "voyager_out/milestone1_64gbs_current/decode_N64.svg",
+    "voyager_out/milestone1_64gbs_current/decode_N8.svg",
+    "voyager_out/milestone1_64gbs_n128/decode_N128.svg",
+    "voyager_out/milestone3_2bit_64gbs_current/medusa_heads_P1.svg",
+    "voyager_out/milestone3_2bit_64gbs_current/medusa_heads_P64.svg",
+    "voyager_out/milestone3_64gbs/medusa_heads_P1.svg",
+    "voyager_out/milestone3_64gbs_current/medusa_heads_P1.svg",
+    "voyager_out/milestone3_64gbs_current/medusa_heads_P16.svg",
+    "voyager_out/milestone3_64gbs_current/medusa_heads_P32.svg",
+    "voyager_out/milestone3_64gbs_current/medusa_heads_P4.svg",
+    "voyager_out/milestone3_64gbs_current/medusa_heads_P64.svg",
+    "voyager_out/milestone3_64gbs_current/medusa_heads_P8.svg",
+    "voyager_out/qwama_llama31_k_sweep_ctx512_20260908/probes/draft/bf16/N1/L1/decode_N1.svg",
+    "voyager_out/qwama_llama31_k_sweep_ctx512_20260908/probes/draft/bf16/N1/L2/decode_N1.svg",
+    "voyager_out/qwama_llama31_k_sweep_ctx512_20260908/probes/draft/sphinx_quantized/N1/L1/decode_N1.svg",
+    "voyager_out/qwama_llama31_k_sweep_ctx512_20260908/probes/draft/sphinx_quantized/N1/L2/decode_N1.svg",
+    "voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/eagle3_carry_P1.svg",
+    "voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/eagle3_carry_P2.svg",
+    "voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/eagle3_carry_P3.svg",
+    "voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/eagle3_carry_P4.svg",
+    "voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/eagle3_carry_P5.svg",
+    "voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/eagle3_carry_P6.svg",
+    "voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/eagle3_carry_P7.svg",
+    "voyager_out/recompile_best_4c6579f/eagle3_drafter_quant/eagle3_frontier_P10.svg",
+    "voyager_out/recompile_best_4c6579f/standard_draft_quant_L1/decode_N1.svg",
+    "voyager_out/recompile_best_4c6579f/standard_draft_quant_L2/decode_N1.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_L1/decode_N1.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_L1/decode_N6.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_L1/decode_N60.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_L2/decode_N1.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_L2/decode_N6.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_L2/decode_N60.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_N5_L2_retry/decode_N5.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L1/decode_N2.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L1/decode_N3.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L1/decode_N4.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L1/decode_N5.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L2/decode_N2.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L2/decode_N3.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L2/decode_N4.svg",
+    "voyager_out/recompile_best_4c6579f/target_quant_standard_extra_L2/decode_N5.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235640/target_probes/N001/L1/decode_N1.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/heads_p1/medusa_heads_P1.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N001/L1/decode_N1.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N001/L2/decode_N1.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N004/L1/decode_N4.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N004/L2/decode_N4.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N008/L1/decode_N8.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N008/L2/decode_N8.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N016/L1/decode_N16.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N016/L2/decode_N16.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N032/L1/decode_N32.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N032/L2/decode_N32.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N064/L1/decode_N64.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N064/L2/decode_N64.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N096/L1/decode_N96.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N096/L2/decode_N96.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N120/L1/decode_N120.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N120/L2/decode_N120.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N128/L1/decode_N128.svg",
+    "voyager_out/sphinx_quantized_selected_comparison_ctx512_20260813-235830/target_probes/N128/L2/decode_N128.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/draft/bf16/N1/L1/decode_N1.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/draft/bf16/N1/L2/decode_N1.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/draft/sphinx_quantized/N1/L1/decode_N1.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/draft/sphinx_quantized/N1/L2/decode_N1.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/bf16/N1/L1/decode_N1.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/bf16/N1/L2/decode_N1.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/bf16/N3/L1/decode_N3.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/bf16/N3/L2/decode_N3.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/bf16/N4/L1/decode_N4.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/bf16/N4/L2/decode_N4.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/bf16/N6/L1/decode_N6.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/bf16/N6/L2/decode_N6.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/sphinx_quantized/N1/L1/decode_N1.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/sphinx_quantized/N1/L2/decode_N1.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/sphinx_quantized/N3/L1/decode_N3.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/sphinx_quantized/N3/L2/decode_N3.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/sphinx_quantized/N4/L1/decode_N4.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/sphinx_quantized/N4/L2/decode_N4.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/sphinx_quantized/N6/L1/decode_N6.svg",
+    "voyager_out/vicuna_assisted_sphinx_ctx512_20260816/probes/target/sphinx_quantized/N6/L2/decode_N6.svg"
+  ]
+}

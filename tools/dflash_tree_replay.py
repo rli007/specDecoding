@@ -21,6 +21,8 @@ Llama-3.1-8B, 64 GB/s). The DFlash drafter pass comes from
 `profile_dflash_drafter.py` beside that table (runs/dflash_block_<p>_b13_c5,
 complete drafter + shared lm_head + log-softmax, block 13, carry 5). If a
 compile is missing, the labelled pre-compile estimate is used instead.
+Top-k lists from another target's drafter (tools/sd_targets.py) are replayed
+for acceptance only: there are no cost tables for them yet.
 """
 from __future__ import annotations
 
@@ -158,9 +160,18 @@ def main():
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--rows', default='8,10,13,16,24,30,32,40,50,60,64,96,128')
     args = parser.parse_args()
+    import sys
     import torch
+    sys.path.insert(0, str(ROOT))
+    from tools.sd_targets import DEFAULT, TARGETS
     data = torch.load(args.topk, weights_only=True)
     records = data['records']
+    # The cost tables are compiled for the Llama-3.1-8B target and its drafter only:
+    # top-k lists from another target's drafter get acceptance, never a borrowed price.
+    llama = TARGETS[DEFAULT].dflash
+    priced = data.get('draft', llama) == llama
+    if not priced:
+        print(f"UNPRICED {data['draft']}: no Sphinx cost tables for this target; acceptance only", flush=True)
     splits = {'heldout': [e for e in records.values() if e['split'] == 'heldout'],
               'all80': list(records.values())}
     table = load_panel_b()
@@ -168,6 +179,8 @@ def main():
     results, csv_rows = {'k': data['k'], 'horizons': data['horizons'], 'draft_ms': {p: {'ms': v[0], 'source': v[1]} for p, v in DRAFT.items()},
                          'eagle3_context': {p: {str(n): v for n, v in d.items()} for p, d in EAGLE3.items()},
                          'runs': []}, []
+    if not priced:
+        results.update(draft=data['draft'], draft_ms=None, eagle3_context=None)
     for split, recs in splits.items():
         for h in data['horizons']:
             for rows in [None] + rows_list:
@@ -176,7 +189,7 @@ def main():
                 run = {'split': split, 'horizon': h, 'tree': 'chain' if rows is None else 'ddtree',
                        'rows': n, **r}
                 for precision in ('nf4', 'bf16'):
-                    run[precision] = price(r['tokens_per_round'], n, precision, table)
+                    run[precision] = price(r['tokens_per_round'], n, precision, table) if priced else None
                 results['runs'].append(run)
                 csv_rows.append({k: run[k] for k in ('split', 'horizon', 'tree', 'rows', 'tokens', 'rounds',
                                                      'tokens_per_round', 'max_tree_depth')}

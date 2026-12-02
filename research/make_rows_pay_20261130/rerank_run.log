@@ -1,0 +1,124 @@
+20:31:35 features (41418, 256)
+20:31:35 nf4 cases 110271
+20:32:05 nf4 prev1 fold 0 config (128, 32, 0.1) epochs 9 val loss 1.7703 (drafter alone 2.0311) scale by position [0.25, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:32:31 nf4 prev1 fold 1 config (128, 32, 0.1) epochs 10 val loss 1.7228 (drafter alone 2.0153) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:33:00 nf4 prev1 fold 2 config (128, 32, 0.1) epochs 12 val loss 1.6821 (drafter alone 1.9965) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0]
+20:33:36 nf4 prev1 fold 3 config (128, 32, 0.1) epochs 10 val loss 1.8447 (drafter alone 2.1577) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0]
+20:34:07 nf4 prev1 fold 4 config (128, 32, 0.1) epochs 10 val loss 1.5963 (drafter alone 1.8723) scale by position [0.0, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:34:08 nf4 prev1 done
+20:35:17 nf4 prev2 fold 0 config (128, 32, 0.1) epochs 9 val loss 1.7597 (drafter alone 2.0311) scale by position [0.25, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0]
+20:36:02 nf4 prev2 fold 1 config (128, 32, 0.1) epochs 8 val loss 1.7545 (drafter alone 2.0153) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:36:27 nf4 prev2 fold 2 config (128, 32, 0.1) epochs 9 val loss 1.7028 (drafter alone 1.9965) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0]
+20:37:26 nf4 prev2 fold 3 config (128, 32, 0.1) epochs 8 val loss 1.8806 (drafter alone 2.1577) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0]
+20:38:21 nf4 prev2 fold 4 config (128, 32, 0.1) epochs 8 val loss 1.6290 (drafter alone 1.8723) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:38:22 nf4 prev2 done
+20:38:22 bf16 cases 110925
+20:38:44 bf16 prev1 fold 0 config (128, 32, 0.1) epochs 9 val loss 1.6596 (drafter alone 1.9089) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:39:12 bf16 prev1 fold 1 config (128, 32, 0.1) epochs 10 val loss 1.5604 (drafter alone 1.8636) scale by position [0.0, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:40:38 bf16 prev1 fold 2 config (128, 32, 0.1) epochs 11 val loss 1.6761 (drafter alone 1.9357) scale by position [0.0, 0.25, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0]
+20:41:04 bf16 prev1 fold 3 config (128, 32, 0.1) epochs 9 val loss 1.8373 (drafter alone 2.1181) scale by position [0.0, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:41:57 bf16 prev1 fold 4 config (128, 32, 0.1) epochs 10 val loss 1.5945 (drafter alone 1.9012) scale by position [0.0, 0.5, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:42:02 bf16 prev1 done
+20:42:57 bf16 prev2 fold 0 config (128, 32, 0.1) epochs 8 val loss 1.6768 (drafter alone 1.9089) scale by position [0.0, 0.25, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0]
+20:43:22 bf16 prev2 fold 1 config (128, 32, 0.1) epochs 9 val loss 1.5849 (drafter alone 1.8636) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0]
+20:43:50 bf16 prev2 fold 2 config (64, 16, 0.1) epochs 17 val loss 1.7258 (drafter alone 1.9357) scale by position [0.0, 0.25, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0]
+20:45:15 bf16 prev2 fold 3 config (128, 32, 0.1) epochs 8 val loss 1.8525 (drafter alone 2.1181) scale by position [0.0, 0.5, 0.5, 0.75, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0]
+20:46:11 bf16 prev2 fold 4 config (128, 32, 0.1) epochs 8 val loss 1.6417 (drafter alone 1.9012) scale by position [0.0, 0.5, 0.75, 0.75, 0.75, 0.75, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+20:46:12 bf16 prev2 done
+
+== rerank_results.csv
+basis | variant | rows | prompts | tokens_per_round | gain_pct | gain_lo_pct | gain_hi_pct | speedup BF16, 64 GB/s | speedup NF4, 32 GB/s | speedup NF4, 64 GB/s
+nf4 | baseline | 24 | 80 | 4.343 | 0.0 | 0.0 | 0.0 |  | 3.3 | 2.008
+nf4 | baseline | 32 | 80 | 4.441 | 0.0 | 0.0 | 0.0 |  | 3.267 | 2.022
+nf4 | baseline | 64 | 80 | 4.705 | 0.0 | 0.0 | 0.0 |  | 3.035 | 2.014
+nf4 | prev1 | 24 | 80 | 4.458 | 2.66 | 1.89 | 3.46 |  | 3.388 | 2.062
+nf4 | prev1 | 32 | 80 | 4.562 | 2.72 | 1.98 | 3.47 |  | 3.356 | 2.077
+nf4 | prev1 | 64 | 80 | 4.882 | 3.76 | 2.72 | 4.83 |  | 3.149 | 2.089
+nf4 | prev2 | 24 | 80 | 4.423 | 1.84 | 0.98 | 2.71 |  | 3.36 | 2.045
+nf4 | prev2 | 32 | 80 | 4.553 | 2.52 | 1.7 | 3.39 |  | 3.35 | 2.073
+nf4 | prev2 | 64 | 80 | 4.861 | 3.32 | 2.41 | 4.24 |  | 3.136 | 2.081
+bf16 | baseline | 24 | 80 | 4.542 | 0.0 | 0.0 | 0.0 | 3.728 |  | 
+bf16 | baseline | 32 | 80 | 4.635 | 0.0 | 0.0 | 0.0 | 3.756 |  | 
+bf16 | baseline | 64 | 80 | 4.967 | 0.0 | 0.0 | 0.0 | 3.831 |  | 
+bf16 | prev1 | 24 | 80 | 4.656 | 2.51 | 1.46 | 3.57 | 3.821 |  | 
+bf16 | prev1 | 32 | 80 | 4.773 | 2.98 | 1.78 | 4.16 | 3.868 |  | 
+bf16 | prev1 | 64 | 80 | 5.112 | 2.93 | 2.02 | 3.91 | 3.943 |  | 
+bf16 | prev2 | 24 | 80 | 4.617 | 1.64 | 0.74 | 2.54 | 3.789 |  | 
+bf16 | prev2 | 32 | 80 | 4.742 | 2.3 | 1.33 | 3.29 | 3.842 |  | 
+bf16 | prev2 | 64 | 80 | 5.101 | 2.7 | 1.93 | 3.49 | 3.935 |  | 
+
+== rerank_accuracy.csv
+basis | variant | position | cases | top1_pct
+nf4 | baseline | 1 | 11485 | 81.2
+nf4 | baseline | 2 | 11405 | 67.8
+nf4 | baseline | 3 | 11325 | 56.0
+nf4 | baseline | 4 | 11245 | 47.0
+nf4 | baseline | 5 | 11165 | 39.4
+nf4 | baseline | 6 | 11085 | 33.0
+nf4 | baseline | 7 | 11005 | 28.1
+nf4 | baseline | 8 | 10925 | 23.5
+nf4 | baseline | 9 | 10845 | 19.3
+nf4 | baseline | 10 | 10765 | 14.9
+nf4 | baseline | 11 | 10685 | 11.4
+nf4 | baseline | 12 | 10605 | 9.1
+nf4 | prev1 | 1 | 11485 | 81.2
+nf4 | prev1 | 2 | 11405 | 68.9
+nf4 | prev1 | 3 | 11325 | 59.1
+nf4 | prev1 | 4 | 11245 | 51.8
+nf4 | prev1 | 5 | 11165 | 45.4
+nf4 | prev1 | 6 | 11085 | 41.0
+nf4 | prev1 | 7 | 11005 | 36.5
+nf4 | prev1 | 8 | 10925 | 32.3
+nf4 | prev1 | 9 | 10845 | 28.4
+nf4 | prev1 | 10 | 10765 | 25.0
+nf4 | prev1 | 11 | 10685 | 21.0
+nf4 | prev1 | 12 | 10605 | 18.3
+nf4 | prev2 | 1 | 11485 | 81.2
+nf4 | prev2 | 2 | 11405 | 68.6
+nf4 | prev2 | 3 | 11325 | 58.7
+nf4 | prev2 | 4 | 11245 | 51.6
+nf4 | prev2 | 5 | 11165 | 45.1
+nf4 | prev2 | 6 | 11085 | 40.7
+nf4 | prev2 | 7 | 11005 | 35.8
+nf4 | prev2 | 8 | 10925 | 31.6
+nf4 | prev2 | 9 | 10845 | 27.9
+nf4 | prev2 | 10 | 10765 | 24.5
+nf4 | prev2 | 11 | 10685 | 20.5
+nf4 | prev2 | 12 | 10605 | 17.9
+bf16 | baseline | 1 | 11443 | 82.7
+bf16 | baseline | 2 | 11363 | 69.5
+bf16 | baseline | 3 | 11283 | 58.6
+bf16 | baseline | 4 | 11203 | 49.6
+bf16 | baseline | 5 | 11123 | 41.5
+bf16 | baseline | 6 | 11043 | 35.3
+bf16 | baseline | 7 | 10963 | 29.6
+bf16 | baseline | 8 | 10883 | 24.9
+bf16 | baseline | 9 | 10803 | 20.4
+bf16 | baseline | 10 | 10724 | 16.0
+bf16 | baseline | 11 | 10645 | 12.3
+bf16 | baseline | 12 | 10566 | 9.6
+bf16 | prev1 | 1 | 11443 | 82.7
+bf16 | prev1 | 2 | 11363 | 70.6
+bf16 | prev1 | 3 | 11283 | 61.4
+bf16 | prev1 | 4 | 11203 | 54.2
+bf16 | prev1 | 5 | 11123 | 47.7
+bf16 | prev1 | 6 | 11043 | 42.1
+bf16 | prev1 | 7 | 10963 | 38.0
+bf16 | prev1 | 8 | 10883 | 33.7
+bf16 | prev1 | 9 | 10803 | 30.4
+bf16 | prev1 | 10 | 10724 | 26.5
+bf16 | prev1 | 11 | 10645 | 23.2
+bf16 | prev1 | 12 | 10566 | 20.1
+bf16 | prev2 | 1 | 11443 | 82.7
+bf16 | prev2 | 2 | 11363 | 70.2
+bf16 | prev2 | 3 | 11283 | 61.1
+bf16 | prev2 | 4 | 11203 | 53.4
+bf16 | prev2 | 5 | 11123 | 47.2
+bf16 | prev2 | 6 | 11043 | 41.4
+bf16 | prev2 | 7 | 10963 | 37.1
+bf16 | prev2 | 8 | 10883 | 32.7
+bf16 | prev2 | 9 | 10803 | 29.4
+bf16 | prev2 | 10 | 10724 | 26.0
+bf16 | prev2 | 11 | 10645 | 22.2
+bf16 | prev2 | 12 | 10566 | 19.4
+exit 0

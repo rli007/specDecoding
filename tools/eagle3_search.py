@@ -15,8 +15,10 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-TARGET = "meta-llama/Llama-3.1-8B-Instruct"
-DRAFT = "yuhuili/EAGLE3-LLaMA3.1-Instruct-8B"
+from tools.sd_targets import DEFAULT, TARGETS, get
+# The Llama pair, kept under these names for importers; main() takes --target.
+TARGET = TARGETS[DEFAULT].target
+DRAFT = TARGETS[DEFAULT].eagle
 EAGLE_COMMIT = "cb7e0841fe0c206c6ed74a197ad5e2a1f13f5a2b"
 TRAIN = (81, 91, 101, 111, 121, 131)
 HELDOUT = (82, 92, 102, 112, 122, 132)
@@ -33,6 +35,30 @@ def write_json(path, value):
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(value, indent=2) + "\n")
     temporary.replace(path)
+
+
+def check_drafter_config(config):
+    """The pinned EAGLE drafter builds head_dim = hidden_size / num_attention_heads.
+
+    A checkpoint trained with another head_dim (AngelSlim's Qwen3-4B head uses
+    128 where the quotient is 80) cannot be loaded by that code.
+    """
+    quotient = config["hidden_size"] // config["num_attention_heads"]
+    if config.get("head_dim", quotient) != quotient:
+        raise ValueError(f"Drafter head_dim {config['head_dim']} differs from hidden/heads = {quotient}; "
+                         "the pinned EAGLE code cannot build this drafter")
+
+
+def drafter_load_problems(own, saved):
+    """State names that EaModel's unchecked ``load_state_dict(strict=False)`` dropped.
+
+    ``own`` are the drafter module's state names, ``saved`` the checkpoint's. A
+    checkpoint in another layout would leave the drafter at random weights without
+    any error. Only the token embedding may be absent: it comes from the target.
+    Returns ``(missing, unexpected)``; both must be empty.
+    """
+    own, saved = set(own), set(saved)
+    return sorted(own - saved - {"embed_tokens.weight"}), sorted(saved - own)
 
 
 def configurations():
@@ -380,7 +406,10 @@ def main():
     parser.add_argument("--prompt-format", choices=("system", "user_only"), default="system",
                         help="user_only = the first user turn alone through the chat template, exactly as "
                              "tools/future_feature_probe.py (E43 / DFlash replay) builds its prompts")
+    parser.add_argument("--target", choices=sorted(TARGETS), default=DEFAULT,
+                        help="target + EAGLE-3 drafter pair from tools/sd_targets.py")
     args = parser.parse_args()
+    spec = get(args.target)
     typical = tuple(map(float, args.typical.split(','))) if args.typical else None
     if typical and typical[0] <= 0:
         raise ValueError('--typical needs a temperature above 0 (use greedy acceptance instead)')
@@ -407,17 +436,34 @@ def main():
         validate_config(config)
         if config.get('lookup') and not args.oracle:
             raise ValueError('Lookup augmentation currently supports proposal oracle replay only')
-    model = EaModel.from_pretrained(base_model_path=TARGET, ea_model_path=DRAFT,
+    from huggingface_hub import hf_hub_download, snapshot_download, try_to_load_from_cache
+    draft_file = lambda name: hf_hub_download(spec.eagle, name, revision=spec.eagle_revision)
+    check_drafter_config(json.loads(Path(draft_file("config.json")).read_text()))
+    # EaModel takes no revision. A pinned entry hands it local snapshot folders, so the target is
+    # the commit the DFlash probe loads; the Llama entry keeps its historical default-branch load.
+    target_path, draft_path, target_revision = spec.target, spec.eagle, None
+    if spec.eagle_revision:
+        target_revision = spec.target_revision
+        target_path = snapshot_download(spec.target, revision=target_revision)
+        draft_path = snapshot_download(spec.eagle, revision=spec.eagle_revision,
+                                       allow_patterns=["config.json", "pytorch_model.bin"])
+    model = EaModel.from_pretrained(base_model_path=target_path, ea_model_path=draft_path,
         torch_dtype=torch.bfloat16, low_cpu_mem_usage=True, device_map="auto",
         use_eagle3=True, total_token=60, depth=5, top_k=10).eval()
+    saved = torch.load(draft_file("pytorch_model.bin"), map_location="cpu", weights_only=True)
+    missing, unexpected = drafter_load_problems(model.ea_layer.state_dict(), saved)
+    if missing or unexpected:
+        raise ValueError(f"{spec.eagle} did not load into the EAGLE-3 drafter: "
+                         f"missing {missing[:6]}, unexpected {unexpected[:6]}")
+    del saved
     from tools.eagle3_early_stop import install as install_bound
     bound_provenance = install_bound(model.ea_layer)
-    from huggingface_hub import try_to_load_from_cache
     provenance = {'model_config_cache_paths':{
-        key:str(try_to_load_from_cache(key,'config.json')) for key in (TARGET,DRAFT)},
+        spec.target:str(try_to_load_from_cache(spec.target,'config.json',revision=target_revision)),
+        spec.eagle:str(try_to_load_from_cache(spec.eagle,'config.json',revision=spec.eagle_revision))},
         'source_sha256':{name:hashlib.sha256((ROOT/'tools'/name).read_bytes()).hexdigest()
                          for name in ('eagle3_search.py','eagle3_quantization.py','eagle3_early_stop.py',
-                                      'spare_rows_search.py')},
+                                      'spare_rows_search.py','sd_targets.py')},
                   'early_stop':bound_provenance}
     if args.precision != 'bf16':
         from tools.eagle3_quantization import Quantizer,install
@@ -440,7 +486,8 @@ def main():
             if args.precision != 'target_mixed':
                 print('QUANTIZE DRAFT',install(model.ea_layer,quantizer,'int6'),flush=True)
     tokenizer = model.get_tokenizer()
-    stops = {tokenizer.eos_token_id, tokenizer.convert_tokens_to_ids("<|eot_id|>")}
+    stops = {tokenizer.eos_token_id, *(tokenizer.convert_tokens_to_ids(token) for token in spec.stop_tokens)}
+    assert None not in stops and tokenizer.unk_token_id not in stops, f"Stop token unknown to the tokenizer: {stops}"
     prompts, saved_features = {}, {}
     baseline_file = args.output / "baselines.json"
     references = json.loads(baseline_file.read_text()) if baseline_file.exists() else {}
@@ -449,6 +496,7 @@ def main():
         source_evidence = next(args.reference_source.glob('N*.json'))
         evidence = json.loads(source_evidence.read_text())
         assert evidence['max_tokens'] == args.max_tokens
+        assert evidence.get('target', TARGET) == spec.target, 'Reference stage belongs to another target'
         target_kind = lambda p: ('mixed' if p in ('target_mixed','sphinx_mixed') else 'nf4_weights' if p == 'weights_nf4'
                                  else p if p in UNIFORM_PRECISIONS else 'bf16')
         assert target_kind(evidence['precision']) == target_kind(args.precision)
@@ -458,11 +506,13 @@ def main():
         qid = str(question["question_id"])
         if args.prompt_format == "user_only":
             ids = tokenizer.apply_chat_template([{"role":"user", "content":question["turns"][0]}],
-                                                add_generation_prompt=True, return_tensors="pt").cuda()
+                                                add_generation_prompt=True, return_tensors="pt",
+                                                **spec.template_kwargs).cuda()
         else:
             prompt = tokenizer.apply_chat_template([
                 {"role":"system", "content":"You are a helpful assistant."},
-                {"role":"user", "content":question["turns"][0]}], tokenize=False, add_generation_prompt=True)
+                {"role":"user", "content":question["turns"][0]}], tokenize=False, add_generation_prompt=True,
+                **spec.template_kwargs)
             ids = tokenizer(prompt, add_special_tokens=False, return_tensors="pt").input_ids.cuda()
         prompts[qid] = ids
         feature_file = (args.reference_source or args.output) / f'features_{qid}.pt'
@@ -485,8 +535,9 @@ def main():
         if output.exists() and json.loads(output.read_text()).get("status") == "complete":
             done = json.loads(output.read_text())
             rule = dict(zip(("temperature","threshold","alpha"),typical)) if typical else None
-            if done.get("typical") != rule or done.get("precision") != args.precision or done.get("max_tokens") != args.max_tokens:
-                raise ValueError(f"{output} holds a different rule, precision or token cap; use a fresh stage")
+            if (done.get("typical") != rule or done.get("precision") != args.precision
+                    or done.get("max_tokens") != args.max_tokens or done.get("target", TARGET) != spec.target):
+                raise ValueError(f"{output} holds a different rule, precision, token cap or target; use a fresh stage")
             print("REUSE", config["name"], flush=True)
             continue
         records = []
@@ -506,7 +557,10 @@ def main():
                   "equal", result["greedy_equal"], flush=True)
         write_json(output, {"status":"complete", "config":config, "records":records,
                    "precision":args.precision, "cache":"floating BF16; no native KIVI",
-                   "oracle_replay":args.oracle, "target":TARGET, "draft":DRAFT,
+                   "oracle_replay":args.oracle, "target":spec.target, "draft":spec.eagle,
+                   "target_key":spec.key, "target_revision":target_revision,
+                   "draft_revision":spec.eagle_revision,
+                   "template_kwargs":spec.template_kwargs,
                    "typical":dict(zip(("temperature","threshold","alpha"),typical)) if typical else None,
                    "eagle_commit":EAGLE_COMMIT, "max_tokens":args.max_tokens,
                    "prompt_format":args.prompt_format,

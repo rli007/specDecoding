@@ -1,4 +1,21 @@
-# Stripped-Down Hugging Face Assisted Decoding
+# specDecoding
+
+Research repo: how quantization and speculative decoding interact on Sphinx-like
+systolic-array LLM accelerators, using acceptance measured on real models and cost
+estimates from the Voyager compiler.
+
+- [CLAIMS.md](CLAIMS.md): current results, the evidence file for each, open questions.
+- [CLAUDE.md](CLAUDE.md): goal, working rules, repo map.
+- [lab/PROTOCOL.md](lab/PROTOCOL.md): how research is done here (the loop), with the ranked agenda in [lab/QUEUE.md](lab/QUEUE.md), the research log in [lab/LOG.md](lab/LOG.md) (every experiment and what it showed) and the paper ledger in [lab/LITERATURE.md](lab/LITERATURE.md). `python lab/check.py` verifies the records.
+- [research/outline_20261116/OUTLINE.md](research/outline_20261116/OUTLINE.md): the project as one story, with figures.
+- [tools/README.md](tools/README.md): which scripts are live.
+
+---
+
+# Original walkthrough (May-July 2026): Stripped-Down Hugging Face Assisted Decoding
+
+The rest of this file is the first stage of the project and describes
+`decoders/stripped_down_llama_assisted_decoder.py`. It is kept as written.
 
 This repo is a learning/debugging sandbox for Hugging Face assisted generation
 and speculative decoding. The main goal is to make the hidden logic inside

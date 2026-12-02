@@ -12,6 +12,7 @@ base_image = (modal.Image.debian_slim(python_version="3.11").apt_install("git")
     .run_commands(f"git -C /opt/EAGLE checkout {COMMIT}")
     .run_commands("pip install --no-deps -e /opt/EAGLE"))
 image = (base_image
+    .add_local_file(ROOT/"tools/sd_targets.py", "/repo/tools/sd_targets.py")
     .add_local_file(ROOT/"tools/eagle3_search.py", "/repo/tools/eagle3_search.py")
     .add_local_file(ROOT/"tools/eagle3_quantization.py", "/repo/tools/eagle3_quantization.py")
     .add_local_file(ROOT/"tools/eagle3_early_stop.py", "/repo/tools/eagle3_early_stop.py")
@@ -28,6 +29,7 @@ results = modal.Volume.from_name("specdecoding-results")
 
 # Separate dependency layer: preserve the pinned environment of old EAGLE runs.
 future_image = (base_image.pip_install('transformers==4.57.3', 'datasets==3.6.0')
+    .add_local_file(ROOT/'tools/sd_targets.py', '/repo/tools/sd_targets.py')
     .add_local_file(ROOT/'tools/eagle3_search.py', '/repo/tools/eagle3_search.py')
     .add_local_file(ROOT/'tools/shared_backbone_probe.py', '/repo/tools/shared_backbone_probe.py')
     .add_local_file(ROOT/'tools/future_feature_probe.py', '/repo/tools/future_feature_probe.py')
@@ -38,12 +40,15 @@ future_image = (base_image.pip_install('transformers==4.57.3', 'datasets==3.6.0'
               max_containers=1, secrets=[modal.Secret.from_name('huggingface')],
               volumes={'/cache':cache, '/results':results})
 def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage, resume_stage, distill, all_projections,
-                 topk_horizons='12', quantize='none', question_ids='', prompt_format='user_only'):
+                 topk_horizons='12', quantize='none', question_ids='', prompt_format='user_only', target='llama31_8b'):
     import os
     import shutil
     import subprocess
+    import sys
     import time
-    base = Path('/results/eagle3_search_20260907')
+    sys.path.insert(0, '/repo')
+    from tools.sd_targets import get
+    base = Path('/results')/get(target).results_root   # one results folder per target
     output = base/stage
     if output.exists() and phase not in ('topk', 'prepare_topk'):
         raise ValueError('Choose a fresh result stage; data can be reused separately')
@@ -69,6 +74,8 @@ def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage,
         command += ['--question-ids', question_ids]
     if prompt_format != 'user_only':
         command += ['--prompt-format', prompt_format]
+    if target != 'llama31_8b':
+        command += ['--target', target]
     started = last_commit = time.monotonic()
     env = dict(os.environ, HF_HOME='/cache/huggingface', PYTHONUNBUFFERED='1', OMP_NUM_THREADS='2')
     try:
@@ -92,15 +99,19 @@ def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage,
               max_containers=1, secrets=[modal.Secret.from_name("huggingface")],
               volumes={"/cache":cache,"/results":results})
 def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False, precision='bf16', reference_stage='', verify_bound=0,
-        maps='/repo/quantization_maps.json', typical='', no_baseline=False, prompt_format='system'):
+        maps='/repo/quantization_maps.json', typical='', no_baseline=False, prompt_format='system',
+        target='llama31_8b'):
     import os
     import subprocess
+    import sys
     import time
-    output = Path("/results/eagle3_search_20260907")/stage
+    sys.path.insert(0,'/repo')
+    from tools.sd_targets import get
+    spec = get(target)
+    root = Path("/results")/spec.results_root   # one results folder per target
+    output = root/stage
     output.mkdir(parents=True, exist_ok=True)
     # A completed reproduction should not reload or requantize 8B weights.
-    import sys
-    sys.path.insert(0,'/repo')
     from tools.eagle3_search import configurations
     expected = configs if configs else configurations()
     if smoke:
@@ -115,6 +126,7 @@ def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False
                    and data.get('precision')==precision and data.get('max_tokens')==max_tokens
                    and data.get('oracle_replay',False)==oracle
                    and data.get('prompt_format','system')==prompt_format
+                   and data.get('target',get('llama31_8b').target)==spec.target
                    and data.get('typical')==(dict(zip(('temperature','threshold','alpha'),map(float,typical.split(','))))
                                              if typical else None)
                    and {r['question_id'] for r in data.get('records',[])}==set(map(int,question_ids.split(','))))
@@ -139,8 +151,10 @@ def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False
     if no_baseline:
         command += ['--no-baseline']
     command += ['--prompt-format', prompt_format]
+    if target != 'llama31_8b':
+        command += ['--target', target]
     if reference_stage:
-        command += ['--reference-source',str(Path('/results/eagle3_search_20260907')/reference_stage)]
+        command += ['--reference-source',str(root/reference_stage)]
     started = time.monotonic()
     last_commit = started
     env = dict(os.environ, HF_HOME="/cache/huggingface", PYTHONUNBUFFERED="1", OMP_NUM_THREADS="2",
@@ -199,14 +213,17 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
          future_phase:str='', data_stage:str='', grid_stage:str='', limit_prompts:int=80, resume_stage:str='',
          future_distill:bool=False, bank_all_projections:bool=False, maps:str='/repo/quantization_maps.json',
          typical:str='', no_baseline:bool=False, prompt_format:str='system', topk_horizons:str='12',
-         quantize:str='none', future_question_ids:str='', future_prompt_format:str='user_only'):
+         quantize:str='none', future_question_ids:str='', future_prompt_format:str='user_only',
+         target:str='llama31_8b'):
     if future_phase:
         result = future_probe.with_options(timeout=timeout_seconds).remote(
             stage, data_stage, future_phase, probe_steps or 600, max_tokens, limit_prompts, grid_stage, resume_stage,
-            future_distill,bank_all_projections,topk_horizons,quantize,future_question_ids,future_prompt_format)
+            future_distill,bank_all_projections,topk_horizons,quantize,future_question_ids,future_prompt_format,target)
         print(json.dumps(result, indent=2))
         return
     if probe_steps or jacobi_only:
+        if target != 'llama31_8b':
+            raise ValueError('The forecasting pilots are wired for the Llama target only')
         result = forecast_probe.with_options(timeout=timeout_seconds).remote(
             stage, reference_stage, probe_steps, max_tokens, jacobi_only)
         print(json.dumps({'status': result['status'], 'heldout': result.get('heldout')}, indent=2))
@@ -214,4 +231,4 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
     configs = json.loads(Path(configs_file).read_text()) if configs_file else None
     print(json.dumps(run.with_options(timeout=timeout_seconds).remote(
         stage,question_ids,max_tokens,configs,smoke,oracle,precision,reference_stage,verify_bound,maps,typical,no_baseline,
-        prompt_format),indent=2))
+        prompt_format,target),indent=2))

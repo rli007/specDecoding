@@ -23,6 +23,10 @@ Usage:
     --trace run_logs/eagle3_search_20260907/eagle3_search_20260907/quant_final/N24_D5_K6.json \
     --output run_logs/eagle3_tree_replay/quant_final_N24_D5_K6
 
+Other targets (tools/sd_targets.py): `fetch-embed --target qwen3_8b` writes that
+target's embedding beside the Llama one; `replay` reads the target and drafter
+from the trace itself, so it needs no flag.
+
 Tree overrides: --nodes/--depth/--width replace the trace's tree so a saved
 feature stream can be replayed at a tree size that was never run on the GPU
 (--free-run is then required: the recorded round boundaries belong to the
@@ -51,13 +55,18 @@ import types
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from tools.sd_targets import DEFAULT, TARGETS, by_repo, get
 EAGLE_MODEL_DIR = ROOT / "scratch/eagle3_search_20260907/EAGLE/eagle/model"
-EMBED = ROOT / "scratch/eagle3_tree_replay/llama31_8b_instruct_embed_tokens.safetensors"
+EMBED_DIR = ROOT / "scratch/eagle3_tree_replay"
+EMBED = EMBED_DIR / "llama31_8b_instruct_embed_tokens.safetensors"
 MAPS = ROOT / "voyager_out/eagle3_search_20260907/quantization_maps.json"
-TARGET = "meta-llama/Llama-3.1-8B-Instruct"
-DRAFT = "yuhuili/EAGLE3-LLaMA3.1-Instruct-8B"
+LLAMA = TARGETS[DEFAULT]
 EMBED_KEY = "model.embed_tokens.weight"
-VOCAB, HIDDEN = 128256, 4096
+
+
+def embed_file(spec):
+    """Each target's token embedding lives in its own file; Llama keeps its original name."""
+    return EMBED if spec.key == DEFAULT else EMBED_DIR / f"{spec.key}_embed_tokens.safetensors"
 
 
 def write_json(path, value):
@@ -68,24 +77,26 @@ def write_json(path, value):
     temporary.replace(path)
 
 
-def raw_to_safetensors(raw, output):
+def raw_to_safetensors(raw, output, spec=LLAMA):
     import numpy as np
     import torch
     from safetensors.torch import save_file
     data = np.fromfile(raw, dtype=np.int16)
-    assert data.size == VOCAB * HIDDEN, data.size
-    tensor = torch.from_numpy(data).view(torch.bfloat16).reshape(VOCAB, HIDDEN)
+    assert data.size == spec.vocab * spec.hidden, data.size
+    tensor = torch.from_numpy(data).view(torch.bfloat16).reshape(spec.vocab, spec.hidden)
     Path(output).parent.mkdir(parents=True, exist_ok=True)
-    save_file({EMBED_KEY: tensor}, str(output), metadata={"source": f"{TARGET}:{EMBED_KEY}"})
+    save_file({EMBED_KEY: tensor}, str(output), metadata={"source": f"{spec.target}:{EMBED_KEY}"})
 
 
-def fetch_embed(output):
-    """Download one tensor's byte range instead of the 4.98 GB shard."""
+def fetch_embed(output, spec=LLAMA):
+    """Download one tensor's byte range instead of the whole multi-GB shard."""
     import requests
     from huggingface_hub import get_token, get_safetensors_metadata, hf_hub_url
-    shard = get_safetensors_metadata(TARGET).weight_map[EMBED_KEY]
-    url = hf_hub_url(TARGET, shard)
-    auth = {"Authorization": f"Bearer {get_token()}"}
+    # The same commit the EAGLE run loaded: pinned entries pin the target, Llama reads the default branch.
+    revision = spec.target_revision if spec.eagle_revision else None
+    shard = get_safetensors_metadata(spec.target, revision=revision).weight_map[EMBED_KEY]
+    url = hf_hub_url(spec.target, shard, revision=revision)
+    auth = {"Authorization": f"Bearer {get_token()}"} if get_token() else {}   # public targets need no login
 
     def get_range(start, end, stream=False):
         response = requests.get(url, headers={**auth, "Range": f"bytes={start}-{end}"}, stream=stream, timeout=60)
@@ -95,7 +106,7 @@ def fetch_embed(output):
 
     length = struct.unpack("<Q", get_range(0, 7).content)[0]
     info = json.loads(get_range(8, 7 + length).content)[EMBED_KEY]
-    assert info["dtype"] == "BF16" and info["shape"] == [VOCAB, HIDDEN], info
+    assert info["dtype"] == "BF16" and info["shape"] == [spec.vocab, spec.hidden], info
     low, high = info["data_offsets"]
     raw = Path(output).with_suffix(".raw.tmp")
     raw.parent.mkdir(parents=True, exist_ok=True)
@@ -105,30 +116,46 @@ def fetch_embed(output):
             handle.write(chunk)
             received += len(chunk)
     assert received == high - low, (received, high - low)
-    raw_to_safetensors(raw, output)
+    raw_to_safetensors(raw, output, spec)
     raw.unlink()
     print("wrote", output, received, "bytes", flush=True)
 
 
-def build_drafter(config, quantize, embed_path):
+def restore_rope(eagle_config, raw):
+    """Undo transformers 5's RoPE back-fill so the drafter matches the Modal run (4.53.1).
+
+    transformers 5 folds rope_theta into a default rope_scaling dict and drops the
+    attribute. The Modal run saw rope_scaling None and, where the checkpoint's
+    config.json gives one, rope_theta (Qwen3: 1e6); the Llama drafter's config has
+    neither, which the pinned drafter reads as plain RoPE with base 10000.
+    """
+    rope = eagle_config.rope_scaling
+    if isinstance(rope, dict) and rope.get("rope_type") == "default" and raw.get("rope_scaling") is None:
+        eagle_config.rope_scaling = None
+        if "rope_theta" in raw:
+            eagle_config.rope_theta = raw["rope_theta"]
+
+
+def build_drafter(config, quantize, embed_path, spec=LLAMA):
     import torch
     from huggingface_hub import hf_hub_download
     from safetensors import safe_open
     sys.path.insert(0, str(EAGLE_MODEL_DIR))
     import cnets
     from configs import EConfig
-    eagle_config = EConfig.from_pretrained(str(Path(hf_hub_download(DRAFT, "config.json")).parent))
-    # transformers 5 back-fills a default rope dict; the Modal run (4.53.1)
-    # left rope_scaling None with no rope_theta: plain RoPE, base 10000.
-    if eagle_config.rope_scaling == {"rope_theta": 10000.0, "rope_type": "default"}:
-        eagle_config.rope_scaling = None
+    draft_file = lambda name: hf_hub_download(spec.eagle, name, revision=spec.eagle_revision)
+    config_file = Path(draft_file("config.json"))
+    eagle_config = EConfig.from_pretrained(str(config_file.parent))
+    restore_rope(eagle_config, json.loads(config_file.read_text()))
     model = cnets.Model(eagle_config, total_tokens=config["nodes"], depth=config["depth"],
                         top_k=config["width"], load_emb=False)
     with safe_open(str(embed_path), "pt", device="cpu") as handle:
-        model.embed_tokens.weight.data = handle.get_tensor(EMBED_KEY).float()
-    state = torch.load(hf_hub_download(DRAFT, "pytorch_model.bin"), map_location="cpu", weights_only=True)
+        embedding = handle.get_tensor(EMBED_KEY)
+        assert list(embedding.shape) == [spec.vocab, spec.hidden], (embed_path, embedding.shape)
+        model.embed_tokens.weight.data = embedding.float()
+    state = torch.load(draft_file("pytorch_model.bin"), map_location="cpu", weights_only=True)
     missing, unexpected = model.load_state_dict(state, strict=False)
-    assert missing == ["embed_tokens.weight"] and not unexpected, (missing, unexpected)
+    assert set(missing) <= {"embed_tokens.weight"} and not unexpected, (missing, unexpected)
     model.to(torch.bfloat16)
     model.init_tree()
     model.diff_device = False
@@ -220,7 +247,11 @@ def replay(args):
     features_dir = args.features_dir or args.trace.parent
     baselines = json.loads((features_dir / "baselines.json").read_text())
     quantize = trace["precision"] not in ("bf16", "target_mixed")
-    model, counts = build_drafter(config, quantize, args.embed)
+    # The trace names its target and drafter; replay with exactly that pair.
+    spec = by_repo(trace.get("target", LLAMA.target))
+    if trace.get("draft", spec.eagle) != spec.eagle or trace.get("draft_revision") != spec.eagle_revision:
+        raise ValueError(f"Trace drafter {trace.get('draft')}@{trace.get('draft_revision')} is not the registered one")
+    model, counts = build_drafter(config, quantize, args.embed or embed_file(spec), spec)
     print("QUANTIZE DRAFT", counts, flush=True)
     wanted = set(map(int, args.question_ids.split(","))) if args.question_ids else None
     summary = []
@@ -245,7 +276,7 @@ def replay(args):
         print("REPLAY", json.dumps(row), flush=True)
     totals = {key: sum(row[key] for row in summary) for key in
               ("rounds", "recorded_rounds", "appended_match", "depth_match", "appended", "recorded_appended")}
-    write_json(args.output / "summary.json", {"trace": str(args.trace), "config": config,
+    write_json(args.output / "summary.json", {"trace": str(args.trace), "target": spec.target, "config": config,
                "recorded_config": trace["config"], "overrides": overrides,
                "precision": trace["precision"], "free_run": args.free_run, "quantize_counts": counts,
                "questions": summary, "totals": totals})
@@ -256,21 +287,24 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     commands = parser.add_subparsers(dest="command", required=True)
     fetch = commands.add_parser("fetch-embed")
-    fetch.add_argument("--output", type=Path, default=EMBED)
+    fetch.add_argument("--target", choices=sorted(TARGETS), default=DEFAULT, help="entry in tools/sd_targets.py")
+    fetch.add_argument("--output", type=Path, help="default: scratch/eagle3_tree_replay/<target>_embed_tokens.safetensors")
     fetch.add_argument("--from-raw", type=Path, help="convert an already-downloaded raw BF16 tensor")
     run = commands.add_parser("replay")
     run.add_argument("--trace", type=Path, required=True)
     run.add_argument("--output", type=Path, required=True)
     run.add_argument("--features-dir", type=Path)
     run.add_argument("--question-ids")
-    run.add_argument("--embed", type=Path, default=EMBED)
+    run.add_argument("--embed", type=Path, help="default: the fetch-embed file of the trace's target")
     run.add_argument("--free-run", action="store_true")
     run.add_argument("--nodes", type=int, help="override tree size N (verification positions incl. root)")
     run.add_argument("--depth", type=int, help="override recurrent draft expansion rounds")
     run.add_argument("--width", type=int, help="override frontier top-K")
     args = parser.parse_args()
     if args.command == "fetch-embed":
-        raw_to_safetensors(args.from_raw, args.output) if args.from_raw else fetch_embed(args.output)
+        spec = get(args.target)
+        output = args.output or embed_file(spec)
+        raw_to_safetensors(args.from_raw, output, spec) if args.from_raw else fetch_embed(output, spec)
     else:
         replay(args)
 
