@@ -1,0 +1,70 @@
+{
+ "basis": "Llama-3.1-8B-Instruct, NF4 target, DFlash drafter, 32 GB/s, 80 MT-Bench first turns, oracle replay, five folds by prompt",
+ "rows_asked": 64,
+ "stop": 0.01,
+ "seeds": 3,
+ "champion": {
+  "picker": "squeezed_1b",
+  "tokens_per_round": 5.7395,
+  "acceptance_per_token_pct": 83.7,
+  "listed_not_picked_pct": 7.0,
+  "rank_17_32_pct": 3.7,
+  "not_in_top_32_pct": 5.5,
+  "rows": 27.9,
+  "ms_a_round": 226.78,
+  "tokens_per_s": 25.31,
+  "gain_pct": 13.52,
+  "lo95": 11.96,
+  "hi95": 14.97
+ },
+ "pickers": {
+  "suggest_1b": {
+   "tokens_per_round": 6.012,
+   "acceptance_per_token_pct": 84.7,
+   "listed_not_picked_pct": 9.3,
+   "rank_17_32_pct": 1.9,
+   "not_in_top_32_pct": 4.1,
+   "rows": 34.1,
+   "ms_a_round": 232.0,
+   "tokens_per_s": 25.91,
+   "gain_pct": 16.24,
+   "lo95": 14.55,
+   "hi95": 17.88,
+   "over_pct": 2.39,
+   "over_lo95": 1.57,
+   "over_hi95": 3.23
+  },
+  "suggest_1b_grow": {
+   "tokens_per_round": 6.4549,
+   "acceptance_per_token_pct": 86.2,
+   "listed_not_picked_pct": 6.2,
+   "rank_17_32_pct": 2.6,
+   "not_in_top_32_pct": 5.0,
+   "rows": 49.1,
+   "ms_a_round": 244.93,
+   "tokens_per_s": 26.35,
+   "gain_pct": 18.21,
+   "lo95": 16.33,
+   "hi95": 19.97,
+   "over_pct": 4.13,
+   "over_lo95": 2.88,
+   "over_hi95": 5.42
+  },
+  "squeezed_1b_grow": {
+   "tokens_per_round": 6.0402,
+   "acceptance_per_token_pct": 84.9,
+   "listed_not_picked_pct": 5.1,
+   "rank_17_32_pct": 4.1,
+   "not_in_top_32_pct": 5.9,
+   "rows": 38.4,
+   "ms_a_round": 235.78,
+   "tokens_per_s": 25.62,
+   "gain_pct": 14.91,
+   "lo95": 13.22,
+   "hi95": 16.51,
+   "over_pct": 1.22,
+   "over_lo95": 0.3,
+   "over_hi95": 2.19
+  }
+ }
+}

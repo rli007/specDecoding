@@ -1,4 +1,4 @@
-"""NOT RUN YET.  Llama 3.2 1B (4 bits, looks back 128 words) scores the saved guesses AND suggests its own next tokens.
+"""Card H39, run 2026-12-09 (81 seconds of one Modal A10).  Llama 3.2 1B (4 bits, looks back 128 words) scores the saved guesses AND suggests its own next tokens.
 
 Why: under perfect picking the drafter's list is the limit (its top 16 misses 12% of the tokens tried).  The 1B already
 computes its own favourites after every guess, at no extra time, and they are thrown away.  Saved here: its top 16.
@@ -9,6 +9,7 @@ computes its own favourites after every guess, at no extra time, and they are th
 Writes inputs/suggest_1b.npz: after_<q> [position, guess, 16] and true_<q> [position, slot, 16], the scores of the drafter's
 top 16 as in squeezed_1b.npz; and own_ids_<q>, own_lp_<q> [position, guess, 16] with ownt_ids_<q>, ownt_lp_<q> [position, 16],
 the 1B's own best after each guess and after each true word.  Needs the owner's yes: it spends money.
+A copy is kept at run_logs/branch_judge_20261209/suggest_b4_m128.npz, which pack_inputs.py copies back.
 """
 from pathlib import Path
 import io, sys
@@ -25,8 +26,8 @@ else:
     image = modal.Image.debian_slim(python_version='3.11')
 
 
-@app.function(image=image, gpu='A10', cpu=2, memory=16384, timeout=900, max_containers=1, volumes={'/cache': cache.with_mount_options(read_only=True)})
-def score(blob, bits, memory, limit):
+def ask(blob, bits, memory, limit):
+    """The work, as a plain function, so that locked_modal.py can run it on prompts of its own."""
     import copy, os
     os.environ.update(HF_HOME='/cache/huggingface', HF_HUB_OFFLINE='1', TRANSFORMERS_OFFLINE='1')
     import numpy as np, torch
@@ -94,6 +95,11 @@ def score(blob, bits, memory, limit):
     buf = io.BytesIO()
     np.savez_compressed(buf, **save)
     return buf.getvalue()
+
+
+@app.function(image=image, gpu='A10', cpu=2, memory=16384, timeout=900, max_containers=1, volumes={'/cache': cache.with_mount_options(read_only=True)})
+def score(blob, bits, memory, limit):
+    return ask(blob, bits, memory, limit)
 
 
 @app.local_entrypoint()

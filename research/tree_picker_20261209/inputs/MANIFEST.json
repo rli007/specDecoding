@@ -23,5 +23,10 @@
   "from": "run_logs/branch_judge_20261209/chooser_b4_m128.npz",
   "bytes": 22399405,
   "sha256": "fddc1083113ac94cf5be50eef168ed1e9809d66ca2754b079f4591b4dbd31465"
+ },
+ "suggest_1b.npz": {
+  "from": "run_logs/branch_judge_20261209/suggest_b4_m128.npz",
+  "bytes": 49577464,
+  "sha256": "b2b11c2321db5bfaa6006ee9d6f347a204d7e96cdcf527b7376a60d85e14ec92"
  }
 }

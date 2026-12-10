@@ -446,3 +446,110 @@ PICKERS.update({
     'squeezed_1b_look': Judged('the squeezed 1B, with neighbouring slots', BASE + [look], helper=Helper('squeezed_1b.npz'), ms=SCORER_MS + helper_ms(128)),
     'squeezed_1b_ahead_wide': Judged('the squeezed 1B, neighbouring slots and two ahead, wider network', BASE + [look, ahead], helper=Helper('squeezed_1b.npz'), ms=SCORER_MS + helper_ms(128), width=128),
 })
+
+
+# ---------------------------------------------------------------- card H39: the 1B adds its own guesses (2026-12-09)
+class Grown:
+    """Where the first picker has no chances for a branch (its helper never read it), the second picker's are used, so
+    the branch can still grow."""
+
+    def __init__(self, about, first, second):
+        self.about, self.first, self.second, self.ms = about, first, second, first.ms
+
+    def fit(self, prompts, seed):
+        a, b = self.first.fit(prompts, seed), self.second.fit(prompts, seed)
+        return lambda p, o, path: a(p, o, path) or b(p, o, path)
+
+
+class Unlisted:
+    """A ceiling for card H39.  The base picker, and wherever the branch is right so far, the helper has read it and the
+    right next token is outside the drafter's top 16, that token is offered as a sure guess.  Peeks at the answer."""
+
+    def __init__(self, about, base):
+        self.about, self.base, self.ms = about, base, base.ms
+
+    def fit(self, prompts, seed):
+        a = self.base.fit(prompts, seed)
+
+        def options(p, o, path):
+            got, k = a(p, o, path), len(path)
+            if got and list(path) == p.T[o + 1:o + 1 + k] and o + 1 + k <= p.last and p.T[o + 1 + k] not in p.ids[o, k, :16]:
+                return [(0.0, p.T[o + 1 + k])] + got
+            return got
+        return options
+
+
+PICKERS.update({
+    'suggest_ceiling': Unlisted('a ceiling: squeezed_1b, with every right token outside the top 16 suggested; a suggestion cannot grow', PICKERS['squeezed_1b']),
+    'suggest_grow_ceiling': Grown('a ceiling: the same, and unread branches grow by judge_chat', Unlisted('', PICKERS['squeezed_1b']), PICKERS['judge_chat']),
+})
+
+
+class Suggester(Helper):
+    """The squeezed 1B's scores of the drafter's top 16, and its own best tokens after each guess it read
+    (inputs/suggest_1b.npz, from helper_modal.py).  Its top `own` join the candidates."""
+
+    def __init__(self, file, own=4):
+        super().__init__(file)
+        self.own, self.teaching = own, False
+
+    def ready(self):
+        if self.f is None:
+            f = np.load(HERE/'inputs'/self.file)
+            self.f = {k: f[k].astype(np.int64 if '_ids_' in k else np.float32) for k in f.files}
+        super().ready()
+
+    def lists(self, p, o, k, path=None):
+        """(candidates, the 1B's log chance of each): the drafter's top 16, then the 1B's own best that are not among
+        them.  With no path, after the true words (training, and the round's first guess).  None for a branch never read."""
+        self.ready()
+        if path:
+            if path not in Helper.pool[p.q, o]:
+                return None
+            i = Helper.pool[p.q, o][path]
+            lp, ids, own = self.f[f'after_{p.q}'][o, i], self.f[f'own_ids_{p.q}'][o, i], self.f[f'own_lp_{p.q}'][o, i]
+        else:
+            lp, ids, own = self.f[f'true_{p.q}'][o, k], self.f[f'ownt_ids_{p.q}'][o + k], self.f[f'ownt_lp_{p.q}'][o + k]
+        base = p.ids[o, k, :16]
+        new = [j for j in range(self.own) if ids[j] not in base]
+        return np.concatenate([base, ids[new]]), np.concatenate([lp, own[new]])
+
+    def candidates(self, p, o, path):
+        got = self.lists(p, o, len(path), None if self.teaching else path)
+        return p.ids[o, len(path), :16] if got is None else got[0]
+
+    def __call__(self, p, o, path, c):
+        got = self.lists(p, o, len(path), path)
+        return None if got is None else self.columns(got[1])
+
+    def true(self, p, o, k):
+        return self.columns(self.lists(p, o, k)[1])
+
+    @staticmethod
+    def columns(lp):
+        x = np.zeros((len(lp) + 1, 4), np.float32)
+        rest = np.log(max(1 - float(np.exp(lp).sum()), 1e-4))
+        x[:-1, 0], x[-1, 0], x[:, 2] = lp, rest, rest
+        x[:-1, 1], x[:-1, 3] = lp - lp.max(), lp == lp.max()
+        return x
+
+
+class Suggesting(Judged):
+    """A judge whose candidates are the drafter's top 16 plus the helper's own best."""
+
+    def __init__(self, about, evidence, helper, **kw):
+        super().__init__(about, evidence, helper.candidates, 16 + helper.own, helper, **kw)
+
+    def examples(self):
+        self.helper.teaching = True                                # candidates after the true words, as the scores are
+        try:
+            return super().examples()
+        finally:
+            self.helper.teaching = False
+
+
+PICKERS['suggest_1b'] = Suggesting("the squeezed 1B, whose own top 4 tokens join the drafter's top 16; a suggested token cannot grow", BASE, Suggester('suggest_1b.npz'), ms=SCORER_MS + helper_ms(128))
+PICKERS.update({
+    'suggest_1b_grow': Grown('suggest_1b, and branches the 1B has not read grow by judge_chat', PICKERS['suggest_1b'], PICKERS['judge_chat']),
+    'squeezed_1b_grow': Grown('squeezed_1b, and branches the 1B has not read grow by judge_chat', PICKERS['squeezed_1b'], PICKERS['judge_chat']),
+})

@@ -6,7 +6,7 @@ need nothing else in the repo to start. The repo's `CLAUDE.md` rules still apply
 ## Goal
 
 **Maximise `gain_pct` in `results.csv`**: tokens per second over today's decoder. The bar is **+20%**. A useful second measure is
-`acceptance_per_token_pct`: 77.6 today, 83.7 now, and 87.7 is perfect picking from the drafter's top 16.
+`acceptance_per_token_pct`: 77.6 today, 85.4 for the champion, and 87.7 is perfect picking from the drafter's top 16.
 
 Fixed, not yours to change: the **4-bit Llama-3.1-8B has the final say on every token**, so its output never changes; the
 hardware is the reference system in `lab/price.py`; the original unquantized model is never used while decoding.
@@ -16,7 +16,11 @@ hardware is the reference system in `lab/price.py`; the original unquantized mod
 | | Command | Gain |
 |---|---|---:|
 | No extra model | `python harness.py judge_look --rows 64 --stop 0.02 --seeds 3` | +11.18% |
-| Any | `python harness.py squeezed_1b --rows 64 --stop 0.01 --seeds 3` | +13.52% |
+| Any | `python harness.py suggest_1b_grow --rows 64 --stop 0.02 --seeds 3` | +19.99% |
+
+**Status, 2026-12-09: the champion is at the bar (+19.99%, 95% +18.26 to +21.70) after nine experiments on these prompts. Try
+nothing more on them. Fresh prompts were collected on 2026-12-10 (`../fresh_prompts_20261209`, card H02). The locked half is
+scored once, by a Modal job the owner approves (`locked_modal.py`); it is never downloaded. Do not run that job from a loop.**
 
 ## Budget (the owner sets this when starting the loop)
 
@@ -35,7 +39,8 @@ hardware is the reference system in `lab/price.py`; the original unquantized mod
 4. Add a picker at the bottom of `pickers.py`. Change one thing at a time.
 5. Run it with one seed and a `--note`. If it is under half a point better than its champion, drop it.
 6. If it is better, run it with `--seeds 3 --against <champion>`. **Keep it only if it gains half a point and `over_lo95` is
-   above zero.** Then update the champions table above.
+   above zero.** Then update the champions table above. `--against` compares at 24 rows; for a champion at another tree
+   size use `python over.py <picker> --champion <champion> --rows 64 --stop 0.01 --seeds 3 --out <name>.json`.
 7. Write the result under the prediction, right or wrong, and one line on why. Move the idea in IDEAS.md.
 
 ## Rules that keep the numbers honest

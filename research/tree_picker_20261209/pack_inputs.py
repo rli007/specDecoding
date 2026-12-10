@@ -18,7 +18,7 @@ src = torch.load(RUN/'dflash_topk_sphinx_20261113/topk.pt', weights_only=True, m
 rounds = {int(q): {'tokens': list(map(int, e['tokens'])), 'category': e['category'], 'question': tok.encode(ask[q], add_special_tokens=False),
                    'ids': e['h12']['ids'].to(torch.int32), 'lp': e['h12']['logprobs'].to(torch.float16)} for q, e in src.items()}
 torch.save(rounds, IN/'rounds.pt')
-copies = {'text.npz': 'path_prior_20261208/answers_10000.npz', 'pool.pt': 'branch_judge_20261209/pool.pt', 'full_1b.npz': 'branch_judge_20261209/llama32_1b.npz', 'squeezed_1b.npz': 'branch_judge_20261209/chooser_b4_m128.npz'}
+copies = {'text.npz': 'path_prior_20261208/answers_10000.npz', 'pool.pt': 'branch_judge_20261209/pool.pt', 'full_1b.npz': 'branch_judge_20261209/llama32_1b.npz', 'squeezed_1b.npz': 'branch_judge_20261209/chooser_b4_m128.npz', 'suggest_1b.npz': 'branch_judge_20261209/suggest_b4_m128.npz'}
 for name, path in copies.items():
     shutil.copyfile(RUN/path, IN/name)
 origin = {'rounds.pt': 'dflash_topk_sphinx_20261113/topk.pt and data/mt_bench/question.jsonl', **copies}

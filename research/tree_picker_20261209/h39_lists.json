@@ -1,0 +1,37 @@
+{
+ "basis": "Llama 3.2 1B at 4 bits looking back 128 tokens; DFlash lists for the NF4 Llama-3.1-8B-Instruct target; 80 MT-Bench first turns; after the true words",
+ "groups": {
+  "slots 1 to 4": {
+   "tries": 45460,
+   "outside_drafter_top_16_pct": 7.5,
+   "of_those_in_1b_top_1_pct": 49.0,
+   "of_those_in_1b_top_4_pct": 78.4,
+   "of_those_in_1b_top_8_pct": 87.4,
+   "of_those_in_1b_top_16_pct": 93.2
+  },
+  "slots 5 to 8": {
+   "tries": 44180,
+   "outside_drafter_top_16_pct": 25.2,
+   "of_those_in_1b_top_1_pct": 59.9,
+   "of_those_in_1b_top_4_pct": 85.7,
+   "of_those_in_1b_top_8_pct": 92.4,
+   "of_those_in_1b_top_16_pct": 96.1
+  },
+  "slots 9 to 12": {
+   "tries": 42900,
+   "outside_drafter_top_16_pct": 40.7,
+   "of_those_in_1b_top_1_pct": 66.3,
+   "of_those_in_1b_top_4_pct": 89.2,
+   "of_those_in_1b_top_8_pct": 94.3,
+   "of_those_in_1b_top_16_pct": 97.0
+  },
+  "all slots": {
+   "tries": 132540,
+   "outside_drafter_top_16_pct": 24.1,
+   "of_those_in_1b_top_1_pct": 62.2,
+   "of_those_in_1b_top_4_pct": 86.8,
+   "of_those_in_1b_top_8_pct": 92.9,
+   "of_those_in_1b_top_16_pct": 96.3
+  }
+ }
+}
