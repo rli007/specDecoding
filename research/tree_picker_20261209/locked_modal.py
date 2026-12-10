@@ -72,7 +72,8 @@ def look(card, halves, limit, price, again):
             by.setdefault(where[q]['source'], []).append(q)
         want = sorted([by[s][j] for j in range(limit) for s in by if j < len(by[s])][:limit])
     records = torch.load(stage/'topk.pt', weights_only=True, map_location='cpu')['records']
-    tok = AutoTokenizer.from_pretrained('meta-llama/Llama-3.1-8B-Instruct')
+    snapshot = sorted(Path('/cache/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots').glob('*'))[-1]
+    tok = AutoTokenizer.from_pretrained(str(snapshot), local_files_only=True)      # by folder, as pack_inputs.py does: by name it asks the hub
     new = fresh.prompts_from({q: records[q] for q in want}, {q: tok.encode(text[q], add_special_tokens=False) for q in want})
     pool = fresh.pools(new, h.PROMPTS)
     for p in new:
