@@ -90,9 +90,9 @@ class RegistryTest(unittest.TestCase):
         self.assertEqual((qwen.stop_tokens, qwen.stop_ids), (('<|im_end|>', '<|endoftext|>'), (151645, 151643)))
         self.assertEqual(qwen.template_kwargs, {'enable_thinking': False})
         with self.assertRaises(ValueError):
-            sd_targets.get('qwen3_4b')
+            sd_targets.get('qwen3_14b')
         with self.assertRaises(ValueError):
-            sd_targets.by_repo('Qwen/Qwen3-4B')
+            sd_targets.by_repo('Qwen/Qwen3-14B')
 
 
 class EagleLoaderChecksTest(unittest.TestCase):
@@ -238,6 +238,27 @@ class HarnessFamiliesTest(unittest.TestCase):
         self.assertNotIn('enable_thinking', tokenizer.calls[-1])
         self.harness.encode_chat(tokenizer, 'question', {'enable_thinking': False})
         self.assertIs(tokenizer.calls[-1]['enable_thinking'], False)
+
+
+class TiedHeadTest(unittest.TestCase):
+    def test_quantizing_a_tied_head_leaves_the_embedding_alone(self):
+        from tools.eagle3_quantization import untie_head
+
+        class Tied(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.embed_tokens = nn.Embedding(6, 4)
+                self.lm_head = nn.Linear(4, 6, bias=False)
+                self.lm_head.weight = self.embed_tokens.weight
+
+        model = Tied()
+        before = model.embed_tokens.weight.detach().clone()
+        self.assertTrue(untie_head(model))
+        with torch.no_grad():
+            model.lm_head.weight.zero_()
+        self.assertTrue(torch.equal(model.embed_tokens.weight, before))
+        self.assertFalse(untie_head(model))                         # nothing left to untie
+        self.assertFalse(untie_head(nn.Linear(2, 2)))               # no head at all
 
 
 if __name__ == '__main__':

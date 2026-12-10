@@ -1,0 +1,174 @@
+{
+  "basis": "Llama-3.1-8B-Instruct NF4 target, DFlash + DDTree, Voyager db08440 one-layer compiles scaled x32, 64x64 array, 1 GHz, 32 GB/s; NF4 DDTree yields on 80 MT-Bench first turns held fixed at every context (oracle replay); linear extrapolation beyond 2,048 slots; hypothetical schedules",
+  "fit_cycles_per_layer": {
+    "softmax_per_row_slot": 6.2049,
+    "matmul_shared_per_slot": 191.316,
+    "matmul_per_row_slot": 1.1196,
+    "value_requantize_per_slot": 94.052,
+    "softmax_floor_per_row_slot": 0.25,
+    "max_relative_fit_error_pct": 7.03
+  },
+  "draft_ms_per_1k_slots": 1.5647,
+  "best": {
+    "1024_today": {
+      "rows": 24,
+      "tokens_per_s": 24.381,
+      "speedup_over_plain": 3.3749,
+      "round_ms": 178.122,
+      "plain_ms": 138.425,
+      "row_price_ms": 0.6258
+    },
+    "1024_onchip": {
+      "rows": 32,
+      "tokens_per_s": 25.182,
+      "speedup_over_plain": 3.4809,
+      "round_ms": 176.363,
+      "plain_ms": 138.229,
+      "row_price_ms": 0.4307
+    },
+    "1024_onchip_once": {
+      "rows": 32,
+      "tokens_per_s": 25.63,
+      "speedup_over_plain": 3.4638,
+      "round_ms": 173.282,
+      "plain_ms": 135.148,
+      "row_price_ms": 0.4307
+    },
+    "2048_today": {
+      "rows": 20,
+      "tokens_per_s": 22.353,
+      "speedup_over_plain": 3.3085,
+      "round_ms": 191.624,
+      "plain_ms": 148.015,
+      "row_price_ms": 0.8658
+    },
+    "2048_onchip": {
+      "rows": 32,
+      "tokens_per_s": 23.534,
+      "speedup_over_plain": 3.4742,
+      "round_ms": 188.715,
+      "plain_ms": 147.625,
+      "row_price_ms": 0.4755
+    },
+    "2048_onchip_once": {
+      "rows": 32,
+      "tokens_per_s": 24.328,
+      "speedup_over_plain": 3.4415,
+      "round_ms": 182.551,
+      "plain_ms": 141.461,
+      "row_price_ms": 0.4755
+    },
+    "4096_today": {
+      "rows": 20,
+      "tokens_per_s": 19.203,
+      "speedup_over_plain": 3.2107,
+      "round_ms": 223.056,
+      "plain_ms": 167.197,
+      "row_price_ms": 1.3458
+    },
+    "4096_onchip": {
+      "rows": 32,
+      "tokens_per_s": 20.81,
+      "speedup_over_plain": 3.4631,
+      "round_ms": 213.418,
+      "plain_ms": 166.417,
+      "row_price_ms": 0.5653
+    },
+    "4096_onchip_once": {
+      "rows": 32,
+      "tokens_per_s": 22.086,
+      "speedup_over_plain": 3.4031,
+      "round_ms": 201.091,
+      "plain_ms": 154.089,
+      "row_price_ms": 0.5653
+    },
+    "8192_today": {
+      "rows": 16,
+      "tokens_per_s": 15.052,
+      "speedup_over_plain": 3.0941,
+      "round_ms": 276.984,
+      "plain_ms": 205.561,
+      "row_price_ms": 2.3058
+    },
+    "8192_onchip": {
+      "rows": 32,
+      "tokens_per_s": 16.898,
+      "speedup_over_plain": 3.4472,
+      "round_ms": 262.825,
+      "plain_ms": 204.0,
+      "row_price_ms": 0.7448
+    },
+    "8192_onchip_once": {
+      "rows": 28,
+      "tokens_per_s": 18.662,
+      "speedup_over_plain": 3.3469,
+      "round_ms": 235.451,
+      "plain_ms": 179.345,
+      "row_price_ms": 0.7448
+    },
+    "16384_today": {
+      "rows": 13,
+      "tokens_per_s": 10.579,
+      "speedup_over_plain": 2.9864,
+      "round_ms": 382.636,
+      "plain_ms": 282.289,
+      "row_price_ms": 4.2259
+    },
+    "16384_onchip": {
+      "rows": 24,
+      "tokens_per_s": 12.291,
+      "speedup_over_plain": 3.4313,
+      "round_ms": 353.329,
+      "plain_ms": 279.166,
+      "row_price_ms": 1.1038
+    },
+    "16384_onchip_once": {
+      "rows": 24,
+      "tokens_per_s": 14.285,
+      "speedup_over_plain": 3.2834,
+      "round_ms": 304.019,
+      "plain_ms": 229.856,
+      "row_price_ms": 1.1038
+    },
+    "32768_today": {
+      "rows": 13,
+      "tokens_per_s": 6.667,
+      "speedup_over_plain": 2.9049,
+      "round_ms": 607.207,
+      "plain_ms": 435.743,
+      "row_price_ms": 8.066
+    },
+    "32768_onchip": {
+      "rows": 24,
+      "tokens_per_s": 7.965,
+      "speedup_over_plain": 3.4211,
+      "round_ms": 545.212,
+      "plain_ms": 429.499,
+      "row_price_ms": 1.8219
+    },
+    "32768_onchip_once": {
+      "rows": 20,
+      "tokens_per_s": 9.744,
+      "speedup_over_plain": 3.224,
+      "round_ms": 439.593,
+      "plain_ms": 330.879,
+      "row_price_ms": 1.8219
+    }
+  },
+  "gain_of_onchip_over_today_pct": {
+    "1024": 3.29,
+    "2048": 5.28,
+    "4096": 8.37,
+    "8192": 12.26,
+    "16384": 16.18,
+    "32768": 19.47
+  },
+  "gain_of_onchip_once_over_today_pct": {
+    "1024": 5.12,
+    "2048": 8.84,
+    "4096": 15.01,
+    "8192": 23.98,
+    "16384": 35.03,
+    "32768": 46.15
+  }
+}

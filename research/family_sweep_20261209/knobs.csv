@@ -1,0 +1,8 @@
+knob,gbps,rows,ms,reference_ms,change_pct,round_change_pct
+1 MiB scratchpad,32,1,150.9225,148.0155,1.964,
+1 MiB scratchpad,32,24,167.2809,163.3162,2.4277,2.0353
+4 MiB scratchpad,32,1,147.3108,148.0155,-0.4761,
+4 MiB scratchpad,32,24,163.497,163.3162,0.1107,0.0928
+256-lane vector unit,32,24,175.924,163.3162,7.7199,6.4722
+256-lane vector unit,32,64,216.0121,197.948,9.1257,
+64-lane MVU,64,1,133.1781,77.6144,71.5894,

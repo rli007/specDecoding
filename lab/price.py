@@ -2,8 +2,10 @@
 """One place that prices a speculative-decoding round on the accelerator model.  Standard library only.
 
 Every new study prices through this module, so two sessions cannot price the same method differently.
-It reads the Voyager compile summaries in research/fig2_sphinx_calibrated_20261103/ directly (no snapshot
-tables) and keys them by the hardware fields inside each summary, never by folder name.
+It reads the Voyager compile summaries in research/fig2_sphinx_calibrated_20261103/ and
+research/family_sweep_20261209/ directly (no snapshot tables) and keys them by the hardware and model fields
+inside each summary, never by folder name.  Other array heights, models and hardware knobs were added on
+2026-12-09 with the owner's OK (card H31); a basis that names none of them means what it always did.
 
     import pathlib, sys
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2]/'lab'))     # from research/<study>/<script>.py
@@ -49,26 +51,55 @@ from typing import NamedTuple
 
 ROOT = Path(__file__).resolve().parents[1]
 FIG2 = ROOT/'research'/'fig2_sphinx_calibrated_20261103'
-RUN_FOLDERS = ('runs', 'runs_bw32', 'runs_feed2')
+RUN_FOLDERS = (FIG2/'runs', FIG2/'runs_bw32', FIG2/'runs_feed2', ROOT/'research'/'family_sweep_20261209'/'runs')
 SPHINX_NUMBERS = ROOT/'research'/'sphinx_vllm_methods_20261113'/'sphinx_numbers.csv'
 DFLASH_NAME = re.compile(r'^dflash_block_(\w+?)_b(\d+)_c(\d+)$')        # excludes vocabulary-capped variants
 COMPILER = 'db08440'
+LLAMA = 'meta-llama/Llama-3.1-8B-Instruct'
+VOCABULARY = {LLAMA: 128256}                   # full output vocabulary of a target; 151,936 for every Qwen3
+HIDDEN = {LLAMA: 4096, 'Qwen/Qwen3-8B': 4096, 'Qwen/Qwen3-4B': 2560}    # a drafter compile must match its target
+SCRATCHPAD = 2*2**20
 
 
 class Basis(NamedTuple):
     precision: str            # nf4 (= NF4 weights, INT6 activations), bf16, int8, w4a16, nvfp4
     gbps: float               # DRAM bandwidth, GB/s
-    cols: int = 64            # the array is 64 x cols
+    cols: int = 64            # array columns: weights loaded per cycle
     bank: int = 128           # weight port width in bytes: 128 as built, 256 is the hypothetical 2x feed
+    pe_rows: int = 64         # array rows: tree rows one loaded block of weights can serve
+    model: str = LLAMA        # target checkpoint
+    variant: str = ''         # any other hardware field that differs from Sphinx, spelled out (variant_of)
 
     @property
     def label(self):
         text = f'{self.precision.upper()}, {self.gbps:g} GB/s'
-        if self.cols != 64:
-            text += f', 64x{self.cols} array'
-        if self.bank != 128:
+        if self.model != LLAMA:
+            text = f'{self.model.split("/")[-1]}, {text}'
+        sized = (self.pe_rows, self.cols) != (64, 64)
+        if sized:
+            text += f', {self.pe_rows}x{self.cols} array'
+        scaled_port = sized and self.pe_rows == self.cols and self.bank == 2*self.cols   # a square array scales its port
+        if self.bank != 128 and not scaled_port:
             text += f', {self.bank} B weight port'
-        return text + (' (hypothetical hardware)' if self.cols != 64 or self.bank != 128 else '')
+        if self.variant:
+            text += f', {self.variant}'
+        return text + (' (hypothetical hardware)' if sized or self.bank != 128 or self.variant else '')
+
+
+def variant_of(hw):
+    """Name the hardware fields that differ from Sphinx and that no other Basis field holds.
+
+    The matrix-vector unit is 2 lanes per array column on every basis; the vector unit is 2 per column on a square
+    array and 128 lanes on the widened 64-row arrays.
+    """
+    rows, cols, out = int(hw['pe_array_size'][0]), int(hw['pe_array_size'][1]), []
+    if hw.get('scratchpad_size', SCRATCHPAD) != SCRATCHPAD:
+        out.append(f'{hw["scratchpad_size"]/2**20:g} MiB scratchpad')
+    if hw.get('matrix_vector_unit_width', 2*cols) != 2*cols:
+        out.append(f'{hw["matrix_vector_unit_width"]}-lane MVU')
+    if hw.get('vector_unit_width', 128) != (2*cols if rows == cols else 128):
+        out.append(f'{hw["vector_unit_width"]}-lane vector unit')
+    return ', '.join(out)
 
 
 PARTS = {}                                     # {basis: {rows: (one decoder layer ms, everything outside the layers ms)}}
@@ -92,8 +123,7 @@ def costs():
             conflicts.append(f'{basis.label} {key}: {old} vs {ms} ({where})')
         table[basis][key] = ms
 
-    for folder in RUN_FOLDERS:
-        base = FIG2/folder
+    for base in RUN_FOLDERS:
         if not base.is_dir():
             continue
         for run in sorted(base.iterdir()):
@@ -105,14 +135,18 @@ def costs():
             if js.get('status') != 'complete' or not js.get('compiler_commit', '').startswith(COMPILER):
                 continue
             array = hw.get('pe_array_size', [0, 0])
-            if array[0] != 64:
-                continue
-            basis = Basis(js.get('precision', ''), float(hw.get('dram_bandwidth', 0)), int(array[1]), int(hw.get('bank_width', 0)))
             kind = js.get('kind')
+            model = js.get('model') or LLAMA                  # drafter summaries named no target before 2026-12-09
+            basis = Basis(js.get('precision', ''), float(hw.get('dram_bandwidth', 0)), int(array[1]), int(hw.get('bank_width', 0)),
+                          int(array[0]), model, variant_of(hw))
+            if js.get('hidden', HIDDEN.get(model)) != HIDDEN.get(model):
+                conflicts.append(f'{run.name}: hidden size {js["hidden"]} does not match its target {model}')
+                continue
             if kind == 'target' and js.get('probe_layers') == 1:
                 put(target, basis, int(js['tokens']), float(js['extrapolated_full_model_ms']), run.name)
                 PARTS.setdefault(basis, {})[int(js['tokens'])] = (float(js['decoder_layer_ms']), float(js['rest_ms']))
-            elif kind == 'dflash_block' and DFLASH_NAME.match(run.name):
+            elif kind == 'dflash_block' and (DFLASH_NAME.match(run.name) if base.parent == FIG2
+                                             else js['draft_vocab'] == VOCABULARY.get(model, 151936)):
                 put(dflash, basis, (int(js['block']), int(js['carry'])), float(js['latency_ms']), run.name)
             elif kind in ('eagle3_frontier', 'eagle3_carry'):
                 put(eagle, basis, (kind, int(js['tokens'])), float(js['latency_ms']), run.name)
@@ -151,7 +185,7 @@ def verify_ms(basis, rows):
 
 
 def partial_pass_ms(basis, rows, layers, head=True):
-    """(ms, note) for a target pass over `rows` rows that runs only `layers` of the 32 decoder layers.
+    """(ms, note) for a target pass over `rows` rows that runs only `layers` of the 32 decoder layers (36 on Qwen3).
 
     One compiled layer is scaled, as the full-model figure is.  `head=True` adds everything outside the layers
     (embedding, final norm, the 128k-entry output head); pass False for a pass that reads no logits.
@@ -210,7 +244,7 @@ def round_price(basis, tokens_per_round, rows, draft_ms, extra_ms=0.0):
         'tokens_per_s': 1000.0 * tokens_per_round / round_ms, 'plain_tokens_per_s': 1000.0 / plain,
         'speedup': tokens_per_round * plain / round_ms, 'break_even_tokens': round_ms / plain,
         'verify_over_plain': verify / plain, 'note': note,
-        'tier': 'projection (Voyager ' + COMPILER + ', one layer x32, 1024-token prefix); acceptance tier is the caller\'s',
+        'tier': 'projection (Voyager ' + COMPILER + ', one layer scaled, 1024-token prefix); acceptance tier is the caller\'s',
     }
 
 

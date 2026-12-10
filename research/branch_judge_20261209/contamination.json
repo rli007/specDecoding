@@ -1,0 +1,27 @@
+{
+ "answers_sharing_a_run": 122,
+ "test_answers_by_share_pct": {
+  "123": 48.0,
+  "126": 23.0,
+  "130": 18.2,
+  "125": 16.9,
+  "82": 6.8,
+  "122": 6.1,
+  "149": 4.1,
+  "102": 2.1
+ },
+ "tiny_judge_gain_pct": {
+  "all_text": 9.77,
+  "overlapping_text_removed": 9.54,
+  "as_much_removed_at_random": 9.72
+ },
+ "test_answers_kept": 72,
+ "without_overlapping_test_answers_pct": {
+  "tiny judge": 9.68,
+  "squeezed 1B (words)": 28.89
+ },
+ "all_test_answers_pct": {
+  "tiny judge": 9.77,
+  "squeezed 1B (words)": 29.08
+ }
+}

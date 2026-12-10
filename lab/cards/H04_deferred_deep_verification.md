@@ -1,6 +1,10 @@
 ---
 id: H04
 title: Defer the deep half of verification: shallow passes decide, one catch-up pass confirms as rows
+idea: Check with half the layers most rounds, then catch up in one full pass
+proposed_by: both
+so_far: Up to +43%, but only if the half-check is almost always right
+cost: One Modal run, not priced
 thread: 3 cheaper verification
 serves: lossless-gain
 status: framed
@@ -79,3 +83,20 @@ accepted tokens, and decisions settle at a median depth of 27 of 32 (CLAIMS.md A
 - 2026-12-01: `echo` read in full. It does exactly this (early layers per round, late layers once per
   buffer). I had framed the idea as new on 2026-11-30 from an unverified one-line note; reading the paper
   took one agent and settled it. The card stays open only as a pricing question, at rank 6.
+- 2026-12-08: recorded from the 2026-12-01 idea panel ("three shallow rounds, one deep pass over whole trees"). Evidence critic: dead, since research/row_pilots_20261130 already ran a staged fork (4.75 against 4.46 tokens per round). Mechanism critic: wounded; with a perfect gate a three-tree cycle reaches about +12% to +18.5% by its arithmetic, under +20%. Cheapest test: a perfect-gate replay on run_logs/dflash_topk_sphinx_20261113/topk.pt.
+- 2026-12-08: the owner brought an outside write-up ("U-shaped middle-layer skipping with a batched catch-up and a
+  scratchpad surrogate", numbered H13 there). It is this card with the skipped band in the middle. Not run, by
+  arithmetic: layers above a skipped band read wrong inputs in the fast rounds, so their verdicts and cache
+  entries must be recomputed too, and the catch-up runs from the band to the top. The schedule therefore costs
+  at least what this card's bound charges for the same number of fast layers. Skipping 8 layers (24 run) at the
+  proposer's predicted 90% agreement gives -38.8% in research/deferred_verify_20261130/bound.csv; +20% needs
+  97.5% agreement with only 16 layers run. Skipping the middle also removes the target features DFlash reads
+  at layers 9, 16 and 23 (research/layer_contribution_20261130/README.md), which this card's bound does not
+  charge. The scratchpad surrogate (a rank-128 stand-in for 10 to 16 layers) would have to reach the same
+  97.5%, which A13 and A14's fitted patches did not approach.
+
+<!-- checks
+-38.8% = research/deferred_verify_20261130/bound.csv :: where shallow_layers=24, shallow_rounds_per_catch_up=3, agreement_per_token=0.9 -> gain_over_baseline_pct
++20% = research/deferred_verify_20261130/bound.csv :: where shallow_layers=16, shallow_rounds_per_catch_up=3, agreement_per_token=0.975 -> gain_over_baseline_pct ~ 0.5
+-->
+

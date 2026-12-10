@@ -1,0 +1,51 @@
+{
+ "1_scores_matmul": {
+  "read_mb": 53.3,
+  "write_mb": 1.1,
+  "bound": "dma"
+ },
+ "1_softmax": {
+  "read_mb": 1.1,
+  "write_mb": 0.4,
+  "bound": "compute"
+ },
+ "1_context_matmul": {
+  "read_mb": 52.6,
+  "write_mb": 0.0,
+  "bound": "compute"
+ },
+ "1_dram_activation_mb": 69.8,
+ "24_scores_matmul": {
+  "read_mb": 77.8,
+  "write_mb": 25.6,
+  "bound": "dma"
+ },
+ "24_softmax": {
+  "read_mb": 25.6,
+  "write_mb": 9.8,
+  "bound": "compute"
+ },
+ "24_context_matmul": {
+  "read_mb": 62.0,
+  "write_mb": 0.1,
+  "bound": "dma"
+ },
+ "24_dram_activation_mb": 174.1,
+ "64_scores_matmul": {
+  "read_mb": 120.5,
+  "write_mb": 68.2,
+  "bound": "dma"
+ },
+ "64_softmax": {
+  "read_mb": 68.2,
+  "write_mb": 26.1,
+  "bound": "compute"
+ },
+ "64_context_matmul": {
+  "read_mb": 78.3,
+  "write_mb": 0.1,
+  "bound": "dma"
+ },
+ "64_dram_activation_mb": 355.5,
+ "score_array_mb_64_rows": 68.2
+}

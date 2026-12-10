@@ -1,6 +1,10 @@
 ---
 id: H03
 title: Which array width and weight port keep the stack balanced at each bandwidth?
+idea: Try other array sizes and memory speeds
+proposed_by: owner
+so_far: A double-width array helps at 64 GB/s, barely at 32
+cost: Free
 thread: hardware
 serves: hardware-family
 status: framed
@@ -51,3 +55,5 @@ is opened yet. What is left for us would be the precision x bandwidth x array ma
   array removes the verification penalty at 64 GB/s and gives about two percent at 32 GB/s, a faster feed
   adds nothing on top, and the equal-area rule is an assumption, not a synthesized design. What is left for
   this card: price the DFlash decoder on those arrays through `lab/price.py` and add the CLAIMS.md row.
+- 2026-12-08: recorded from the 2026-12-01 idea panel ("match tile fill to memory; cap trees at 64/f"). Both critics: dead on the reference system (balanced, nothing to gain); above balance it is the existing 2x-feed row of CLAIMS.md A3, and the tree-size cap never binds.
+- 2026-12-09: [H31](H31_balance_rule_across_hardware.md) compiled square 32x32 and 128x128 arrays with their own drafter costs; `lab/price.py` now prices other array heights. This card's free step (64x128, drafter borrowed) is unchanged.

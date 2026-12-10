@@ -73,6 +73,8 @@ A second reading could not find these on the page. Do not quote them.
 
 ## What it means for us
 
+Added 2026-12-09, confirmed by a second reader: a 2-layer DSpark beats a 5-layer DFlash in accepted length on math, code and chat (Section 4.3.2 and Figure 3; Qwen3-4B, chains, block size 7, temperature 1; no numbers in the text, no speed, precision not stated). The small head's matrices are not counted in the 2 layers. It bears on card H27: most of our drafter's cost is its layers.
+
 The paper changes passes and rows only through the verified batch size: each round is one target verification pass, and its scheduler chooses how many chain tokens to verify using a measured curve SPS(B) on the serving engine, so the cost of extra rows is modeled as a profiled function rather than a flat cost. Its drafter is a parallel backbone plus a light serial loop, with the loop's measured overhead at 0.2%-1.3% per round, so drafting cost is kept low by the same architecture that targets our 'about a sixth of a round' budget, though the paper gives no drafting cost as a fraction of a target pass. Its acceptance rule is standard chain rejection sampling, and the paper makes no tree or quantization claims; all numbers are on bf16-or-unstated Qwen3 and Gemma4 targets on unnamed hardware, so the paper says nothing about 4-bit targets or the Llama-3.1-8B case.
 
 ## What the repo recorded before verification

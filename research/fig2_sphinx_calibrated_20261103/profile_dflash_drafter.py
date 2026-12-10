@@ -44,6 +44,9 @@ def parse():
     p.add_argument("--draft-vocab", type=int, default=128256,
                    help="rows of the borrowed target lm_head used for drafting (FR-Spec style frequent-token "
                         "subset, e.g. 32768); verification keeps the full vocabulary")
+    p.add_argument("--model", default="meta-llama/Llama-3.1-8B-Instruct", help="target this drafter serves (a label)")
+    p.add_argument("--hidden", type=int, default=4096, help="hidden size shared by target and drafter")
+    p.add_argument("--intermediate", type=int, default=12288, help="drafter MLP width")
     p.add_argument("--context", type=int, default=1024)
     p.add_argument("--cache-slots", type=int, default=2048)
     p.add_argument("--threads", type=int, default=2)
@@ -114,8 +117,8 @@ def run(own, qconfig):
     ca = llama.get_compile_args(args)
     accelerator = ca["config"]
 
-    layers_n, hidden, heads, kv_heads, head_dim = 5, 4096, 32, 8, 128
-    cfg = LlamaConfig(vocab_size=own.draft_vocab, hidden_size=hidden, intermediate_size=12288, num_hidden_layers=layers_n,
+    layers_n, hidden, heads, kv_heads, head_dim = 5, own.hidden, 32, 8, 128
+    cfg = LlamaConfig(vocab_size=own.draft_vocab, hidden_size=hidden, intermediate_size=own.intermediate, num_hidden_layers=layers_n,
                       num_attention_heads=heads, num_key_value_heads=kv_heads, head_dim=head_dim,
                       rms_norm_eps=1e-6, rope_theta=1000000.0)
     cfg._attn_implementation = "eager"
@@ -218,7 +221,7 @@ def run(own, qconfig):
     ms = lambda cycles: cycles / (accelerator.frequency * 1e6)  # noqa: E731
     head = [r for r in result.records if "lm_head" in r.node_name + r.kernel]
     summary = {
-        "status": "complete", "kind": "dflash_block", "block": block, "carry": carry,
+        "status": "complete", "kind": "dflash_block", "model": own.model, "hidden": hidden, "intermediate": own.intermediate, "block": block, "carry": carry,
         "head_rows": block - 1, "draft_vocab": own.draft_vocab, "precision": own.precision, "qconfig": qconfig, "context": prefix,
         "cache_slots": slots, "latency_ms": ms(result.total_latency),
         "lm_head_span_ms": ms(max(r.end for r in head) - min(r.start for r in head)) if head else None,

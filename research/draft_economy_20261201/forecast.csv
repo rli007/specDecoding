@@ -1,0 +1,11 @@
+pairs,coverage_of_rounds,coverage_lo95,coverage_hi95,rows_per_forecast,total_rows,verify_ms,gain_pct_if_forecasts_were_perfect,price_note
+1,0.0159,0.0113,0.0208,4,28,166.52,-1.37,interpolated 24-32 rows
+1,0.0159,0.0113,0.0208,12,36,173.26,-4.62,interpolated 32-60 rows
+3,0.0563,0.048,0.0647,4,36,173.26,-4.02,interpolated 32-60 rows
+3,0.0563,0.048,0.0647,12,60,194.48,-13.11,compiled
+6,0.0986,0.0871,0.1103,4,48,183.87,-8.22,interpolated 32-60 rows
+6,0.0986,0.0871,0.1103,12,96,267.17,-34.09,compiled
+12,0.1829,0.1662,0.1998,4,72,215.25,-19.16,interpolated 64-96 rows
+12,0.1829,0.1662,0.1998,12,168,,,missing: above the largest compile
+24,0.3126,0.2949,0.3298,4,120,,,missing: above the largest compile
+24,0.3126,0.2949,0.3298,12,312,,,missing: above the largest compile

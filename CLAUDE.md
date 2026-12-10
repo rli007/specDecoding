@@ -7,6 +7,9 @@ are superseded.
 **To do research here, run the loop: `/cycle`** (or read [lab/PROTOCOL.md](lab/PROTOCOL.md)).
 
 **For what has been tried and found, read [lab/LOG_1_current.md](lab/LOG_1_current.md)** (index of everything: [lab/LOG.md](lab/LOG.md)).
+**For every idea in one table** (whose it was, the result, open or resolved, the cost), **read the top of [lab/LOG.md](lab/LOG.md).**
+
+**For the short list of what is worth doing next, read [lab/PROMISING.md](lab/PROMISING.md).**
 
 **Read [CLAIMS.md](CLAIMS.md) before quoting or extending any number.** It lists what is
 currently believed, the evidence file for each claim, the open questions, the negative
@@ -112,7 +115,7 @@ and why, and habits around cost, backups and provenance.
    question, answer, basis, limits and a reproduce command. When a result changes a claim,
    edit the row in CLAIMS.md and add an entry to the research log. Do not write new status
    or summary documents: the only ledgers are CLAIMS.md, the research log (`lab/LOG_*.md`),
-   `lab/cards/` and `lab/papers/`.
+   `lab/cards/`, `lab/papers/` and the short list `lab/PROMISING.md` (kept in step with the cards).
 6. **Decoders never call Hugging Face `generate()`.** They call the model for raw forward
    passes only, so every tensor operation stays visible for hardware mapping.
 7. Do not move or rename result folders. Other documents cite them by path.
@@ -134,6 +137,7 @@ fresh agents try to refute a result. `python lab/check.py --brief` says where th
 | `lab/` | The research loop. `PROTOCOL.md` (how), `QUEUE.md` (ranked hypothesis cards), `LITERATURE.md` (papers and how far each was read), `LOG.md` (the research log: every experiment and what it showed, with `LOG_1_current.md` as the part to read in full), `price.py` (the only pricing code), `check.py` (mechanical checks). |
 | `.claude/` | Slash commands (`skills/`), saved multi-agent workflows (`workflows/`), and rules that load when a ledger or experiment file is edited (`rules/`). |
 | `research/*_20261130/` | Six studies behind CLAIMS.md A10 and A12-A15: row price, row selection, spare rows, target removal, layer contributions, and a ceiling for deferred verification. |
+| `research/tree_picker_20261209/` | **The tree picker, the current lead (cards H34, H37, H39).** Start at its README; `LOOP.md` runs an automatic research loop on it. |
 | `research/` | November work, one dated folder per study, each with a README. Current. |
 | `research/outline_20261116/OUTLINE.md` | The story of the project as a 40-minute talk, with figures. |
 | `research/fig2_sphinx_calibrated_20261103/` | Compiled costs on the calibrated compiler; `campaign.py` runs compiles. |

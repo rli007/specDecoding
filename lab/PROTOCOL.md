@@ -74,7 +74,7 @@ Other array sizes and bandwidths that are already compiled: `python lab/price.py
 | All 80 first turns | 4.343 | 22.29 (3.30x) | CLAIMS.md A12 |
 | 86, 96, 106, 116, 126 | 4.46 | 22.92 | CLAIMS.md A13 |
 | 89, 97, 107, 119, 127, oracle replay | 4.59 | 23.55 | CLAIMS.md A14, A15 |
-| 89, 97, 107, 119, 127, live decoder | 4.63 | 23.78 | CLAIMS.md A14 |
+| 89, 97, 107, 119, 127, live packed decoder (its text differs from sequential on 4 of 5) | 4.63 | 23.78 | CLAIMS.md A14 |
 
 All five rows cost the same 194.80 ms per round; only the prompts differ.
 
@@ -196,6 +196,8 @@ fails if a research folder, a report, a document, an experiment family or a clos
   Asked, Did, Found, Takeaway, Where (plus "Reopen if" for a negative result). Put it in part 1 if it changes
   what is done next, else part 2. Tie its numbers to file cells by adding `[the entry's title]` and check
   lines to `LOG_checks.txt`.
+- **The ideas table** at the top of LOG.md is built from four card fields: `idea`, `proposed_by`, `so_far`, `cost`.
+  Fill them in plain words when you frame a card, and update the last two after every run.
 - **Moving a result.** When an entry in part 1 stops driving work, cut it and paste it into part 2. Keep
   part 1 under 50 KB; the checker warns past that.
 - Find out whether something was tried: `grep -i -n -E "keyword|keyword" lab/LOG_*.md`.

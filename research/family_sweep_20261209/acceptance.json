@@ -1,0 +1,61 @@
+{
+  "prompts": [
+    82,
+    83,
+    92,
+    93,
+    102,
+    103,
+    112,
+    113,
+    122,
+    123,
+    132,
+    133,
+    142,
+    143,
+    152,
+    153
+  ],
+  "basis": "NF4/INT6 target and drafter (fake quantization), 160 tokens, user-only prompt, Qwen3 thinking off, oracle replay; Voyager db08440 costs",
+  "dflash_24_rows_speedup_at_64_gbps": {
+    "Llama-3.1-8B": 2.0461,
+    "Qwen3-8B": 1.8198,
+    "Qwen3-4B": 1.8425
+  },
+  "qwen3_8b_bf16_block_length": {
+    "chain": {
+      "block_13": 3.1319,
+      "block_16": 3.4302,
+      "change_pct": 9.52
+    },
+    "24": {
+      "block_13": 4.2877,
+      "block_16": 4.3307,
+      "change_pct": 1.0
+    },
+    "32": {
+      "block_13": 4.3745,
+      "block_16": 4.4927,
+      "change_pct": 2.7
+    },
+    "64": {
+      "block_13": 4.6175,
+      "block_16": 4.7599,
+      "change_pct": 3.08
+    }
+  },
+  "eagle_rope_base_30_rows_nf4": {
+    "Qwen3-8B": {
+      "config_base_1e6": 2.7658,
+      "training_base_1e4": 2.8692,
+      "change_pct": 3.74
+    },
+    "Qwen3-4B": {
+      "config_base_1e6": 2.9176,
+      "training_base_1e4": 3.0815,
+      "change_pct": 5.62
+    }
+  },
+  "llama_check_tokens_per_round_24_rows": 4.4247
+}

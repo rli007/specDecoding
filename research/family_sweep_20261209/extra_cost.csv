@@ -1,0 +1,4 @@
+model,attention,linear layers,rest of the layer,output head and other,total
+Llama-3.1-8B-Instruct,5.3406,2.0489,2.7923,0.1553,10.3372
+Qwen3-8B,5.8491,2.2857,4.225,1.338,13.6979
+Qwen3-4B,9.5332,2.9397,6.1579,1.2194,19.8502

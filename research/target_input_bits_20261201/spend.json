@@ -1,0 +1,30 @@
+{
+  "card": "H18",
+  "rate_usd_per_second": 0.0008089999999999999,
+  "rate_basis": "A100-80GB at $0.000694/s, 2 CPU at $0.0000131/s each, 40 GiB at $0.00000222/s per GiB (the formula in scripts/run_eagle3_search_on_modal.py)",
+  "assumed_startup_seconds_per_container": 60,
+  "containers": [
+    {
+      "file": "resource_1796191855_q85.json",
+      "prompts": 1,
+      "function_seconds": 176.4
+    },
+    {
+      "file": "resource_1796192566_q82.json",
+      "prompts": 16,
+      "function_seconds": 658.1
+    },
+    {
+      "file": "resource_1796192653_q85.json",
+      "prompts": 16,
+      "function_seconds": 745.2
+    },
+    {
+      "file": "resource_1796192681_q86.json",
+      "prompts": 16,
+      "function_seconds": 772.9
+    }
+  ],
+  "estimated_usd": 2.1,
+  "note": "Estimate from function time plus an assumed startup per container; excludes credits, storage and egress. The four compiles ran on the laptop and cost nothing."
+}

@@ -1,0 +1,6 @@
+rows,tokens_per_round,tokens_per_round_gain_vs_ddtree_same_rows_pct,triggered_share_pct,tokens_per_s,gain_vs_ddtree24_pct,gain_lo95,gain_hi95,picks
+24,5.0992,17.42,87.3,22.553,1.16,-0.09,2.54,"0:24r,tau0.9,B3,w3 | 1:24r,tau0.9,B3,w3 | 2:24r,tau0.9,B3,w3 | 3:24r,tau0.9,B3,w3 | 4:24r,tau0.9,B3,w3"
+32,5.2212,17.56,84.42,22.526,1.04,-0.15,2.32,"0:32r,tau0.8,B3,w3 | 1:32r,tau0.8,B4,w3 | 2:32r,tau0.9,B3,w3 | 3:32r,tau0.9,B3,w3 | 4:32r,tau0.9,B3,w3"
+48,5.4993,19.5,84.74,22.212,-0.37,-1.53,0.85,"0:48r,tau0.9,B4,w3 | 1:48r,tau0.8,B4,w3 | 2:48r,tau0.9,B4,w3 | 3:48r,tau0.9,B4,w3 | 4:48r,tau0.9,B4,w3"
+64,5.636,19.79,85.92,21.53,-3.43,-4.66,-2.17,"0:64r,tau0.9,B4,w3 | 1:64r,tau0.9,B3,w3 | 2:64r,tau0.9,B4,w3 | 3:64r,tau0.9,B4,w3 | 4:64r,tau0.9,B4,w3"
+joint,5.1768,,84.6,22.461,0.75,-0.42,1.99,"0:32r,tau0.8,B3,w3 | 1:32r,tau0.8,B4,w3 | 2:24r,tau0.9,B3,w3 | 3:32r,tau0.9,B3,w3 | 4:32r,tau0.9,B3,w3"

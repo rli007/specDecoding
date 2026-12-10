@@ -1,0 +1,4 @@
+config,plain_ms,verify24_ms,verify24_over_plain
+the compiler's NVFP4,191.6557,261.0595,1.3621
+"NVFP4 linears, INT6 attention",85.1758,143.28,1.6822
+NF4,77.6144,139.9726,1.8034

@@ -1,0 +1,7 @@
+{
+ "decisions": 6844,
+ "targets_agree_pct": 89.61,
+ "drafter_is_quantized_choice_at_departures_pct": 38.96,
+ "drafter_is_runner_up_at_departures_pct": 28.69,
+ "best_fidelity_upper_bound_points": 0.38
+}

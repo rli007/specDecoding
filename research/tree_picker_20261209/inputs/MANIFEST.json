@@ -1,0 +1,27 @@
+{
+ "rounds.pt": {
+  "from": "run_logs/dflash_topk_sphinx_20261113/topk.pt and data/mt_bench/question.jsonl",
+  "bytes": 26736025,
+  "sha256": "a93669eb18f67e4a1acc67648942f4699e7500669eefdbd4dc897dfb7c402118"
+ },
+ "text.npz": {
+  "from": "run_logs/path_prior_20261208/answers_10000.npz",
+  "bytes": 4899616,
+  "sha256": "9126f1048f03a9074ff5968aa90d6f5f33499f0ab80ecfc89a9423328cc29b84"
+ },
+ "pool.pt": {
+  "from": "run_logs/branch_judge_20261209/pool.pt",
+  "bytes": 13296877,
+  "sha256": "1e6f11f79f5fffe93252aa96e47260d4ad5baa029ba81bc4428356e500bc5f11"
+ },
+ "full_1b.npz": {
+  "from": "run_logs/branch_judge_20261209/llama32_1b.npz",
+  "bytes": 22386010,
+  "sha256": "1c96f8be119dfa8e078b76885d35096555c466382ea789d405dac5597a493982"
+ },
+ "squeezed_1b.npz": {
+  "from": "run_logs/branch_judge_20261209/chooser_b4_m128.npz",
+  "bytes": 22399405,
+  "sha256": "fddc1083113ac94cf5be50eef168ed1e9809d66ca2754b079f4591b4dbd31465"
+ }
+}

@@ -40,6 +40,26 @@ PRECISIONS = {
 }
 
 
+# Configs this repo adds to the compiler's table (2026-12-09, research/family_sweep_20261209).
+# nvfp4_linear: NVFP4 on every linear layer, attention operands at plain int6 as in the nf4 line.  The compiler's
+# own "nvfp4" also puts the attention operands, i.e. the whole KV cache, through NVFP4 on every pass.
+EXTRA_QCONFIGS = ("nvfp4_linear_attn_int6",)
+PRECISIONS["nvfp4_linear"] = ("nvfp4_linear_attn_int6", "nvfp4_linear_attn_int6")
+
+
+def register_extra_qconfig(root: Path, name: str) -> None:
+    load_compiler(root)
+    import quantization_configs as q  # noqa: PLC0415  (examples/language_modeling of the loaded checkout)
+    import torch  # noqa: PLC0415
+    if name == "nvfp4_linear_attn_int6":
+        q.QUANTIZATION_CONFIGS[name] = {
+            torch.nn.Linear: [q.NVFP4_SPEC, q.NVFP4_SPEC],
+            torch.ops.aten.matmul.default: [q.MXINT6_E5M3_SPEC, q.MXINT6_E5M3_RHS_SPEC],
+        }
+    else:
+        raise ValueError(name)
+
+
 # --------------------------------------------------------------------------
 # Compiler loading
 # --------------------------------------------------------------------------

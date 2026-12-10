@@ -1,0 +1,281 @@
+{
+  "basis": "NF4, 32 GB/s",
+  "rows": 24,
+  "prompts": 80,
+  "source": "run_logs/dflash_topk_sphinx_20261113/topk.pt",
+  "forecast": {
+    "rounds_with_a_correction": 2575,
+    "correction_in_top32_share": 0.8687,
+    "table": [
+      {
+        "pairs": 1,
+        "coverage_of_rounds": 0.0159,
+        "coverage_lo95": 0.0113,
+        "coverage_hi95": 0.0208,
+        "rows_per_forecast": 4,
+        "total_rows": 28,
+        "verify_ms": 166.52,
+        "gain_pct_if_forecasts_were_perfect": -1.37,
+        "price_note": "interpolated 24-32 rows"
+      },
+      {
+        "pairs": 1,
+        "coverage_of_rounds": 0.0159,
+        "coverage_lo95": 0.0113,
+        "coverage_hi95": 0.0208,
+        "rows_per_forecast": 12,
+        "total_rows": 36,
+        "verify_ms": 173.26,
+        "gain_pct_if_forecasts_were_perfect": -4.62,
+        "price_note": "interpolated 32-60 rows"
+      },
+      {
+        "pairs": 3,
+        "coverage_of_rounds": 0.0563,
+        "coverage_lo95": 0.048,
+        "coverage_hi95": 0.0647,
+        "rows_per_forecast": 4,
+        "total_rows": 36,
+        "verify_ms": 173.26,
+        "gain_pct_if_forecasts_were_perfect": -4.02,
+        "price_note": "interpolated 32-60 rows"
+      },
+      {
+        "pairs": 3,
+        "coverage_of_rounds": 0.0563,
+        "coverage_lo95": 0.048,
+        "coverage_hi95": 0.0647,
+        "rows_per_forecast": 12,
+        "total_rows": 60,
+        "verify_ms": 194.48,
+        "gain_pct_if_forecasts_were_perfect": -13.11,
+        "price_note": "compiled"
+      },
+      {
+        "pairs": 6,
+        "coverage_of_rounds": 0.0986,
+        "coverage_lo95": 0.0871,
+        "coverage_hi95": 0.1103,
+        "rows_per_forecast": 4,
+        "total_rows": 48,
+        "verify_ms": 183.87,
+        "gain_pct_if_forecasts_were_perfect": -8.22,
+        "price_note": "interpolated 32-60 rows"
+      },
+      {
+        "pairs": 6,
+        "coverage_of_rounds": 0.0986,
+        "coverage_lo95": 0.0871,
+        "coverage_hi95": 0.1103,
+        "rows_per_forecast": 12,
+        "total_rows": 96,
+        "verify_ms": 267.17,
+        "gain_pct_if_forecasts_were_perfect": -34.09,
+        "price_note": "compiled"
+      },
+      {
+        "pairs": 12,
+        "coverage_of_rounds": 0.1829,
+        "coverage_lo95": 0.1662,
+        "coverage_hi95": 0.1998,
+        "rows_per_forecast": 4,
+        "total_rows": 72,
+        "verify_ms": 215.25,
+        "gain_pct_if_forecasts_were_perfect": -19.16,
+        "price_note": "interpolated 64-96 rows"
+      },
+      {
+        "pairs": 12,
+        "coverage_of_rounds": 0.1829,
+        "coverage_lo95": 0.1662,
+        "coverage_hi95": 0.1998,
+        "rows_per_forecast": 12,
+        "total_rows": 168,
+        "verify_ms": null,
+        "gain_pct_if_forecasts_were_perfect": null,
+        "price_note": "missing: above the largest compile"
+      },
+      {
+        "pairs": 24,
+        "coverage_of_rounds": 0.3126,
+        "coverage_lo95": 0.2949,
+        "coverage_hi95": 0.3298,
+        "rows_per_forecast": 4,
+        "total_rows": 120,
+        "verify_ms": null,
+        "gain_pct_if_forecasts_were_perfect": null,
+        "price_note": "missing: above the largest compile"
+      },
+      {
+        "pairs": 24,
+        "coverage_of_rounds": 0.3126,
+        "coverage_lo95": 0.2949,
+        "coverage_hi95": 0.3298,
+        "rows_per_forecast": 12,
+        "total_rows": 312,
+        "verify_ms": null,
+        "gain_pct_if_forecasts_were_perfect": null,
+        "price_note": "missing: above the largest compile"
+      }
+    ]
+  },
+  "reuse": {
+    "baseline_tokens_per_round": 4.3428,
+    "baseline_tokens_per_s": 22.294,
+    "break_even_tokens_in_a_reused_round": 3.641,
+    "table": [
+      {
+        "gate_expected_drafts": 0.0,
+        "reused_rounds": 4109,
+        "fresh_rounds": 955,
+        "tokens_per_reused_round": 1.693,
+        "tokens_per_s": 13.493,
+        "gain_pct": -39.48,
+        "gain_lo95": -40.67,
+        "gain_hi95": -38.32
+      },
+      {
+        "gate_expected_drafts": 1.0,
+        "reused_rounds": 373,
+        "fresh_rounds": 2507,
+        "tokens_per_reused_round": 2.233,
+        "tokens_per_s": 21.055,
+        "gain_pct": -5.56,
+        "gain_lo95": -6.92,
+        "gain_hi95": -4.35
+      },
+      {
+        "gate_expected_drafts": 1.5,
+        "reused_rounds": 159,
+        "fresh_rounds": 2599,
+        "tokens_per_reused_round": 2.333,
+        "tokens_per_s": 21.729,
+        "gain_pct": -2.54,
+        "gain_lo95": -3.49,
+        "gain_hi95": -1.69
+      },
+      {
+        "gate_expected_drafts": 2.0,
+        "reused_rounds": 76,
+        "fresh_rounds": 2630,
+        "tokens_per_reused_round": 2.447,
+        "tokens_per_s": 22.04,
+        "gain_pct": -1.14,
+        "gain_lo95": -1.77,
+        "gain_hi95": -0.59
+      },
+      {
+        "gate_expected_drafts": 2.5,
+        "reused_rounds": 48,
+        "fresh_rounds": 2639,
+        "tokens_per_reused_round": 2.812,
+        "tokens_per_s": 22.159,
+        "gain_pct": -0.61,
+        "gain_lo95": -1.06,
+        "gain_hi95": -0.22
+      },
+      {
+        "gate_expected_drafts": 3.0,
+        "reused_rounds": 26,
+        "fresh_rounds": 2648,
+        "tokens_per_reused_round": 3.115,
+        "tokens_per_s": 22.237,
+        "gain_pct": -0.25,
+        "gain_lo95": -0.48,
+        "gain_hi95": -0.06
+      },
+      {
+        "gate_expected_drafts": 3.5,
+        "reused_rounds": 19,
+        "fresh_rounds": 2651,
+        "tokens_per_reused_round": 3.579,
+        "tokens_per_s": 22.261,
+        "gain_pct": -0.15,
+        "gain_lo95": -0.34,
+        "gain_hi95": 0.01
+      },
+      {
+        "gate_expected_drafts": 4.0,
+        "reused_rounds": 12,
+        "fresh_rounds": 2653,
+        "tokens_per_reused_round": 4.333,
+        "tokens_per_s": 22.294,
+        "gain_pct": -0.0,
+        "gain_lo95": -0.11,
+        "gain_hi95": 0.08
+      }
+    ],
+    "gate_chosen_per_fold": {
+      "0": 4.0,
+      "1": 4.0,
+      "2": 4.0,
+      "3": 4.0,
+      "4": 4.0
+    },
+    "out_of_fold_gain_pct": -0.0,
+    "out_of_fold_lo95": -0.11,
+    "out_of_fold_hi95": 0.09
+  },
+  "shortlist": {
+    "distinct_tokens_in_all_saved_lists": 35447,
+    "head_ms": 8.728857,
+    "table": [
+      {
+        "frequent_tokens": 2000,
+        "mean_shortlist_size": 2017.1,
+        "tokens_per_round": 3.1755,
+        "baseline_tokens_per_round": 4.3428,
+        "tokens_per_round_change_pct": -26.88,
+        "draft_ms": 22.89,
+        "gain_pct": -23.51,
+        "gain_lo95": -26.4,
+        "gain_hi95": -20.62
+      },
+      {
+        "frequent_tokens": 4000,
+        "mean_shortlist_size": 4013.2,
+        "tokens_per_round": 3.4115,
+        "baseline_tokens_per_round": 4.3428,
+        "tokens_per_round_change_pct": -21.45,
+        "draft_ms": 23.026,
+        "gain_pct": -17.88,
+        "gain_lo95": -20.66,
+        "gain_hi95": -15.16
+      },
+      {
+        "frequent_tokens": 8000,
+        "mean_shortlist_size": 8009.2,
+        "tokens_per_round": 3.6703,
+        "baseline_tokens_per_round": 4.3428,
+        "tokens_per_round_change_pct": -15.49,
+        "draft_ms": 23.298,
+        "gain_pct": -11.78,
+        "gain_lo95": -14.35,
+        "gain_hi95": -9.4
+      },
+      {
+        "frequent_tokens": 16000,
+        "mean_shortlist_size": 16005.1,
+        "tokens_per_round": 3.9337,
+        "baseline_tokens_per_round": 4.3428,
+        "tokens_per_round_change_pct": -9.42,
+        "draft_ms": 23.842,
+        "gain_pct": -5.72,
+        "gain_lo95": -7.93,
+        "gain_hi95": -3.74
+      },
+      {
+        "frequent_tokens": 32000,
+        "mean_shortlist_size": 31751.4,
+        "tokens_per_round": 4.1691,
+        "baseline_tokens_per_round": 4.3428,
+        "tokens_per_round_change_pct": -4.0,
+        "draft_ms": 24.914,
+        "gain_pct": -0.65,
+        "gain_lo95": -2.08,
+        "gain_hi95": 0.55
+      }
+    ],
+    "note": "the frequency table is counted on four folds of 16 prompts; a corpus table would be larger. Prompt tokens are not in the shortlist here."
+  }
+}

@@ -1,0 +1,25 @@
+{
+ "agrees_pct": 82.73,
+ "no_training_gain_pct": 30.6,
+ "inside_pool": {
+  "tokens_per_round": 5.2688,
+  "gain_pct": 21.32
+ },
+ "wrong_answer_gain_pct": -34.6,
+ "late_scores_gain_pct": -29.99,
+ "other_replay": {
+  "tokens_per_round": 5.7083,
+  "gain_pct": 31.44
+ },
+ "by_category_gain_pct": 31.44,
+ "by_kind_gain_pct": {
+  "writing": 32.89,
+  "roleplay": 30.4,
+  "reasoning": 27.03,
+  "math": 30.7,
+  "coding": 34.4,
+  "extraction": 27.27,
+  "stem": 34.51,
+  "humanities": 31.56
+ }
+}

@@ -1,6 +1,10 @@
 ---
 id: H05
 title: Reproduce the cheapest published verifier-side saving on our target and price it
+idea: Copy a published way to make checking cheaper
+proposed_by: both
+so_far: Not started; the published ones all change the answers
+cost: Not priced
 thread: 3 cheaper verification
 serves: lossy-curve
 status: idea

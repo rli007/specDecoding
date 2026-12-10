@@ -29,7 +29,7 @@ Not recorded.
 
 ## What it means for us
 
-Not assessed yet.
+Opened in part on 2026-12-09 (method and main results, one reader). Its judge scores a candidate from the drafter's state, the candidate word and the drafter's probability, so a word gets the same score whatever came before it: it cannot tell "New York" from "New Angeles". With one request it keeps the whole tree, so it saves work under load and does not raise tokens per round. Card H34 wants the opposite use: pick better branches from a larger pool.
 
 ## Source log
 

@@ -1,0 +1,30 @@
+compiling target 24 rows, 1280 slots, residual window 256
+compiling target 24 rows, 1088 slots, residual window 64
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n24_s1088_r64/compile.log
+compiling target 24 rows, 2048 slots, residual window 64
+compiling target 1 rows, 1280 slots, residual window 256
+compiling target 1 rows, 1088 slots, residual window 64
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n1_s1088_r64/compile.log
+compiling target 64 rows, 1280 slots, residual window 256
+compiling target 64 rows, 1088 slots, residual window 64
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n64_s1088_r64/compile.log
+compiling target 8 rows, 1088 slots, residual window 64
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n8_s1088_r64/compile.log
+compiling target 32 rows, 1088 slots, residual window 64
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n32_s1088_r64/compile.log
+compiling target 8 rows, 1280 slots, residual window 256
+compiling target 32 rows, 1280 slots, residual window 256
+compiling draft 13 rows, 1280 slots, residual window 0
+{'kind': 'target', 'rows': 24, 'cache_slots': 2048, 'residual_length': 256, 'pass_ms': 163.3162, 'one_layer_ms': 4.826179, 'softmax_cycles': 307788, 'attention_matmul_cycles': 383650, 'value_requantize_cycles': 191000, 'total_cycles': 13704641, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 24, 'cache_slots': 1280, 'residual_length': 256, 'pass_ms': 153.9556, 'one_layer_ms': 4.533662, 'softmax_cycles': 194538, 'attention_matmul_cycles': 274247, 'value_requantize_cycles': 121136, 'total_cycles': 13412124, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 24, 'cache_slots': 2048, 'residual_length': 64, 'pass_ms': 163.3162, 'one_layer_ms': 4.826179, 'softmax_cycles': 307788, 'attention_matmul_cycles': 383650, 'value_requantize_cycles': 191000, 'total_cycles': 13704641, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 1, 'cache_slots': 2048, 'residual_length': 256, 'pass_ms': 148.0155, 'one_layer_ms': 4.355218, 'softmax_cycles': 15156, 'attention_matmul_cycles': 429252, 'value_requantize_cycles': 191000, 'total_cycles': 13003740, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 1, 'cache_slots': 1280, 'residual_length': 256, 'pass_ms': 140.5015, 'one_layer_ms': 4.120407, 'softmax_cycles': 10017, 'attention_matmul_cycles': 269444, 'value_requantize_cycles': 121136, 'total_cycles': 12768929, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 64, 'cache_slots': 2048, 'residual_length': 256, 'pass_ms': 197.948, 'one_layer_ms': 5.896077, 'softmax_cycles': 807276, 'attention_matmul_cycles': 553086, 'value_requantize_cycles': 191000, 'total_cycles': 15169584, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 64, 'cache_slots': 1280, 'residual_length': 256, 'pass_ms': 179.8167, 'one_layer_ms': 5.329475, 'softmax_cycles': 508116, 'attention_matmul_cycles': 355508, 'value_requantize_cycles': 121136, 'total_cycles': 14602982, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 8, 'cache_slots': 1280, 'residual_length': 256, 'pass_ms': 144.1298, 'one_layer_ms': 4.231577, 'softmax_cycles': 67584, 'attention_matmul_cycles': 258176, 'value_requantize_cycles': 121136, 'total_cycles': 12950953, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 32, 'cache_slots': 1280, 'residual_length': 256, 'pass_ms': 158.8393, 'one_layer_ms': 4.683791, 'softmax_cycles': 257748, 'attention_matmul_cycles': 282312, 'value_requantize_cycles': 121136, 'total_cycles': 13641766, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'draft', 'rows': 13, 'cache_slots': 2048, 'residual_length': '', 'pass_ms': 31.482, 'one_layer_ms': '', 'softmax_cycles': 846270, 'attention_matmul_cycles': 1832795, 'value_requantize_cycles': 955000, 'total_cycles': 31482011, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'draft', 'rows': 13, 'cache_slots': 1280, 'residual_length': '', 'pass_ms': 30.3085, 'one_layer_ms': '', 'softmax_cycles': 537120, 'attention_matmul_cycles': 1317785, 'value_requantize_cycles': 605680, 'total_cycles': 30308531, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'draft', 'rows': 13, 'cache_slots': 1088, 'residual_length': '', 'pass_ms': 31.0955, 'one_layer_ms': '', 'softmax_cycles': 492040, 'attention_matmul_cycles': 1027700, 'value_requantize_cycles': 519060, 'total_cycles': 31095466, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+exit 0

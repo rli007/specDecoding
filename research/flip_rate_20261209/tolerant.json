@@ -1,0 +1,114 @@
+{
+ "0": {
+  "words_fixed_pct": 7.8,
+  "words_let_through_pct": 0.0,
+  "32": {
+   "tokens_per_s": 9.598,
+   "gain_pct": 11.36,
+   "lo95": 7.7,
+   "hi95": 15.34,
+   "words_per_check": 8.02,
+   "against_lenient_rival": {
+    "rival_tokens_per_s": 8.619,
+    "rival_words_let_through_pct": 0.0,
+    "gain_pct": 11.36
+   }
+  },
+  "64": {
+   "tokens_per_s": 15.145,
+   "gain_pct": -6.9,
+   "lo95": -9.26,
+   "hi95": -4.35,
+   "words_per_check": 7.43,
+   "against_lenient_rival": {
+    "rival_tokens_per_s": 16.267,
+    "rival_words_let_through_pct": 0.0,
+    "gain_pct": -6.9
+   }
+  }
+ },
+ "0.25": {
+  "words_fixed_pct": 6.0,
+  "words_let_through_pct": 1.81,
+  "32": {
+   "tokens_per_s": 10.335,
+   "gain_pct": 19.91,
+   "lo95": 16.36,
+   "hi95": 23.68,
+   "words_per_check": 9.04,
+   "against_lenient_rival": {
+    "rival_tokens_per_s": 8.744,
+    "rival_words_let_through_pct": 0.93,
+    "gain_pct": 18.2
+   }
+  },
+  "64": {
+   "tokens_per_s": 16.144,
+   "gain_pct": -0.76,
+   "lo95": -3.12,
+   "hi95": 1.77,
+   "words_per_check": 8.04,
+   "against_lenient_rival": {
+    "rival_tokens_per_s": 16.504,
+    "rival_words_let_through_pct": 0.93,
+    "gain_pct": -2.18
+   }
+  }
+ },
+ "0.5": {
+  "words_fixed_pct": 4.13,
+  "words_let_through_pct": 3.67,
+  "32": {
+   "tokens_per_s": 11.289,
+   "gain_pct": 30.98,
+   "lo95": 26.33,
+   "hi95": 35.83,
+   "words_per_check": 11.73,
+   "against_lenient_rival": {
+    "rival_tokens_per_s": 8.929,
+    "rival_words_let_through_pct": 2.02,
+    "gain_pct": 26.43
+   }
+  },
+  "64": {
+   "tokens_per_s": 17.183,
+   "gain_pct": 5.63,
+   "lo95": 3.14,
+   "hi95": 8.21,
+   "words_per_check": 9.37,
+   "against_lenient_rival": {
+    "rival_tokens_per_s": 16.795,
+    "rival_words_let_through_pct": 2.01,
+    "gain_pct": 2.31
+   }
+  }
+ },
+ "1": {
+  "words_fixed_pct": 1.97,
+  "words_let_through_pct": 5.83,
+  "32": {
+   "tokens_per_s": 13.341,
+   "gain_pct": 54.8,
+   "lo95": 48.63,
+   "hi95": 60.95,
+   "words_per_check": 17.38,
+   "against_lenient_rival": {
+    "rival_tokens_per_s": 9.209,
+    "rival_words_let_through_pct": 3.88,
+    "gain_pct": 44.87
+   }
+  },
+  "64": {
+   "tokens_per_s": 18.601,
+   "gain_pct": 14.35,
+   "lo95": 11.18,
+   "hi95": 17.49,
+   "words_per_check": 13.78,
+   "against_lenient_rival": {
+    "rival_tokens_per_s": 17.349,
+    "rival_words_let_through_pct": 3.81,
+    "gain_pct": 7.22
+   }
+  }
+ }
+}

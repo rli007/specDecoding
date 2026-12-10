@@ -1,0 +1,22 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "snapshot": "/__modal/volumes/vo-uEZeTe1R5oV5gIPmkcK6Te/huggingface/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+  "answers": 10000,
+  "mix": {
+    "ultrachat": 6000,
+    "gsm8k": 2000,
+    "codealpaca": 2000
+  },
+  "limit": 0,
+  "max_tokens": 512,
+  "greedy": true,
+  "tokens": 3496286,
+  "truncated_at_cap": 4049,
+  "load_seconds": 209.2,
+  "generate_seconds": 620.4,
+  "output_tokens_per_second": 5635.2,
+  "gpu": "A100-80GB",
+  "cpu": 4,
+  "memory_mib": 65536,
+  "function_seconds": 832.1
+}

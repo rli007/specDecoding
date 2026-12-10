@@ -408,6 +408,9 @@ def main():
                              "tools/future_feature_probe.py (E43 / DFlash replay) builds its prompts")
     parser.add_argument("--target", choices=sorted(TARGETS), default=DEFAULT,
                         help="target + EAGLE-3 drafter pair from tools/sd_targets.py")
+    parser.add_argument("--draft-rope-theta", type=float, default=None,
+                        help="override the drafter's RoPE base. EAGLE's training code ignores the config and uses "
+                             "10000; its runtime reads rope_theta from the drafter's config (Qwen3: 1000000)")
     args = parser.parse_args()
     spec = get(args.target)
     typical = tuple(map(float, args.typical.split(','))) if args.typical else None
@@ -456,6 +459,15 @@ def main():
         raise ValueError(f"{spec.eagle} did not load into the EAGLE-3 drafter: "
                          f"missing {missing[:6]}, unexpected {unexpected[:6]}")
     del saved
+    if args.draft_rope_theta is None:
+        args.draft_rope_theta = spec.eagle_rope_theta
+    if args.draft_rope_theta:
+        attention = model.ea_layer.midlayer.self_attn
+        attention.config.rope_theta = args.draft_rope_theta
+        attention._init_rope()
+        attention.rotary_emb.to(device=model.ea_layer.lm_head.weight.device, dtype=model.base_model.dtype)
+        assert attention.rotary_emb.base == args.draft_rope_theta
+    print('DRAFT ROPE BASE', model.ea_layer.midlayer.self_attn.rotary_emb.base, flush=True)
     from tools.eagle3_early_stop import install as install_bound
     bound_provenance = install_bound(model.ea_layer)
     provenance = {'model_config_cache_paths':{
@@ -563,7 +575,7 @@ def main():
                    "template_kwargs":spec.template_kwargs,
                    "typical":dict(zip(("temperature","threshold","alpha"),typical)) if typical else None,
                    "eagle_commit":EAGLE_COMMIT, "max_tokens":args.max_tokens,
-                   "prompt_format":args.prompt_format,
+                   "prompt_format":args.prompt_format, "draft_rope_theta":args.draft_rope_theta,
                    "provenance":provenance,
                    "reference_source":str(args.reference_source) if args.reference_source else None,
                    "question_file_sha256":hashlib.sha256(question_file.read_bytes()).hexdigest()})

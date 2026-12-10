@@ -1,0 +1,135 @@
+✓ Initialized. View run at 
+https://modal.com/apps/ryan10035869/main/ap-17L53znlOqsM052x8WHHYM
+✓ Created objects.
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/research/target_input_bits_20261201/modal_b
+│   its.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/research/row_pilots_20261130/gpu_pilot.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/decoders/first_principles_speculative_decod
+│   er.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/decoders/medusa_speculative_decoder.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/research/sphinx_quality_20261130/live.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/research/sphinx_quality_20261130/protocol.j
+│   son
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/research/sphinx_quality_20261130/depth.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/research/exact_tree_verify_20261201/exact_t
+│   ree.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/research/target_input_bits_20261201/input_b
+│   its.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/voyager_out/eagle3_search_20260907/quantiza
+│   tion_maps.json
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/tools/future_feature_probe.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/tools/shared_backbone_probe.py
+├── 🔨 Created mount 
+│   /Users/rli7/Desktop/specDecoding/tools/eagle3_quantization.py
+├── 🔨 Created mount /Users/rli7/Desktop/specDecoding/tools/eagle3_search.py
+├── 🔨 Created mount /Users/rli7/Desktop/specDecoding/tools/sd_targets.py
+└── 🔨 Created function experiment.
+`torch_dtype` is deprecated! Use `dtype` instead!
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:02<00:08,  2.91s/it]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:05<00:05,  2.78s/it]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:08<00:02,  2.72s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  1.91s/it]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:08<00:00,  2.23s/it]
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+Compiled/eager CUDA fake-quant: 6 exact comparisons passed
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+switch check {'linears_switched': 225, 'attention_handles_switched': 39, 'T0_reproduces_installed_target': True, 'T1_changes_logits': True, 'largest_logit_change_T1': 3.6796875}
+drafter check {'linears_switched': 225, 'attention_handles_switched': 39, 'T0_reproduces_installed_target': True, 'T1_changes_logits': True, 'largest_logit_change_T1': 3.6796875, 'drafter_attention_quantization_is_live': True, 'unquantized_drafter_differs': True, 'drafter_top1_same_as_unquantized': 8}
+
+[1ALoading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]
+[1ALoading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:02,  1.19it/s]
+[1ALoading checkpoint shards:  50%|█████     | 2/4 [00:01<00:01,  1.16it/s]
+[1ALoading checkpoint shards:  75%|███████▌  | 3/4 [00:02<00:00,  1.21it/s]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.71it/s]
+[1ALoading checkpoint shards: 100%|██████████| 4/4 [00:02<00:00,  1.47it/s]
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+/usr/local/lib/python3.11/site-packages/triton/language/semantic.py:1586: UserWarning: tl.where with a non-boolean condition is deprecated and will error out in a future triton release. Got fp32
+  warnings.warn(
+prompt 85 arm: (tokens, rounds D0@24, rounds D1@24, batched flips, probes, mean KL to BF16, packed == sequential, seconds) {'T0': (160, 47, 46, 4, 20, 0.1345, False, 61.7), 'T1': (160, 40, 39, 1, 20, 0.0708, False, 31.7), 'T2': (160, 46, 44, 0, 20, 0.061, False, 15.0)}
+wrote 2 files to /Users/rli7/Desktop/specDecoding/research/target_input_bits_20261201/runs_gpu
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/ryan10035869/main/ap-17L53znlOqsM052x8WHHYM

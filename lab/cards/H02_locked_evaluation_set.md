@@ -1,6 +1,10 @@
 ---
 id: H02
 title: A fresh, locked evaluation set with saved references, draft lists and per-node target probabilities
+idea: Collect fresh test questions that nothing has been tuned on
+proposed_by: claude
+so_far: Not started
+cost: One Modal run, not priced
 kind: infrastructure
 thread: infrastructure
 serves: evaluation

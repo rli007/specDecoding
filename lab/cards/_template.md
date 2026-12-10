@@ -1,6 +1,10 @@
 ---
 id: H00
 title: What changes, and what should improve (one line)
+idea: The main idea in plain words, under 80 characters
+proposed_by: owner | claude | both
+so_far: What we know, in plain words (say "Untested" if nothing)
+cost: What the next step costs (Free | About $3 | Not priced | None left)
 kind: hypothesis
 thread: 1 row price | 2 make rows pay | 3 cheaper verification | hardware | exactness | infrastructure
 serves: lossless-gain | lossy-curve | exactness | evaluation | hardware-family | cost-model | second-model | gpu
@@ -40,6 +44,9 @@ status   idea     one line, nothing else required
                   gives the number beside the prediction; `learned` says in one sentence what we now
                   believe differently; `evidence` lists the research folders; `claims` lists the
                   CLAIMS.md rows that were edited
+idea, proposed_by, so_far, cost   the row of the "Ideas at a glance" table in lab/LOG.md. Plain words, no jargon; keep
+         so_far and cost true after every run. proposed_by is who had the idea: owner, claude, or both when the
+         owner set the question and Claude proposed the method.
 rank     lower runs first. Rank by (ceiling after pricing) x (chance it works) / (cost of the next test).
 ceiling  the most this could give if it worked perfectly, with its source (an oracle, CLAIMS.md section F,
          or arithmetic shown below). If you cannot bound it, that is the first test.

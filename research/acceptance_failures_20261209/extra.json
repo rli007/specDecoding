@@ -1,0 +1,84 @@
+{
+ "flips_by_kl_pct": {
+  "near tie (under 0.1)": 9.99,
+  "mild (0.1 to 0.3)": 34.74,
+  "clear (0.3 to 1)": 50.35,
+  "strong (over 1)": 4.92
+ },
+ "median_kl_at_flips": 0.322,
+ "median_kl_elsewhere": 0.0059,
+ "checker_ignoring_kl_under": {
+  "0": {
+   "flips_corrected_pct_of_words": 10.39,
+   "tokens_per_s": 7.717,
+   "gain_pct": -8.81
+  },
+  "0.1": {
+   "flips_corrected_pct_of_words": 9.35,
+   "tokens_per_s": 8.028,
+   "gain_pct": -5.14
+  },
+  "0.3": {
+   "flips_corrected_pct_of_words": 5.74,
+   "tokens_per_s": 9.401,
+   "gain_pct": 11.09
+  },
+  "1": {
+   "flips_corrected_pct_of_words": 0.51,
+   "tokens_per_s": 16.15,
+   "gain_pct": 90.83
+  }
+ },
+ "checker_by_target": {
+  "T0_48_prompts": {
+   "flip_pct": 10.39,
+   "tokens_per_round_24": 4.384,
+   "tokens_per_s": 7.717,
+   "gain_pct": -8.81
+  },
+  "T1_48_prompts": {
+   "flip_pct": 7.98,
+   "tokens_per_round_24": 4.445,
+   "tokens_per_s": 8.845,
+   "gain_pct": 4.51
+  },
+  "T0_16_prompts": {
+   "flip_pct": 9.76,
+   "tokens_per_round_24": 4.384,
+   "tokens_per_s": 8.003,
+   "gain_pct": -5.44
+  },
+  "T2_16_prompts": {
+   "flip_pct": 6.63,
+   "tokens_per_round_24": 4.637,
+   "tokens_per_s": 9.773,
+   "gain_pct": 15.48
+  }
+ },
+ "flip_rate_needed_fixed_checks_pct": {
+  "+10%": 5.25,
+  "+20%": 4.0
+ },
+ "words_kept_next_round": {
+  "bf16": {
+   "rank 11-32": 4.15,
+   "middle": 4.36,
+   "short (0 or 1 accepted)": 4.0,
+   "rank 1": 4.99,
+   "rank 4-10": 4.65,
+   "long (6 or more)": 5.83,
+   "rank 2-3": 4.92,
+   "not listed": 3.78
+  },
+  "nf4": {
+   "rank 4-10": 4.48,
+   "short (0 or 1 accepted)": 3.77,
+   "not listed": 3.46,
+   "middle": 4.18,
+   "rank 1": 4.9,
+   "long (6 or more)": 5.82,
+   "rank 2-3": 4.75,
+   "rank 11-32": 3.95
+  }
+ }
+}

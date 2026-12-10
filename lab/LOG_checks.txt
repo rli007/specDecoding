@@ -940,3 +940,268 @@ y: _ = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="
 5.40 = calc :: 1.2 * y * v / base
 5.82 = calc :: 1.2 * y * (v + draft / 2) / base
 6.25 = calc :: 1.2 * y * (v + draft) / base
+
+[Path-conditioned draft lists from idle drafter rows: the ceiling]
+38.1% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=stale-3 -> hypothesis_hit_rate * 100
++3.90% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=stale-3 -> tokens_per_round_gain_pct
++1.03% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=stale-3 -> gain_pct_priced
+91.4% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=self-3 -> hypothesis_hit_rate * 100
++14.10% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=self-3 -> tokens_per_round_gain_pct
+-4.13% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=self-3 -> gain_pct_priced
++15.18% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=oracle-1 -> tokens_per_round_gain_pct
++63.98% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=oracle-12 -> tokens_per_round_gain_pct
+
+[Skipping or shrinking the drafter pass: forecast rows, reuse, and a frequency shortlist]
+1.969 = research/draft_economy_20261201/reuse_depth.json :: policies.reuse_once.tokens_per_reused_round_by_depth["1"].tokens_per_round
+5.6% = research/draft_economy_20261201/forecast.csv :: where pairs=3, rows_per_forecast=4 -> coverage_of_rounds * 100
+31.3% = research/draft_economy_20261201/forecast.csv :: where pairs=24, rows_per_forecast=4 -> coverage_of_rounds * 100
+1.693 = research/draft_economy_20261201/reuse.csv :: where gate_expected_drafts=0.0 -> tokens_per_reused_round
+3.641 = research/draft_economy_20261201/replays.json :: reuse.break_even_tokens_in_a_reused_round
+-9.42% = research/draft_economy_20261201/shortlist.csv :: where frequent_tokens=16000 -> tokens_per_round_change_pct
+
+[What one token needs from the FFN, and what a pass of many rows needs]
+1.15 = research/weight_sparse_verify_20261201/budget.csv :: where split=test, variant=oracle@0.5 -> kl_over_packing_kl ~ 0.005
+71.04% = research/weight_sparse_verify_20261201/union.csv :: where variant=oracle@0.5 -> neurons_needed_by_2_rows_pct
+99.36% = research/weight_sparse_verify_20261201/union.csv :: where variant=oracle@0.5 -> neurons_needed_by_12_rows_pct
+16.9% = research/weight_sparse_verify_20261201/summary.json :: skippable_weight_share.test["1"] * 100 ~ 0.05
+0.26% = research/weight_sparse_verify_20261201/summary.json :: skippable_weight_share.test["12"] * 100 ~ 0.005
+3.68 = research/weight_sparse_verify_20261201/budget.csv :: where split=test, variant=lr_u@0.5 -> kl_over_packing_kl ~ 0.005
+-17.24% = research/weight_sparse_verify_20261201/summary.json :: h13_best_schedule_scored_on_test.gain_pct
+
+[Why live tree decoding differs from sequential decoding: two causes, and an exact decoder]
+633 = research/exact_tree_verify_20261201/summary.json :: free_running.bf16_row_local_one_at_a_time.emitted_tokens
+138 = research/exact_tree_verify_20261201/summary.json :: free_running.bf16_row_local_one_at_a_time.rounds
+5 = research/exact_tree_verify_20261201/summary.json :: free_running.bf16_row_local_one_at_a_time.same_as_sequential
+160 = research/exact_tree_verify_20261201/summary.json :: repeated_steps.fp32_batched.steps
+11.51% = research/exact_tree_verify_20261201/summary.json :: repeated_steps.fp32_windows.changed_choice_pct ~ 0.005
+6.10% = research/exact_tree_verify_20261201/summary.json :: repeated_steps.bf16_batched.changed_choice_pct ~ 0.005
+1,148 = research/exact_tree_verify_20261201/summary.json :: repeated_steps.bf16_batched.steps
+2 = research/exact_tree_verify_20261201/summary.json :: free_running.fp32_row_local.same_as_sequential
+
+[Attention is priced over 2,048 cache slots at a 1,024-token prefix]
+15.70 = research/attention_slots_20261201/split.csv :: where rows=24 -> split_minus_flat_ms ~ 0.005
+194.80 = research/attention_slots_20261201/summary.json :: one_round_at_2048_slots.round_ms ~ 0.005
+147.96 = research/attention_slots_20261201/summary.json :: one_round_at_2048_slots.weight_stream_ms ~ 0.005
+32.07 = research/attention_slots_20261201/summary.json :: one_round_at_2048_slots.key_axis_kernels_ms ~ 0.005
+11.65 = research/attention_slots_20261201/summary.json :: by_cache["1152"].verify_24_rows_saved_ms ~ 0.005
+8.74 = research/attention_slots_20261201/summary.json :: by_cache["1152"].plain_saved_ms ~ 0.005
+27% = research/attention_slots_20261201/summary.json :: by_cache["1152"].reduction_pct.row_price_fit ~ 0.5
++7.05% = research/attention_slots_20261201/summary.json :: by_cache["1152"].tokens_per_s_gain_pct
+3.387x = research/attention_slots_20261201/summary.json :: by_cache["1152"].baseline_16_prompts.speedup_over_plain
+3.362x = research/attention_slots_20261201/summary.json :: by_cache["2048"].baseline_16_prompts.speedup_over_plain
+11% = research/attention_slots_20261201/summary.json :: by_cache["1152"].reduction_pct.verify_64_rows ~ 0.5
+
+[The target's linear layers read 16-level inputs; 6-bit inputs make it quieter, not faster]
+-1.91% = research/target_input_bits_20261201/summary.json :: by_set.test40.live_decoder.T1.gain_over_T0_pct
++3.84% = research/target_input_bits_20261201/gap_same_prompts.json :: by_set.test40["24"].bf16_over_nf4_pct
++5.69% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> control_miss_gain_pct_24
+gb: _ = research/target_input_bits_20261201/gap_same_prompts.json :: by_set.test40["24"].bf16_over_nf4_pct
+t1: _ = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_round_gain_pct
+d1: _ = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.tokens_per_round_gain_pct
+29% = calc :: 100 * t1 / gb ~ 0.6
+8% = calc :: 100 * d1 / gb ~ 0.5
+10.37% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> targets_differ_pct
+39.45% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> first_slot_hit_where_targets_differ_pct
+86.41% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> first_slot_hit_where_targets_agree_pct
++6.75% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> adapted_gain_pct_24
+0.42 = research/target_input_bits_20261201/cost.json :: by_rows["24"].added_ms ~ 0.005
+6.24% = research/target_input_bits_20261201/summary.json :: by_set.test40.noise.T0.batched_flip_pct
+2.37% = research/target_input_bits_20261201/summary.json :: by_set.test40.noise.T1.batched_flip_pct
+0.64% = research/target_input_bits_20261201/summary.json :: by_set.ids_ending_0_or_5.noise.T2.batched_flip_pct
+41.6% = research/target_input_bits_20261201/summary.json :: by_set.test40.kl_to_bf16_reduction_pct
++1.10% = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_round_gain_pct
+-1.83 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.gain_lo95
++4.28 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.gain_hi95
++0.88% = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_s_gain_pct
+-2.05 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_s_gain_lo95
++4.05 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_s_gain_hi95
++0.31% = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.tokens_per_round_gain_pct
+-0.51 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.gain_lo95
++1.19 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.gain_hi95
+
+[A second drafter pass on unsure rounds, conditioned on fork tokens: the upper bound]
++1.16% = research/fork_redraft_20261208/out_of_fold.csv :: where rows=24 -> gain_vs_ddtree24_pct
++17.42% = research/fork_redraft_20261208/out_of_fold.csv :: where rows=24 -> tokens_per_round_gain_vs_ddtree_same_rows_pct
+87.3% = research/fork_redraft_20261208/out_of_fold.csv :: where rows=24 -> triggered_share_pct
+
+[Pruning tree rows part-way through the target pass: the ceiling]
++6.28% = research/midpass_compaction_20261208/bound.csv :: where schedule="64 for 8, 24 for 8, 12 for 16 (proposal)" -> gain_vs_ddtree24_pct
++13.85% = research/midpass_compaction_20261208/bound.csv :: where schedule="64 for 0 layers, then 12" -> gain_vs_ddtree24_pct
+
+[Path priors from target text on the saved NF4 DFlash lists: the pilot]
++6.48% = research/path_prior_20261208/replay_answers_10000.csv :: where rows=24, arm=paper -> gain_vs_ddtree_same_rows_pct
++9.24% = research/path_prior_20261208/replay_answers_10000.csv :: where rows=64, arm=paper -> gain_vs_ddtree_same_rows_pct
++6.20% = research/path_prior_20261208/replay_answers_10000.csv :: where rows=24, arm=paper -> tok_s_gain_vs_ddtree24_pct
+
+[Lossless tree verification at long context: the ceiling]
+0.6258 = research/longctx_verify_20261208/summary.json :: best["1024_today"].row_price_ms
+8.066 = research/longctx_verify_20261208/summary.json :: best["32768_today"].row_price_ms
+13 = research/longctx_verify_20261208/summary.json :: best["32768_today"].rows
+2.9049 = research/longctx_verify_20261208/summary.json :: best["32768_today"].speedup_over_plain
++3.29% = research/longctx_verify_20261208/summary.json :: gain_of_onchip_over_today_pct["1024"]
++19.47% = research/longctx_verify_20261208/summary.json :: gain_of_onchip_over_today_pct["32768"]
+
+[Lossless tree verification at long context: compiled at 4K to 16K]
+6.1462 = research/longctx_verify_20261208/compiled_summary.json :: row_price_ms["16384"]
+7.099 = research/longctx_verify_20261208/compiled_summary.json :: kill_rule.row_price_16k_over_2048
++41.75% = research/longctx_verify_20261208/compiled_summary.json :: row_price_vs_extrapolation_pct["8192"]
++48.92% = research/longctx_verify_20261208/compiled_summary.json :: row_price_vs_extrapolation_pct["4096"]
+2.8378 = research/longctx_verify_20261208/compiled_summary.json :: best["16384_today"].speedup_over_plain
+13 = research/longctx_verify_20261208/compiled_summary.json :: best["16384_today"].rows
+6.036 = research/longctx_verify_20261208/compiled_summary.json :: row_cycles_per_slot_24_to_64["16384_softmax"]
+4.885 = research/longctx_verify_20261208/compiled_summary.json :: row_cycles_per_slot_24_to_64["16384_matmul"]
++11.41% = research/longctx_verify_20261208/compiled_summary.json :: gain_of_onchip_over_today_pct["16384"]
++30.36% = research/longctx_verify_20261208/compiled_summary.json :: gain_of_shared_over_today_pct["16384"]
+56 = research/longctx_verify_20261208/compiled_summary.json :: best["16384_shared"].rows
+3.6575 = research/longctx_verify_20261208/compiled_summary.json :: best["16384_shared"].speedup_over_plain
+
+[A byte-light recurrent drafter: the bound]
++19.28% = research/onchip_drafter_20261209/bound.json :: free_drafter_gain_pct
++13.81% = research/onchip_drafter_20261209/bound.json :: gain_pct_by_acceptance["1"]
++25.19% = research/onchip_drafter_20261209/bound.json :: gain_pct_by_acceptance["1.1"]
+
+[Coupling DFlash's slots by optimal transport]
+-0.24% = research/coupled_draft_20261209/replay.csv :: where rows=24, arm=ot -> gain_vs_paper_pct
+-1.16% = research/coupled_draft_20261209/replay.csv :: where rows=24, arm=ot -> vs_paper_lo95
++0.72% = research/coupled_draft_20261209/replay.csv :: where rows=24, arm=ot -> vs_paper_hi95
+
+[Does the drafter remember what quantization forgot?]
+0.38 = research/drafter_memory_20261209/summary.json :: best_fidelity_upper_bound_points
+38.96% = research/drafter_memory_20261209/summary.json :: drafter_is_quantized_choice_at_departures_pct
+28.69% = research/drafter_memory_20261209/summary.json :: drafter_is_runner_up_at_departures_pct
+
+[Loose acceptance: winning accuracy back, and reaching 64 rows]
++9.23% = research/accept_then_check_20261209/replay.csv :: where arm=patch, rows=24+24, setting=1.0 -> gain_tok_s_pct
+7.22% = research/accept_then_check_20261209/rows.json :: strict_24_to_64_pct
+6.78% = research/accept_then_check_20261209/rows.json :: loose_24_to_64_pct
+17.78% = research/accept_then_check_20261209/summary.json :: rows_24_to_64_cost_pct
+50.69% = research/accept_then_check_20261209/rows.json :: changed_where_targets_already_differ_pct
+10.66% = research/accept_then_check_20261209/rows.json :: all_words_where_targets_differ_pct
+
+[Four-arm accuracy test: the plan, and what saved scores already say]
+17.5 = research/four_way_accuracy_20261209/plan.json :: seconds_per_problem_all_arms
+$18.83 = research/four_way_accuracy_20261209/plan.json :: by_problems["1319"].usd
+3.4 = research/four_way_accuracy_20261209/plan.json :: by_problems["1319"].interaction_half_width_points
+-0.44 = research/four_way_accuracy_20261209/plan.json :: saved_four_way.N32D7K4.interaction
+-1.56 = research/four_way_accuracy_20261209/plan.json :: saved_four_way.N32D7K4.lo95
++0.50 = research/four_way_accuracy_20261209/plan.json :: saved_four_way.N32D7K4.hi95
+
+[Why drafts fail, unquantized against 4-bit, and predicting it]
+21.23 = research/acceptance_failures_20261209/classify.json :: bf16.all_failures_per_100_words
+22.27 = research/acceptance_failures_20261209/classify.json :: nf4.all_failures_per_100_words
+0.9167 = research/acceptance_failures_20261209/predict.json :: flip_prediction["4-bit margin only"].auc
+-11.55% = research/acceptance_failures_20261209/checker.json :: arms.T0.gain_pct
++14.57% = research/acceptance_failures_20261209/checker.json :: arms.T1_tree.gain_pct
++8.55 = research/acceptance_failures_20261209/checker.json :: arms.T1_tree.lo95
++20.82 = research/acceptance_failures_20261209/checker.json :: arms.T1_tree.hi95
+
+[One home for the tree picker, and two more clues]
++11.18% = research/tree_picker_20261209/results.csv :: where picker=judge_look, rows_asked=64, seeds=3 -> gain_pct
++13.52% = research/tree_picker_20261209/results.csv :: where picker=squeezed_1b, rows_asked=64, seeds=3 -> gain_pct
+83.7% = research/tree_picker_20261209/results.csv :: where picker=squeezed_1b, rows_asked=64, seeds=3 -> acceptance_per_token_pct
+87.7% = research/branch_judge_20261209/breakdown.json :: funnel["perfect, top 16"].of_tries_pct.chosen
+
+[Where right words are lost, and how far 80 prompts can be trusted]
+73.6% = research/branch_judge_20261209/breakdown.json :: funnel["today"].rounds_end_pct["in the top 16, left out"]
+12.7% = research/branch_judge_20261209/breakdown.json :: funnel["today"].rounds_end_pct["not in the top 32"]
+9.77% = research/branch_judge_20261209/breakdown.json :: table_data["10000"]
+6.56% = research/branch_judge_20261209/breakdown.json :: table_data["1000"]
+9.54% = research/branch_judge_20261209/contamination.json :: tiny_judge_gain_pct.overlapping_text_removed
+
+[Calling the 1B chooser only when it should pay]
++12.16% = research/branch_judge_20261209/gate.json :: arms.gate.tokens_per_s_gain_pct
++12.76% = research/branch_judge_20261209/gate.json :: arms.always.tokens_per_s_gain_pct
++21.12% = research/branch_judge_20261209/gate.json :: arms.knows.tokens_per_s_gain_pct
+49.3% = research/branch_judge_20261209/gate.json :: calls_that_win_nothing_pct
+
+[Squeezing the 1B chooser: bits, layers, memory]
++12.57% = research/branch_judge_20261209/chooser_judge.json :: versions.b4_m128.best.tokens_per_s_gain_pct
++10.92 = research/branch_judge_20261209/chooser_judge.json :: versions.b4_m128.best.lo95
++14.13 = research/branch_judge_20261209/chooser_judge.json :: versions.b4_m128.best.hi95
+5.6059 = research/branch_judge_20261209/chooser_judge.json :: versions.b4_m128.tokens_per_round
+28.08 = research/branch_judge_20261209/chooser_judge.json :: versions.b4_m128.best.chooser_ms
+91.2% = research/branch_judge_20261209/chooser_judge.json :: versions.b4.share_of_help_kept_pct
+46.6% = research/branch_judge_20261209/chooser_judge.json :: versions.b3.share_of_help_kept_pct
+
+[A 1B language model picks the tree branches]
+5.7083 = research/branch_judge_20261209/small_lm_judge.json :: arms.llama32_1b_24.tokens_per_round
++31.44% = research/branch_judge_20261209/small_lm_judge.json :: arms.llama32_1b_24.gain_vs_ddtree_pct
+21.67 = research/branch_judge_20261209/small_lm_judge.json :: arms.llama32_1b_24.points_over_three
++3.91% = research/branch_judge_20261209/small_lm_price.json :: best.tokens_per_s_gain_pct
+29.39 = research/branch_judge_20261209/small_lm_price.json :: one_row_ms
+
+[A very small word model inside the branch judge]
+0.14 = research/branch_judge_20261209/reader_judge.json :: arms.four_24.points_over_three
+-0.94 = research/branch_judge_20261209/reader_judge.json :: arms.reader_only_24.points_over_three
++8.55% = research/branch_judge_20261209/reader_judge.json :: arms.reader_only_24.tokens_per_s_gain_vs_ddtree24_pct
+
+[The branch judge reads the text so far]
++9.77% = research/branch_judge_20261209/context.json :: arms.all_24.gain_vs_ddtree_pct
++8.65 = research/branch_judge_20261209/context.json :: arms.all_24.lo95
++10.95 = research/branch_judge_20261209/context.json :: arms.all_24.hi95
+1.61 = research/branch_judge_20261209/context.json :: arms.all_24.points_over_judge
++9.49% = research/branch_judge_20261209/context.json :: arms.all_24.tokens_per_s_gain_vs_ddtree24_pct
++10.1% = research/branch_judge_20261209/context.json :: arms.all_32.tokens_per_s_gain_vs_ddtree24_pct
+
+[A tiny judge that picks tree branches]
++8.16% = research/branch_judge_20261209/judge.json :: arms.judge_24.gain_vs_ddtree_pct
++7.06 = research/branch_judge_20261209/judge.json :: arms.judge_24.lo95
++9.22 = research/branch_judge_20261209/judge.json :: arms.judge_24.hi95
+1.68 = research/branch_judge_20261209/judge.json :: arms.judge_24.points_over_table
++7.89% = research/branch_judge_20261209/judge.json :: arms.judge_24.tokens_per_s_gain_vs_ddtree24_pct
++12.6% = research/branch_judge_20261209/judge.json :: arms.judge_64.gain_vs_ddtree_pct
+0.0% = research/branch_judge_20261209/judge.json :: arms.no_pairs_24.gain_vs_ddtree_pct
+
+[How many draft-tree guesses make sense]
+85.5% = research/branch_judge_20261209/look.json :: rows_24.wasted_pct
+62.7% = research/branch_judge_20261209/look.json :: rows_24.wasted_any_pair_never_written_pct
+31.0% = research/branch_judge_20261209/look.json :: rows_24.used_any_pair_never_written_pct
+
+[A thin block plus a previous-token head, priced]
+12.65 = research/onchip_drafter_20261209/addon.json :: add_ons.treeflash.ms
++6.49% = research/onchip_drafter_20261209/addon.json :: add_ons.treeflash.more_tokens_to_break_even_pct
+0.58 = research/onchip_drafter_20261209/addon.json :: add_ons.gated.ms
+19.13 = research/onchip_drafter_20261209/hybrid.json :: layers["2"].draft_ms
++6.77% = research/onchip_drafter_20261209/hybrid.json :: layers["2"].gain_pct_by_acceptance["1"]
++17.45% = research/onchip_drafter_20261209/hybrid.json :: layers["2"].gain_pct_by_acceptance["1.1"]
+-3.91% = research/onchip_drafter_20261209/hybrid.json :: layers["2"].gain_pct_by_acceptance["0.9"]
+
+[The 4-bit checker against TriSpec's rule]
+-2.03% = research/flip_rate_20261209/trispec_rule.json :: main.our_gain_pct["0.5"].trispec_at_equal_changed.gain
+-7.55 = research/flip_rate_20261209/trispec_rule.json :: main.our_gain_pct["0.5"].trispec_at_equal_changed.lo95
++3.58 = research/flip_rate_20261209/trispec_rule.json :: main.our_gain_pct["0.5"].trispec_at_equal_changed.hi95
+-7.74% = research/flip_rate_20261209/trispec_rule.json :: main.our_gain_pct["0.5"].alternate_at_equal_changed.gain
++29.12% = research/flip_rate_20261209/trispec_rule.json :: main.our_gain_pct["0.5"].trispec_at_equal_harm.gain
++10.31% = research/flip_rate_20261209/trispec_rule.json :: main.our_gain_pct["0.5"].alternate_at_equal_harm.gain
+
+[4-bit writes, the original model checks: measured flips]
++11.36% = research/flip_rate_20261209/rescore.json :: main.gain_pct
++7.70 = research/flip_rate_20261209/rescore.json :: main.lo95
++15.34 = research/flip_rate_20261209/rescore.json :: main.hi95
+7.8% = research/flip_rate_20261209/rescore.json :: flip_pct
+-6.9% = research/flip_rate_20261209/rescore.json :: main_64_gb_s.gain_pct
++26.43% = research/flip_rate_20261209/tolerant.json :: ["0.5"]["32"].against_lenient_rival.gain_pct
+3.67% = research/flip_rate_20261209/tolerant.json :: ["0.5"].words_let_through_pct
+
+[The balance rule on other array sizes, precisions and models]
+8.62% = research/family_sweep_20261209/summary.json :: largest_departure_pct
+1.20 = research/family_sweep_20261209/models.csv :: where model=Qwen3-4B, gbps=32.0 -> verify24_over_plain
+1.10 = research/family_sweep_20261209/models.csv :: where model=Llama-3.1-8B-Instruct, gbps=32.0 -> verify24_over_plain
+12.38 = research/family_sweep_20261209/fixed_bandwidth.csv :: where gbps=64, array=128x128 -> plain_tok_s
+12.88 = research/family_sweep_20261209/fixed_bandwidth.csv :: where gbps=64, array=64x64 -> plain_tok_s
+26.36 = research/family_sweep_20261209/fixed_bandwidth.csv :: where gbps=64, array=64x64 -> dflash_tok_s
+40.54 = research/family_sweep_20261209/fixed_bandwidth.csv :: where gbps=64, array=128x128 -> dflash_tok_s
+85.18 = research/family_sweep_20261209/nvfp4.csv :: where config="NVFP4 linears, INT6 attention" -> plain_ms
+191.66 = research/family_sweep_20261209/nvfp4.csv :: where config="the compiler's NVFP4" -> plain_ms
+
+[DFlash + DDTree and EAGLE-3 on Qwen3-8B and Qwen3-4B]
+2.97x = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> dflash_speedup
+2.79x = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> dflash_speedup
+3.36x = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> dflash_speedup
+1.98x = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> eagle_speedup
+2.01x = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> eagle_speedup
+50.0% = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> dflash_lead_pct
+39.0% = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> dflash_lead_pct
+9.5% = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> dflash_lead_pct
+3.7% = research/family_sweep_20261209/acceptance.json :: eagle_rope_base_30_rows_nf4["Qwen3-8B"].change_pct
+5.6% = research/family_sweep_20261209/acceptance.json :: eagle_rope_base_30_rows_nf4["Qwen3-4B"].change_pct

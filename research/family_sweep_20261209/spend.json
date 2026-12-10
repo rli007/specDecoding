@@ -1,0 +1,71 @@
+{
+  "card": "H31",
+  "rate_usd_per_second": 0.00081744,
+  "rate_basis": "A100-80GB, 4 CPU, 32 GiB (the formula in scripts/run_eagle3_search_on_modal.py)",
+  "assumed_startup_seconds_per_job": 60,
+  "jobs": [
+    {
+      "target": "qwen3_4b",
+      "stage": "dflash_bf16_16q_20261209",
+      "function_seconds": 122.9
+    },
+    {
+      "target": "qwen3_4b",
+      "stage": "dflash_nf4_16q_20261209",
+      "function_seconds": 355.1
+    },
+    {
+      "target": "qwen3_4b",
+      "stage": "eagle_bf16_16q_20261209",
+      "function_seconds": 206.7
+    },
+    {
+      "target": "qwen3_4b",
+      "stage": "eagle_nf4_16q_20261209",
+      "function_seconds": 467.9
+    },
+    {
+      "target": "qwen3_4b",
+      "stage": "eagle_nf4_rope1e4_20261209",
+      "function_seconds": 247.8
+    },
+    {
+      "target": "qwen3_8b",
+      "stage": "dflash_bf16_16q_20261209",
+      "function_seconds": 136.4
+    },
+    {
+      "target": "qwen3_8b",
+      "stage": "dflash_bf16_h15_20261209",
+      "function_seconds": 38.0
+    },
+    {
+      "target": "qwen3_8b",
+      "stage": "dflash_nf4_16q_20261209",
+      "function_seconds": 468.9
+    },
+    {
+      "target": "qwen3_8b",
+      "stage": "eagle_bf16_16q_20261209",
+      "function_seconds": 188.9
+    },
+    {
+      "target": "qwen3_8b",
+      "stage": "eagle_bf16_rope1e4_20261209",
+      "function_seconds": 106.7
+    },
+    {
+      "target": "qwen3_8b",
+      "stage": "eagle_nf4_16q_20261209",
+      "function_seconds": 348.7
+    },
+    {
+      "target": "qwen3_8b",
+      "stage": "eagle_nf4_rope1e4_20261209",
+      "function_seconds": 315.4
+    }
+  ],
+  "other": "one CPU-only download job (cents, not counted)",
+  "estimated_usd": 3.04,
+  "approved_cap_usd": 4
+}

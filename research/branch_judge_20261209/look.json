@@ -1,0 +1,20 @@
+{
+ "prompts": 80,
+ "words_counted": 3496286,
+ "rows_24": {
+  "tokens_per_round": 4.3428,
+  "wasted_pct": 85.5,
+  "used_last_pair_never_written_pct": 13.9,
+  "wasted_last_pair_never_written_pct": 41.3,
+  "used_any_pair_never_written_pct": 31.0,
+  "wasted_any_pair_never_written_pct": 62.7
+ },
+ "rows_64": {
+  "tokens_per_round": 4.705,
+  "wasted_pct": 94.1,
+  "used_last_pair_never_written_pct": 14.0,
+  "wasted_last_pair_never_written_pct": 45.8,
+  "used_any_pair_never_written_pct": 32.0,
+  "wasted_any_pair_never_written_pct": 70.9
+ }
+}

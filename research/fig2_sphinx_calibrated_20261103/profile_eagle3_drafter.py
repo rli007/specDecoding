@@ -37,6 +37,10 @@ def parse():
     p.add_argument("--precision", choices=sorted(hw.PRECISIONS), default="nf4")
     p.add_argument("--qconfig", default=None)
     p.add_argument("--include-logsoftmax", action=argparse.BooleanOptionalAction, default=True)
+    p.add_argument("--model", default="meta-llama/Llama-3.1-8B-Instruct", help="target this drafter serves (a label)")
+    p.add_argument("--hidden", type=int, default=4096, help="hidden size shared by target and drafter")
+    p.add_argument("--intermediate", type=int, default=14336, help="drafter MLP width")
+    p.add_argument("--head-dim", type=int, default=None, help="attention head size (default hidden / 32)")
     p.add_argument("--context", type=int, default=1024)
     p.add_argument("--cache-slots", type=int, default=2048)
     p.add_argument("--draft-vocab", type=int, default=32000)
@@ -106,8 +110,10 @@ def run(own, qconfig):
     ca = llama.get_compile_args(args)
     accelerator = ca["config"]
 
-    cfg = LlamaConfig(vocab_size=128256, hidden_size=4096, intermediate_size=14336, num_hidden_layers=1,
-                      num_attention_heads=32, num_key_value_heads=8, rms_norm_eps=1e-5, rope_theta=500000.0)
+    hidden, head_dim = own.hidden, own.head_dim or own.hidden // 32
+    cfg = LlamaConfig(vocab_size=128256, hidden_size=hidden, intermediate_size=own.intermediate, num_hidden_layers=1,
+                      num_attention_heads=32, num_key_value_heads=8, head_dim=head_dim, rms_norm_eps=1e-5,
+                      rope_theta=500000.0)
     cfg._attn_implementation = "eager"
 
     class Eagle3Layer(nn.Module):
@@ -117,8 +123,8 @@ def run(own, qconfig):
             super().__init__()
             base = LlamaDecoderLayer(config, layer_idx=0)
             self.self_attn = base.self_attn
-            self.self_attn.q_proj = nn.Linear(2 * config.hidden_size, config.hidden_size, bias=False)
-            kv = config.num_key_value_heads * (config.hidden_size // config.num_attention_heads)
+            self.self_attn.q_proj = nn.Linear(2 * config.hidden_size, config.num_attention_heads * head_dim, bias=False)
+            kv = config.num_key_value_heads * head_dim
             self.self_attn.k_proj = nn.Linear(2 * config.hidden_size, kv, bias=False)
             self.self_attn.v_proj = nn.Linear(2 * config.hidden_size, kv, bias=False)
             self.mlp = base.mlp
@@ -143,7 +149,7 @@ def run(own, qconfig):
     n, prefix, slots = own.width, own.context, own.cache_slots
     neg = torch.finfo(torch.bfloat16).min
     # Warm the drafter cache with a causal prefix so the step reads real contents.
-    initial = torch.randn(1, prefix, 4096, dtype=torch.bfloat16)
+    initial = torch.randn(1, prefix, hidden, dtype=torch.bfloat16)
     initial_mask = torch.full((1, 1, prefix, slots), neg, dtype=torch.bfloat16)
     initial_mask[..., :prefix] = torch.triu(torch.full((prefix, prefix), neg, dtype=torch.bfloat16), 1)
     pos = torch.arange(prefix)
@@ -155,9 +161,9 @@ def run(own, qconfig):
         def __init__(self):
             super().__init__()
             self.layer = layer
-            self.fc = nn.Linear(12288, 4096, bias=False).to(torch.bfloat16)
-            self.norm = LlamaRMSNorm(4096, eps=1e-5).to(torch.bfloat16)
-            self.head = nn.Linear(4096, draft_vocab, bias=False).to(torch.bfloat16)
+            self.fc = nn.Linear(3 * hidden, hidden, bias=False).to(torch.bfloat16)
+            self.norm = LlamaRMSNorm(hidden, eps=1e-5).to(torch.bfloat16)
+            self.head = nn.Linear(hidden, draft_vocab, bias=False).to(torch.bfloat16)
             self.rotary = rotary
             self.cache = cache
             for i, c in enumerate(cache.layers):
@@ -167,15 +173,15 @@ def run(own, qconfig):
         def forward(self, embeddings, features, attention_mask, position_ids, cache_position):
             for c in self.cache.layers:
                 c.cumulative_length.copy_(cache_position[0])
-            hidden = self.fc(features) if mode == "carry" else features
-            hidden = self.layer(embeddings, hidden, attention_mask, self.rotary(embeddings, position_ids),
+            states = self.fc(features) if mode == "carry" else features
+            states = self.layer(embeddings, states, attention_mask, self.rotary(embeddings, position_ids),
                                 self.cache, cache_position)
-            logits = self.head(self.norm(hidden[:, -1:] if mode == "carry" else hidden))
+            logits = self.head(self.norm(states[:, -1:] if mode == "carry" else states))
             return torch.log_softmax(logits, dim=-1) if logsoftmax else logits
 
     step = Step().eval()
-    embeddings = torch.randn(1, n, 4096, dtype=torch.bfloat16)
-    features = torch.randn(1, n, 12288 if mode == "carry" else 4096, dtype=torch.bfloat16)
+    embeddings = torch.randn(1, n, hidden, dtype=torch.bfloat16)
+    features = torch.randn(1, n, 3 * hidden if mode == "carry" else hidden, dtype=torch.bfloat16)
     mask = torch.full((1, 1, n, slots), neg, dtype=torch.bfloat16)
     mask[..., :prefix] = 0
     for i in range(n):
@@ -202,7 +208,7 @@ def run(own, qconfig):
     result = report(graph, accelerator, output_dir=str(own.output), basename=f"{mode}{n}", perfetto=own.perfetto)
     captured = hw.capture_schedule(result, accelerator, own.output, keep_records=not own.no_records)
     summary = {
-        "status": "complete", "kind": "eagle3_" + mode, "mode": mode, "width": n, "tokens": n,
+        "status": "complete", "kind": "eagle3_" + mode, "model": own.model, "hidden": hidden, "intermediate": own.intermediate, "mode": mode, "width": n, "tokens": n,
         "precision": own.precision, "qconfig": qconfig, "context": prefix, "cache_slots": slots,
         "latency_ms": result.total_latency / (accelerator.frequency * 1e6),
         "extrapolated_full_model_ms": result.total_latency / (accelerator.frequency * 1e6),

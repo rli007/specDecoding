@@ -1,0 +1,81 @@
+{
+  "source": {
+    "bf16": "run_logs/dflash_topk_20261112/topk.pt",
+    "nf4": "run_logs/dflash_topk_sphinx_20261113/topk.pt"
+  },
+  "replay": "research/make_rows_pay_20261130/dflash_bound.py replay(), horizon 12 (block 13)",
+  "by_set": {
+    "test40": {
+      "prompts": 40,
+      "24": {
+        "bf16_tokens_per_round": 4.5509,
+        "nf4_tokens_per_round": 4.3825,
+        "bf16_over_nf4_pct": 3.84,
+        "lo95": 0.64,
+        "hi95": 7.24
+      },
+      "32": {
+        "bf16_tokens_per_round": 4.6524,
+        "nf4_tokens_per_round": 4.4912,
+        "bf16_over_nf4_pct": 3.59,
+        "lo95": 0.09,
+        "hi95": 7.35
+      },
+      "64": {
+        "bf16_tokens_per_round": 4.9814,
+        "nf4_tokens_per_round": 4.7456,
+        "bf16_over_nf4_pct": 4.97,
+        "lo95": 1.13,
+        "hi95": 9.01
+      }
+    },
+    "validation8": {
+      "prompts": 8,
+      "24": {
+        "bf16_tokens_per_round": 4.7148,
+        "nf4_tokens_per_round": 4.3918,
+        "bf16_over_nf4_pct": 7.36,
+        "lo95": -2.82,
+        "hi95": 19.28
+      },
+      "32": {
+        "bf16_tokens_per_round": 4.7857,
+        "nf4_tokens_per_round": 4.4842,
+        "bf16_over_nf4_pct": 6.72,
+        "lo95": -2.5,
+        "hi95": 16.98
+      },
+      "64": {
+        "bf16_tokens_per_round": 5.1124,
+        "nf4_tokens_per_round": 4.7509,
+        "bf16_over_nf4_pct": 7.61,
+        "lo95": -2.24,
+        "hi95": 17.81
+      }
+    },
+    "all80": {
+      "prompts": 80,
+      "24": {
+        "bf16_tokens_per_round": 4.542,
+        "nf4_tokens_per_round": 4.3428,
+        "bf16_over_nf4_pct": 4.59,
+        "lo95": 1.71,
+        "hi95": 7.48
+      },
+      "32": {
+        "bf16_tokens_per_round": 4.6352,
+        "nf4_tokens_per_round": 4.4412,
+        "bf16_over_nf4_pct": 4.37,
+        "lo95": 1.35,
+        "hi95": 7.39
+      },
+      "64": {
+        "bf16_tokens_per_round": 4.9668,
+        "nf4_tokens_per_round": 4.705,
+        "bf16_over_nf4_pct": 5.56,
+        "lo95": 2.41,
+        "hi95": 8.59
+      }
+    }
+  }
+}

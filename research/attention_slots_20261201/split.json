@@ -1,0 +1,86 @@
+{
+  "basis": "Llama-3.1-8B-Instruct shapes, NF4 (mxlut4_int6_e5m3_attn_head_int6), 32 GB/s, 64x64 array, Voyager db08440, 1,024-token prefix, 2,048 slots, residual window 256, one layer scaled to 32",
+  "flat": "research/fig2_sphinx_calibrated_20261103/profile_target.py graph (tree re-export, no cache split), compiled here as the controls",
+  "split": "the compiler's build_decode graph (causal step, split cache), this script",
+  "by_rows": {
+    "1": {
+      "split_only_kernels": {
+        "matmul_3_fused": 72576,
+        "matmul_4_fused": 72576,
+        "index_copy_default": 9168,
+        "mul_8_fused": 8820,
+        "quantize_mx_default_4": 7392,
+        "le": 1429,
+        "index_select_default_1": 1388,
+        "quantize_mx_default_1": 954,
+        "where": 560,
+        "index_copy_": 429,
+        "expand": 216,
+        "to_7": 216,
+        "to": 202,
+        "to_3": 202,
+        "arange_start_step": 164,
+        "full_default_1": 101,
+        "full_default_2": 101
+      },
+      "flat_value_cache_sweep_kernel_cycles": 191000,
+      "split_pass_ms": 147.4718,
+      "flat_pass_ms": 148.0155,
+      "split_minus_flat_ms": -0.5437
+    },
+    "24": {
+      "split_only_kernels": {
+        "index_copy_default": 209360,
+        "mul_8_fused": 201380,
+        "quantize_mx_default_4": 144424,
+        "matmul_3_fused": 42280,
+        "matmul_4_fused": 42280,
+        "index_select_default_1": 24940,
+        "le": 13391,
+        "quantize_mx_default_1": 10540,
+        "where": 4780,
+        "index_copy_": 3378,
+        "expand": 584,
+        "to_7": 584,
+        "add": 340,
+        "add_1": 340,
+        "add_6": 340,
+        "to_3": 206,
+        "to": 202,
+        "arange_start_step": 164,
+        "arange_start_step_1": 106
+      },
+      "flat_value_cache_sweep_kernel_cycles": 191000,
+      "split_pass_ms": 179.0153,
+      "flat_pass_ms": 163.3162,
+      "split_minus_flat_ms": 15.6991
+    },
+    "64": {
+      "split_only_kernels": {
+        "index_copy_default": 557520,
+        "mul_8_fused": 538980,
+        "quantize_mx_default_4": 377048,
+        "matmul_3_fused": 72736,
+        "matmul_4_fused": 72736,
+        "index_select_default_1": 65900,
+        "le": 34036,
+        "quantize_mx_default_1": 26216,
+        "where": 11260,
+        "index_copy_": 8508,
+        "expand": 1224,
+        "to_7": 1224,
+        "add": 360,
+        "add_1": 360,
+        "add_6": 360,
+        "to_3": 216,
+        "to": 202,
+        "arange_start_step": 164,
+        "arange_start_step_1": 116
+      },
+      "flat_value_cache_sweep_kernel_cycles": 191000,
+      "split_pass_ms": 247.1017,
+      "flat_pass_ms": 197.948,
+      "split_minus_flat_ms": 49.1537
+    }
+  }
+}

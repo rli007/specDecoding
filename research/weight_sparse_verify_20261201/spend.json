@@ -1,0 +1,25 @@
+{
+  "cards": [
+    "H13",
+    "H15"
+  ],
+  "rate_usd_per_second": 0.0007912399999999999,
+  "rate_basis": "A100-80GB at $0.000694/s, 2 CPU at $0.0000131/s each, 32 GiB at $0.00000222/s per GiB (the formula in scripts/run_eagle3_search_on_modal.py)",
+  "assumed_startup_seconds_per_app": 60,
+  "apps": [
+    {
+      "phase": "target (first version, 2 prompts; kept under smoke/)",
+      "function_seconds": 153.0
+    },
+    {
+      "phase": "target_v2 (8 validation + 24 test prompts)",
+      "function_seconds": 1092.0
+    },
+    {
+      "phase": "union (8 validation prompts)",
+      "function_seconds": 439.2
+    }
+  ],
+  "estimated_usd": 1.48,
+  "note": "Estimate from function time plus an assumed startup per app; excludes credits, storage and egress."
+}

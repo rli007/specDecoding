@@ -100,7 +100,7 @@ def future_probe(stage, data_stage, phase, steps, max_tokens, limit, grid_stage,
               volumes={"/cache":cache,"/results":results})
 def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False, precision='bf16', reference_stage='', verify_bound=0,
         maps='/repo/quantization_maps.json', typical='', no_baseline=False, prompt_format='system',
-        target='llama31_8b'):
+        target='llama31_8b', draft_rope_theta=0.0):
     import os
     import subprocess
     import sys
@@ -153,6 +153,8 @@ def run(stage, question_ids, max_tokens, configs=None, smoke=False, oracle=False
     command += ['--prompt-format', prompt_format]
     if target != 'llama31_8b':
         command += ['--target', target]
+    if draft_rope_theta:
+        command += ['--draft-rope-theta', str(draft_rope_theta)]
     if reference_stage:
         command += ['--reference-source',str(root/reference_stage)]
     started = time.monotonic()
@@ -214,7 +216,7 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
          future_distill:bool=False, bank_all_projections:bool=False, maps:str='/repo/quantization_maps.json',
          typical:str='', no_baseline:bool=False, prompt_format:str='system', topk_horizons:str='12',
          quantize:str='none', future_question_ids:str='', future_prompt_format:str='user_only',
-         target:str='llama31_8b'):
+         target:str='llama31_8b', draft_rope_theta:float=0.0):
     if future_phase:
         result = future_probe.with_options(timeout=timeout_seconds).remote(
             stage, data_stage, future_phase, probe_steps or 600, max_tokens, limit_prompts, grid_stage, resume_stage,
@@ -231,4 +233,4 @@ def main(stage:str="screen", question_ids:str="81,91,101,111,121,131", max_token
     configs = json.loads(Path(configs_file).read_text()) if configs_file else None
     print(json.dumps(run.with_options(timeout=timeout_seconds).remote(
         stage,question_ids,max_tokens,configs,smoke,oracle,precision,reference_stage,verify_bound,maps,typical,no_baseline,
-        prompt_format,target),indent=2))
+        prompt_format,target,draft_rope_theta),indent=2))

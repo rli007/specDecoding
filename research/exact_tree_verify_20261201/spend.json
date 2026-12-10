@@ -1,0 +1,18 @@
+{
+  "card": "H01",
+  "rate_usd_per_second": 0.0007912399999999999,
+  "rate_basis": "A100-80GB at $0.000694/s, 2 CPU at $0.0000131/s each, 32 GiB at $0.00000222/s per GiB (the formula in scripts/run_eagle3_search_on_modal.py)",
+  "assumed_startup_seconds_per_app": 60,
+  "apps": [
+    {
+      "run": "bfloat16 decoders and float32 repeated steps",
+      "function_seconds": 624.7
+    },
+    {
+      "run": "float32 decoders",
+      "function_seconds": 319.5
+    }
+  ],
+  "estimated_usd": 0.84,
+  "note": "Estimate from function time plus an assumed startup per app; excludes credits, storage and egress."
+}

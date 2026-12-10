@@ -1,0 +1,21 @@
+compiling target 24 rows, 2048 slots
+compiling target 24 rows, 1088 slots
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n24_s1088/compile.log
+compiling target 1 rows, 2048 slots
+compiling target 1 rows, 1088 slots
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n1_s1088/compile.log
+compiling target 64 rows, 2048 slots
+compiling target 64 rows, 1088 slots
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n64_s1088/compile.log
+compiling target 8 rows, 1088 slots
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n8_s1088/compile.log
+compiling target 32 rows, 1088 slots
+  FAILED, see /Users/rli7/Desktop/specDecoding/research/attention_slots_20261201/runs/target_nf4_n32_s1088/compile.log
+compiling draft 13 rows, 2048 slots
+compiling draft 13 rows, 1088 slots
+{'kind': 'target', 'rows': 24, 'cache_slots': 2048, 'pass_ms': 163.3162, 'one_layer_ms': 4.826179, 'softmax_cycles': 307788, 'attention_matmul_cycles': 383650, 'value_requantize_cycles': 191000, 'total_cycles': 13704641, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 1, 'cache_slots': 2048, 'pass_ms': 148.0155, 'one_layer_ms': 4.355218, 'softmax_cycles': 15156, 'attention_matmul_cycles': 429252, 'value_requantize_cycles': 191000, 'total_cycles': 13003740, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'target', 'rows': 64, 'cache_slots': 2048, 'pass_ms': 197.948, 'one_layer_ms': 5.896077, 'softmax_cycles': 807276, 'attention_matmul_cycles': 553086, 'value_requantize_cycles': 191000, 'total_cycles': 15169584, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'draft', 'rows': 13, 'cache_slots': 2048, 'pass_ms': 31.482, 'one_layer_ms': '', 'softmax_cycles': 846270, 'attention_matmul_cycles': 1832795, 'value_requantize_cycles': 955000, 'total_cycles': 31482011, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'kind': 'draft', 'rows': 13, 'cache_slots': 1088, 'pass_ms': 31.0955, 'one_layer_ms': '', 'softmax_cycles': 492040, 'attention_matmul_cycles': 1027700, 'value_requantize_cycles': 519060, 'total_cycles': 31095466, 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+exit 0
