@@ -1,0 +1,8 @@
+compiling the 6-bit-input target at 1 rows
+compiling the 6-bit-input target at 24 rows
+compiling the 6-bit-input target at 32 rows
+compiling the 6-bit-input target at 64 rows
+{'rows': 1, 'pass_ms_6bit_inputs': 148.0321, 'pass_ms_reference': 148.0155, 'added_ms': 0.0166, 'added_pct': 0.011, 'one_layer_ms': 4.355738, 'rest_ms': 8.648522, 'activation_bytes_one_layer_compile': 4159804, 'weight_bytes_one_layer_compile': 383410216, 'qconfig': 'mxlut4_int6_e5m3_a_int6', 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'rows': 24, 'pass_ms_6bit_inputs': 163.7386, 'pass_ms_reference': 163.3162, 'added_ms': 0.4224, 'added_pct': 0.259, 'one_layer_ms': 4.839379, 'rest_ms': 8.878462, 'activation_bytes_one_layer_compile': 25128168, 'weight_bytes_one_layer_compile': 384164040, 'qconfig': 'mxlut4_int6_e5m3_a_int6', 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'rows': 32, 'pass_ms_6bit_inputs': 170.2846, 'pass_ms_reference': 169.7214, 'added_ms': 0.5632, 'added_pct': 0.332, 'one_layer_ms': 5.041456, 'rest_ms': 8.957975, 'activation_bytes_one_layer_compile': 32417416, 'weight_bytes_one_layer_compile': 384426248, 'qconfig': 'mxlut4_int6_e5m3_a_int6', 'compiler_commit': 'db08440', 'dram_gbps': 32.0}
+{'rows': 64, 'pass_ms_6bit_inputs': 199.0582, 'pass_ms_reference': 197.948, 'added_ms': 1.1102, 'added_pct': 0.561, 'one_layer_ms': 5.930771, 'rest_ms': 9.273507, 'activation_bytes_one_layer_compile': 61541640, 'weight_bytes_one_layer_compile': 385475080, 'qconfig': 'mxlut4_int6_e5m3_a_int6', 'compiler_commit': 'db08440', 'dram_gbps': 32.0}

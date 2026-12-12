@@ -5,13 +5,12 @@ authors: Linfeng Zhong, Songqiang Xu, Huifeng Wen et al.
 year: 2025
 id: arXiv:2509.19873
 url: https://arxiv.org/abs/2509.19873
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: hardware
 one_line: SpecMamba is an FPGA accelerator that runs Mamba inference with tree-based speculative decoding and a hardware dataflow co-design.
 ---
-
 
 ## What it does
 
@@ -35,3 +34,4 @@ Not assessed yet.
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2509.19873 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2509.19873 (lab/fetch.py); nothing was read.

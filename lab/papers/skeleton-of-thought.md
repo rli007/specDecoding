@@ -5,13 +5,12 @@ authors: Xuefei Ning, Zinan Lin, Zixuan Zhou et al.
 year: 2023
 id: arXiv:2307.15337
 url: https://arxiv.org/abs/2307.15337
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: background, rows
 one_line: Skeleton-of-Thought decreases LLM generation latency by drafting an answer skeleton and then filling its points in parallel.
 ---
-
 
 ## What it does
 
@@ -52,3 +51,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2307.15337 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2307.15337 (lab/fetch.py); nothing was read.

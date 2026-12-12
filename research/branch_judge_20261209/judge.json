@@ -1,0 +1,177 @@
+{
+ "prompts": 80,
+ "examples": 85834,
+ "weights": 1665,
+ "folds": 5,
+ "arms": {
+  "ddtree_24": {
+   "tokens_per_round": 4.3428,
+   "gain_vs_ddtree_pct": 0.0,
+   "lo95": 0.0,
+   "hi95": 0.0,
+   "tokens_per_s": 22.294,
+   "tokens_per_s_gain_vs_ddtree24_pct": 0.0
+  },
+  "table_24": {
+   "tokens_per_round": 4.6242,
+   "gain_vs_ddtree_pct": 6.48,
+   "lo95": 5.33,
+   "hi95": 7.58,
+   "tokens_per_s": 23.677,
+   "tokens_per_s_gain_vs_ddtree24_pct": 6.2
+  },
+  "judge_24": {
+   "tokens_per_round": 4.6974,
+   "gain_vs_ddtree_pct": 8.16,
+   "lo95": 7.06,
+   "hi95": 9.22,
+   "tokens_per_s": 24.052,
+   "tokens_per_s_gain_vs_ddtree24_pct": 7.89,
+   "over_table_pct": 1.58,
+   "over_table_lo95": 0.77,
+   "over_table_hi95": 2.38,
+   "points_over_table": 1.68
+  },
+  "no_pairs_24": {
+   "tokens_per_round": 4.3428,
+   "gain_vs_ddtree_pct": 0.0,
+   "lo95": -0.48,
+   "hi95": 0.45,
+   "tokens_per_s": 22.237,
+   "tokens_per_s_gain_vs_ddtree24_pct": -0.26,
+   "over_table_pct": -6.08,
+   "over_table_lo95": -7.13,
+   "over_table_hi95": -4.96,
+   "points_over_table": -6.48
+  },
+  "pairs_only_24": {
+   "tokens_per_round": 2.5462,
+   "gain_vs_ddtree_pct": -41.37,
+   "lo95": -43.78,
+   "hi95": -38.97,
+   "tokens_per_s": 13.038,
+   "tokens_per_s_gain_vs_ddtree24_pct": -41.52,
+   "over_table_pct": -44.94,
+   "over_table_lo95": -47.17,
+   "over_table_hi95": -42.72,
+   "points_over_table": -47.85
+  },
+  "ddtree_32": {
+   "tokens_per_round": 4.4412,
+   "gain_vs_ddtree_pct": 0.0,
+   "lo95": 0.0,
+   "hi95": 0.0,
+   "tokens_per_s": 22.073,
+   "tokens_per_s_gain_vs_ddtree24_pct": -0.99
+  },
+  "table_32": {
+   "tokens_per_round": 4.7593,
+   "gain_vs_ddtree_pct": 7.16,
+   "lo95": 5.78,
+   "hi95": 8.54,
+   "tokens_per_s": 23.595,
+   "tokens_per_s_gain_vs_ddtree24_pct": 5.84
+  },
+  "judge_32": {
+   "tokens_per_round": 4.8654,
+   "gain_vs_ddtree_pct": 9.55,
+   "lo95": 8.11,
+   "hi95": 10.93,
+   "tokens_per_s": 24.121,
+   "tokens_per_s_gain_vs_ddtree24_pct": 8.2,
+   "over_table_pct": 2.23,
+   "over_table_lo95": 1.36,
+   "over_table_hi95": 3.07,
+   "points_over_table": 2.39
+  },
+  "no_pairs_32": {
+   "tokens_per_round": 4.4447,
+   "gain_vs_ddtree_pct": 0.08,
+   "lo95": -0.47,
+   "hi95": 0.59,
+   "tokens_per_s": 22.036,
+   "tokens_per_s_gain_vs_ddtree24_pct": -1.16,
+   "over_table_pct": -6.61,
+   "over_table_lo95": -7.69,
+   "over_table_hi95": -5.53,
+   "points_over_table": -7.08
+  },
+  "pairs_only_32": {
+   "tokens_per_round": 2.692,
+   "gain_vs_ddtree_pct": -39.39,
+   "lo95": -41.94,
+   "hi95": -36.95,
+   "tokens_per_s": 13.347,
+   "tokens_per_s_gain_vs_ddtree24_pct": -40.13,
+   "over_table_pct": -43.44,
+   "over_table_lo95": -45.78,
+   "over_table_hi95": -41.19,
+   "points_over_table": -46.55
+  },
+  "ddtree_64": {
+   "tokens_per_round": 4.705,
+   "gain_vs_ddtree_pct": 0.0,
+   "lo95": 0.0,
+   "hi95": 0.0,
+   "tokens_per_s": 20.508,
+   "tokens_per_s_gain_vs_ddtree24_pct": -8.01
+  },
+  "table_64": {
+   "tokens_per_round": 5.14,
+   "gain_vs_ddtree_pct": 9.24,
+   "lo95": 7.6,
+   "hi95": 10.86,
+   "tokens_per_s": 22.355,
+   "tokens_per_s_gain_vs_ddtree24_pct": 0.27
+  },
+  "judge_64": {
+   "tokens_per_round": 5.2978,
+   "gain_vs_ddtree_pct": 12.6,
+   "lo95": 10.87,
+   "hi95": 14.27,
+   "tokens_per_s": 23.041,
+   "tokens_per_s_gain_vs_ddtree24_pct": 3.35,
+   "over_table_pct": 3.07,
+   "over_table_lo95": 2.11,
+   "over_table_hi95": 4.06,
+   "points_over_table": 3.36
+  },
+  "no_pairs_64": {
+   "tokens_per_round": 4.7262,
+   "gain_vs_ddtree_pct": 0.45,
+   "lo95": -0.17,
+   "hi95": 1.08,
+   "tokens_per_s": 20.555,
+   "tokens_per_s_gain_vs_ddtree24_pct": -7.8,
+   "over_table_pct": -8.05,
+   "over_table_lo95": -9.3,
+   "over_table_hi95": -6.73,
+   "points_over_table": -8.79
+  },
+  "pairs_only_64": {
+   "tokens_per_round": 3.0354,
+   "gain_vs_ddtree_pct": -35.49,
+   "lo95": -38.02,
+   "hi95": -33.04,
+   "tokens_per_s": 13.202,
+   "tokens_per_s_gain_vs_ddtree24_pct": -40.78,
+   "over_table_pct": -40.94,
+   "over_table_lo95": -43.31,
+   "over_table_hi95": -38.7,
+   "points_over_table": -44.73
+  }
+ },
+ "seeds": {
+  "0": 8.16,
+  "1": 8.21,
+  "2": 8.08
+ },
+ "held_out_first_choice_right_pct": {
+  "judge": 72.4,
+  "no_pairs": 57.99,
+  "pairs_only": 41.82,
+  "drafter": 58.12
+ },
+ "kill_rule_met": false,
+ "seconds": 99
+}

@@ -5,13 +5,12 @@ authors: Chumeng Liang, Linxuan Wang, Xinyu Peng et al.
 year: 2026
 id: arXiv:2609.39972
 url: https://arxiv.org/abs/2609.39972
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: rows
 one_line: Builds drafting trees by pairing a per-position unigram proposer with a bigram selector that scores adjacent candidate pairs, to raise accepted tokens at high target entropy.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2609.39972 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2609.39972 (lab/fetch.py); nothing was read.

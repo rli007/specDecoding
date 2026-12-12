@@ -5,13 +5,12 @@ authors: Yuannuo Feng, Zegang Peng, Yuxin Xie et al.
 year: 2026
 id: arXiv:2608.03447
 url: https://arxiv.org/abs/2608.03447
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: acceptance
 one_line: It proposes a training-free speculative-decoding verifier that accepts budgeted mismatches under a request-level regret budget.
 ---
-
 
 ## What it does
 
@@ -84,3 +83,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2608.03447 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2608.03447v3; a second reader confirmed 14 of 14 numbers; sections seen: HTTP 200, text/html, 55,205 characters. Verbatim text was cut at character 39,956, mid-word in the "Large-model acceptance ablation" subsection. Headings seen verbatim, in order: Abstract; Introduction; Related Work; Approximate Speculative Decoding (Verifier-side Opportunity; Budgeted Prefix Verification; Decoding Procedure and Cache Semantics, with suffix reuse, ledger update and recovery, vectorized implementation); Experiments (Experimental Setup, with Models and runtime and Tasks and evaluation protocol; Main Results; Analysis and Discussion, with budget control, budget-matched verifier controls and latency, the regret gate, and the large-model acceptance ablation, cut partway). The Conclusion and References were not read verbatim. About 15,249 characters after the cut came only as a model-extracted summary, which is untrusted. That summary says the page is a fragment with no Abstract, Method or Experiments, which conflicts with the verbatim text I read, so I did not rely on that note. Items from the summary are marked (summary). Method and experiments were both read verbatim, so read is true.
+- 2026-12-11: arXiv returned this title for 2608.03447 (lab/fetch.py); nothing was read.

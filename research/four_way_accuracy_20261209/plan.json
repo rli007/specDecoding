@@ -1,0 +1,60 @@
+{
+ "usd_per_hour": 2.94,
+ "tokens_per_answer_assumed": 200,
+ "saved_four_way": {
+  "N32D7K4": {
+   "questions": 16,
+   "original_strict": 7.12,
+   "original_loose": 7.25,
+   "four_bit_strict": 6.81,
+   "four_bit_loose": 6.5,
+   "interaction": -0.44,
+   "lo95": -1.56,
+   "hi95": 0.5
+  },
+  "N64D7K10": {
+   "questions": 16,
+   "original_strict": 7.12,
+   "original_loose": 7.06,
+   "four_bit_strict": 6.81,
+   "four_bit_loose": 6.56,
+   "interaction": -0.19,
+   "lo95": -0.69,
+   "hi95": 0.25
+  }
+ },
+ "seconds_per_answer": {
+  "original_strict": 1.37,
+  "original_loose": 1.16,
+  "four_bit_strict": 8.39,
+  "four_bit_loose": 6.54
+ },
+ "questions_with_all_four_answers_saved": 16,
+ "seconds_per_problem_all_arms": 17.5,
+ "by_problems": {
+  "100": {
+   "usd": 1.43,
+   "gpu_hours": 0.48,
+   "interaction_half_width_points": 12.3,
+   "one_loss_half_width_points": 8.7
+  },
+  "200": {
+   "usd": 2.85,
+   "gpu_hours": 0.97,
+   "interaction_half_width_points": 8.7,
+   "one_loss_half_width_points": 6.2
+  },
+  "400": {
+   "usd": 5.71,
+   "gpu_hours": 1.94,
+   "interaction_half_width_points": 6.2,
+   "one_loss_half_width_points": 4.4
+  },
+  "1319": {
+   "usd": 18.83,
+   "gpu_hours": 6.4,
+   "interaction_half_width_points": 3.4,
+   "one_loss_half_width_points": 2.4
+  }
+ }
+}

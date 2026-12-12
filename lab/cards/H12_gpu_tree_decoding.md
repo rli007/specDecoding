@@ -1,6 +1,10 @@
 ---
 id: H12
 title: A measured GPU speedup for tree decoding with a quantized target
+idea: Measure the speedup on a real GPU
+proposed_by: owner
+so_far: Not started
+cost: Not priced
 thread: gpu
 serves: gpu
 status: idea

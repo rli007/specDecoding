@@ -5,13 +5,12 @@ authors: Param Chordiya
 year: 2026
 id: arXiv:2607.17283
 url: https://arxiv.org/abs/2607.17283
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: verification, background
 one_line: This paper benchmarks speculative decoding across five draft/target backend configurations on a consumer Apple-silicon laptop and explains when it is actually faster.
 ---
-
 
 ## What it does
 
@@ -54,3 +53,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2607.17283 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2607.17283 (lab/fetch.py); nothing was read.

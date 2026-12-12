@@ -1,0 +1,21 @@
+{
+ "prompts": 32,
+ "kappa": 0.3,
+ "strict_24_to_64_pct": 7.22,
+ "loose_24_to_64_pct": 6.78,
+ "by_context": {
+  "1024": {
+   "strict_rows": 24,
+   "loose_rows": 20,
+   "loose_gain_pct": 4.8
+  },
+  "16384": {
+   "strict_rows": 13,
+   "loose_rows": 13,
+   "loose_gain_pct": 5.66
+  }
+ },
+ "changed_words": 144,
+ "changed_where_targets_already_differ_pct": 50.69,
+ "all_words_where_targets_differ_pct": 10.66
+}

@@ -74,9 +74,11 @@ Other array sizes and bandwidths that are already compiled: `python lab/price.py
 | All 80 first turns | 4.343 | 22.29 (3.30x) | CLAIMS.md A12 |
 | 86, 96, 106, 116, 126 | 4.46 | 22.92 | CLAIMS.md A13 |
 | 89, 97, 107, 119, 127, oracle replay | 4.59 | 23.55 | CLAIMS.md A14, A15 |
-| 89, 97, 107, 119, 127, live decoder | 4.63 | 23.78 | CLAIMS.md A14 |
+| 89, 97, 107, 119, 127, live packed decoder (its text differs from sequential on 4 of 5) | 4.63 | 23.78 | CLAIMS.md A14 |
+| Fresh set of card H02, locked half: 80 prompts, on the Modal volume only | 4.651 | 23.87 | `research/tree_picker_20261209/fresh_look_H39.json` |
+| Fresh set of card H02, open half: 80 prompts | 4.576 | 23.49 | the same file |
 
-All five rows cost the same 194.80 ms per round; only the prompts differ.
+All seven rows cost the same 194.80 ms per round; only the prompts differ.
 
 <!-- checks
 4.425 = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis="NF4, 32 GB/s", method=DFlash + DDTree, chosen=True -> tokens_per_step
@@ -97,6 +99,10 @@ ta: _ = research/row_pilots_20261130/summary.json :: baseline.tokens
 lt: _ = research/sphinx_quality_20261130/summary.json :: modes.live_original.matched_tokens
 lr: _ = research/sphinx_quality_20261130/summary.json :: modes.live_original.rounds
 4.63 = calc :: lt / lr
+4.651 = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.today.tokens_per_round
+23.87 = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.today.tokens_per_s
+4.576 = research/tree_picker_20261209/fresh_look_H39.json :: groups.open.today.tokens_per_round
+23.49 = research/tree_picker_20261209/fresh_look_H39.json :: groups.open.today.tokens_per_s
 -->
 
 Plain DDTree is also no longer the strongest published tree: trees that condition on the path report
@@ -116,7 +122,8 @@ Use one of two protocols and say which:
 Every choice (size, shape, threshold, stopping point) is made on fit or validation data. The test prompts are
 scored **once per card**, at the end; write each look in the card's Log. A second look after a change makes
 the result validation-tier. Every one of the 80 prompts has been used in some role already, so a result on
-them is a development result; a fresh locked set is an open infrastructure card.
+them is a development result. The test is the fresh set of card H02 (2026-12-10, ids 201 to 360): develop on its open half;
+its locked half is scored once per card by a Modal job (`research/tree_picker_20261209/locked_modal.py`), never downloaded.
 
 **What counts.** A result is a gain when it is priced through `lab/price.py` with every added pass, row and
 scorer charged, and the interval of the paired difference excludes zero. `python3 lab/gain.py` computes that
@@ -196,6 +203,8 @@ fails if a research folder, a report, a document, an experiment family or a clos
   Asked, Did, Found, Takeaway, Where (plus "Reopen if" for a negative result). Put it in part 1 if it changes
   what is done next, else part 2. Tie its numbers to file cells by adding `[the entry's title]` and check
   lines to `LOG_checks.txt`.
+- **The ideas table** at the top of LOG.md is built from four card fields: `idea`, `proposed_by`, `so_far`, `cost`.
+  Fill them in plain words when you frame a card, and update the last two after every run.
 - **Moving a result.** When an entry in part 1 stops driving work, cut it and paste it into part 2. Keep
   part 1 under 50 KB; the checker warns past that.
 - Find out whether something was tried: `grep -i -n -E "keyword|keyword" lab/LOG_*.md`.

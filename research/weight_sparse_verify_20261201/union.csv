@@ -1,0 +1,10 @@
+split,variant,prompts,neurons_needed_by_1_rows_pct,neurons_needed_by_2_rows_pct,neurons_needed_by_4_rows_pct,neurons_needed_by_8_rows_pct,neurons_needed_by_12_rows_pct
+validation,oracle@0.25,8,25.0,39.97,59.11,78.67,87.61
+validation,oracle@0.5,8,50.0,71.04,88.69,97.67,99.36
+validation,oracle@0.75,8,75.0,91.9,98.86,99.96,100.0
+validation,gate_tok@0.25,8,25.0,36.93,52.02,68.53,77.28
+validation,gate_tok@0.5,8,50.0,67.46,83.51,93.97,96.99
+validation,gate_tok@0.75,8,75.0,90.11,97.83,99.76,99.93
+validation,lr_u@0.25,8,25.0,38.74,56.23,74.64,83.76
+validation,lr_u@0.5,8,50.0,70.22,87.58,97.02,99.07
+validation,lr_u@0.75,8,75.0,91.6,98.71,99.94,100.0

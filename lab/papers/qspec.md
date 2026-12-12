@@ -5,13 +5,12 @@ authors: Juntao Zhao, Wenhao Lu, Sheng Wang et al.
 year: 2024
 id: arXiv:2410.11305
 url: https://arxiv.org/abs/2410.11305
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: quantization, verification
 one_line: QSpec is a self-speculative scheme that drafts with low-precision quantization and verifies with higher-precision weight-only quantization, reusing weights and KV cache.
 ---
-
 
 ## What it does
 
@@ -110,3 +109,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2410.11305 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2410.11305v3; a second reader confirmed 11 of 12 numbers; sections seen: Read verbatim, in order: Abstract; 1 Introduction; 2 Motivation (2.1 Compromised Performance of Activation Quantization; 2.2 High-Similarity Token Predictions); 3 Method (3.1 QSpec, with Draft Phase, Verify Phase, Acceptance Policy, KV Cache Overwriting; 3.2 Advantages of High Acceptance Rate); 4 Experiments (4.1 General Setup, 4.2 Fidelity Evaluation, 4.3 Acceleration Evaluation, first part only). The fetch was cut at 39,956 of 92,918 characters, in the middle of Section 4.3. Everything after that point (rest of 4.3, 4.4 Ablation, 5 Related Work, 6 Conclusion, 7 Limitations, Appendices A-F) is known only from a model-generated summary of the page, not from verbatim text. Claims from that summary are marked below. The summary conflicts with the verbatim text: it gives an overall average of 1.28x and a Table 6 with an 8B row, while Section 4.3 verbatim says 1.38x on average and Table 4 has no 8B row. I did not rely on those summary figures.
+- 2026-12-11: arXiv returned this title for 2410.11305 (lab/fetch.py); nothing was read.

@@ -5,13 +5,12 @@ authors: Hong Nie, Zhangchi Gao, Jun Yu et al.
 year: 2026
 id: arXiv:2611.11371
 url: https://arxiv.org/abs/2611.11371
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: verification
 one_line: D3Tree trains a small head to decide which nodes of a block-diffusion draft tree get verified, so verification cost adapts to load.
 ---
-
 
 ## What it does
 
@@ -29,9 +28,10 @@ Not recorded.
 
 ## What it means for us
 
-Not assessed yet.
+Opened in part on 2026-12-09 (method and main results, one reader). Its judge scores a candidate from the drafter's state, the candidate word and the drafter's probability, so a word gets the same score whatever came before it: it cannot tell "New York" from "New Angeles". With one request it keeps the whole tree, so it saves work under load and does not raise tokens per round. Card H34 wants the opposite use: pick better branches from a larger pool.
 
 ## Source log
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2611.11371 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2611.11371 (lab/fetch.py); nothing was read.

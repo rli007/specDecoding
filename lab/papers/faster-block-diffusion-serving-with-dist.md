@@ -5,13 +5,12 @@ authors: Jungseob Lee, Dongyub Jude Lee, Chanjun Park et al.
 year: 2026
 id: arXiv:2609.33887
 url: https://arxiv.org/abs/2609.33887
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: acceptance
 one_line: Proposes a distribution-free calibration procedure that picks the fastest block-diffusion serving configuration whose risk of wrong answers stays within a budget.
 ---
-
 
 ## What it does
 
@@ -37,3 +36,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2609.33887 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2609.33887 (lab/fetch.py); nothing was read.

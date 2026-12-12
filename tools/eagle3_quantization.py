@@ -131,6 +131,19 @@ class AttentionTorch:
         return torch.matmul(self.quantizer(a, self.kind, axis=-1), self.quantizer(b, self.kind, axis=-2))
 
 
+def untie_head(module):
+    """Give an output head that shares the embedding's weight its own copy.
+
+    Quantizing happens in place, so a tied head (Qwen3-4B) would quantize the embedding table too, which
+    the other targets keep in bfloat16. Returns whether anything was untied.
+    """
+    head = getattr(module, 'lm_head', None)
+    if head is None or not any(isinstance(m, torch.nn.Embedding) and m.weight is head.weight for m in module.modules()):
+        return False
+    head.weight = torch.nn.Parameter(head.weight.detach().clone(), requires_grad=False)
+    return True
+
+
 def install(module, quantizer, activation='int6', weight='nf4_6', attention='int6', head='int6'):
     """Quantize ``module`` in place: ``weight`` for every Linear weight;
     ``activation`` on every Linear input except the ``head`` kind on lm_head;
@@ -139,6 +152,8 @@ def install(module, quantizer, activation='int6', weight='nf4_6', attention='int
     module-level ``eager_attention_forward`` it calls (Qwen3).
     ``activation=None`` quantizes weights only."""
     counts = {'linears':0,'attention_modules':0,'weight_elements':0}
+    if untie_head(module):
+        counts['head_untied'] = True
     _, _, qmax, scale_name, _, uses_global = KINDS[weight]
     for name, child in module.named_modules():
         if isinstance(child, torch.nn.Linear):

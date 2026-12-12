@@ -5,13 +5,12 @@ authors: Zhuoming Chen, Avner May, Ruslan Svirschevski et al.
 year: 2024
 id: arXiv:2402.12374
 url: https://arxiv.org/abs/2402.12374
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: rows, hardware, tooling
 one_line: Sequoia finds an optimal speculative token tree with dynamic programming and selects tree size and depth for a given hardware platform.
 ---
-
 
 ## What it does
 
@@ -113,3 +112,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2402.12374 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2402.12374v3; a second reader confirmed 6 of 12 numbers; sections seen: The HTML page loaded (HTTP 200, 133,721 characters, arXiv v3 dated 05 Jul 2025). The fetch returned verbatim text for only the first 39,956 characters, and the page was cut off in the middle of Algorithm 2 in Section 3.2.1. Verbatim headings seen, in order: Abstract; 1 Introduction; 2 Background (2.1 Tree construction; 2.2 Tree sampling and verification, with SpecInfer, SpecTr, and Naive sampling and top-k sampling); 3 Sequoia; 3.1 Tree construction (3.1.1 Algorithm, with Sequoia Dynamic Programing Algorithm and Algorithm 1; 3.1.2 Theoretical Results; 3.1.3 Empirical Validation); 3.2 Tree sampling and verification (3.2.1 Algorithm, Algorithm 2 partly shown). The table of contents, which I saw verbatim, also lists 3.2.2, 3.2.3, 4 Evaluation (4.1 End-to-end Results, including Hardware-Aware Optimization and Main Results; 4.2 Ablations, 4.2.1 and 4.2.2), 5 Conclusion, Appendix B Limitations, Appendix F, and Appendix G (G.1 to G.5). Everything after the cut (Section 3.2.2 onward, Section 4, Appendices B and G) was read only through a model-extracted summary, not verbatim. So the experiments, the limitations, and every numeric value except those in the abstract and introduction come from that summary. The tree-construction method is verbatim; the hardware-aware optimizer and the t(n) measurements are summary-only.
+- 2026-12-11: arXiv returned this title for 2402.12374 (lab/fetch.py); nothing was read.

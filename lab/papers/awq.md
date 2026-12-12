@@ -5,13 +5,12 @@ authors: Ji Lin, Jiaming Tang, Haotian Tang et al.
 year: 2023
 id: arXiv:2306.00978
 url: https://arxiv.org/abs/2306.00978
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: quantization, background
 one_line: It is a 4-bit weight-only quantization method for LLMs that uses activation statistics to protect salient weight channels, plus a GPU inference framework.
 ---
-
 
 ## What it does
 
@@ -58,3 +57,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2306.00978 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2306.00978 (lab/fetch.py); nothing was read.

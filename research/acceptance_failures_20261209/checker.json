@@ -1,0 +1,70 @@
+{
+ "prompts": 48,
+ "rival_rows": 56,
+ "rival_tokens_per_s": 8.463,
+ "rival_bf16_drafter_tokens_per_s": 7.52,
+ "flip_pct": {
+  "T0": 10.58,
+  "T1": 8.14
+ },
+ "four_bit_alone_tokens_per_s": {
+  "T0": 22.506,
+  "T1": 22.769
+ },
+ "arms": {
+  "T0": {
+   "tokens_per_s": 7.486,
+   "gain_pct": -11.55,
+   "lo95": -15.48,
+   "hi95": -7.63,
+   "risk_limits": [
+    0.8,
+    0.8,
+    0.8,
+    1,
+    0.8
+   ]
+  },
+  "T0_tree": {
+   "tokens_per_s": 8.731,
+   "gain_pct": 3.16,
+   "lo95": -1.64,
+   "hi95": 7.92,
+   "risk_limits": [
+    0.3,
+    0.3,
+    0.2,
+    0.3,
+    0.2
+   ]
+  },
+  "T1": {
+   "tokens_per_s": 8.554,
+   "gain_pct": 1.07,
+   "lo95": -4.33,
+   "hi95": 6.82,
+   "risk_limits": [
+    0.8,
+    0.8,
+    0.8,
+    0.6,
+    0.8
+   ]
+  },
+  "T1_tree": {
+   "tokens_per_s": 9.696,
+   "gain_pct": 14.57,
+   "lo95": 8.55,
+   "hi95": 20.82,
+   "risk_limits": [
+    0.4,
+    0.4,
+    0.4,
+    0.3,
+    0.4
+   ]
+  }
+ },
+ "T1_tree_if_2_points_more_flips_gain_pct": 2.25,
+ "T1_tree_if_4_points_more_flips_gain_pct": -5.3
+}

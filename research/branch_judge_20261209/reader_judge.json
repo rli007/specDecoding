@@ -1,0 +1,112 @@
+{
+ "prompts": 80,
+ "held_out_first_choice_right_pct": {
+  "three": 74.79,
+  "four": 75.27,
+  "reader_only": 73.5
+ },
+ "arms": {
+  "three_24": {
+   "tokens_per_round": 4.7671,
+   "gain_vs_ddtree_pct": 9.77,
+   "lo95": 8.65,
+   "hi95": 10.95,
+   "tokens_per_s_gain_vs_ddtree24_pct": 9.49
+  },
+  "three_32": {
+   "tokens_per_round": 4.9508,
+   "gain_vs_ddtree_pct": 11.47,
+   "lo95": 10.15,
+   "hi95": 12.83,
+   "tokens_per_s_gain_vs_ddtree24_pct": 10.1
+  },
+  "three_64": {
+   "tokens_per_round": 5.3344,
+   "gain_vs_ddtree_pct": 13.38,
+   "lo95": 11.8,
+   "hi95": 15.05,
+   "tokens_per_s_gain_vs_ddtree24_pct": 4.06
+  },
+  "four_24": {
+   "tokens_per_round": 4.773,
+   "gain_vs_ddtree_pct": 9.91,
+   "lo95": 8.79,
+   "hi95": 10.99,
+   "tokens_per_s_gain_vs_ddtree24_pct": 9.62,
+   "over_three_pct": 0.12,
+   "over_three_lo95": -0.62,
+   "over_three_hi95": 0.87,
+   "points_over_three": 0.14
+  },
+  "four_32": {
+   "tokens_per_round": 4.9614,
+   "gain_vs_ddtree_pct": 11.71,
+   "lo95": 10.3,
+   "hi95": 13.07,
+   "tokens_per_s_gain_vs_ddtree24_pct": 10.33,
+   "over_three_pct": 0.21,
+   "over_three_lo95": -0.54,
+   "over_three_hi95": 0.98,
+   "points_over_three": 0.24
+  },
+  "four_64": {
+   "tokens_per_round": 5.3966,
+   "gain_vs_ddtree_pct": 14.7,
+   "lo95": 12.76,
+   "hi95": 16.58,
+   "tokens_per_s_gain_vs_ddtree24_pct": 5.28,
+   "over_three_pct": 1.17,
+   "over_three_lo95": 0.13,
+   "over_three_hi95": 2.21,
+   "points_over_three": 1.32
+  },
+  "reader_only_24": {
+   "tokens_per_round": 4.7262,
+   "gain_vs_ddtree_pct": 8.83,
+   "lo95": 7.61,
+   "hi95": 10.01,
+   "tokens_per_s_gain_vs_ddtree24_pct": 8.55,
+   "over_three_pct": -0.86,
+   "over_three_lo95": -1.89,
+   "over_three_hi95": 0.12,
+   "points_over_three": -0.94
+  },
+  "reader_only_32": {
+   "tokens_per_round": 4.9108,
+   "gain_vs_ddtree_pct": 10.57,
+   "lo95": 9.13,
+   "hi95": 12.0,
+   "tokens_per_s_gain_vs_ddtree24_pct": 9.21,
+   "over_three_pct": -0.81,
+   "over_three_lo95": -1.79,
+   "over_three_hi95": 0.18,
+   "points_over_three": -0.9
+  },
+  "reader_only_64": {
+   "tokens_per_round": 5.276,
+   "gain_vs_ddtree_pct": 12.14,
+   "lo95": 10.68,
+   "hi95": 13.6,
+   "tokens_per_s_gain_vs_ddtree24_pct": 2.92,
+   "over_three_pct": -1.09,
+   "over_three_lo95": -2.36,
+   "over_three_hi95": 0.14,
+   "points_over_three": -1.24
+  }
+ },
+ "seeds_points_over_three": {
+  "four": [
+   0.14,
+   0.14,
+   0.23
+  ],
+  "reader_only": [
+   -0.94,
+   -1.57,
+   -0.81
+  ]
+ },
+ "keep_as_fourth": false,
+ "keep_as_replacement": false,
+ "seconds": 178
+}

@@ -5,13 +5,12 @@ authors: Haibo Hu, Lianming Huang, Qiao Li et al.
 year: 2026
 id: arXiv:2609.26100
 url: https://arxiv.org/abs/2609.26100
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: verification
 one_line: Proposes TSS, a framework that skips selected target-model layers during speculative-decoding verification using domain-specific skip configurations.
 ---
-
 
 ## What it does
 
@@ -84,3 +83,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2609.26100 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2609.26100v1; a second reader confirmed 12 of 12 numbers; sections seen: The first WebFetch returned the page truncated at about 40,000 of 85,903 characters, with a model-extracted summary of the rest. I then re-read the page from offset 39956 and got the remaining verbatim text to the end of the page. Everything reported below comes from verbatim text, not the summary. Sections seen, in order: Abstract; Introduction; Related Work (Speculative Decoding and Draft-Side Optimization; Layer Skipping and Sparse LLM Inference); Motivation (I: Speculative Acceptance Is Domain-Dependent; II: Target Layers Exhibit Domain-Specific Overthinking); Method (Problem Formulation with Algorithm 1; Acceptance- and Metric-Aware Breadth-First Search; Domain-to-Configuration Mapping with Table 1; Domain-Aware Skip Controller); Experiments (Experimental Setup; Main Results with Table 1; Search Algorithm Ablation with Table 2; Case Study); Conclusion; References (list only); Appendix A (Models; Hardware and Software; Evaluation Protocol with Table 3; Sensitivity to Acceptance and Metric Tolerances with Table 4; Qualitative Case Analysis with Tables 5 to 7). Figures 1 to 5 appear only as captions and image references, so no figure data was read. The page says experimental costs and hardware are detailed in a technical supplement, which is not on this page and was not read. Notes: the page text contains no instructions addressed to the reader.
+- 2026-12-11: arXiv returned this title for 2609.26100 (lab/fetch.py); nothing was read.

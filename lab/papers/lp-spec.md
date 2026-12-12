@@ -5,13 +5,12 @@ authors: Siyuan He, Zhantong Zhu, Yandong He et al.
 year: 2025
 id: arXiv:2508.07227
 url: https://arxiv.org/abs/2508.07227
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: hardware
 one_line: LP-Spec is a hardware-software co-design that runs speculative LLM inference on LPDDR5 processing-in-memory hardware for mobile devices.
 ---
-
 
 ## What it does
 
@@ -37,3 +36,4 @@ Not assessed yet.
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2508.07227 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2508.07227 (lab/fetch.py); nothing was read.

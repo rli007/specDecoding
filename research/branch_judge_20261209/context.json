@@ -1,0 +1,122 @@
+{
+ "prompts": 80,
+ "answer_words_longest": 160,
+ "arms": {
+  "judge_24": {
+   "tokens_per_round": 4.6974,
+   "gain_vs_ddtree_pct": 8.16,
+   "lo95": 7.06,
+   "hi95": 9.22,
+   "tokens_per_s_gain_vs_ddtree24_pct": 7.89
+  },
+  "judge_32": {
+   "tokens_per_round": 4.8654,
+   "gain_vs_ddtree_pct": 9.55,
+   "lo95": 8.11,
+   "hi95": 10.93,
+   "tokens_per_s_gain_vs_ddtree24_pct": 8.2
+  },
+  "judge_64": {
+   "tokens_per_round": 5.2978,
+   "gain_vs_ddtree_pct": 12.6,
+   "lo95": 10.87,
+   "hi95": 14.27,
+   "tokens_per_s_gain_vs_ddtree24_pct": 3.35
+  },
+  "all_24": {
+   "tokens_per_round": 4.7671,
+   "gain_vs_ddtree_pct": 9.77,
+   "lo95": 8.65,
+   "hi95": 10.95,
+   "tokens_per_s_gain_vs_ddtree24_pct": 9.49,
+   "over_judge_pct": 1.48,
+   "over_judge_lo95": 0.65,
+   "over_judge_hi95": 2.42,
+   "points_over_judge": 1.61
+  },
+  "all_32": {
+   "tokens_per_round": 4.9508,
+   "gain_vs_ddtree_pct": 11.47,
+   "lo95": 10.15,
+   "hi95": 12.83,
+   "tokens_per_s_gain_vs_ddtree24_pct": 10.1,
+   "over_judge_pct": 1.76,
+   "over_judge_lo95": 0.82,
+   "over_judge_hi95": 2.76,
+   "points_over_judge": 1.92
+  },
+  "all_64": {
+   "tokens_per_round": 5.3344,
+   "gain_vs_ddtree_pct": 13.38,
+   "lo95": 11.8,
+   "hi95": 15.05,
+   "tokens_per_s_gain_vs_ddtree24_pct": 4.06,
+   "over_judge_pct": 0.69,
+   "over_judge_lo95": -0.33,
+   "over_judge_hi95": 1.76,
+   "points_over_judge": 0.78
+  },
+  "no_table_24": {
+   "tokens_per_round": 4.4722,
+   "gain_vs_ddtree_pct": 2.98,
+   "lo95": 2.15,
+   "hi95": 3.8,
+   "tokens_per_s_gain_vs_ddtree24_pct": 2.71,
+   "over_judge_pct": -4.8,
+   "over_judge_lo95": -5.99,
+   "over_judge_hi95": -3.56,
+   "points_over_judge": -5.19
+  },
+  "no_table_32": {
+   "tokens_per_round": 4.5966,
+   "gain_vs_ddtree_pct": 3.5,
+   "lo95": 2.64,
+   "hi95": 4.33,
+   "tokens_per_s_gain_vs_ddtree24_pct": 2.22,
+   "over_judge_pct": -5.52,
+   "over_judge_lo95": -6.74,
+   "over_judge_hi95": -4.23,
+   "points_over_judge": -6.05
+  },
+  "no_table_64": {
+   "tokens_per_round": 4.8859,
+   "gain_vs_ddtree_pct": 3.84,
+   "lo95": 2.84,
+   "hi95": 4.84,
+   "tokens_per_s_gain_vs_ddtree24_pct": -4.68,
+   "over_judge_pct": -7.77,
+   "over_judge_lo95": -9.36,
+   "over_judge_hi95": -6.23,
+   "points_over_judge": -8.75
+  },
+  "all_answer_24": {
+   "tokens_per_round": 4.7378,
+   "gain_vs_ddtree_pct": 9.09,
+   "lo95": 8.04,
+   "hi95": 10.14,
+   "tokens_per_s_gain_vs_ddtree24_pct": 8.82,
+   "over_judge_pct": 0.86,
+   "over_judge_lo95": 0.0,
+   "over_judge_hi95": 1.76,
+   "points_over_judge": 0.93
+  },
+  "no_table_answer_24": {
+   "tokens_per_round": 4.4276,
+   "gain_vs_ddtree_pct": 1.95,
+   "lo95": 1.2,
+   "hi95": 2.71,
+   "tokens_per_s_gain_vs_ddtree24_pct": 1.69,
+   "over_judge_pct": -5.74,
+   "over_judge_lo95": -6.91,
+   "over_judge_hi95": -4.56,
+   "points_over_judge": -6.21
+  }
+ },
+ "seeds_points_over_judge": [
+  1.61,
+  1.74,
+  1.83
+ ],
+ "drop_rule_met": false,
+ "seconds": 165
+}

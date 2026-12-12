@@ -1,0 +1,9 @@
+date,picker,rows_asked,stop,seeds,tokens_per_round,acceptance_per_token_pct,listed_not_picked_pct,rank_17_32_pct,not_in_top_32_pct,rows,ms_a_round,tokens_per_s,gain_pct,lo95,hi95,note
+2026-12-11,today,64,by fold,1,4.3137,77.4,17.5,2.3,2.8,23.6,194.62,22.17,-0.58,-1.09,-0.07,"rescore.py: scoring of 2026-12-11, stop chosen out of fold"
+2026-12-11,judge_look,64,by fold,3,5.0576,81.3,11.5,3.0,4.2,34.8,204.42,24.74,10.98,9.8,12.18,"rescore.py: scoring of 2026-12-11, stop chosen out of fold"
+2026-12-11,squeezed_1b,64,by fold,3,5.698,83.6,7.2,3.7,5.4,26.9,232.06,24.55,10.14,8.51,11.61,"rescore.py: scoring of 2026-12-11, stop chosen out of fold"
+2026-12-11,suggest_1b_grow,64,by fold,3,6.1702,85.4,7.3,2.5,4.9,32.9,236.98,26.04,16.79,15.1,18.46,"rescore.py: scoring of 2026-12-11, stop chosen out of fold"
+2026-12-11,treegraft_1b,64,by fold,1,5.4603,82.9,11.4,1.9,3.8,34.9,238.69,22.88,2.61,-2.31,7.01,"treegraft.py: TreeGraft-style baseline, one 1B pass a round, stop out of fold"
+2026-12-11,treegraft_1b_m4,64,by fold,1,5.45,82.9,11.3,2.0,3.9,33.3,237.39,22.96,2.98,-1.78,7.24,"treegraft.py: TreeGraft-style baseline, one 1B pass a round, stop out of fold"
+2026-12-11,treegraft_1b_read,64,by fold,1,5.6168,83.4,11.2,1.8,3.7,34.3,238.33,23.57,5.71,2.03,8.9,"treegraft.py (treegraft_read.json): TreeGraft-style baseline, one 1B pass a round, stop out of fold"
+2026-12-11,treegraft_1b_m4_read,64,by fold,1,5.6114,83.4,11.0,1.8,3.8,31.4,235.92,23.78,6.69,3.1,9.89,"treegraft.py (treegraft_read.json): TreeGraft-style baseline, one 1B pass a round, stop out of fold"

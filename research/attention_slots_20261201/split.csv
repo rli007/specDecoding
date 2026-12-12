@@ -1,0 +1,4 @@
+rows,flat_pass_ms,split_pass_ms,split_minus_flat_ms,flat_value_cache_sweep_cycles,split_value_cache_sweep_cycles,split_only_kernel_cycles,one_layer_compile_cycles_flat,one_layer_compile_cycles_split,compiler_commit
+1,148.0155,147.4718,-0.5437,191000,0,176494,13003740,12989277,db08440
+24,163.3162,179.0153,15.6991,191000,0,699619,13704641,14214260,db08440
+64,197.948,247.1017,49.1537,191000,0,1769166,15169584,16751598,db08440

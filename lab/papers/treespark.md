@@ -5,16 +5,16 @@ authors: Huapeng Zhou, Huayu Wang, Xinyu Wang
 year: 2026
 id: arXiv:2609.22098
 url: https://arxiv.org/abs/2609.22098
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
-checked: 2026-11-30
+checked: 2026-12-09
 bears_on: rows
-one_line: Grows speculative draft trees best-first using calibrated parent-conditioned acceptance estimates, shrinking back to a chain under heavy serving load.
+one_line: Builds draft trees from DSpark's previous-word head, calibrated into a chance that each link is accepted.
 ---
 
 ## What it does
 
-Block drafters emit a whole draft block in one pass, but trees built from per-position marginals ignore which parent a candidate extends, so wider trees add mis-ranked nodes on semi-autoregressive drafters. TreeSpark reads a parent-conditioned distribution from the drafter's existing Markov head, calibrates it into an edge-acceptance estimate, and lets path survival govern expansion, per-round stopping and load-adaptive serving. The abstract states that sampling stays lossless at any temperature.
+Reads a previous-word-conditioned distribution from the drafter's existing head, calibrates it, and uses path survival to grow the tree, stop it and adapt it to load.
 
 ## Setup
 
@@ -22,8 +22,8 @@ Not recorded.
 
 ## Numbers
 
-- 15-25%: more draft tokens accepted per round than a tuned chain on the same drafter (abstract claim)
-- 8-14%: faster single-request wall-clock decoding than the tuned chain on the same drafter (abstract claim)
+- 15-25%: more draft tokens accepted per round than a tuned chain (abstract claim)
+- 8-14%: faster than that chain (abstract claim)
 
 ## What it means for us
 
@@ -47,3 +47,6 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2609.22098 (lab/fetch.py); nothing was read.
 - 2026-12-01: merged with the stub that the repo had under this name; one record per paper.
+- 2026-12-09: abstract page opened
+- 2026-12-09: arXiv returned this title for 2609.22098 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2609.22098 (lab/fetch.py); nothing was read.

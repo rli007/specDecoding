@@ -5,13 +5,12 @@ authors: Roman Garipov, Fedor Velikonivtsev, Ivan Ermakov et al.
 year: 2025
 id: arXiv:2504.20039
 url: https://arxiv.org/abs/2504.20039
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: acceptance
 one_line: AutoJudge speeds up LLM inference by skipping verification of tokens that do not affect answer quality, using a cheap learned classifier on embeddings and no human annotation.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2504.20039 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2504.20039 (lab/fetch.py); nothing was read.

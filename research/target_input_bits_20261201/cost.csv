@@ -1,0 +1,5 @@
+rows,pass_ms_6bit_inputs,pass_ms_reference,added_ms,added_pct,one_layer_ms,rest_ms,activation_bytes_one_layer_compile,weight_bytes_one_layer_compile,qconfig,compiler_commit,dram_gbps
+1,148.0321,148.0155,0.0166,0.011,4.355738,8.648522,4159804,383410216,mxlut4_int6_e5m3_a_int6,db08440,32.0
+24,163.7386,163.3162,0.4224,0.259,4.839379,8.878462,25128168,384164040,mxlut4_int6_e5m3_a_int6,db08440,32.0
+32,170.2846,169.7214,0.5632,0.332,5.041456,8.957975,32417416,384426248,mxlut4_int6_e5m3_a_int6,db08440,32.0
+64,199.0582,197.948,1.1102,0.561,5.930771,9.273507,61541640,385475080,mxlut4_int6_e5m3_a_int6,db08440,32.0

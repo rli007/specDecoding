@@ -5,13 +5,12 @@ authors: Chun-Ting Chen, HanGyeol Mun, Jian Meng et al.
 year: 2025
 id: arXiv:2507.09010
 url: https://arxiv.org/abs/2507.09010
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: hardware
 one_line: It presents an edge LLM inference accelerator using a hybrid systolic array, MXINT4 quantization and an optimized dataflow to improve area and energy efficiency.
 ---
-
 
 ## What it does
 
@@ -68,3 +67,4 @@ Target models: RetNet 1.3B for end-to-end hardware results (Table I, Table II, S
 
 - 2026-12-01: full text read at https://arxiv.org/html/2507.09010v1; a second reader confirmed 14 of 14 numbers; sections seen: Read verbatim (HTML, 200 OK, 50,407 characters, cut at about 39,956): Abstract; I Introduction; II Background; III Quantization Algorithm; IV Hardware Accelerator Design with IV-A Hybrid Systolic Array (IV-A1 MMM Dataflow, IV-A2 MVM Dataflow), IV-B Post-Processing Unit (IV-B1 RMSNorm, IV-B2 RoPE); V Experimental Results with V-A Architecture Comparison, V-B Comparison with Prior Works, V-C Accuracy with Proposed Quantization Scheme; VI Conclusion, cut off mid-sentence at "We". References and the rest of the Conclusion were NOT read verbatim. The tool's model-extracted summary of the remainder says the page holds only the abstract fragment, acknowledgment and references. That contradicts the verbatim text I read, so I relied on the verbatim text and did not use the summary for any finding.
 - 2026-12-01: arXiv returned this title for 2507.09010 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2507.09010 (lab/fetch.py); nothing was read.

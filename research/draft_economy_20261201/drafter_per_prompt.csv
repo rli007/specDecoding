@@ -1,0 +1,865 @@
+split,prompt_id,arm,tokens,rounds
+validation,105,control,160,37
+validation,115,control,160,26
+validation,125,control,160,26
+validation,135,control,160,28
+validation,145,control,160,38
+validation,155,control,160,44
+validation,85,control,160,47
+validation,95,control,158,48
+validation,105,gate@0.25,160,35
+validation,115,gate@0.25,160,28
+validation,125,gate@0.25,160,29
+validation,135,gate@0.25,160,28
+validation,145,gate@0.25,160,42
+validation,155,gate@0.25,160,43
+validation,85,gate@0.25,160,50
+validation,95,gate@0.25,158,50
+validation,105,gate@0.5,160,36
+validation,115,gate@0.5,160,27
+validation,125,gate@0.5,160,26
+validation,135,gate@0.5,160,27
+validation,145,gate@0.5,160,38
+validation,155,gate@0.5,160,44
+validation,85,gate@0.5,160,47
+validation,95,gate@0.5,158,50
+validation,105,gate@0.75,160,36
+validation,115,gate@0.75,160,28
+validation,125,gate@0.75,160,26
+validation,135,gate@0.75,160,28
+validation,145,gate@0.75,160,38
+validation,155,gate@0.75,160,45
+validation,85,gate@0.75,160,46
+validation,95,gate@0.75,158,49
+validation,105,oracle@0.25,160,34
+validation,115,oracle@0.25,160,28
+validation,125,oracle@0.25,160,26
+validation,135,oracle@0.25,160,27
+validation,145,oracle@0.25,160,42
+validation,155,oracle@0.25,160,44
+validation,85,oracle@0.25,160,47
+validation,95,oracle@0.25,158,49
+validation,105,oracle@0.5,160,36
+validation,115,oracle@0.5,160,26
+validation,125,oracle@0.5,160,26
+validation,135,oracle@0.5,160,28
+validation,145,oracle@0.5,160,39
+validation,155,oracle@0.5,160,44
+validation,85,oracle@0.5,160,47
+validation,95,oracle@0.5,158,49
+validation,105,oracle@0.75,160,35
+validation,115,oracle@0.75,160,28
+validation,125,oracle@0.75,160,26
+validation,135,oracle@0.75,160,28
+validation,145,oracle@0.75,160,38
+validation,155,oracle@0.75,160,46
+validation,85,oracle@0.75,160,47
+validation,95,oracle@0.75,158,49
+validation,105,static@0.5,160,39
+validation,115,static@0.5,160,32
+validation,125,static@0.5,160,30
+validation,135,static@0.5,160,31
+validation,145,static@0.5,160,43
+validation,155,static@0.5,160,53
+validation,85,static@0.5,160,63
+validation,95,static@0.5,158,56
+validation,105,noffn 0,160,49
+validation,115,noffn 0,160,43
+validation,125,noffn 0,160,37
+validation,135,noffn 0,160,37
+validation,145,noffn 0,160,57
+validation,155,noffn 0,160,58
+validation,85,noffn 0,160,71
+validation,95,noffn 0,158,72
+validation,105,noffn 1,160,37
+validation,115,noffn 1,160,29
+validation,125,noffn 1,160,32
+validation,135,noffn 1,160,28
+validation,145,noffn 1,160,39
+validation,155,noffn 1,160,44
+validation,85,noffn 1,160,54
+validation,95,noffn 1,158,50
+validation,105,noffn 2,160,38
+validation,115,noffn 2,160,31
+validation,125,noffn 2,160,31
+validation,135,noffn 2,160,33
+validation,145,noffn 2,160,45
+validation,155,noffn 2,160,46
+validation,85,noffn 2,160,54
+validation,95,noffn 2,158,52
+validation,105,noffn 3,160,40
+validation,115,noffn 3,160,31
+validation,125,noffn 3,160,33
+validation,135,noffn 3,160,34
+validation,145,noffn 3,160,45
+validation,155,noffn 3,160,50
+validation,85,noffn 3,160,54
+validation,95,noffn 3,158,53
+validation,105,noffn 4,160,39
+validation,115,noffn 4,160,31
+validation,125,noffn 4,160,34
+validation,135,noffn 4,160,32
+validation,145,noffn 4,160,46
+validation,155,noffn 4,160,50
+validation,85,noffn 4,160,50
+validation,95,noffn 4,158,55
+validation,105,noattn 0,160,113
+validation,115,noattn 0,160,117
+validation,125,noattn 0,160,118
+validation,135,noattn 0,160,123
+validation,145,noattn 0,160,119
+validation,155,noattn 0,160,121
+validation,85,noattn 0,160,122
+validation,95,noattn 0,158,130
+validation,105,noattn 1,160,66
+validation,115,noattn 1,160,59
+validation,125,noattn 1,160,66
+validation,135,noattn 1,160,67
+validation,145,noattn 1,160,64
+validation,155,noattn 1,160,72
+validation,85,noattn 1,160,79
+validation,95,noattn 1,158,77
+validation,105,noattn 2,160,43
+validation,115,noattn 2,160,42
+validation,125,noattn 2,160,34
+validation,135,noattn 2,160,36
+validation,145,noattn 2,160,45
+validation,155,noattn 2,160,48
+validation,85,noattn 2,160,54
+validation,95,noattn 2,158,55
+validation,105,noattn 3,160,48
+validation,115,noattn 3,160,45
+validation,125,noattn 3,160,40
+validation,135,noattn 3,160,40
+validation,145,noattn 3,160,50
+validation,155,noattn 3,160,56
+validation,85,noattn 3,160,56
+validation,95,noattn 3,158,58
+validation,105,noattn 4,160,43
+validation,115,noattn 4,160,31
+validation,125,noattn 4,160,33
+validation,135,noattn 4,160,32
+validation,145,noattn 4,160,45
+validation,155,noattn 4,160,46
+validation,85,noattn 4,160,47
+validation,95,noattn 4,158,53
+validation,105,preview weights/128/256,160,51
+validation,115,preview weights/128/256,160,41
+validation,125,preview weights/128/256,160,54
+validation,135,preview weights/128/256,160,70
+validation,145,preview weights/128/256,160,69
+validation,155,preview weights/128/256,160,78
+validation,85,preview weights/128/256,160,72
+validation,95,preview weights/128/256,158,77
+validation,105,preview weights/128/1024,160,39
+validation,115,preview weights/128/1024,160,32
+validation,125,preview weights/128/1024,160,39
+validation,135,preview weights/128/1024,160,53
+validation,145,preview weights/128/1024,160,58
+validation,155,preview weights/128/1024,160,54
+validation,85,preview weights/128/1024,160,58
+validation,95,preview weights/128/1024,158,59
+validation,105,preview weights/128/4096,160,38
+validation,115,preview weights/128/4096,160,27
+validation,125,preview weights/128/4096,160,32
+validation,135,preview weights/128/4096,160,43
+validation,145,preview weights/128/4096,160,47
+validation,155,preview weights/128/4096,160,49
+validation,85,preview weights/128/4096,160,51
+validation,95,preview weights/128/4096,158,56
+validation,105,preview weights/256/256,160,48
+validation,115,preview weights/256/256,160,40
+validation,125,preview weights/256/256,160,43
+validation,135,preview weights/256/256,160,58
+validation,145,preview weights/256/256,160,61
+validation,155,preview weights/256/256,160,70
+validation,85,preview weights/256/256,160,68
+validation,95,preview weights/256/256,158,72
+validation,105,preview weights/256/1024,160,39
+validation,115,preview weights/256/1024,160,29
+validation,125,preview weights/256/1024,160,35
+validation,135,preview weights/256/1024,160,50
+validation,145,preview weights/256/1024,160,54
+validation,155,preview weights/256/1024,160,53
+validation,85,preview weights/256/1024,160,52
+validation,95,preview weights/256/1024,158,58
+validation,105,preview weights/256/4096,160,36
+validation,115,preview weights/256/4096,160,26
+validation,125,preview weights/256/4096,160,28
+validation,135,preview weights/256/4096,160,42
+validation,145,preview weights/256/4096,160,47
+validation,155,preview weights/256/4096,160,49
+validation,85,preview weights/256/4096,160,47
+validation,95,preview weights/256/4096,158,55
+validation,105,preview weights/512/256,160,46
+validation,115,preview weights/512/256,160,37
+validation,125,preview weights/512/256,160,36
+validation,135,preview weights/512/256,160,49
+validation,145,preview weights/512/256,160,53
+validation,155,preview weights/512/256,160,58
+validation,85,preview weights/512/256,160,62
+validation,95,preview weights/512/256,158,67
+validation,105,preview weights/512/1024,160,38
+validation,115,preview weights/512/1024,160,28
+validation,125,preview weights/512/1024,160,32
+validation,135,preview weights/512/1024,160,43
+validation,145,preview weights/512/1024,160,48
+validation,155,preview weights/512/1024,160,50
+validation,85,preview weights/512/1024,160,48
+validation,95,preview weights/512/1024,158,55
+validation,105,preview weights/512/4096,160,36
+validation,115,preview weights/512/4096,160,26
+validation,125,preview weights/512/4096,160,27
+validation,135,preview weights/512/4096,160,35
+validation,145,preview weights/512/4096,160,42
+validation,155,preview weights/512/4096,160,48
+validation,85,preview weights/512/4096,160,47
+validation,95,preview weights/512/4096,158,53
+validation,105,preview inputs/128/256,160,37
+validation,115,preview inputs/128/256,160,29
+validation,125,preview inputs/128/256,160,31
+validation,135,preview inputs/128/256,160,33
+validation,145,preview inputs/128/256,160,54
+validation,155,preview inputs/128/256,160,53
+validation,85,preview inputs/128/256,160,57
+validation,95,preview inputs/128/256,158,58
+validation,105,preview inputs/128/1024,160,37
+validation,115,preview inputs/128/1024,160,26
+validation,125,preview inputs/128/1024,160,28
+validation,135,preview inputs/128/1024,160,30
+validation,145,preview inputs/128/1024,160,40
+validation,155,preview inputs/128/1024,160,46
+validation,85,preview inputs/128/1024,160,52
+validation,95,preview inputs/128/1024,158,50
+validation,105,preview inputs/128/4096,160,37
+validation,115,preview inputs/128/4096,160,26
+validation,125,preview inputs/128/4096,160,26
+validation,135,preview inputs/128/4096,160,29
+validation,145,preview inputs/128/4096,160,38
+validation,155,preview inputs/128/4096,160,44
+validation,85,preview inputs/128/4096,160,50
+validation,95,preview inputs/128/4096,158,49
+validation,105,preview inputs/256/256,160,37
+validation,115,preview inputs/256/256,160,26
+validation,125,preview inputs/256/256,160,26
+validation,135,preview inputs/256/256,160,29
+validation,145,preview inputs/256/256,160,39
+validation,155,preview inputs/256/256,160,48
+validation,85,preview inputs/256/256,160,51
+validation,95,preview inputs/256/256,158,52
+validation,105,preview inputs/256/1024,160,37
+validation,115,preview inputs/256/1024,160,26
+validation,125,preview inputs/256/1024,160,25
+validation,135,preview inputs/256/1024,160,28
+validation,145,preview inputs/256/1024,160,39
+validation,155,preview inputs/256/1024,160,45
+validation,85,preview inputs/256/1024,160,50
+validation,95,preview inputs/256/1024,158,48
+validation,105,preview inputs/256/4096,160,37
+validation,115,preview inputs/256/4096,160,26
+validation,125,preview inputs/256/4096,160,26
+validation,135,preview inputs/256/4096,160,28
+validation,145,preview inputs/256/4096,160,38
+validation,155,preview inputs/256/4096,160,44
+validation,85,preview inputs/256/4096,160,48
+validation,95,preview inputs/256/4096,158,48
+validation,105,preview inputs/512/256,160,37
+validation,115,preview inputs/512/256,160,26
+validation,125,preview inputs/512/256,160,25
+validation,135,preview inputs/512/256,160,28
+validation,145,preview inputs/512/256,160,39
+validation,155,preview inputs/512/256,160,45
+validation,85,preview inputs/512/256,160,49
+validation,95,preview inputs/512/256,158,50
+validation,105,preview inputs/512/1024,160,37
+validation,115,preview inputs/512/1024,160,26
+validation,125,preview inputs/512/1024,160,26
+validation,135,preview inputs/512/1024,160,28
+validation,145,preview inputs/512/1024,160,38
+validation,155,preview inputs/512/1024,160,44
+validation,85,preview inputs/512/1024,160,48
+validation,95,preview inputs/512/1024,158,48
+validation,105,preview inputs/512/4096,160,37
+validation,115,preview inputs/512/4096,160,26
+validation,125,preview inputs/512/4096,160,26
+validation,135,preview inputs/512/4096,160,28
+validation,145,preview inputs/512/4096,160,38
+validation,155,preview inputs/512/4096,160,44
+validation,85,preview inputs/512/4096,160,49
+validation,95,preview inputs/512/4096,158,48
+test,102,control,59,14
+test,106,control,101,21
+test,112,control,90,15
+test,116,control,160,41
+test,122,control,160,30
+test,126,control,160,26
+test,132,control,16,4
+test,136,control,20,6
+test,142,control,160,39
+test,146,control,160,41
+test,152,control,160,39
+test,156,control,160,43
+test,82,control,145,31
+test,86,control,160,41
+test,92,control,160,55
+test,96,control,160,39
+test,102,gate@0.25,59,15
+test,106,gate@0.25,101,20
+test,112,gate@0.25,90,16
+test,116,gate@0.25,160,41
+test,122,gate@0.25,160,29
+test,126,gate@0.25,160,29
+test,132,gate@0.25,16,4
+test,136,gate@0.25,20,7
+test,142,gate@0.25,160,42
+test,146,gate@0.25,160,42
+test,152,gate@0.25,160,41
+test,156,gate@0.25,160,44
+test,82,gate@0.25,145,30
+test,86,gate@0.25,160,44
+test,92,gate@0.25,160,54
+test,96,gate@0.25,160,40
+test,102,gate@0.5,59,15
+test,106,gate@0.5,101,21
+test,112,gate@0.5,90,15
+test,116,gate@0.5,160,39
+test,122,gate@0.5,160,30
+test,126,gate@0.5,160,27
+test,132,gate@0.5,16,4
+test,136,gate@0.5,20,6
+test,142,gate@0.5,160,39
+test,146,gate@0.5,160,41
+test,152,gate@0.5,160,39
+test,156,gate@0.5,160,41
+test,82,gate@0.5,145,31
+test,86,gate@0.5,160,43
+test,92,gate@0.5,160,54
+test,96,gate@0.5,160,40
+test,102,gate@0.75,59,15
+test,106,gate@0.75,101,21
+test,112,gate@0.75,90,15
+test,116,gate@0.75,160,39
+test,122,gate@0.75,160,30
+test,126,gate@0.75,160,26
+test,132,gate@0.75,16,4
+test,136,gate@0.75,20,6
+test,142,gate@0.75,160,40
+test,146,gate@0.75,160,41
+test,152,gate@0.75,160,40
+test,156,gate@0.75,160,42
+test,82,gate@0.75,145,31
+test,86,gate@0.75,160,41
+test,92,gate@0.75,160,56
+test,96,gate@0.75,160,38
+test,102,oracle@0.25,59,15
+test,106,oracle@0.25,101,22
+test,112,oracle@0.25,90,16
+test,116,oracle@0.25,160,40
+test,122,oracle@0.25,160,30
+test,126,oracle@0.25,160,27
+test,132,oracle@0.25,16,4
+test,136,oracle@0.25,20,7
+test,142,oracle@0.25,160,39
+test,146,oracle@0.25,160,41
+test,152,oracle@0.25,160,39
+test,156,oracle@0.25,160,42
+test,82,oracle@0.25,145,30
+test,86,oracle@0.25,160,43
+test,92,oracle@0.25,160,56
+test,96,oracle@0.25,160,41
+test,102,oracle@0.5,59,15
+test,106,oracle@0.5,101,20
+test,112,oracle@0.5,90,15
+test,116,oracle@0.5,160,40
+test,122,oracle@0.5,160,29
+test,126,oracle@0.5,160,26
+test,132,oracle@0.5,16,4
+test,136,oracle@0.5,20,6
+test,142,oracle@0.5,160,38
+test,146,oracle@0.5,160,41
+test,152,oracle@0.5,160,39
+test,156,oracle@0.5,160,43
+test,82,oracle@0.5,145,31
+test,86,oracle@0.5,160,44
+test,92,oracle@0.5,160,56
+test,96,oracle@0.5,160,38
+test,102,oracle@0.75,59,15
+test,106,oracle@0.75,101,21
+test,112,oracle@0.75,90,15
+test,116,oracle@0.75,160,39
+test,122,oracle@0.75,160,29
+test,126,oracle@0.75,160,26
+test,132,oracle@0.75,16,4
+test,136,oracle@0.75,20,6
+test,142,oracle@0.75,160,39
+test,146,oracle@0.75,160,41
+test,152,oracle@0.75,160,40
+test,156,oracle@0.75,160,43
+test,82,oracle@0.75,145,31
+test,86,oracle@0.75,160,43
+test,92,oracle@0.75,160,55
+test,96,oracle@0.75,160,38
+test,102,static@0.5,59,20
+test,106,static@0.5,101,23
+test,112,static@0.5,90,17
+test,116,static@0.5,160,43
+test,122,static@0.5,160,33
+test,126,static@0.5,160,32
+test,132,static@0.5,16,4
+test,136,static@0.5,20,6
+test,142,static@0.5,160,49
+test,146,static@0.5,160,45
+test,152,static@0.5,160,49
+test,156,static@0.5,160,49
+test,82,static@0.5,145,43
+test,86,static@0.5,160,57
+test,92,static@0.5,160,65
+test,96,static@0.5,160,50
+test,102,noffn 0,59,23
+test,106,noffn 0,101,29
+test,112,noffn 0,90,25
+test,116,noffn 0,160,57
+test,122,noffn 0,160,49
+test,126,noffn 0,160,36
+test,132,noffn 0,16,5
+test,136,noffn 0,20,7
+test,142,noffn 0,160,55
+test,146,noffn 0,160,58
+test,152,noffn 0,160,54
+test,156,noffn 0,160,62
+test,82,noffn 0,145,44
+test,86,noffn 0,160,68
+test,92,noffn 0,160,78
+test,96,noffn 0,160,55
+test,102,noffn 1,59,16
+test,106,noffn 1,101,22
+test,112,noffn 1,90,17
+test,116,noffn 1,160,43
+test,122,noffn 1,160,33
+test,126,noffn 1,160,35
+test,132,noffn 1,16,5
+test,136,noffn 1,20,8
+test,142,noffn 1,160,43
+test,146,noffn 1,160,41
+test,152,noffn 1,160,42
+test,156,noffn 1,160,47
+test,82,noffn 1,145,35
+test,86,noffn 1,160,51
+test,92,noffn 1,160,65
+test,96,noffn 1,160,41
+test,102,noffn 2,59,16
+test,106,noffn 2,101,25
+test,112,noffn 2,90,17
+test,116,noffn 2,160,42
+test,122,noffn 2,160,36
+test,126,noffn 2,160,33
+test,132,noffn 2,16,4
+test,136,noffn 2,20,6
+test,142,noffn 2,160,44
+test,146,noffn 2,160,43
+test,152,noffn 2,160,44
+test,156,noffn 2,160,48
+test,82,noffn 2,145,37
+test,86,noffn 2,160,48
+test,92,noffn 2,160,57
+test,96,noffn 2,160,43
+test,102,noffn 3,59,16
+test,106,noffn 3,101,21
+test,112,noffn 3,90,18
+test,116,noffn 3,160,41
+test,122,noffn 3,160,39
+test,126,noffn 3,160,35
+test,132,noffn 3,16,4
+test,136,noffn 3,20,6
+test,142,noffn 3,160,44
+test,146,noffn 3,160,45
+test,152,noffn 3,160,45
+test,156,noffn 3,160,46
+test,82,noffn 3,145,36
+test,86,noffn 3,160,53
+test,92,noffn 3,160,61
+test,96,noffn 3,160,44
+test,102,noffn 4,59,16
+test,106,noffn 4,101,24
+test,112,noffn 4,90,17
+test,116,noffn 4,160,47
+test,122,noffn 4,160,36
+test,126,noffn 4,160,32
+test,132,noffn 4,16,4
+test,136,noffn 4,20,7
+test,142,noffn 4,160,45
+test,146,noffn 4,160,46
+test,152,noffn 4,160,44
+test,156,noffn 4,160,46
+test,82,noffn 4,145,36
+test,86,noffn 4,160,50
+test,92,noffn 4,160,61
+test,96,noffn 4,160,46
+test,102,noattn 0,59,47
+test,106,noattn 0,101,72
+test,112,noattn 0,90,54
+test,116,noattn 0,160,104
+test,122,noattn 0,160,124
+test,126,noattn 0,160,125
+test,132,noattn 0,16,12
+test,136,noattn 0,20,14
+test,142,noattn 0,160,112
+test,146,noattn 0,160,120
+test,152,noattn 0,160,120
+test,156,noattn 0,160,127
+test,82,noattn 0,145,107
+test,86,noattn 0,160,122
+test,92,noattn 0,160,130
+test,96,noattn 0,160,127
+test,102,noattn 1,59,25
+test,106,noattn 1,101,45
+test,112,noattn 1,90,31
+test,116,noattn 1,160,66
+test,122,noattn 1,160,54
+test,126,noattn 1,160,69
+test,132,noattn 1,16,5
+test,136,noattn 1,20,9
+test,142,noattn 1,160,65
+test,146,noattn 1,160,61
+test,152,noattn 1,160,68
+test,156,noattn 1,160,70
+test,82,noattn 1,145,55
+test,86,noattn 1,160,79
+test,92,noattn 1,160,93
+test,96,noattn 1,160,65
+test,102,noattn 2,59,17
+test,106,noattn 2,101,28
+test,112,noattn 2,90,21
+test,116,noattn 2,160,47
+test,122,noattn 2,160,39
+test,126,noattn 2,160,38
+test,132,noattn 2,16,5
+test,136,noattn 2,20,8
+test,142,noattn 2,160,48
+test,146,noattn 2,160,44
+test,152,noattn 2,160,46
+test,156,noattn 2,160,48
+test,82,noattn 2,145,37
+test,86,noattn 2,160,50
+test,92,noattn 2,160,58
+test,96,noattn 2,160,45
+test,102,noattn 3,59,17
+test,106,noattn 3,101,29
+test,112,noattn 3,90,24
+test,116,noattn 3,160,52
+test,122,noattn 3,160,44
+test,126,noattn 3,160,43
+test,132,noattn 3,16,5
+test,136,noattn 3,20,7
+test,142,noattn 3,160,50
+test,146,noattn 3,160,49
+test,152,noattn 3,160,49
+test,156,noattn 3,160,50
+test,82,noattn 3,145,40
+test,86,noattn 3,160,52
+test,92,noattn 3,160,65
+test,96,noattn 3,160,48
+test,102,noattn 4,59,16
+test,106,noattn 4,101,23
+test,112,noattn 4,90,18
+test,116,noattn 4,160,44
+test,122,noattn 4,160,34
+test,126,noattn 4,160,32
+test,132,noattn 4,16,4
+test,136,noattn 4,20,7
+test,142,noattn 4,160,39
+test,146,noattn 4,160,46
+test,152,noattn 4,160,43
+test,156,noattn 4,160,46
+test,82,noattn 4,145,33
+test,86,noattn 4,160,49
+test,92,noattn 4,160,60
+test,96,noattn 4,160,43
+test,102,preview weights/128/256,59,24
+test,106,preview weights/128/256,101,39
+test,112,preview weights/128/256,90,21
+test,116,preview weights/128/256,160,52
+test,122,preview weights/128/256,160,60
+test,126,preview weights/128/256,160,66
+test,132,preview weights/128/256,16,5
+test,136,preview weights/128/256,20,7
+test,142,preview weights/128/256,160,68
+test,146,preview weights/128/256,160,70
+test,152,preview weights/128/256,160,63
+test,156,preview weights/128/256,160,66
+test,82,preview weights/128/256,145,62
+test,86,preview weights/128/256,160,75
+test,92,preview weights/128/256,160,76
+test,96,preview weights/128/256,160,70
+test,102,preview weights/128/1024,59,18
+test,106,preview weights/128/1024,101,26
+test,112,preview weights/128/1024,90,18
+test,116,preview weights/128/1024,160,46
+test,122,preview weights/128/1024,160,39
+test,126,preview weights/128/1024,160,44
+test,132,preview weights/128/1024,16,4
+test,136,preview weights/128/1024,20,7
+test,142,preview weights/128/1024,160,52
+test,146,preview weights/128/1024,160,54
+test,152,preview weights/128/1024,160,50
+test,156,preview weights/128/1024,160,56
+test,82,preview weights/128/1024,145,45
+test,86,preview weights/128/1024,160,61
+test,92,preview weights/128/1024,160,64
+test,96,preview weights/128/1024,160,50
+test,102,preview weights/128/4096,59,14
+test,106,preview weights/128/4096,101,22
+test,112,preview weights/128/4096,90,16
+test,116,preview weights/128/4096,160,41
+test,122,preview weights/128/4096,160,35
+test,126,preview weights/128/4096,160,31
+test,132,preview weights/128/4096,16,4
+test,136,preview weights/128/4096,20,6
+test,142,preview weights/128/4096,160,40
+test,146,preview weights/128/4096,160,49
+test,152,preview weights/128/4096,160,45
+test,156,preview weights/128/4096,160,47
+test,82,preview weights/128/4096,145,35
+test,86,preview weights/128/4096,160,52
+test,92,preview weights/128/4096,160,62
+test,96,preview weights/128/4096,160,41
+test,102,preview weights/256/256,59,22
+test,106,preview weights/256/256,101,32
+test,112,preview weights/256/256,90,21
+test,116,preview weights/256/256,160,46
+test,122,preview weights/256/256,160,48
+test,126,preview weights/256/256,160,50
+test,132,preview weights/256/256,16,4
+test,136,preview weights/256/256,20,7
+test,142,preview weights/256/256,160,59
+test,146,preview weights/256/256,160,59
+test,152,preview weights/256/256,160,57
+test,156,preview weights/256/256,160,63
+test,82,preview weights/256/256,145,54
+test,86,preview weights/256/256,160,62
+test,92,preview weights/256/256,160,72
+test,96,preview weights/256/256,160,61
+test,102,preview weights/256/1024,59,17
+test,106,preview weights/256/1024,101,23
+test,112,preview weights/256/1024,90,17
+test,116,preview weights/256/1024,160,43
+test,122,preview weights/256/1024,160,36
+test,126,preview weights/256/1024,160,32
+test,132,preview weights/256/1024,16,4
+test,136,preview weights/256/1024,20,7
+test,142,preview weights/256/1024,160,48
+test,146,preview weights/256/1024,160,50
+test,152,preview weights/256/1024,160,45
+test,156,preview weights/256/1024,160,52
+test,82,preview weights/256/1024,145,40
+test,86,preview weights/256/1024,160,54
+test,92,preview weights/256/1024,160,64
+test,96,preview weights/256/1024,160,43
+test,102,preview weights/256/4096,59,14
+test,106,preview weights/256/4096,101,21
+test,112,preview weights/256/4096,90,15
+test,116,preview weights/256/4096,160,41
+test,122,preview weights/256/4096,160,33
+test,126,preview weights/256/4096,160,28
+test,132,preview weights/256/4096,16,4
+test,136,preview weights/256/4096,20,7
+test,142,preview weights/256/4096,160,38
+test,146,preview weights/256/4096,160,48
+test,152,preview weights/256/4096,160,43
+test,156,preview weights/256/4096,160,46
+test,82,preview weights/256/4096,145,33
+test,86,preview weights/256/4096,160,49
+test,92,preview weights/256/4096,160,60
+test,96,preview weights/256/4096,160,41
+test,102,preview weights/512/256,59,19
+test,106,preview weights/512/256,101,25
+test,112,preview weights/512/256,90,17
+test,116,preview weights/512/256,160,45
+test,122,preview weights/512/256,160,37
+test,126,preview weights/512/256,160,39
+test,132,preview weights/512/256,16,4
+test,136,preview weights/512/256,20,8
+test,142,preview weights/512/256,160,51
+test,146,preview weights/512/256,160,53
+test,152,preview weights/512/256,160,48
+test,156,preview weights/512/256,160,57
+test,82,preview weights/512/256,145,46
+test,86,preview weights/512/256,160,57
+test,92,preview weights/512/256,160,67
+test,96,preview weights/512/256,160,49
+test,102,preview weights/512/1024,59,14
+test,106,preview weights/512/1024,101,21
+test,112,preview weights/512/1024,90,16
+test,116,preview weights/512/1024,160,42
+test,122,preview weights/512/1024,160,33
+test,126,preview weights/512/1024,160,30
+test,132,preview weights/512/1024,16,4
+test,136,preview weights/512/1024,20,6
+test,142,preview weights/512/1024,160,43
+test,146,preview weights/512/1024,160,49
+test,152,preview weights/512/1024,160,43
+test,156,preview weights/512/1024,160,48
+test,82,preview weights/512/1024,145,37
+test,86,preview weights/512/1024,160,48
+test,92,preview weights/512/1024,160,59
+test,96,preview weights/512/1024,160,41
+test,102,preview weights/512/4096,59,14
+test,106,preview weights/512/4096,101,21
+test,112,preview weights/512/4096,90,15
+test,116,preview weights/512/4096,160,41
+test,122,preview weights/512/4096,160,31
+test,126,preview weights/512/4096,160,27
+test,132,preview weights/512/4096,16,4
+test,136,preview weights/512/4096,20,7
+test,142,preview weights/512/4096,160,38
+test,146,preview weights/512/4096,160,47
+test,152,preview weights/512/4096,160,42
+test,156,preview weights/512/4096,160,45
+test,82,preview weights/512/4096,145,31
+test,86,preview weights/512/4096,160,44
+test,92,preview weights/512/4096,160,60
+test,96,preview weights/512/4096,160,40
+test,102,preview inputs/128/256,59,16
+test,106,preview inputs/128/256,101,26
+test,112,preview inputs/128/256,90,15
+test,116,preview inputs/128/256,160,42
+test,122,preview inputs/128/256,160,33
+test,126,preview inputs/128/256,160,30
+test,132,preview inputs/128/256,16,4
+test,136,preview inputs/128/256,20,6
+test,142,preview inputs/128/256,160,45
+test,146,preview inputs/128/256,160,45
+test,152,preview inputs/128/256,160,41
+test,156,preview inputs/128/256,160,45
+test,82,preview inputs/128/256,145,35
+test,86,preview inputs/128/256,160,51
+test,92,preview inputs/128/256,160,60
+test,96,preview inputs/128/256,160,40
+test,102,preview inputs/128/1024,59,15
+test,106,preview inputs/128/1024,101,23
+test,112,preview inputs/128/1024,90,15
+test,116,preview inputs/128/1024,160,41
+test,122,preview inputs/128/1024,160,33
+test,126,preview inputs/128/1024,160,27
+test,132,preview inputs/128/1024,16,4
+test,136,preview inputs/128/1024,20,6
+test,142,preview inputs/128/1024,160,38
+test,146,preview inputs/128/1024,160,41
+test,152,preview inputs/128/1024,160,40
+test,156,preview inputs/128/1024,160,43
+test,82,preview inputs/128/1024,145,33
+test,86,preview inputs/128/1024,160,46
+test,92,preview inputs/128/1024,160,58
+test,96,preview inputs/128/1024,160,39
+test,102,preview inputs/128/4096,59,14
+test,106,preview inputs/128/4096,101,22
+test,112,preview inputs/128/4096,90,15
+test,116,preview inputs/128/4096,160,41
+test,122,preview inputs/128/4096,160,31
+test,126,preview inputs/128/4096,160,26
+test,132,preview inputs/128/4096,16,4
+test,136,preview inputs/128/4096,20,6
+test,142,preview inputs/128/4096,160,39
+test,146,preview inputs/128/4096,160,41
+test,152,preview inputs/128/4096,160,39
+test,156,preview inputs/128/4096,160,43
+test,82,preview inputs/128/4096,145,31
+test,86,preview inputs/128/4096,160,42
+test,92,preview inputs/128/4096,160,56
+test,96,preview inputs/128/4096,160,39
+test,102,preview inputs/256/256,59,15
+test,106,preview inputs/256/256,101,23
+test,112,preview inputs/256/256,90,15
+test,116,preview inputs/256/256,160,40
+test,122,preview inputs/256/256,160,33
+test,126,preview inputs/256/256,160,27
+test,132,preview inputs/256/256,16,4
+test,136,preview inputs/256/256,20,6
+test,142,preview inputs/256/256,160,38
+test,146,preview inputs/256/256,160,41
+test,152,preview inputs/256/256,160,39
+test,156,preview inputs/256/256,160,44
+test,82,preview inputs/256/256,145,33
+test,86,preview inputs/256/256,160,45
+test,92,preview inputs/256/256,160,57
+test,96,preview inputs/256/256,160,40
+test,102,preview inputs/256/1024,59,15
+test,106,preview inputs/256/1024,101,22
+test,112,preview inputs/256/1024,90,15
+test,116,preview inputs/256/1024,160,41
+test,122,preview inputs/256/1024,160,30
+test,126,preview inputs/256/1024,160,26
+test,132,preview inputs/256/1024,16,4
+test,136,preview inputs/256/1024,20,6
+test,142,preview inputs/256/1024,160,38
+test,146,preview inputs/256/1024,160,41
+test,152,preview inputs/256/1024,160,39
+test,156,preview inputs/256/1024,160,44
+test,82,preview inputs/256/1024,145,31
+test,86,preview inputs/256/1024,160,43
+test,92,preview inputs/256/1024,160,56
+test,96,preview inputs/256/1024,160,39
+test,102,preview inputs/256/4096,59,14
+test,106,preview inputs/256/4096,101,22
+test,112,preview inputs/256/4096,90,15
+test,116,preview inputs/256/4096,160,41
+test,122,preview inputs/256/4096,160,30
+test,126,preview inputs/256/4096,160,26
+test,132,preview inputs/256/4096,16,4
+test,136,preview inputs/256/4096,20,6
+test,142,preview inputs/256/4096,160,39
+test,146,preview inputs/256/4096,160,41
+test,152,preview inputs/256/4096,160,39
+test,156,preview inputs/256/4096,160,43
+test,82,preview inputs/256/4096,145,31
+test,86,preview inputs/256/4096,160,42
+test,92,preview inputs/256/4096,160,56
+test,96,preview inputs/256/4096,160,39
+test,102,preview inputs/512/256,59,15
+test,106,preview inputs/512/256,101,22
+test,112,preview inputs/512/256,90,15
+test,116,preview inputs/512/256,160,41
+test,122,preview inputs/512/256,160,30
+test,126,preview inputs/512/256,160,26
+test,132,preview inputs/512/256,16,4
+test,136,preview inputs/512/256,20,6
+test,142,preview inputs/512/256,160,39
+test,146,preview inputs/512/256,160,41
+test,152,preview inputs/512/256,160,39
+test,156,preview inputs/512/256,160,44
+test,82,preview inputs/512/256,145,31
+test,86,preview inputs/512/256,160,43
+test,92,preview inputs/512/256,160,56
+test,96,preview inputs/512/256,160,39
+test,102,preview inputs/512/1024,59,14
+test,106,preview inputs/512/1024,101,22
+test,112,preview inputs/512/1024,90,15
+test,116,preview inputs/512/1024,160,41
+test,122,preview inputs/512/1024,160,30
+test,126,preview inputs/512/1024,160,26
+test,132,preview inputs/512/1024,16,4
+test,136,preview inputs/512/1024,20,6
+test,142,preview inputs/512/1024,160,38
+test,146,preview inputs/512/1024,160,41
+test,152,preview inputs/512/1024,160,39
+test,156,preview inputs/512/1024,160,43
+test,82,preview inputs/512/1024,145,31
+test,86,preview inputs/512/1024,160,41
+test,92,preview inputs/512/1024,160,56
+test,96,preview inputs/512/1024,160,39
+test,102,preview inputs/512/4096,59,14
+test,106,preview inputs/512/4096,101,21
+test,112,preview inputs/512/4096,90,15
+test,116,preview inputs/512/4096,160,41
+test,122,preview inputs/512/4096,160,30
+test,126,preview inputs/512/4096,160,26
+test,132,preview inputs/512/4096,16,4
+test,136,preview inputs/512/4096,20,6
+test,142,preview inputs/512/4096,160,39
+test,146,preview inputs/512/4096,160,41
+test,152,preview inputs/512/4096,160,39
+test,156,preview inputs/512/4096,160,43
+test,82,preview inputs/512/4096,145,31
+test,86,preview inputs/512/4096,160,41
+test,92,preview inputs/512/4096,160,56
+test,96,preview inputs/512/4096,160,39

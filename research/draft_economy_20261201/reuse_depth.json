@@ -1,0 +1,48 @@
+{
+  "basis": "NF4, 32 GB/s",
+  "rows": 24,
+  "prompts": 80,
+  "source": "run_logs/dflash_topk_sphinx_20261113/topk.pt",
+  "baseline_tokens_per_round": 4.3428,
+  "break_even_tokens_in_a_reused_round": 3.641,
+  "policies": {
+    "reuse_once": {
+      "reused_rounds": 1749,
+      "fresh_rounds": 1823,
+      "tokens_per_fresh_round": 4.4553,
+      "tokens_per_reused_round_by_depth": {
+        "1": {
+          "rounds": 1749,
+          "tokens_per_round": 1.969
+        }
+      },
+      "tokens_per_s": 18.049,
+      "gain_pct": -19.04,
+      "gain_lo95": -20.11,
+      "gain_hi95": -18.02
+    },
+    "reuse_until_empty": {
+      "reused_rounds": 4109,
+      "fresh_rounds": 955,
+      "tokens_per_fresh_round": 4.8241,
+      "tokens_per_reused_round_by_depth": {
+        "1": {
+          "rounds": 920,
+          "tokens_per_round": 1.997
+        },
+        "2": {
+          "rounds": 852,
+          "tokens_per_round": 1.711
+        },
+        "3": {
+          "rounds": 2337,
+          "tokens_per_round": 1.567
+        }
+      },
+      "tokens_per_s": 13.493,
+      "gain_pct": -39.48,
+      "gain_lo95": -40.67,
+      "gain_hi95": -38.32
+    }
+  }
+}

@@ -5,13 +5,12 @@ authors: Yichao Fu, Peter Bailis, Ion Stoica et al.
 year: 2024
 id: arXiv:2402.02057
 url: https://arxiv.org/abs/2402.02057
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: drafters, rows
 one_line: Lookahead decoding speeds up exact LLM decoding in parallel without a draft model or data store.
 ---
-
 
 ## What it does
 
@@ -58,3 +57,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2402.02057 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2402.02057 (lab/fetch.py); nothing was read.

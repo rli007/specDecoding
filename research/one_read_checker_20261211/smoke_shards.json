@@ -1,0 +1,45 @@
+{
+ "what": "the two per-shard notes of the smoke test, copied unchanged from the Modal volume specdecoding-results, one_read_checker_20261211/smoke/record/ (4 answers a shard); the first shard carries the one-time warm-up of the simulation's compiled kernels",
+ "shards": [
+  {
+   "answers_read": 4,
+   "dropped_long_or_short": 0,
+   "dropped_not_followed": 0,
+   "places": 16,
+   "target_seconds": 13.239370700999999,
+   "drafter_seconds": 2.7580637620000346,
+   "agreement": [
+    0.8164,
+    0.9006,
+    0.958,
+    0.9167
+   ],
+   "opening": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "answers_read": 4,
+   "dropped_long_or_short": 0,
+   "dropped_not_followed": 0,
+   "places": 16,
+   "target_seconds": 0.45622616300001084,
+   "drafter_seconds": 0.36562851799997986,
+   "agreement": [
+    0.8867,
+    0.9648,
+    0.8398,
+    0.8633
+   ],
+   "opening": [
+    0.875,
+    0.75,
+    0.75,
+    1.0
+   ]
+  }
+ ]
+}

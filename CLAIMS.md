@@ -20,7 +20,7 @@ Every number is only meaningful with its **basis**. A row without one is not quo
 
 **November basis** (default for section A unless a row says otherwise):
 
-- Model: `Llama-3.1-8B-Instruct`. NF4/INT6 = Sphinx mixed precision (4-bit codebook weights, 6-bit activations, FP8 scales).
+- Model: `Llama-3.1-8B-Instruct`. NF4/INT6 = Sphinx mixed precision: 4-bit codebook weights; the target's linear-layer inputs through the same 16-level table, its attention operands and head input 6-bit; the drafter's activations 6-bit; FP8 scales (A17).
 - Cost: Voyager compiler commit `db08440` (RTL-calibrated), 64x64 array, 128-lane matrix-vector unit (MVU), 2 MiB scratchpad, 1 GHz, 1024-token prefix, one layer extrapolated x32, random weights.
 - DRAM: 64 GB/s unless the row says 32. That is only how the older rows were written. The reference system is
   NF4 at 32 GB/s (lab/PROTOCOL.md section 3): lead with it.
@@ -69,7 +69,9 @@ when DRAM can deliver **more than 64 weights per cycle** (GB/s divided by bytes 
 | DRAM weights/cycle | Points | N=2 / N=1 |
 |---|---|---|
 | 64 or fewer | BF16 at 32/64/128 GB/s, INT8 at 64, NF4 at 32 | 0.95 to 1.00 (no step) |
-| more than 64 | BF16 at 256, NF4 at 64/128/256, NVFP4 at 64, W4A16 at 64 | 1.27 to 1.94 (step) |
+| more than 64 | BF16 at 256, NF4 at 64/128/256, W4A16 at 64 | 1.57 to 1.94 (step) |
+
+NVFP4 left this table on 2026-12-09: its compiles also rescaled the whole KV cache on every pass (section E).
 
 **Balance.** A system is balanced when memory delivers exactly what the array can load
 (64 weights per cycle): NF4 at 32 GB/s, INT8 at 64 GB/s, BF16 at 128 GB/s. At or below
@@ -78,6 +80,23 @@ and speculation stack (A4). Above balance, the extra bandwidth speeds plain deco
 so the speculation multiplier reads lower even though absolute speed does not fall.
 The owner treats **NF4 at 32 GB/s as the well-balanced reference system** (2026-11-30).
 Status: holds in the compiler model; **not** chip-measured; see B1.
+
+**Other arrays, precisions and models** (53 compiles, 2026-12-09, card H31; hypothetical hardware except 64x64;
+[research/family_sweep_20261209](research/family_sweep_20261209/README.md)). On 32x32 and 128x128 arrays (NF4, INT8,
+and BF16 on 32x32) and on Qwen3-8B and 4B, a 24-row pass over a plain step is within 8.62% of the 64x64 Llama value
+at the same balance, with a matrix-vector unit twice as wide as the array. Qwen3-4B is the weak case: 1.20 at 32 GB/s
+against 1.10. At one bandwidth a bigger array helps only speculation: at NF4 and 64 GB/s, 64x64 to 128x128 takes
+plain decoding from 12.88 to 12.38 tokens/s and DFlash + DDTree (24 rows, Llama acceptance) from 26.36 to 40.54.
+
+<!-- checks
+8.62% = research/family_sweep_20261209/summary.json :: largest_departure_pct
+1.20 = research/family_sweep_20261209/models.csv :: where model=Qwen3-4B, gbps=32.0 -> verify24_over_plain
+1.10 = research/family_sweep_20261209/models.csv :: where model=Llama-3.1-8B-Instruct, gbps=32.0 -> verify24_over_plain
+12.88 = research/family_sweep_20261209/fixed_bandwidth.csv :: where gbps=64, array=64x64 -> plain_tok_s
+12.38 = research/family_sweep_20261209/fixed_bandwidth.csv :: where gbps=64, array=128x128 -> plain_tok_s
+26.36 = research/family_sweep_20261209/fixed_bandwidth.csv :: where gbps=64, array=64x64 -> dflash_tok_s
+40.54 = research/family_sweep_20261209/fixed_bandwidth.csv :: where gbps=64, array=128x128 -> dflash_tok_s
+-->
 
 ### A3. Best configuration per method (projection; NF4 acceptance is oracle replay)
 
@@ -459,17 +478,214 @@ Five A14 prompts, 633 reproduced sequential NF4 decisions. On the ordinary 24-ro
 
 [Methods, trajectories, branch controls and hardware projections](research/layer_contribution_20261130/README.md)
 
+### A16. What a round's work is made of, per token and per pass (2026-12-01)
+
+Measured on an A100 (teacher-forced on the target's saved answers; 8 validation and 24 test prompts; test
+numbers below unless marked) and priced as projections on the balanced basis. Cards H13, H15, H01.
+
+- **Where the round goes.** FFN weight streams are 96.96 ms of the 194.80 ms round (49.8%), the attention
+  side 57.48 ms, the output head and the rest 8.88 ms, the drafter 31.48 ms. The weights of target and
+  drafter would stream in 147.96 ms, so a round runs 24.05% above an ideal weight stream: 17.25% of it in
+  kernels that read no weights, the rest in weight-reading kernels running past their stream; the attention
+  kernels that walk the key axis are 32.07 ms (B8).
+- **Under a per-token oracle one token needs about half of each FFN; twelve tokens' halves cover nearly all
+  of it.** Keeping each token's most useful half of every layer's neurons (an oracle that needs the whole FFN
+  to choose; teacher-forced, no quality score) moves the output 1.15 times as far as re-evaluating the
+  unchanged model does. The
+  halves differ by token: two rows of a pass need 71.04% of the neurons between them and twelve need 99.36%
+  (validation). Activation quantization makes 16.9% of layer weights skippable with no error for one row
+  and 0.26% for twelve. For this target, per-token neuron sparsity and speculation therefore compete for the
+  same weight stream.
+- **No training-free rule that chooses before the fetch is safe.** At half the neurons the best rule that
+  does not need the whole FFN is 3.68 times the re-evaluation divergence; a set chosen from earlier tokens is
+  8.43 times. Trained neuron predictors were not tried.
+- **The quantized target is bit-reproducible or not reproducible.** One decode step repeated alone was
+  identical 828 times of 828. As 32 identical rows it changed 6.16% of choices (bfloat16 intermediates; none
+  of 160 with float32 intermediates). Twelve tokens in one pass changed 7.03%, at a divergence of 0.0481
+  nats, against 0.1120 nats between the quantized and the unquantized target. Removing a tenth of the
+  neurons, one FFN, or the attention output of four late layers lands on the same level. Choices with a
+  top-two margin above 2 logits did not change (1 of 4,255).
+
+<!-- checks
+96.96 = research/weight_sparse_verify_20261201/anatomy.json :: ffn_ms_per_round
+194.80 = research/weight_sparse_verify_20261201/anatomy.json :: baseline_round_ms
+49.8% = research/weight_sparse_verify_20261201/anatomy.json :: ffn_share_of_round_pct
+57.48 = research/weight_sparse_verify_20261201/anatomy.json :: attention_side_ms_per_round
+8.88 = research/weight_sparse_verify_20261201/anatomy.json :: head_and_rest_ms ~ 0.005
+31.48 = research/weight_sparse_verify_20261201/anatomy.json :: draft_ms ~ 0.005
+147.96 = research/attention_slots_20261201/summary.json :: one_round_at_2048_slots.weight_stream_ms ~ 0.005
+24.05% = research/attention_slots_20261201/summary.json :: one_round_at_2048_slots.above_weight_stream_pct
+17.25% = research/attention_slots_20261201/summary.json :: one_round_at_2048_slots.time_in_other_kernels_pct
+32.07 = research/attention_slots_20261201/summary.json :: one_round_at_2048_slots.key_axis_kernels_ms ~ 0.005
+1.15 = research/weight_sparse_verify_20261201/budget.csv :: where split=test, variant=oracle@0.5 -> kl_over_packing_kl ~ 0.005
+71.04% = research/weight_sparse_verify_20261201/union.csv :: where variant=oracle@0.5 -> neurons_needed_by_2_rows_pct
+99.36% = research/weight_sparse_verify_20261201/union.csv :: where variant=oracle@0.5 -> neurons_needed_by_12_rows_pct
+16.9% = research/weight_sparse_verify_20261201/summary.json :: skippable_weight_share.test["1"] * 100 ~ 0.05
+0.26% = research/weight_sparse_verify_20261201/summary.json :: skippable_weight_share.test["12"] * 100 ~ 0.005
+3.68 = research/weight_sparse_verify_20261201/budget.csv :: where split=test, variant=lr_u@0.5 -> kl_over_packing_kl ~ 0.005
+8.43 = research/weight_sparse_verify_20261201/budget.csv :: where split=test, variant=prefix_all@0.5 -> kl_over_packing_kl ~ 0.005
+828 = research/weight_sparse_verify_20261201/noise.json :: test.same_step_again.alone.steps
+a16s: _ = research/weight_sparse_verify_20261201/noise.json :: test.same_step_again.batched.same_choice_as_sequential
+6.16% = calc :: 100 * (1 - a16s) ~ 0.005
+160 = research/exact_tree_verify_20261201/summary.json :: repeated_steps.fp32_batched.steps
+7.03% = research/weight_sparse_verify_20261201/noise.json :: test.packing_flips_pct
+0.0481 = research/weight_sparse_verify_20261201/noise.json :: test.packing_mean_kl_nats ~ 0.00005
+0.1120 = research/weight_sparse_verify_20261201/noise.json :: test.bf16_mean_kl_nats ~ 0.00005
+m4: _ = research/weight_sparse_verify_20261201/noise.json :: test.packing_flips_by_sequential_margin[4].positions
+m5: _ = research/weight_sparse_verify_20261201/noise.json :: test.packing_flips_by_sequential_margin[5].positions
+4,255 = calc :: m4 + m5
+-->
+
+[Methods, tables and limits](research/weight_sparse_verify_20261201/README.md) ·
+[exactness study](research/exact_tree_verify_20261201/README.md)
+
+### A17. The target's linear inputs: 16 levels against 6 bits (2026-12-01)
+
+Same NF4 weights under three rules for activations; Llama-3.1-8B-Instruct with the frozen DFlash drafter;
+40 test prompts unless stated, paired; the follow-up on drafter misses is a second look at them (validation
+tier). Tokens are an oracle replay against each target's own answer, times are projections (NF4, 32 GB/s,
+Voyager `db08440`; 64 GB/s not compiled), the probes run in the bfloat16 GPU simulation.
+
+- **What the reference target is.** Its linear layers read their inputs through the 16-level table
+  (`mxlut4_int6_e5m3_attn_head_int6`); only attention operands and the head input are 6-bit. The drafter's
+  linear layers read 6-bit inputs.
+- **At balance six-bit linear inputs are nearly free.** +0.42 ms on the 163.32 ms 24-row pass, +0.017 ms on the plain step.
+- **They do not buy a resolvable speedup.** Tokens per round at 24 rows +1.10% (-1.83 to +4.28); tokens/s
+  +0.88% (-2.05 to +4.05); today's live decoder reads -1.91% (-4.28 to +0.64). On the same prompts the BF16
+  pair is +3.84% (+0.64 to +7.24) above the quantized pair, so on point estimates 6-bit inputs recover about
+  29% of that gap; the intervals cannot exclude more.
+- **They make the target quieter (in the bfloat16 simulation) and closer to the original.** A decode step repeated as 32 identical rows
+  changes its choice 6.24% of the time under 16-level inputs and 2.37% under 6-bit inputs (0.64% with no
+  activation quantization, 16 prompts). Mean divergence from the unquantized target falls from 0.0967 to
+  0.0565 nats (0.0432 with no activation quantization, 16 prompts: an upper bound on the weights' share).
+- **The drafter's own quantization costs little.** Unquantizing its layers: +0.31% tokens per
+  round at 24 rows (-0.51 to +1.19).
+- **The drafter misses where the quantized target departs from the original model.** The quantized target
+  chooses differently from the unquantized one at 10.37% of decisions, mostly close calls (79.07% have a
+  top-two margin under 1 logit). There the drafter's first-slot top-1 is right 39.45% of the time, against
+  86.41% elsewhere. Promoting the true token at those decisions only is worth +6.75% tokens per round at
+  24 rows (+5.63 to +7.87, a ceiling for a drafter adapted to the quantized target; card H19); promoting at
+  as many other decisions where the drafter was wrong gives +5.69%, so the departures concentrate misses
+  rather than carry more valuable ones.
+
+<!-- checks
++0.42 = research/target_input_bits_20261201/cost.json :: by_rows["24"].added_ms ~ 0.005
+163.32 = research/target_input_bits_20261201/cost.json :: by_rows["24"].pass_ms_reference ~ 0.005
++0.017 = research/target_input_bits_20261201/cost.json :: by_rows["1"].added_ms ~ 0.0005
++1.10% = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_round_gain_pct
+-1.83 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.gain_lo95
++4.28 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.gain_hi95
++0.88% = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_s_gain_pct
+-2.05 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_s_gain_lo95
++4.05 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_s_gain_hi95
+6.24% = research/target_input_bits_20261201/summary.json :: by_set.test40.noise.T0.batched_flip_pct
+2.37% = research/target_input_bits_20261201/summary.json :: by_set.test40.noise.T1.batched_flip_pct
+0.64% = research/target_input_bits_20261201/summary.json :: by_set.ids_ending_0_or_5.noise.T2.batched_flip_pct
+0.0967 = research/target_input_bits_20261201/summary.json :: by_set.test40.noise.T0.mean_kl_to_bf16 ~ 0.00005
+0.0565 = research/target_input_bits_20261201/summary.json :: by_set.test40.noise.T1.mean_kl_to_bf16 ~ 0.00005
+0.0432 = research/target_input_bits_20261201/summary.json :: by_set.ids_ending_0_or_5.noise.T2.mean_kl_to_bf16 ~ 0.00005
++0.31% = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.tokens_per_round_gain_pct
+-0.51 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.gain_lo95
++1.19 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.gain_hi95
+-1.91% = research/target_input_bits_20261201/summary.json :: by_set.test40.live_decoder.T1.gain_over_T0_pct
+-4.28 = research/target_input_bits_20261201/summary.json :: by_set.test40.live_decoder.T1.lo95
++0.64 = research/target_input_bits_20261201/summary.json :: by_set.test40.live_decoder.T1.hi95
++3.84% = research/target_input_bits_20261201/gap_same_prompts.json :: by_set.test40["24"].bf16_over_nf4_pct
++7.24 = research/target_input_bits_20261201/gap_same_prompts.json :: by_set.test40["24"].hi95
+gb: _ = research/target_input_bits_20261201/gap_same_prompts.json :: by_set.test40["24"].bf16_over_nf4_pct
+t1: _ = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T1_D0_24.tokens_per_round_gain_pct
+29% = calc :: 100 * t1 / gb ~ 0.6
++5.69% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> control_miss_gain_pct_24
+10.37% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> targets_differ_pct
+79.07% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> margin_under_one_where_differ_pct
+39.45% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> first_slot_hit_where_targets_differ_pct
+86.41% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> first_slot_hit_where_targets_agree_pct
++6.75% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> adapted_gain_pct_24
++5.63 = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> adapted_gain_lo95_24
++7.87 = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> adapted_gain_hi95_24
+-->
+
+[Methods, tables and limits](research/target_input_bits_20261201/README.md)
+
+### A18. Two more targets: Qwen3-8B and Qwen3-4B (2026-12-09)
+
+NF4/INT6 target and drafters, 32 GB/s, 64x64; 16 MT-Bench first turns, 160 tokens, thinking off; oracle replay joined to
+projections. DFlash + DDTree at 24 rows; EAGLE-3 at the best of six shapes tuned on Llama. 95% intervals over prompts.
+
+| Target | DFlash + DDTree | Tokens/s | EAGLE-3 | DFlash ahead by |
+|---|---:|---:|---:|---:|
+| Llama-3.1-8B | 3.36x [3.02, 3.79] | 22.71 | 3.07x | 9.5% |
+| Qwen3-8B | 2.97x [2.54, 3.58] | 19.53 | 1.98x | 50.0% [33.7, 73.4] |
+| Qwen3-4B | 2.79x [2.40, 3.40] | 29.89 | 2.01x | 39.0% [29.4, 53.6] |
+
+DFlash + DDTree stays the best method on both. Its speedup against Llama's, paired by prompt, is -11.7% on 8B [-21.8, +0.8]
+and -17.1% on 4B [-25.9, -4.3]. EAGLE-3's gap is about the AngelSlim checkpoints: other published EAGLE-3 drafters for
+Qwen3-8B do far better. Source: [research/family_sweep_20261209](research/family_sweep_20261209/README.md), card H31.
+
+<!-- checks
+3.36x = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> dflash_speedup
+3.02 = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> dflash_lo95
+3.79 = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> dflash_hi95
+22.71 = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> dflash_tok_s
+3.07x = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> eagle_speedup
+9.5% = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> dflash_lead_pct
+2.97x = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> dflash_speedup
+2.54 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> dflash_lo95
+3.58 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> dflash_hi95
+19.53 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> dflash_tok_s
+1.98x = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> eagle_speedup
+50.0% = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> dflash_lead_pct
+33.7 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> lead_lo95
+73.4 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> lead_hi95
+2.79x = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> dflash_speedup
+2.40 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> dflash_lo95
+3.40 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> dflash_hi95
+29.89 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> dflash_tok_s
+2.01x = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> eagle_speedup
+39.0% = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> dflash_lead_pct
+29.4 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> lead_lo95
+53.6 = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> lead_hi95
+-11.7% = research/family_sweep_20261209/headline.csv :: where model=Qwen3-8B -> speedup_vs_llama_pct
+-17.1% = research/family_sweep_20261209/headline.csv :: where model=Qwen3-4B -> speedup_vs_llama_pct
+-->
+
 ## B. Open questions that can change section A
 
 | # | Question | Why it matters | Where |
 |---|---|---|---|
-| B1 | What is the real MVU weight feed rate at N=1? The compiler prices it at the DRAM rate (128 NF4 weights/cycle); the HLS source shows one 32-byte channel (64/cycle). | If N=1 is really slower, the NF4 plain baseline rises and the step in A1 shrinks. Every NF4 speedup depends on it. | [diagnosis_2026-10-28.md](deliverables/dse_framing_20261027/diagnosis_2026-10-28.md) |
-| B2 | Live quantized tree verification is not exact. All six saved checks diverged from the sequential quantized target; a masked speculative value can change INT6 scales shared across rows. | Every NF4 number in A3 is an oracle projection, not a lossless decoder. | [eagle_acceptance report](deliverables/eagle_acceptance_20261013/report.md), lines 157-170 |
+| B1 | What is the real MVU weight feed rate at N=1? The compiler prices it at the DRAM rate (128 NF4 weights/cycle); the HLS source shows one 32-byte channel (64/cycle). | If N=1 is really slower, the NF4 plain baseline rises and the step in A1 shrinks. Every NF4 speedup depends on it. Sized on 2026-12-09: with a 64-lane unit the plain NF4 step at 64 GB/s compiles to 133.18 ms, not 77.61, and the 24-row decoder reads 3.51x, not 2.05x, at the same tokens/s ([family sweep](research/family_sweep_20261209/README.md)). | [diagnosis_2026-10-28.md](deliverables/dse_framing_20261027/diagnosis_2026-10-28.md) |
+| B2 | Live quantized tree verification is not exact in the GPU simulation. Two causes were separated on 2026-12-01, each by its own control: attention values are likely scaled across the rows of a pass in blocks of 64 keys (twelve consecutive tokens in one float32 pass change 11.51% of choices on 4 prompts; the rate for a packed tree pass was not measured), and bfloat16 results depend on the call's shape, which changes 6.10% of choices even for 32 identical rows; a float32 residual is unexplained. A row-local decoder that makes one target call per tree row matched sequential text on 5 of 5 prompts and committed the oracle replay's 633 tokens in 138 rounds. Most of the batch-shape effect is the target's 16-level linear inputs: with 6-bit inputs the share of repeated steps that change falls from 6.24% to 2.37% (A17). Open: does the chip scale a row's tail of keys per row, is each row's arithmetic independent of the pass, and does an array row equal the one-row MVU step (card H17)? | The DFlash + DDTree NF4 numbers in A3 are oracle projections. Their acceptance is reached by a working decoder, but at one target call per row; no decoder that verifies a round in one pass, the cost they charge, has been shown exact (the packed decoder matched 1 of 5). | [exactness study](research/exact_tree_verify_20261201/README.md) |
 | B3 | Costs leave out the controller, tree building, KV-cache gather and other state work. | About 12.3 ms/round charged to DFlash alone would tie EAGLE-3. | [OUTLINE.md](research/outline_20261116/OUTLINE.md) section 6 |
 | B4 | Small samples: 16 prompts, 160 tokens, first turns, shapes chosen in-sample. | Differences of a few percent between methods are not established. | A3 sources |
 | B5 | INT8 acceptance is borrowed from BF16; NF4 typical acceptance is estimated. | The INT8 near-tie in A4 is unconfirmed. | A3 sources |
 | B6 | Peak memory and energy are not covered. | The latency ranking may not be the deployment ranking. | [OUTLINE.md](research/outline_20261116/OUTLINE.md) section 7 |
-| B7 | Second target (Qwen3-8B) is wired in code only: no GPU run, no cost tables. | Nothing yet says the findings hold on another model. | `tools/sd_targets.py` |
+| B7 | Other targets: answered for two on 2026-12-09 (A18). Open: a target that is not Llama or Qwen3, more than 16 prompts, and whether quantization and speculation stack on Qwen3 (no BF16 tree pass compiled). EAGLE-3 there rests on one third-party checkpoint per model; DeepSeek's `eagle3_*_ttt7` drafters are untried. | Says how general the speedups and the DFlash lead are. | [family sweep](research/family_sweep_20261209/README.md) |
+| B8 | On NF4 at 32 GB/s (DFlash + DDTree; projection; the smaller cache is hypothetical), attention is compiled over 2,048 cache slots at the 1,024-token prefix. At 1,152 slots the baseline round is 181.97 ms instead of 194.80, the plain step 139.28 ms instead of 148.02, and the row price 0.6179 ms instead of 0.8465 (straight-line fit over 8, 24, 32 and 64 rows). Does the chip walk the capacity or the filled length (card H16)? The per-pass re-encoding of the whole value cache comes from the repo's flat tree graph; the compiler's own split-cache graph removes it but prices the 24-row pass 15.70 ms higher, so the flat graph is the cheaper export for trees. | On that basis the round, the plain step and the 24-row pass would fall 6% to 7%, the 64-row pass 11% and the row price about 27%; the speedup over plain barely moves (3.387x against 3.362x). Other precisions, 64 GB/s and other methods were not compiled. | [attention_slots](research/attention_slots_20261201/README.md) |
+| B9 | Should the reference target read 6-bit linear inputs, as the drafter does? On NF4 at 32 GB/s the compiled cost is +0.42 ms per 24-row pass; in the bfloat16 simulation flips under re-evaluation fall by 62.0%, and the distance to the unquantized target falls by 41.6%; the tokens/s change is unresolved and the live decoder reads -1.91% (card H18, A17). | Every NF4 acceptance number in section A is for the 16-level target. A re-based target needs new references for the 80 prompts and a quality score. | [target_input_bits](research/target_input_bits_20261201/README.md) |
+
+<!-- checks
+181.97 = research/attention_slots_20261201/summary.json :: by_cache["1152"].baseline_16_prompts.round_ms ~ 0.005
+194.80 = research/attention_slots_20261201/summary.json :: by_cache["2048"].baseline_16_prompts.round_ms ~ 0.005
+139.28 = research/attention_slots_20261201/summary.json :: by_cache["1152"].plain_ms ~ 0.006
+148.02 = research/attention_slots_20261201/summary.json :: by_cache["2048"].plain_ms ~ 0.005
+0.6179 = research/attention_slots_20261201/summary.json :: by_cache["1152"].ms_per_extra_row_fit_8_24_32_64
+0.8465 = research/attention_slots_20261201/summary.json :: by_cache["2048"].ms_per_extra_row_fit_8_24_32_64
+11% = research/attention_slots_20261201/summary.json :: by_cache["1152"].reduction_pct.verify_64_rows ~ 0.5
+27% = research/attention_slots_20261201/summary.json :: by_cache["1152"].reduction_pct.row_price_fit ~ 0.5
+3.387x = research/attention_slots_20261201/summary.json :: by_cache["1152"].baseline_16_prompts.speedup_over_plain
+3.362x = research/attention_slots_20261201/summary.json :: by_cache["2048"].baseline_16_prompts.speedup_over_plain
+15.70 = research/attention_slots_20261201/split.csv :: where rows=24 -> split_minus_flat_ms ~ 0.005
+6.10% = research/exact_tree_verify_20261201/summary.json :: repeated_steps.bf16_batched.changed_choice_pct ~ 0.005
+5 = research/exact_tree_verify_20261201/summary.json :: free_running.bf16_row_local_one_at_a_time.same_as_sequential
+11.51% = research/exact_tree_verify_20261201/summary.json :: repeated_steps.fp32_windows.changed_choice_pct ~ 0.005
+633 = research/exact_tree_verify_20261201/summary.json :: free_running.bf16_row_local_one_at_a_time.emitted_tokens
+138 = research/exact_tree_verify_20261201/summary.json :: free_running.bf16_row_local_one_at_a_time.rounds
+6.24% = research/target_input_bits_20261201/summary.json :: by_set.test40.noise.T0.batched_flip_pct
+2.37% = research/target_input_bits_20261201/summary.json :: by_set.test40.noise.T1.batched_flip_pct
++0.42 = research/target_input_bits_20261201/cost.json :: by_rows["24"].added_ms ~ 0.005
+62.0% = research/target_input_bits_20261201/summary.json :: by_set.test40.flip_share_reduction_pct
+41.6% = research/target_input_bits_20261201/summary.json :: by_set.test40.kl_to_bf16_reduction_pct
+-->
 
 ## C. Negative results (do not retry without a new idea)
 
@@ -482,6 +698,31 @@ Five A14 prompts, 633 reproduced sequential NF4 decisions. On the ordinary 24-ro
 | Precision-diverse branches, commit-time KV refinement | No gain over the selected baseline | [OUTLINE.md](research/outline_20261116/OUTLINE.md) section 5 |
 | Smarter DDTree rules (calibrated, per-round size) | Within +/-0.5% of plain DDTree; a static tree is worse | [dflash_ddtree_opt](research/dflash_ddtree_opt_20261112/README.md) |
 | 32k draft vocabulary | Acceptance falls 11-14%, saves at most about 4% of round time | same, line 174 |
+| Preparing the next draft before the correction token is known, as built: forecast rows, and reusing a block's leftover positions until they run out | 3 preselected outcomes cover 5.6% of rounds; a reused round commits 1.693 tokens (the free token included) against 3.641 needed. Llama-3.1-8B-Instruct with DFlash, NF4/INT6, 32 GB/s, all 80 first turns; oracle replay priced by projection. Overlapped drafting not tested | [draft_economy](research/draft_economy_20261201/README.md) |
+| Frequency shortlist for the drafter's output head (16,000 tokens plus tokens already committed; table counted on 64 prompts' draft lists) | -9.42% tokens per round, more than the head time saved. Same basis; the corpus-ranked vocabulary of FR-Spec not tested | same |
+| Thin drafter FFN (gate-chosen half) plus a previewed output head | +4.43% tokens/s (+3.09 to +5.95) on the 16 test prompts with ids ending 2 or 6, a second look after a change (validation tier): point estimate under the 5% line, interval across it; selection and fetch work not charged; needs two fetch features the chip lacks. Same basis, oracle replay, projection, hypothetical hardware; stays on card H10 | same |
+| Conditioned draft blocks in idle drafter rows, hypotheses from the previous block's list | Its top 3 holds the true first token 38.1% of the time: at most +3.90% tokens per round, +1.03% priced. With the true token always known the ceiling is +15.18%. Other pre-pass sources untested | [conditional_blocks](research/conditional_blocks_20261201/README.md) |
+| Streaming part of each FFN during verification (provisional rounds confirmed later, or a thinned target) | Every schedule loses (best -17.24% on test; hypothetical per-neuron fetch, training-free rules, NF4 at 32 GB/s, 24 test prompts, development result); twelve rows' best halves need 99.36% of the neurons between them (8 validation prompts) | [weight_sparse_verify](research/weight_sparse_verify_20261201/README.md), A16 |
+| Unquantizing the drafter's own layers (the ceiling for regrouping its scale blocks or giving it more bits) | +0.31% tokens per round at 24 rows (-0.51 to +1.19), 40 test prompts | [target_input_bits](research/target_input_bits_20261201/README.md), A17 |
+
+<!-- checks
+5.6% = research/draft_economy_20261201/forecast.csv :: where pairs=3, rows_per_forecast=4 -> coverage_of_rounds * 100
+1.693 = research/draft_economy_20261201/reuse.csv :: where gate_expected_drafts=0.0 -> tokens_per_reused_round
+3.641 = research/draft_economy_20261201/replays.json :: reuse.break_even_tokens_in_a_reused_round
+-9.42% = research/draft_economy_20261201/shortlist.csv :: where frequent_tokens=16000 -> tokens_per_round_change_pct
++4.43% = research/draft_economy_20261201/drafter_combo.csv :: where split=test, variant=gate@0.5 + preview inputs/512/1024 -> gain_pct
++3.09 = research/draft_economy_20261201/drafter_combo.csv :: where split=test, variant=gate@0.5 + preview inputs/512/1024 -> gain_lo95
++5.95 = research/draft_economy_20261201/drafter_combo.csv :: where split=test, variant=gate@0.5 + preview inputs/512/1024 -> gain_hi95
+38.1% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=stale-3 -> hypothesis_hit_rate * 100
++3.90% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=stale-3 -> tokens_per_round_gain_pct
++1.03% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=stale-3 -> gain_pct_priced
++15.18% = research/conditional_blocks_20261201/ceiling.csv :: where rows=24, arm=oracle-1 -> tokens_per_round_gain_pct
+-17.24% = research/weight_sparse_verify_20261201/summary.json :: h13_best_schedule_scored_on_test.gain_pct
+99.36% = research/weight_sparse_verify_20261201/union.csv :: where variant=oracle@0.5 -> neurons_needed_by_12_rows_pct
++0.31% = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.tokens_per_round_gain_pct
+-0.51 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.gain_lo95
++1.19 = research/target_input_bits_20261201/summary.json :: by_set.test40.tokens.T0_D1_24.gain_hi95
+-->
 
 ## D. Prior art that limits what can be claimed
 
@@ -581,6 +822,7 @@ weight-feed settings to distinguish them. [Forecast-row break-even calculation](
 | Chain SD 1.72x / 1.20x ("llama1b") | Base Llama-3.1-8B, not Instruct; use 2.02x / 1.35x |
 | October 13 report headline rows | They are quantized-oracle replay, not BF16 live verification |
 | "Mapping accelerator parameters to tree size is unpublished" | Sequoia does it |
+| NVFP4 costs on Sphinx (plain 191.66 ms and 24 rows 261.06 ms at 64 GB/s, and every NVFP4 speedup built on them) | The compiler's config also put attention through NVFP4, so each pass rescaled the whole KV cache. With NVFP4 on linear layers only: 85.18 and 143.28 ms ([family sweep](research/family_sweep_20261209/README.md)) |
 | Local EAGLE-1 3.119 tokens/step | Local implementation matched official output on 4 of 40 turns |
 
 History with full context: [docs/history/CLAUDE_2026-08-16.md](docs/history/CLAUDE_2026-08-16.md) and the

@@ -5,13 +5,12 @@ authors: Yushu Zhao, Yubin Qin, Yang Wang et al.
 year: 2025
 id: arXiv:2510.18525
 url: https://arxiv.org/abs/2510.18525
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: hardware, quantization, drafters
 one_line: It accelerates speculative decoding by building a quantized draft from the target's own weight bits and running draft and verify on one hardware array.
 ---
-
 
 ## What it does
 
@@ -108,3 +107,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2510.18525 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2510.18525v1 (read in two fetches: characters 0-39956, then offset 39956 to the end of the paper text; the HTML page is the full text, with no fallback to the abstract needed); a second reader confirmed 11 of 11 numbers; sections seen: Read in full. Headings seen verbatim, in order: Abstract; I Introduction; II Background (II-A LLM Quantization, II-B Speculative Decoding); III SPEQ Algorithm (III-A Bit-level Underutilization in LLM Weights, III-B Bit-sharing Quantization, III-C Optimization for Speculative Decoding); IV SPEQ Hardware Accelerator (IV-A Overview, IV-B Decoder for BSFP, IV-C Reconfigurable PE Array); V Evaluation (V-A Experiment Setup, V-B LLM Benchmarks, V-C Hardware Accelerator Performance, V-D Comparison with Other Speculative Decoding Methods, V-E Ablation Study on Hyperparameter Settings); VI Conclusion; References [1]-[22]. Figures 1-9 are images; only their captions are text, so Fig. 7-9 and Fig. 9 ablation values are not readable. The first fetch was cut at character 39956 of 54262 and I read on from that offset to the end. Note: the model-written summary returned with the first fetch said Sections I-IV, V-A and V-B were missing. That is wrong; the verbatim text contains them, and I relied on the verbatim text only.
+- 2026-12-11: arXiv returned this title for 2510.18525 (lab/fetch.py); nothing was read.

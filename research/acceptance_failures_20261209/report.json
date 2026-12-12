@@ -1,0 +1,6 @@
+{
+ "words_with_margin_over_2_pct": 65.6,
+ "flip_pct_with_margin_over_2": 0.47,
+ "original_failures_outside_top3_pct": 63.0,
+ "extra_failures_from_two_hardest_pct": 85.0
+}

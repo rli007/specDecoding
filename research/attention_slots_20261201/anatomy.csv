@@ -1,0 +1,8 @@
+kernels,target_ms,drafter_ms,round_ms,share_of_round_pct
+FFN projections,96.986,12.883,109.869,56.4
+attention projections and feature fusion,24.646,5.207,29.853,15.33
+output head,8.826,8.729,17.555,9.01
+attention matmuls,12.277,1.833,14.11,7.24
+softmax,9.849,1.039,10.888,5.59
+value re-quantization,6.112,0.955,7.067,3.63
+norms and the rest,4.62,0.836,5.457,2.8

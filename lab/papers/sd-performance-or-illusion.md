@@ -5,7 +5,7 @@ authors: Xiaoxuan Liu, Jiaxiang Yu, Jongseok Park et al.
 year: 2025
 id: arXiv:2601.11580
 url: https://arxiv.org/abs/2601.11580
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: listed
 checked: 2026-11-30
 bears_on: tooling, background
@@ -30,3 +30,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2601.11580 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2601.11580 (lab/fetch.py); nothing was read.

@@ -5,13 +5,12 @@ authors: Tianle Cai, Yuhong Li, Zhengyang Geng et al.
 year: 2024
 id: arXiv:2401.10774
 url: https://arxiv.org/abs/2401.10774
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: drafters, rows, background
 one_line: Medusa adds extra decoding heads to a LLM to predict several future tokens and verifies the candidates as a tree.
 ---
-
 
 ## What it does
 
@@ -57,3 +56,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2401.10774 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2401.10774 (lab/fetch.py); nothing was read.

@@ -1,0 +1,92 @@
+{
+  "basis": "Llama-3.1-8B-Instruct NF4/INT6 target and DFlash drafter lists (run_logs/dflash_topk_sphinx_20261113/topk.pt), 80 MT-Bench first turns, oracle replay upper bound (conditioned blocks granted fresh-block quality); prices lab/price.py, NF4 32 GB/s, Voyager db08440",
+  "baseline_ddtree24_tokens_per_s": 22.294,
+  "ddtree_tokens_per_round": {
+    "24": 4.3428,
+    "32": 4.4412,
+    "48": 4.6021,
+    "64": 4.705
+  },
+  "second_pass_ms": {
+    "2": 33.666,
+    "3": 35.851,
+    "4": 38.035
+  },
+  "out_of_fold": {
+    "24": {
+      "rows": "24",
+      "tokens_per_round": 5.0992,
+      "tokens_per_round_gain_vs_ddtree_same_rows_pct": 17.42,
+      "triggered_share_pct": 87.3,
+      "tokens_per_s": 22.553,
+      "gain_vs_ddtree24_pct": 1.16,
+      "gain_lo95": -0.09,
+      "gain_hi95": 2.54,
+      "picks": "0:24r,tau0.9,B3,w3 | 1:24r,tau0.9,B3,w3 | 2:24r,tau0.9,B3,w3 | 3:24r,tau0.9,B3,w3 | 4:24r,tau0.9,B3,w3"
+    },
+    "32": {
+      "rows": "32",
+      "tokens_per_round": 5.2212,
+      "tokens_per_round_gain_vs_ddtree_same_rows_pct": 17.56,
+      "triggered_share_pct": 84.42,
+      "tokens_per_s": 22.526,
+      "gain_vs_ddtree24_pct": 1.04,
+      "gain_lo95": -0.15,
+      "gain_hi95": 2.32,
+      "picks": "0:32r,tau0.8,B3,w3 | 1:32r,tau0.8,B4,w3 | 2:32r,tau0.9,B3,w3 | 3:32r,tau0.9,B3,w3 | 4:32r,tau0.9,B3,w3"
+    },
+    "48": {
+      "rows": "48",
+      "tokens_per_round": 5.4993,
+      "tokens_per_round_gain_vs_ddtree_same_rows_pct": 19.5,
+      "triggered_share_pct": 84.74,
+      "tokens_per_s": 22.212,
+      "gain_vs_ddtree24_pct": -0.37,
+      "gain_lo95": -1.53,
+      "gain_hi95": 0.85,
+      "picks": "0:48r,tau0.9,B4,w3 | 1:48r,tau0.8,B4,w3 | 2:48r,tau0.9,B4,w3 | 3:48r,tau0.9,B4,w3 | 4:48r,tau0.9,B4,w3"
+    },
+    "64": {
+      "rows": "64",
+      "tokens_per_round": 5.636,
+      "tokens_per_round_gain_vs_ddtree_same_rows_pct": 19.79,
+      "triggered_share_pct": 85.92,
+      "tokens_per_s": 21.53,
+      "gain_vs_ddtree24_pct": -3.43,
+      "gain_lo95": -4.66,
+      "gain_hi95": -2.17,
+      "picks": "0:64r,tau0.9,B4,w3 | 1:64r,tau0.9,B3,w3 | 2:64r,tau0.9,B4,w3 | 3:64r,tau0.9,B4,w3 | 4:64r,tau0.9,B4,w3"
+    },
+    "joint": {
+      "rows": "joint",
+      "tokens_per_round": 5.1768,
+      "tokens_per_round_gain_vs_ddtree_same_rows_pct": null,
+      "triggered_share_pct": 84.6,
+      "tokens_per_s": 22.461,
+      "gain_vs_ddtree24_pct": 0.75,
+      "gain_lo95": -0.42,
+      "gain_hi95": 1.99,
+      "picks": "0:32r,tau0.8,B3,w3 | 1:32r,tau0.8,B4,w3 | 2:24r,tau0.9,B3,w3 | 3:32r,tau0.9,B3,w3 | 4:32r,tau0.9,B3,w3"
+    }
+  },
+  "best_in_sample": {
+    "rows": 32,
+    "tau": 0.9,
+    "forks": 3,
+    "window": 3,
+    "tokens_per_round": 5.252,
+    "triggered_share_pct": 86.6,
+    "extra_ms_when_triggered": 35.851,
+    "tokens_per_s": 22.614,
+    "gain_vs_ddtree24_pct": 1.43
+  },
+  "proposer_rule_48_rows": {
+    "most_favourable_setting": {
+      "tau": 0.9,
+      "forks": 4,
+      "window": 3
+    },
+    "added_tokens_per_triggered_round": 1.0447,
+    "triggered_rounds": 2194
+  }
+}

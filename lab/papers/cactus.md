@@ -5,13 +5,12 @@ authors: Yongchang Hao, Lili Mou
 year: 2026
 id: arXiv:2604.04987
 url: https://arxiv.org/abs/2604.04987
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: acceptance
 one_line: Cactus relaxes strict speculative sampling by allowing controlled divergence from the verifier distribution in exchange for higher acceptance rates.
 ---
-
 
 ## What it does
 
@@ -33,3 +32,4 @@ Not assessed yet.
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2604.04987 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2604.04987 (lab/fetch.py); nothing was read.

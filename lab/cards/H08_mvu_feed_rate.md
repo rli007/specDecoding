@@ -1,6 +1,10 @@
 ---
 id: H08
 title: What is the real weight feed of the vector unit at one row?
+idea: Find the vector unit's real one-word speed
+proposed_by: claude
+so_far: Needs an answer from Jeffrey
+cost: Free (a question)
 kind: question
 thread: hardware
 serves: cost-model
@@ -17,3 +21,4 @@ slower, the plain baseline at 64 GB/s rises and the step from one row to two row
 Source of the doubt: deliverables/dse_framing_20261027/diagnosis_2026-10-28.md.
 
 - 2026-11-30: parked on a question for the compiler's author.
+- 2026-12-09: sized, not answered. A 64-lane unit makes the plain NF4 step at 64 GB/s 133.18 ms instead of 77.61 and the 24-row decoder 3.51x instead of 2.05x (research/family_sweep_20261209).

@@ -1,0 +1,41 @@
+{
+  "basis": "NF4, 32 GB/s",
+  "rows": 24,
+  "baseline_draft_ms": 31.482011,
+  "best_deployable_on_validation": {
+    "split": "validation",
+    "variant": "preview inputs/512/1024",
+    "prompts": 8,
+    "tokens_per_round_24": 4.3322,
+    "tokens_per_round_change_pct": -0.34,
+    "tpr_lo95": -0.97,
+    "tpr_hi95": 0.0,
+    "tokens_per_round_64": 4.6985,
+    "chain_tokens_per_round": 3.2938,
+    "draft_ms": 24.715,
+    "gain_pct": 3.25,
+    "gain_lo95": 2.59,
+    "gain_hi95": 3.6,
+    "price_note": "preview 12.5% of the head plus up to 12288 exact rows",
+    "exact_top1_kept_pct": 99.24,
+    "exact_top10_kept_pct": 97.83
+  },
+  "best_scored_on_test": {
+    "split": "test",
+    "variant": "preview inputs/512/1024",
+    "prompts": 16,
+    "tokens_per_round_24": 4.179,
+    "tokens_per_round_change_pct": -0.21,
+    "tpr_lo95": -0.92,
+    "tpr_hi95": 0.47,
+    "tokens_per_round_64": 4.5436,
+    "chain_tokens_per_round": 3.2035,
+    "draft_ms": 24.715,
+    "gain_pct": 3.39,
+    "gain_lo95": 2.65,
+    "gain_hi95": 4.08,
+    "price_note": "preview 12.5% of the head plus up to 12288 exact rows",
+    "exact_top1_kept_pct": 99.9,
+    "exact_top10_kept_pct": 99.18
+  }
+}

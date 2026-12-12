@@ -5,13 +5,12 @@ authors: Haoxuan Luo, Jameson Sandler, Ferdinando Fioretto
 year: 2026
 id: arXiv:2608.14787
 url: https://arxiv.org/abs/2608.14787
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: verification
 one_line: The paper tests skipping the target verifier call in speculative diffusion decoding and finds that which prefixes to commit is the main difficulty.
 ---
-
 
 ## What it does
 
@@ -33,3 +32,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2608.14787 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2608.14787 (lab/fetch.py); nothing was read.

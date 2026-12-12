@@ -5,13 +5,12 @@ authors: Shikhar Shukla
 year: 2026
 id: arXiv:2605.02888
 url: https://arxiv.org/abs/2605.02888
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: drafters, quantization
 one_line: It adaptively chooses the speculation length at each decoding step from draft-model signals, tuned for the compression level of the target.
 ---
-
 
 ## What it does
 
@@ -54,3 +53,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2605.02888 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2605.02888 (lab/fetch.py); nothing was read.

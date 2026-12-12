@@ -1,0 +1,69 @@
+split,variant,deployable,mean_kl_nats,packing_mean_kl_nats,kl_over_packing_kl,disagreement_pct,packing_flips_pct,flips_at_margin_above_1_pct,packing_flips_at_margin_above_1_pct,within_budget,round_ms,gain_pct_if_acceptance_unchanged,price_note
+validation,oracle@0.125,False,0.32236,0.05006,6.439,19.864,7.143,7.624,0.762,False,110.22,76.74,straight line through the compiled FFN points
+validation,oracle@0.25,False,0.12811,0.05006,2.559,12.721,7.143,2.287,0.762,False,122.6,58.89,straight line through the compiled FFN points
+validation,oracle@0.5,False,0.0605,0.05006,1.209,9.069,7.143,0.883,0.762,True,147.35,32.2,straight line through the compiled FFN points
+validation,oracle@0.75,False,0.0523,0.05006,1.045,8.026,7.143,0.401,0.762,True,171.08,13.87,straight line through the compiled FFN points
+validation,oracle@0.9,False,0.04788,0.05006,0.956,7.705,7.143,0.762,0.762,True,185.31,5.12,straight line through the compiled FFN points
+validation,oracle@0.99,False,0.0,0.05006,0.0,0.0,7.143,0.0,0.762,True,193.85,0.49,straight line through the compiled FFN points
+validation,gate_tok@0.25,True,1.86578,0.05006,37.271,47.472,7.143,30.698,0.762,False,147.35,32.2,straight line through the compiled FFN points
+validation,gate_tok@0.5,True,0.28271,0.05006,5.647,18.78,7.143,5.979,0.762,False,163.17,19.38,straight line through the compiled FFN points
+validation,gate_tok@0.75,True,0.06484,0.05006,1.295,8.989,7.143,1.164,0.762,True,178.98,8.84,straight line through the compiled FFN points
+validation,gate_tok@0.875,True,0.05273,0.05006,1.053,7.705,7.143,0.642,0.762,True,186.89,4.23,straight line through the compiled FFN points
+validation,lr_u@0.25,True,0.49825,0.05006,9.953,21.148,7.143,9.831,0.762,False,149.9,29.96,straight line through the compiled FFN points
+validation,lr_u@0.5,True,0.19512,0.05006,3.898,13.042,7.143,3.812,0.762,False,165.71,17.55,straight line through the compiled FFN points
+validation,lr_u@0.75,True,0.08972,0.05006,1.792,9.23,7.143,1.926,0.762,False,181.53,7.31,straight line through the compiled FFN points
+validation,lr_gu@0.25,True,1.31712,0.05006,26.311,35.714,7.143,20.465,0.762,False,127.31,53.01,straight line through the compiled FFN points
+validation,lr_gu@0.5,True,0.6173,0.05006,12.331,24.599,7.143,11.717,0.762,False,151.87,28.26,straight line through the compiled FFN points
+validation,lr_gu@0.75,True,0.23695,0.05006,4.733,14.888,7.143,4.815,0.762,False,175.59,10.94,straight line through the compiled FFN points
+validation,gate_win@0.5,True,0.45101,0.05006,9.009,22.592,7.143,9.831,0.762,False,163.17,19.38,straight line through the compiled FFN points
+validation,gate_win@0.75,True,0.15527,0.05006,3.102,13.724,7.143,3.411,0.762,False,178.98,8.84,straight line through the compiled FFN points
+validation,prefix_all@0.25,True,1.29878,0.05006,25.944,37.4,7.143,22.071,0.762,False,122.6,58.89,straight line through the compiled FFN points
+validation,prefix_all@0.5,True,0.4551,0.05006,9.091,20.305,7.143,8.828,0.762,False,147.35,32.2,straight line through the compiled FFN points
+validation,prefix_all@0.75,True,0.15222,0.05006,3.041,12.721,7.143,3.531,0.762,False,171.08,13.87,straight line through the compiled FFN points
+validation,prompt@0.5,True,0.63708,0.05006,12.726,25.281,7.143,11.918,0.762,False,147.35,32.2,straight line through the compiled FFN points
+validation,prompt@0.75,True,0.21754,0.05006,4.346,15.49,7.143,4.374,0.762,False,171.08,13.87,straight line through the compiled FFN points
+validation,static@0.5,True,0.70241,0.05006,14.031,25.321,7.143,11.998,0.762,False,147.35,32.2,straight line through the compiled FFN points
+validation,static@0.75,True,0.23633,0.05006,4.721,14.165,7.143,4.575,0.762,False,171.08,13.87,straight line through the compiled FFN points
+validation,prefix_all_blk@0.5,True,1.17773,0.05006,23.526,35.795,7.143,20.706,0.762,False,147.35,32.2,straight line through the compiled FFN points
+validation,skipffn@1,True,0.04946,0.05006,0.988,7.022,7.143,0.682,0.762,True,191.77,1.58,compiled attention-only layer
+validation,skipffn@2,True,0.10091,0.05006,2.016,9.631,7.143,2.087,0.762,False,188.74,3.21,compiled attention-only layer
+validation,skipffn@4,True,0.28697,0.05006,5.733,16.292,7.143,6.22,0.762,False,182.68,6.63,compiled attention-only layer
+validation,skipffn@8,True,0.73349,0.05006,14.652,26.645,7.143,13.563,0.762,False,170.56,14.21,compiled attention-only layer
+validation,skipattn@2,True,0.03408,0.05006,0.681,5.698,7.143,0.281,0.762,True,191.21,1.88,upper bound: attention side removed entirely
+validation,skipattn@4,True,0.06353,0.05006,1.269,7.945,7.143,0.843,0.762,True,187.61,3.83,upper bound: attention side removed entirely
+validation,skipattn@8,True,0.22987,0.05006,4.592,14.567,7.143,5.297,0.762,False,180.43,7.96,upper bound: attention side removed entirely
+validation,skipattn@16,True,0.98502,0.05006,19.677,31.782,7.143,17.978,0.762,False,166.06,17.31,upper bound: attention side removed entirely
+test,oracle@0.125,False,0.31721,0.04814,6.589,17.807,7.03,7.263,0.778,False,110.22,76.74,straight line through the compiled FFN points
+test,oracle@0.25,False,0.12237,0.04814,2.542,11.244,7.03,2.753,0.778,False,122.6,58.89,straight line through the compiled FFN points
+test,oracle@0.5,False,0.05534,0.04814,1.15,7.558,7.03,0.886,0.778,True,147.35,32.2,straight line through the compiled FFN points
+test,oracle@0.75,False,0.04982,0.04814,1.035,6.905,7.03,0.855,0.778,True,171.08,13.87,straight line through the compiled FFN points
+test,oracle@0.9,False,0.04392,0.04814,0.912,6.998,7.03,0.747,0.778,True,185.31,5.12,straight line through the compiled FFN points
+test,oracle@0.99,False,0.0,0.04814,0.0,0.0,7.03,0.0,0.778,True,193.85,0.49,straight line through the compiled FFN points
+test,gate_tok@0.25,True,1.75796,0.04814,36.518,45.179,7.03,29.813,0.778,False,147.35,32.2,straight line through the compiled FFN points
+test,gate_tok@0.5,True,0.25321,0.04814,5.26,16.719,7.03,6.516,0.778,False,163.17,19.38,straight line through the compiled FFN points
+test,gate_tok@0.75,True,0.06003,0.04814,1.247,7.916,7.03,1.229,0.778,True,178.98,8.84,straight line through the compiled FFN points
+test,gate_tok@0.875,True,0.04997,0.04814,1.038,7.263,7.03,0.855,0.778,True,186.89,4.23,straight line through the compiled FFN points
+test,lr_u@0.25,True,0.46833,0.04814,9.729,20.871,7.03,9.705,0.778,False,149.9,29.96,straight line through the compiled FFN points
+test,lr_u@0.5,True,0.17727,0.04814,3.682,13.048,7.03,4.028,0.778,False,165.71,17.55,straight line through the compiled FFN points
+test,lr_u@0.75,True,0.08801,0.04814,1.828,9.627,7.03,2.208,0.778,False,181.53,7.31,straight line through the compiled FFN points
+test,lr_gu@0.25,True,1.2758,0.04814,26.502,35.583,7.03,22.068,0.778,False,127.31,53.01,straight line through the compiled FFN points
+test,lr_gu@0.5,True,0.56784,0.04814,11.796,23.173,7.03,11.524,0.778,False,151.87,28.26,straight line through the compiled FFN points
+test,lr_gu@0.75,True,0.23453,0.04814,4.872,14.697,7.03,5.086,0.778,False,175.59,10.94,straight line through the compiled FFN points
+test,gate_win@0.5,True,0.41621,0.04814,8.646,20.342,7.03,9.222,0.778,False,163.17,19.38,straight line through the compiled FFN points
+test,gate_win@0.75,True,0.15652,0.04814,3.251,12.784,7.03,3.764,0.778,False,178.98,8.84,straight line through the compiled FFN points
+test,prefix_all@0.25,True,1.25153,0.04814,25.998,36.003,7.03,22.146,0.778,False,122.6,58.89,straight line through the compiled FFN points
+test,prefix_all@0.5,True,0.40576,0.04814,8.429,20.311,7.03,9.269,0.778,False,147.35,32.2,straight line through the compiled FFN points
+test,prefix_all@0.75,True,0.1557,0.04814,3.234,11.742,7.03,3.406,0.778,False,171.08,13.87,straight line through the compiled FFN points
+test,prompt@0.5,True,0.58831,0.04814,12.221,24.603,7.03,12.582,0.778,False,147.35,32.2,straight line through the compiled FFN points
+test,prompt@0.75,True,0.20526,0.04814,4.264,14.93,7.03,5.07,0.778,False,171.08,13.87,straight line through the compiled FFN points
+test,static@0.5,True,0.59841,0.04814,12.431,23.841,7.03,12.333,0.778,False,147.35,32.2,straight line through the compiled FFN points
+test,static@0.75,True,0.23658,0.04814,4.914,14.479,7.03,5.334,0.778,False,171.08,13.87,straight line through the compiled FFN points
+test,prefix_all_blk@0.5,True,1.19876,0.04814,24.902,36.501,7.03,22.473,0.778,False,147.35,32.2,straight line through the compiled FFN points
+test,skipffn@1,True,0.05306,0.04814,1.102,7.185,7.03,1.135,0.778,True,191.77,1.58,compiled attention-only layer
+test,skipffn@2,True,0.10132,0.04814,2.105,9.269,7.03,2.271,0.778,False,188.74,3.21,compiled attention-only layer
+test,skipffn@4,True,0.27949,0.04814,5.806,16.299,7.03,6.874,0.778,False,182.68,6.63,compiled attention-only layer
+test,skipffn@8,True,0.72008,0.04814,14.958,25.194,7.03,13.546,0.778,False,170.56,14.21,compiled attention-only layer
+test,skipattn@2,True,0.02993,0.04814,0.622,5.505,7.03,0.358,0.778,True,191.21,1.88,upper bound: attention side removed entirely
+test,skipattn@4,True,0.05456,0.04814,1.133,7.652,7.03,1.058,0.778,True,187.61,3.83,upper bound: attention side removed entirely
+test,skipattn@8,True,0.21606,0.04814,4.488,13.655,7.03,4.635,0.778,False,180.43,7.96,upper bound: attention side removed entirely
+test,skipattn@16,True,0.89628,0.04814,18.618,30.109,7.03,18.009,0.778,False,166.06,17.31,upper bound: attention side removed entirely

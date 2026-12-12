@@ -5,13 +5,12 @@ authors: Yuning Han, Yangchenchen Jin, Dylan Zhao et al.
 year: 2026
 id: arXiv:2605.11186
 url: https://arxiv.org/abs/2605.11186
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: verification
 one_line: CATS is a self-speculative decoding method that accelerates LLM inference on memory-limited edge devices through cascaded verification.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2605.11186 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2605.11186 (lab/fetch.py); nothing was read.

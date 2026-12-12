@@ -1,0 +1,33 @@
+{
+  "basis": "Voyager db08440, one decoder layer scaled to the model, 1,024-token prefix, 2,048 cache slots, random weights; acceptance is Llama NF4, 16 prompts, oracle replay",
+  "compiles_complete": 53,
+  "conflicts": [],
+  "largest_departure_pct": 8.62,
+  "reference_24_rows_over_plain": 1.1034,
+  "balanced_squares": {
+    "32x32": {
+      "speedup": 3.3395,
+      "tokens_per_s": 11.4748,
+      "speedup_vs_64x64_pct": -0.67
+    },
+    "128x128": {
+      "speedup": 3.2733,
+      "tokens_per_s": 40.5366,
+      "speedup_vs_64x64_pct": -2.64
+    }
+  },
+  "matrix_vector_unit_at_64_gbps": {
+    "plain_ms_128_lanes": 77.6144,
+    "plain_ms_64_lanes": 133.1781,
+    "verify24_over_plain_64_lanes": 1.051,
+    "dflash_speedup_128_lanes": 2.0461,
+    "dflash_speedup_64_lanes": 3.5109
+  },
+  "ratios": 11,
+  "decoders": 16,
+  "models": 6,
+  "knobs": 7,
+  "nvfp4": 3,
+  "extra_cost": 3,
+  "fixed_bandwidth": 4
+}

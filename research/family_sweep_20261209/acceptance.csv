@@ -1,0 +1,115 @@
+model,precision,method,shape,rows,tokens_per_round,tokens
+Llama-3.1-8B,nf4,DFlash chain,block 13,13,3.3584,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,4,2.8052,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,8,3.7128,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,10,3.8736,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,13,4.0798,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,16,4.1832,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,20,4.3441,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,24,4.4247,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,28,4.4615,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,32,4.499,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,40,4.6052,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,48,4.6754,2146
+Llama-3.1-8B,nf4,DFlash + DDTree,block 13,64,4.7689,2146
+Llama-3.1-8B,nf4,EAGLE-3 greedy,N24_D5_K6,24,4.2834,2146
+Llama-3.1-8B,nf4,EAGLE-3 greedy,N30_D5_K10,30,4.3975,2146
+Llama-3.1-8B,nf4,EAGLE-3 greedy,N40_D5_K10,40,4.566,2146
+Llama-3.1-8B,nf4,EAGLE-3 greedy,N50_D5_K10,50,4.6052,2146
+Llama-3.1-8B,nf4,EAGLE-3 greedy,N60_D5_K10,60,4.6652,2146
+Llama-3.1-8B,nf4,EAGLE-3 greedy,N64_D7_K10,64,5.0494,2146
+Llama-3.1-8B,bf16,DFlash chain,block 13,13,3.5671,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,4,2.9344,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,8,3.8131,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,10,3.9792,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,13,4.1769,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,16,4.332,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,20,4.4702,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,24,4.5476,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,28,4.5974,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,32,4.6278,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,40,4.732,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,48,4.8188,2101
+Llama-3.1-8B,bf16,DFlash + DDTree,block 13,64,4.9905,2101
+Llama-3.1-8B,bf16,EAGLE-3 greedy,N24_D5_K6,24,4.531,2116
+Llama-3.1-8B,bf16,EAGLE-3 greedy,N30_D5_K10,30,4.6918,2116
+Llama-3.1-8B,bf16,EAGLE-3 greedy,N40_D5_K10,40,4.8532,2116
+Llama-3.1-8B,bf16,EAGLE-3 greedy,N50_D5_K10,50,4.9324,2116
+Llama-3.1-8B,bf16,EAGLE-3 greedy,N60_D5_K10,60,5.0622,2116
+Llama-3.1-8B,bf16,EAGLE-3 greedy,N64_D7_K10,64,5.4118,2116
+Qwen3-8B,nf4,DFlash chain,block 13,13,3.0656,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,4,2.6048,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,8,3.3578,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,10,3.5698,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,13,3.7636,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,16,3.8861,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,20,3.9576,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,24,4.0624,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,28,4.1407,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,32,4.1809,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,40,4.2809,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,48,4.3066,2149
+Qwen3-8B,nf4,DFlash + DDTree,block 13,64,4.4127,2149
+Qwen3-8B,nf4,EAGLE-3 greedy,N24_D5_K6,24,2.7765,2149
+Qwen3-8B,nf4,EAGLE-3 greedy,N30_D5_K10,30,2.8692,2149
+Qwen3-8B,nf4,EAGLE-3 greedy,N40_D5_K10,40,2.9641,2149
+Qwen3-8B,nf4,EAGLE-3 greedy,N50_D5_K10,50,2.9972,2149
+Qwen3-8B,nf4,EAGLE-3 greedy,N60_D5_K10,60,3.0656,2149
+Qwen3-8B,nf4,EAGLE-3 greedy,N64_D7_K10,64,3.07,2149
+Qwen3-8B,bf16,DFlash chain,block 13,13,3.1319,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,4,2.645,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,8,3.4411,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,10,3.6627,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,13,3.8797,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,16,4.0393,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,20,4.188,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,24,4.2877,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,28,4.3569,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,32,4.3745,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,40,4.4649,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,48,4.5115,2161
+Qwen3-8B,bf16,DFlash + DDTree,block 13,64,4.6175,2161
+Qwen3-8B,bf16,EAGLE-3 greedy,N24_D5_K6,24,2.885,2132
+Qwen3-8B,bf16,EAGLE-3 greedy,N30_D5_K10,30,3.0028,2132
+Qwen3-8B,bf16,EAGLE-3 greedy,N40_D5_K10,40,3.1033,2132
+Qwen3-8B,bf16,EAGLE-3 greedy,N50_D5_K10,50,3.1679,2132
+Qwen3-8B,bf16,EAGLE-3 greedy,N60_D5_K10,60,3.2108,2132
+Qwen3-8B,bf16,EAGLE-3 greedy,N64_D7_K10,64,3.2352,2132
+Qwen3-4B,nf4,DFlash chain,block 13,13,2.8868,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,4,2.5306,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,8,3.236,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,10,3.4016,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,13,3.5908,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,16,3.7313,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,20,3.8763,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,24,3.9964,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,28,4.0781,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,32,4.1009,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,40,4.187,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,48,4.2437,2194
+Qwen3-4B,nf4,DFlash + DDTree,block 13,64,4.3446,2194
+Qwen3-4B,nf4,EAGLE-3 greedy,N24_D5_K6,24,2.9609,2194
+Qwen3-4B,nf4,EAGLE-3 greedy,N30_D5_K10,30,3.0815,2194
+Qwen3-4B,nf4,EAGLE-3 greedy,N40_D5_K10,40,3.1523,2194
+Qwen3-4B,nf4,EAGLE-3 greedy,N50_D5_K10,50,3.1797,2194
+Qwen3-4B,nf4,EAGLE-3 greedy,N60_D5_K10,60,3.236,2194
+Qwen3-4B,nf4,EAGLE-3 greedy,N64_D7_K10,64,3.2894,2194
+Qwen3-4B,bf16,DFlash chain,block 13,13,2.9437,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,4,2.5695,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,8,3.2226,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,10,3.407,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,13,3.6017,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,16,3.714,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,20,3.8682,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,24,3.9177,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,28,3.9981,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,32,4.0206,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,40,4.0664,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,48,4.1371,2143
+Qwen3-4B,bf16,DFlash + DDTree,block 13,64,4.2689,2143
+Qwen3-4B,bf16,EAGLE-3 greedy,N24_D5_K6,24,2.6329,2159
+Qwen3-4B,bf16,EAGLE-3 greedy,N30_D5_K10,30,2.7573,2159
+Qwen3-4B,bf16,EAGLE-3 greedy,N40_D5_K10,40,2.8259,2159
+Qwen3-4B,bf16,EAGLE-3 greedy,N50_D5_K10,50,2.8825,2159
+Qwen3-4B,bf16,EAGLE-3 greedy,N60_D5_K10,60,2.9215,2159
+Qwen3-4B,bf16,EAGLE-3 greedy,N64_D7_K10,64,2.9495,2159

@@ -5,13 +5,12 @@ authors: Jian Chen, Yesheng Liang, Zhijian Liu
 year: 2026
 id: arXiv:2602.06036
 url: https://arxiv.org/abs/2602.06036
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: drafters, rows
 one_line: The paper introduces DFlash, a block-diffusion drafter that proposes a whole block in one pass, conditioned on target-model features.
 ---
-
 
 ## What it does
 
@@ -119,3 +118,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2602.06036 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2602.06036v2 (read in two calls: the start of the page, then the same URL with offset 39956 to reach the end; the full text was read verbatim, so no numbers rest on the model-extracted summary); a second reader confirmed 13 of 14 numbers; sections seen: Full verbatim text read, from the abstract through the references and Appendix A.5.2. Section headings in order: Abstract; 1 Introduction (with a Conflict of Interest note); 2 Related Work (2.1 Speculative Decoding, 2.2 Diffusion Language Models, 2.3 Diffusion-based Speculative Decoding); 3 Preliminaries (3.1 Speculative Decoding Speedup, 3.2 Autoregressive vs. Diffusion Drafting; Figure 3 caption only); 4 Method (4.1 Inference; 4.2 Training); 5 Experiments (5.1 Instruct Models; 5.2 Reasoning Models; 5.3 Performance on Serving Frameworks; 5.4 Long Context Adaptation; 5.5 Ablation Study with 5.5.1 Training Data, 5.5.2 Number of Draft Layers, 5.5.3 Number of Target Hidden Features, 5.5.4 Training-Inference Time Block Size, 5.5.5 KV Injection vs. Input Fusion); 6 Conclusion; Acknowledgements; Impact Statement; References; Appendix A (A.1 Training Implementation; A.2 Diffusion Drafter without Target Feature; A.3 KV Injection Mechanism and Memory Overhead; A.4 Results on More Models and vLLM; A.5 Further Ablations, A.5.1 Loss Decay and A.5.2 Random Sampling of Masked Blocks). Not cut off at the end. Figures 1, 2, 3, 4 and 5 are seen only as captions and text; their plotted values are not in the text. The first fetch's tail was a model-extracted summary, and it wrongly said the page starts mid-sentence. I re-read that tail verbatim, so no claim here rests on the summary. The page contained no instructions addressed to the reader.
+- 2026-12-11: arXiv returned this title for 2602.06036 (lab/fetch.py); nothing was read.

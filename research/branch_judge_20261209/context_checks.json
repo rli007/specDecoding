@@ -1,0 +1,31 @@
+{
+ "no_peeking": {
+  "compared": 3000,
+  "different": 0
+ },
+ "honest_cut": {
+  "tokens_per_round": 4.8692,
+  "context_py": 4.8692
+ },
+ "by_category_gain_pct": 9.91,
+ "by_kind_over_judge_pct": {
+  "writing": 1.93,
+  "roleplay": 0.0,
+  "reasoning": 0.92,
+  "math": 0.36,
+  "coding": 0.77,
+  "extraction": 3.33,
+  "stem": 2.02,
+  "humanities": 3.06
+ },
+ "by_kind_over_ddtree_pct": {
+  "writing": 11.29,
+  "roleplay": 8.0,
+  "reasoning": 8.29,
+  "math": 8.76,
+  "coding": 12.26,
+  "extraction": 8.89,
+  "stem": 10.4,
+  "humanities": 10.0
+ }
+}

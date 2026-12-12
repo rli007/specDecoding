@@ -1,0 +1,25 @@
+compiling 1 rows at a 4096 token prefix, 4352 slots
+   done 105 s
+compiling 64 rows at a 4096 token prefix, 4352 slots
+   done 116 s
+compiling 24 rows at a 8192 token prefix, 8448 slots
+   done 387 s
+compiling 1 rows at a 8192 token prefix, 8448 slots
+   done 436 s
+compiling 64 rows at a 8192 token prefix, 8448 slots
+   done 324 s
+compiling 24 rows at a 16384 token prefix, 16640 slots
+   done 878 s
+compiling 1 rows at a 16384 token prefix, 16640 slots
+   done 895 s
+compiling 64 rows at a 16384 token prefix, 16640 slots
+   done 938 s
+{'kind': 'target', 'rows': 24, 'context': 4096, 'cache_slots': 4352, 'pass_ms': 198.0313, 'one_layer_ms': 5.911026, 'softmax_cycles': 645231, 'attention_matmul_cycles': 922034, 'value_requantize_cycles': 400020, 'total_cycles': 14789488, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}
+{'kind': 'target', 'rows': 1, 'context': 4096, 'cache_slots': 4352, 'pass_ms': 170.9078, 'one_layer_ms': 5.070603, 'softmax_cycles': 30229, 'attention_matmul_cycles': 920544, 'value_requantize_cycles': 400020, 'total_cycles': 13719125, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}
+{'kind': 'target', 'rows': 64, 'context': 4096, 'cache_slots': 4352, 'pass_ms': 278.1949, 'one_layer_ms': 8.403793, 'softmax_cycles': 1701936, 'attention_matmul_cycles': 1957122, 'value_requantize_cycles': 400020, 'total_cycles': 17677300, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}
+{'kind': 'target', 'rows': 24, 'context': 8192, 'cache_slots': 8448, 'pass_ms': 285.9681, 'one_layer_ms': 8.65905, 'softmax_cycles': 1242366, 'attention_matmul_cycles': 2705387, 'value_requantize_cycles': 767556, 'total_cycles': 17537512, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}
+{'kind': 'target', 'rows': 1, 'context': 8192, 'cache_slots': 8448, 'pass_ms': 224.5172, 'one_layer_ms': 6.745895, 'softmax_cycles': 56221, 'attention_matmul_cycles': 2202308, 'value_requantize_cycles': 767556, 'total_cycles': 15394417, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}
+{'kind': 'target', 'rows': 64, 'context': 8192, 'cache_slots': 8448, 'pass_ms': 416.7068, 'one_layer_ms': 12.732289, 'softmax_cycles': 3286128, 'attention_matmul_cycles': 4333890, 'value_requantize_cycles': 767556, 'total_cycles': 22005796, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}
+{'kind': 'target', 'rows': 24, 'context': 16384, 'cache_slots': 16640, 'pass_ms': 430.4687, 'one_layer_ms': 13.174694, 'softmax_cycles': 2432150, 'attention_matmul_cycles': 5298027, 'value_requantize_cycles': 1500776, 'total_cycles': 22053156, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}
+{'kind': 'target', 'rows': 1, 'context': 16384, 'cache_slots': 16640, 'pass_ms': 292.1699, 'one_layer_ms': 8.860042, 'softmax_cycles': 107625, 'attention_matmul_cycles': 3531831, 'value_requantize_cycles': 1500776, 'total_cycles': 17508564, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}
+{'kind': 'target', 'rows': 64, 'context': 16384, 'cache_slots': 16640, 'pass_ms': 676.3173, 'one_layer_ms': 20.845118, 'softmax_cycles': 6449934, 'attention_matmul_cycles': 8549693, 'value_requantize_cycles': 1500776, 'total_cycles': 30118625, 'compiler_commit': 'db08440', 'dram_gbps': 32.0, 'compile_seconds': ''}

@@ -1,0 +1,238 @@
+{
+ "words": 6844,
+ "flip_pct": 10.39,
+ "failures_at_flips_pct": 19.43,
+ "flip_right_after_a_flip_pct": 14.91,
+ "flip_pct_by_margin": {
+  "0 to 0.25": {
+   "words": 395,
+   "words_pct": 5.77,
+   "flip_pct": 53.67
+  },
+  "0.25 to 0.5": {
+   "words": 376,
+   "words_pct": 5.49,
+   "flip_pct": 38.56
+  },
+  "0.5 to 1": {
+   "words": 623,
+   "words_pct": 9.1,
+   "flip_pct": 33.55
+  },
+  "1 to 2": {
+   "words": 961,
+   "words_pct": 14.04,
+   "flip_pct": 12.9
+  },
+  "2 to 4": {
+   "words": 1183,
+   "words_pct": 17.29,
+   "flip_pct": 1.69
+  },
+  "over 4": {
+   "words": 3306,
+   "words_pct": 48.31,
+   "flip_pct": 0.03
+  }
+ },
+ "flip_prediction": {
+  "drafter only (before the 4-bit model runs)": {
+   "auc": 0.833,
+   "caught_pct_flagging_5": 16.88,
+   "caught_pct_flagging_10": 30.94,
+   "caught_pct_flagging_20": 53.87,
+   "caught_pct_flagging_30": 76.65,
+   "right_pct_flagging_10": 32.16
+  },
+  "4-bit margin only": {
+   "auc": 0.9167,
+   "caught_pct_flagging_5": 26.16,
+   "caught_pct_flagging_10": 46.27,
+   "caught_pct_flagging_20": 79.32,
+   "caught_pct_flagging_30": 93.95,
+   "right_pct_flagging_10": 48.1
+  },
+  "margin and drafter": {
+   "auc": 0.9229,
+   "caught_pct_flagging_5": 27.57,
+   "caught_pct_flagging_10": 50.49,
+   "caught_pct_flagging_20": 80.87,
+   "caught_pct_flagging_30": 94.23,
+   "right_pct_flagging_10": 52.49
+  }
+ },
+ "drafter_confidence": {
+  "bf16": {
+   "auc": 0.8755,
+   "mean_confidence_pct": 43.11,
+   "hit_pct": 38.07,
+   "by_confidence": {
+    "0 to 10": {
+     "guesses": 16665,
+     "right_pct": 6.37
+    },
+    "10 to 20": {
+     "guesses": 31629,
+     "right_pct": 10.88
+    },
+    "20 to 30": {
+     "guesses": 17060,
+     "right_pct": 18.44
+    },
+    "30 to 40": {
+     "guesses": 11258,
+     "right_pct": 26.76
+    },
+    "40 to 50": {
+     "guesses": 8458,
+     "right_pct": 36.27
+    },
+    "50 to 60": {
+     "guesses": 6850,
+     "right_pct": 45.71
+    },
+    "60 to 70": {
+     "guesses": 5712,
+     "right_pct": 55.88
+    },
+    "70 to 80": {
+     "guesses": 5420,
+     "right_pct": 64.37
+    },
+    "80 to 90": {
+     "guesses": 5774,
+     "right_pct": 78.52
+    },
+    "90 to 100": {
+     "guesses": 23216,
+     "right_pct": 95.58
+    }
+   }
+  },
+  "nf4": {
+   "auc": 0.8707,
+   "mean_confidence_pct": 41.93,
+   "hit_pct": 36.44,
+   "by_confidence": {
+    "0 to 10": {
+     "guesses": 17011,
+     "right_pct": 6.76
+    },
+    "10 to 20": {
+     "guesses": 32637,
+     "right_pct": 10.52
+    },
+    "20 to 30": {
+     "guesses": 17805,
+     "right_pct": 17.35
+    },
+    "30 to 40": {
+     "guesses": 11406,
+     "right_pct": 25.78
+    },
+    "40 to 50": {
+     "guesses": 8707,
+     "right_pct": 35.83
+    },
+    "50 to 60": {
+     "guesses": 6867,
+     "right_pct": 44.78
+    },
+    "60 to 70": {
+     "guesses": 5652,
+     "right_pct": 54.37
+    },
+    "70 to 80": {
+     "guesses": 5104,
+     "right_pct": 66.03
+    },
+    "80 to 90": {
+     "guesses": 5768,
+     "right_pct": 77.81
+    },
+    "90 to 100": {
+     "guesses": 21583,
+     "right_pct": 95.25
+    }
+   }
+  }
+ },
+ "tree_by_confidence": {
+  "calibrated 24-row tree": {
+   "gain_pct": 0.0,
+   "lo95": 0.0,
+   "hi95": 0.0,
+   "picks": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+   ]
+  },
+  "tree sized by confidence": {
+   "gain_pct": -0.57,
+   "lo95": -1.06,
+   "hi95": -0.09,
+   "picks": [
+    "(1, -4, 63)",
+    "(1, -4, 63)",
+    "(1, -4, 63)",
+    "(1, -4, 63)",
+    "(1, -4, 63)"
+   ]
+  }
+ },
+ "checker": {
+  "32": {
+   "unquantized_dflash_tokens_per_s": 7.52,
+   "fixed_every": 10,
+   "fixed": {
+    "tokens_per_s": 6.766,
+    "words_per_check": 6.35,
+    "thrown_away_pct": 34.6
+   },
+   "fixed_gain_pct": -10.02,
+   "risk_at": 0.8,
+   "risk": {
+    "tokens_per_s": 7.553,
+    "words_per_check": 6.86,
+    "thrown_away_pct": 24.2
+   },
+   "risk_gain_pct": 0.44,
+   "risk_over_fixed_pct": 11.63,
+   "perfect": {
+    "tokens_per_s": 9.857,
+    "words_per_check": 8.86,
+    "thrown_away_pct": 0
+   },
+   "perfect_gain_pct": 31.08,
+   "four_bit_alone_tokens_per_s": 22.294
+  },
+  "64": {
+   "unquantized_dflash_tokens_per_s": 14.753,
+   "fixed_every": 8,
+   "fixed": {
+    "tokens_per_s": 10.275,
+    "words_per_check": 5.75,
+    "thrown_away_pct": 26.5
+   },
+   "fixed_gain_pct": -30.35,
+   "risk_at": 0.5,
+   "risk": {
+    "tokens_per_s": 11.424,
+    "words_per_check": 5.79,
+    "thrown_away_pct": 10.5
+   },
+   "risk_gain_pct": -22.56,
+   "risk_over_fixed_pct": 11.18,
+   "perfect": {
+    "tokens_per_s": 14.768,
+    "words_per_check": 8.86,
+    "thrown_away_pct": 0
+   },
+   "perfect_gain_pct": 0.1,
+   "four_bit_alone_tokens_per_s": 25.874
+  }
+ }
+}

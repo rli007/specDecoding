@@ -1,0 +1,51 @@
+{
+ "card": "H39",
+ "rate_usd_per_second": 0.00036772,
+ "rate_basis": "A10 at 0.000306 dollars a second (Modal's list price as recalled, not checked), 2 CPU and 16 GiB by the formula in scripts/run_eagle3_search_on_modal.py",
+ "jobs": [
+  {
+   "stage": "helper_modal.py --limit 2 (smoke)",
+   "wall_seconds_from_the_laptop": 27.2
+  },
+  {
+   "stage": "helper_modal.py (80 prompts)",
+   "wall_seconds_from_the_laptop": 81.4
+  },
+  {
+   "stage": "locked_modal.py, smoke that failed before scoring (tokenizer load)",
+   "wall_seconds_from_the_laptop": 33.7,
+   "estimated_usd": 0.0,
+   "rate_basis": "CPU function only, 4 CPU and 32 GiB: under half a cent"
+  },
+  {
+   "stage": "locked_modal.py, smoke",
+   "wall_seconds_from_the_laptop": 185.4,
+   "ask_1b_seconds": 13.1,
+   "estimated_usd": 0.03,
+   "rate_basis": "CPU function 4 CPU and 32 GiB for the wall time; A10 function for the 1B, its start-up not counted"
+  },
+  {
+   "stage": "locked_modal.py, card H39",
+   "wall_seconds_from_the_laptop": 906.4,
+   "ask_1b_seconds": 118.4,
+   "estimated_usd": 0.16,
+   "rate_basis": "CPU function 4 CPU and 32 GiB for the wall time; A10 function for the 1B, its start-up not counted"
+  },
+  {
+   "stage": "locked_modal.py, smoke",
+   "wall_seconds_from_the_laptop": 171.7,
+   "ask_1b_seconds": 0.0,
+   "estimated_usd": 0.02,
+   "rate_basis": "CPU function 4 CPU and 32 GiB for the wall time; A10 function for the 1B, its start-up not counted"
+  },
+  {
+   "stage": "locked_modal.py, card H39",
+   "wall_seconds_from_the_laptop": 480.7,
+   "ask_1b_seconds": 0.0,
+   "estimated_usd": 0.06,
+   "rate_basis": "CPU function 4 CPU and 32 GiB for the wall time; A10 function for the 1B, its start-up not counted"
+  }
+ ],
+ "estimated_usd": 0.31,
+ "note": "Estimates from wall time, start-up included: the helper_modal.py jobs on 2026-12-09, the locked_modal.py jobs on 2026-12-10. The Modal dashboard has the bill. A run that fails writes nothing here by itself; the failed smoke test was added by hand."
+}

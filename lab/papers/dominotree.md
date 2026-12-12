@@ -5,13 +5,12 @@ authors: Saw S. Lin, Jyh-Shing Roger Jang
 year: 2026
 id: arXiv:2607.08642
 url: https://arxiv.org/abs/2607.08642
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: rows, drafters
 one_line: The paper proposes DominoTree, which builds a best-first speculative draft tree with Domino's path-dependent correction over top-M candidates.
 ---
-
 
 ## What it does
 
@@ -91,3 +90,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2607.08642 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2607.08642v4 (read at offsets 0, 39956 and 79912; the text from about character 119868 onward was read only as a model-extracted summary); a second reader confirmed 12 of 12 numbers; sections seen: Read verbatim, in order: Abstract; 1 Introduction (Contributions); 2 Background (2.1 Speculative decoding, 2.2 DFlash, 2.3 Domino, 2.4 DDTree, 2.5 CaDDTree); 3 Methodology (3.1 Conditional-scored best-first heap, 3.2 Candidate restriction with Algorithm 1, 3.3 Host-synchronization-free frontier construction, 3.4 Tree-attention verification); 4 Experiments (4.1 Setup, 4.2 Main results with Tables 1-2, 4.3 Builder cost with Tables 3-4, 4.4 Losslessness, 4.5 Serving on SGLang with 4.5.1 Tables 5-6, 4.5.2 Table 7, 4.5.3 Tables 8-9, 4.5.4 27B hybrid target); 5 Related Work; 6 Limitations and Future Work; 7 Conclusion; Acknowledgments; Generative AI declaration; Data availability; References; Appendix A.1 (Tables 10-12) and A.2 (Table 13) in full; Appendix A.3 cut off mid-sentence about the calibration rule. Not read verbatim: the rest of A.3, and Appendices B, C, D and E (Tables 14-19), which I saw only as a model-extracted summary. Those summary-only items are flagged below. The 0-39956 and 39956-79912 pages were verbatim; the summary attached to each call was not used for any claim below except where flagged.
+- 2026-12-11: arXiv returned this title for 2607.08642 (lab/fetch.py); nothing was read.

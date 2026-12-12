@@ -5,34 +5,72 @@ authors: Haoyu Huang, Jialiang Kang, Linlin Yang et al.
 year: 2026
 id: arXiv:2611.13017
 url: https://arxiv.org/abs/2611.13017
-identity: verified 2026-11-30
-depth: abstract
-checked: 2026-11-30
+identity: verified 2026-12-11
+depth: read
+checked: 2026-12-11
 bears_on: rows
-one_line: Proposes mixture block drafters that draft several coherent futures in one pass and verify them in a mixture tree, to reduce wasted chimeric tree nodes.
+one_line: Multi-Future Drafting trains a block drafter with learned mode embeddings so that it proposes several coherent futures and a mixture tree lets the target verify them losslessly.
 ---
-
 
 ## What it does
 
-The abstract argues that ranking a block drafter's tree by the product of per-position probabilities splits probability into chimeras, prefixes spliced from futures the target never produces, and gives them budget. It proposes Multi-Future Drafting, where K learned mode embeddings draft K coherent blocks in one pass and a mixture DDTree lets the verifier pick the future the target takes. Results are reported on four Qwen targets from 4B to 27B at batch size 1.
+Multi-Future Drafting (MFD) keeps a DFlash-style one-pass block drafter but adds K=8 learned mode embeddings (each added to every position of the block), so K copies of the block are drafted in one forward pass; each mode yields its own per-position product distribution, and the drafter's score for a prefix is the best mode's score, s(v)=max_k[log pi_k + log Q_k(v)] (Section 3.4, Eq. 2; Section 4.3). A DDTree-style best-first search merges the K per-mode searches into one heap, so a prefix reached by several modes reuses its node and spends no budget, and the target verifies the resulting tree of B nodes in one pass. Training uses winner-take-all coverage (Section 4.2, Eq. 5): each block's loss goes mainly to the mode with the largest coverage (1-epsilon with epsilon=0.1). The mechanism claimed to make it faster is a better tree at a fixed node budget: at B=64, MFD trees cover 8.3% more probability mass than a single-mode D-PACE tree (Section 6.1). The extra drafter cost is small: about 0.6 ms per round in eager Qwen3-4B and 0.2 ms in SGLang (Section 4), and tree building takes about 0.35 ms (Section 5.2).
 
 ## Setup
 
-Not recorded.
+Targets: Qwen3-4B and Qwen3-8B (non-thinking); Qwen3.5-4B and Qwen3.6-27B (thinking, hybrid Gated-DeltaNet) (Section 5.1). Drafters start from the released DFlash checkpoints; fine-tuning is 1 or 3 epochs on 100K DFlash prompts with target-regenerated responses, and 1.42M prompts for the DARTree comparison (Section 5.1). Target precision: the paper does not say the target is quantized; Appendix C (summary only) mentions bf16. The drafter's linear layers run in FP8 in SGLang at larger batch sizes (Section 5.3). Hardware: one RTX PRO 6000 GPU; batch size 1 for main results (Section 5.1). Serving: Hugging Face Transformers for Table 1; SGLang 0.5.22 for Table 2, with trees verified inside CUDA graphs and both drafting over the 64K most frequent target tokens while verifying over the full vocabulary (Section 5.3). Baselines: EAGLE-3, DFlash chain, DFlash 2 (chain and tree), DDTree, D-PACE (single-mode, fine-tuned identically), DARTree, JetSpec (Section 5.1). Datasets: GSM8K, MATH-500, HumanEval, MBPP, MT-Bench at T=0 and T=1 (Section 5.1). Quantization of the 4-bit kind: not tested and not discussed.
 
 ## Numbers
 
-- 27-33%: share of a 64-node tree made of chimeras (abstract claim)
-- up to 7.8x: speedup on four Qwen targets (4B to 27B) at batch size 1 (abstract claim)
-- 5-8%: faster than the best single-mode tree trained identically (abstract claim)
-- 9-16%: faster than the released DARTree trained on the same prompts, on Qwen3-4B and Qwen3-8B (abstract claim)
+- 6.73x (tau 9.71) at T=0; 5.96x (tau 8.63) at T=1: MFD K=8, 3 epochs, Qwen3-4B, 5-task mean, batch 1 HF; strongest same-recipe baseline D-PACE+DDTree FT 3 ep is 6.22x (8.78) at T=0 and 5.39x (7.63) at T=1; released DDTree 6.08x (8.59) at T=0 (Table 1)
+- 7.31x (tau 10.07) at T=0; 5.04x (7.03) at T=1: MFD K=8, 3 epochs, Qwen3.5-4B (thinking, hybrid), 100K-prompt training; D-PACE+DDTree FT 3 ep 6.97x (9.38) at T=0 and 4.66x (6.35) at T=1 (Table 1)
+- 6.77x (tau 8.91) at T=0; 5.94x (7.87) at T=1: MFD K=8, 3 epochs, Qwen3.6-27B (thinking, hybrid); D-PACE+DDTree FT 3 ep 6.46x (8.35) at T=0 and 5.50x (7.17) at T=1 (Table 1)
+- 7.78x (tau 10.72) at T=0: MFD K=8, 3 epochs, Qwen3.5-4B, trained on the full 1.42M prompts; this is the source of the abstract's 'up to 7.8x' and is not the 100K-prompt number; D-PACE full-data 3 ep is 7.31x (9.82) (Table 1 bottom block; Abstract)
+- 5.93x (tau 9.62) at T=0; 5.06x (8.23) at T=1: MFD in SGLang 0.5.22, Qwen3-4B, batch 1, decode speedup over SGLang autoregressive; compare DFlash chain 4.06x (5.97) and D-PACE+DDTree (full data) 5.52x (8.72) at T=0, and DDTree released 4.97x (7.81) (Table 2)
+- MFD 45-46% faster than the fastest released drafter; 7-9% faster than D-PACE in the same engine: batch-1 SGLang comparison, Qwen3-4B and Qwen3-8B (Section 5.3 (text))
+- 8.3% more probability mass at B=64 and 10.3% at B=256 than D-PACE (6.78 vs 6.26 and 7.58 vs 6.87 accepted drafted tokens per round): expected accepted drafted tokens, Qwen3-4B, 24 prompts per task, MFD (3 ep) vs D-PACE tree (Section 6.1 (text and Figure 3))
+- Fine-tuned on the same prompts: MFD faster by 9-16% (five-task mean); at 64 nodes DARTree tree build 2.6-2.7 ms per round vs about 0.35 ms for MFD: MFD vs DARTree (released, 64-node pruned tree), Qwen3-4B and Qwen3-8B; tree-building overhead (Section 5.2 (Concurrent tree drafters paragraph; Appendix H cited))
+- about 0.6 ms per round (eager, Qwen3-4B); 0.2 ms (SGLang engine): added time per round from the mode drafting (K copies of the block in one pass) compared with the single-mode drafter (Section 4 (last paragraph; Appendices F and I cited))
+- Input-layer mode injection +5.0 vs D-PACE at B=64 (13K params); output-side rank-128 map -0.6 (2.6M params); full-rank output 26M params +2.5: change in tau vs single-mode D-PACE, K=4, T=0, Qwen3-4B, by where the modes enter the drafter (Table 4 (Section 6.4))
+- gate-chosen mode tree loses 5-12% vs D-PACE; mixture tree gains up to 8.7%; oracle chain 20-40% longer than the gate chain: simulated tau changes with K from 4 to 32, T=0, relative to single-mode D-PACE decoded the same way (Section 6.2 text and Table 3)
+- 38% (chance 25%) at K=4; 10% at K=32: share of training blocks in which the gate picks the winning mode (Section 6.2 text; Appendix B cited)
+- added parameters about 23K for K=8 and hidden size 2560 (K*h embeddings plus h for the gate): size of the mode addition relative to the drafter (Section 4.1)
+
+## Not confirmed
+
+A second reading could not find these on the page. Do not quote them.
+
+- Verification pass 26.1 ms (16-node tree), 26.2 ms (64), 26.7 ms (256) vs 24.5 ms for an autoregressive step; summed kernel time 17.6 ms (256-node) vs 12.2 ms (chain at 2K context): Qwen3.5-4B, T=0, target verification cost by rows (hybrid Gated-DeltaNet target, exact tree kernels) (Appendix C (model-extracted summary only; not read verbatim))
+
+## Limits the paper states
+
+- The paper states that the gain is largest at small batch sizes: from batch 8 the mixture tree trails DDTree with the released drafter, and from batch 16 it trails SGLang's own paths, because draft cost grows with batch while acceptance length does not (Section 5.3).
+- Drafting time caps K at about 8-16 (Section 6.2, citing Appendix F); the authors use K=8.
+- Committing to the gate's mode loses 5-12% against D-PACE; the gate picks the winning mode for only 38% of training blocks at K=4 (Section 6.2).
+- The paper says the benefit depends on the drafter not conditioning on drafted tokens; on a drafter that already conditions, modes add little (Conclusion, citing Appendix J; Appendix J not read verbatim).
+- Hybrid targets: at B=16 MFD trails D-PACE by 1.7-3.7% at T=0 and leads by 1-2% at T=1; the gain appears from B=64 on (Appendix D text, Table 10).
+- The paper's timings are on one RTX PRO 6000 at batch size 1 with Hugging Face Transformers, and SGLang only for Table 2; it does not study 4-bit targets or other hardware.
+- Section 4.3 and Section 5.3: both drafters use a 64K-token draft vocabulary in SGLang, so the drafter sees a restricted vocabulary there.
+- Appendix I (large-batch serving and the full limitations discussion) was not read verbatim, so further limitations may exist there.
+
+## Answers to our questions
+
+- 1. Does a second source (another LM, retriever, n-gram tables, second drafter) add candidates to the same tree? How are sources merged, ranked, and under what budget? No. All candidates come from one drafter's K=8 mode blocks. The modes are 'not separate drafts': one tree keeps the B best prefixes over all modes, each scored by its best mode, s(v)=max_k[log pi_k + log Q_k(v)] (Section 4.3, Eq. 2). Modes that reach the same prefix share one node and spend no extra budget. The timed runs use a uniform prior pi (Section 4.1). Budget B counts drafted nodes; the tested values are 16, 64, 128, 256 (Section 5.1, Table 1 caption). The only other restriction is the 64K-token draft vocabulary in SGLang, which is not a second source (Section 5.3). (Section 1 (paragraph on the modes); Section 4.1; Section 4.3; Section 5.1; Section 5.3)
+- 2. Does any other model read the draft before the target? Does it re-rank, prune, extend or replace candidates? Tree attention or token by token? No other model. The drafter drafts the K mode blocks in one forward pass, and the tree is built on the host from fused top-k statistics (Section 4, opening paragraph). The gate is a linear score on each mode's output at the first block position; it picks one mode for chain decoding and serves as the prior only in the simulations (Section 4.1). Mixture-tree timings use the uniform prior, so the gate is not in the timed tree. The target checks all B nodes in one forward pass (Figure 2 caption, text 'the target model checks all B nodes in one forward pass'). (Section 4 opening; Section 4.1; Figure 2 caption)
+- 3. Is the output exactly the target's (lossless)? Which acceptance rule? Does any intermediate model accept tokens without the target? The paper says decoding 'stays lossless' (Section 5.3) and that outputs follow the target's own distribution (Impact Statement). The acceptance rule is target-following tree verification: 'Verification walks down the tree following the target's own tokens' (Section 3.1). Greedy tokens are used at T=0 and sampled tokens at T>0. The paper does not describe a rejection-sampling (speculative sampling) step. Appendix C (summary only) says verification is 'lossless up to bf16 ties'. No intermediate model accepts tokens; only the target verifies. (Section 3.1; Section 5.3; Impact Statement; Appendix C (summary only))
+- 4. How many target passes per round, how many rows per pass, and how does verification cost grow with rows? One target pass per round. It verifies the B drafted nodes (plus the root; the summary says B+1 rows) in one forward pass, 'identical to DDTree at the same budget' (Section 4). Budgets tested: B in {16, 64, 128, 256} (Table 1 caption). Cost by rows (Appendix C, summary only, not read verbatim): on Qwen3.5-4B at T=0, verification took 26.1 ms for 16 nodes, 26.2 ms for 64 and 26.7 ms for 256, against 24.5 ms for an autoregressive step; summed kernel time was 17.6 ms for 256 nodes vs 12.2 ms for a chain at 2K context. The stated kernel cost is O(n^2(d_k+d_v)+n*d_k*d_v). The paper does not test a 64-row cutoff or a quantized target. (Section 3.1; Section 4; Table 1 caption; Appendix C (summary only))
+- 5. Size, precision and attention context of every extra model; time added per round vs the target pass. There is no extra model; the addition is the mode embeddings and gate, about 23K parameters for K=8 and hidden size 2560 (K*h plus h) (Section 4.1). Table 4 lists 13K parameters for input-injected modes at K=4. Drafter size, drafter precision and KV-cache size are not stated in the text I read. Context: each mode's queries attend to the shared target context features and to their own block only (Section 4.1). Drafter linear layers are FP8 in SGLang at larger batch sizes (Section 5.3). Time added: about 0.6 ms per round in eager Qwen3-4B and 0.2 ms in the SGLang engine (Section 4). Tree building takes about 0.35 ms (Section 5.2). The paper gives no target-pass time for Qwen3-4B in the text I read; the 24.5 ms autoregressive step (Appendix C, summary only) is for Qwen3.5-4B, so the two numbers are not directly comparable. (Section 4.1; Section 4 opening; Section 5.2; Section 5.3; Table 4; Appendix C (summary only))
+- 6. Target and draft models, target precision (quantized?), hardware, baselines, and headline gain over the strongest tree baseline. Targets: Qwen3-4B and Qwen3-8B (non-thinking); Qwen3.5-4B and Qwen3.6-27B (thinking, hybrid Gated-DeltaNet) (Section 5.1). Target precision: quantization is not stated; Appendix C (summary only) says bf16. Hardware: one RTX PRO 6000 GPU, batch size 1, Hugging Face Transformers for Table 1, SGLang 0.5.22 for Table 2 (Sections 5.1 and 5.3). Baselines: EAGLE-3, DFlash chain, DFlash 2, DDTree, D-PACE, DARTree, JetSpec (Section 5.1). Headline: 'the three-epoch MFD is 4.8-7.4% faster than the strongest baseline at T=0 and 5.7-7.6% at T=1', where the strongest baseline is usually D-PACE+DDTree (Section 5.2). The abstract says 5-8% and 9-16% over DARTree on Qwen3-4B and Qwen3-8B. The abstract's 'up to 7.8x' is the 1.42M-prompt Qwen3.5-4B run (Table 1, bottom block). (Section 5.1; Section 5.2; Section 5.3; Table 1; Abstract)
 
 ## What it means for us
 
-Not assessed yet.
+The method adds no second model and no extra target pass: one target pass per round verifies one tree of B nodes, with acceptance by following the target's own tokens (lossless per the paper). The change is in the drafter: K=8 mode blocks drafted in one pass, which the paper reports costs about 0.6 ms per round eager and 0.2 ms in SGLang on its own GPU, and the tree is built on the host. The paper does not test quantized targets or 4-bit precision; its targets are bf16, and its verification-cost numbers come from one GPU at batch size 1, so they do not show how cost behaves on the group's hardware.
+
+For card H39: all candidates come from one drafter with several modes, not from a second model. It is a way to widen the drafter's own list, which the tree picker found is the limit once picking is good.
 
 ## Source log
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2611.13017 (lab/fetch.py); nothing was read.
+- 2026-12-11: full text read at https://arxiv.org/html/2611.13017v1 (full text, HTML; read in three WebFetch windows: offsets 0, 39956 and 139956; the middle stretch was partly summarized, see coverage); a second reader confirmed 13 of 14 numbers; sections seen: Verbatim text seen, in order: Abstract; 1 Introduction; 2 Related Work; 3 Why One-Pass Drafters Need Multiple Futures (3.1 to 3.4, with Propositions 1-4 and Lemma 1); 4 Multi-Future Drafting (4.1, 4.2, 4.3); 5 Experiments (5.1 Setup, 5.2 Main results with Table 1, 5.3 In a serving engine with Table 2); 6 Analysis (6.1 with Figure 3, 6.2 with Table 3, 6.3, 6.4 with Table 4, 6.5); 7 Conclusion; Impact Statement; References (verbatim only up to Li et al., 2024a); Appendix D Tables 6-10 (text and tables); Appendix E Tables 11-14 and the start of Table 15. Cut: the page text stops inside the Table 15 block (Qwen3-8B T=0 header), and about the last 25,000 characters were not read. Not read verbatim: the reference list after Li et al. 2024a and Appendices A, B, C, F, G, H, I and J. Where I give their content (Appendix C timings and kernel cost, Appendix C lossless wording, the Appendix B and F/I pointers) it comes from a model-extracted summary of those stretches, not from the page text. Section 7 and the limitation sentences I quote were read verbatim. No instructions addressed to the reader were found on the page. The repo-claims list in the task was empty.
+- 2026-12-11: arXiv returned this title for 2611.13017 (lab/fetch.py); nothing was read.

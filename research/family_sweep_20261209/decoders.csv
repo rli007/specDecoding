@@ -1,0 +1,17 @@
+array,gbps,method,choice,rows,tokens_per_round,verify_ms,draft_ms,round_ms,speedup,tokens_per_s,tokens_per_s_per_1000_multipliers,verify_price
+32x32,16.0,DFlash + DDTree,24 rows,24,4.4247,323.2023,62.4004,385.6028,3.3395,11.4748,11.2058,compiled
+32x32,16.0,EAGLE-3 greedy,24 rows,24,4.2834,323.2023,86.9275,410.1298,3.0396,10.444,10.1992,compiled
+32x32,16.0,DFlash + DDTree,best of 24 to 64 rows,24,4.4247,323.2023,62.4004,385.6028,3.3395,11.4748,11.2058,compiled
+32x32,16.0,EAGLE-3 greedy,best of 24 to 64 rows,30,4.3975,332.4529,86.9275,419.3803,3.0517,10.4857,10.2399,interpolated 24-32 rows
+64x64,32.0,DFlash + DDTree,24 rows,24,4.4247,163.3162,31.482,194.7982,3.3621,22.7143,5.5455,compiled
+64x64,32.0,EAGLE-3 greedy,24 rows,24,4.2834,163.3162,43.8736,207.1898,3.06,20.6738,5.0473,compiled
+64x64,32.0,DFlash + DDTree,best of 24 to 64 rows,24,4.4247,163.3162,31.482,194.7982,3.3621,22.7143,5.5455,compiled
+64x64,32.0,EAGLE-3 greedy,best of 24 to 64 rows,30,4.3975,168.1201,43.8736,211.9937,3.0704,20.7435,5.0643,interpolated 24-32 rows
+128x128,64.0,DFlash + DDTree,24 rows,24,4.4247,91.3108,17.8423,109.1531,3.2733,40.5366,2.4742,compiled
+128x128,64.0,EAGLE-3 greedy,24 rows,24,4.2834,91.3108,24.5568,115.8676,2.9852,36.9681,2.2564,compiled
+128x128,64.0,DFlash + DDTree,best of 24 to 64 rows,24,4.4247,91.3108,17.8423,109.1531,3.2733,40.5366,2.4742,compiled
+128x128,64.0,EAGLE-3 greedy,best of 24 to 64 rows,24,4.2834,91.3108,24.5568,115.8676,2.9852,36.9681,2.2564,compiled
+64x64,64.0,DFlash + DDTree,24 rows,24,4.4247,139.9726,27.8689,167.8416,2.0461,26.3624,6.4361,compiled
+64x64,64.0,EAGLE-3 greedy,24 rows,24,4.2834,139.9726,38.2869,178.2595,1.865,24.029,5.8665,compiled
+64x64,64.0,DFlash + DDTree,best of 24 to 64 rows,32,4.499,142.6319,27.8689,170.5008,2.048,26.387,6.4421,compiled
+64x64,64.0,EAGLE-3 greedy,best of 24 to 64 rows,64,5.0494,153.4803,51.5429,205.0232,1.9115,24.6284,6.0128,compiled

@@ -5,13 +5,12 @@ authors: Guang Huang, Zeyi Wen
 year: 2026
 id: arXiv:2603.01399
 url: https://arxiv.org/abs/2603.01399
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: verification, quantization
 one_line: Quasar quantizes only the verification step of self-speculative decoding to cut memory traffic and raise throughput, without training.
 ---
-
 
 ## What it does
 
@@ -91,3 +90,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2603.01399 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2603.01399v1; a second reader confirmed 10 of 11 numbers; sections seen: Read verbatim from the HTML full text, in order: Abstract; 1 Introduction (Contributions.); 2 Related Work (2.1; 2.2 with Retrieval and Pattern Matching, Parallel Fixed-Point Iteration, Auxiliary Verification Structures, The Verification Bottleneck; 2.3 with Differentiation from Our Work); 3 Methodology (3.1 Preliminaries with Drafting and Verification; 3.2 W8A8 Verification via Enhanced SmoothQuant with Smoothing Transformation and Quantized Inference; 3.3 Execution Pipeline with Offline Weight Preparation, Online Activation Smoothing and Quantization, INT8 Gemm and Dequantization, Lossless Rejection Sampling; 3.4 Theoretical Speedup Analysis); Table 1; 4 Experiments (RQ list; 4.1 Models and Datasets, Baselines, Implementation Details; 4.2 End-to-End Speedup, Impact on Acceptance Length); 4.3 with Table 2; Table 3; 4.4 (RQ3) cut off mid-sentence ("...on the HumanEval benc"). The verbatim text stops there, at about 39,956 of 70,341 characters. Everything after that point (rest of 4.4, 4.5 Accuracy RQ4 with its two subsections, 5 Discussion, 6 Conclusion, references) was seen only through a model-extracted summary, and I have not used any number from that summary in the numbers list. Note: the summary says the page starts mid-4.4 and lacks the abstract, method and setup; that is wrong, since I read those sections verbatim. No second fetch was made. The GitHub code link in the abstract was not fetched because it was not one of the allowed URLs.
+- 2026-12-11: arXiv returned this title for 2603.01399 (lab/fetch.py); nothing was read.

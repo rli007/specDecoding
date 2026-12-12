@@ -5,13 +5,12 @@ authors: Xinrui Chen, Haoli Bai, Tao Yuan et al.
 year: 2025
 id: arXiv:2505.24680
 url: https://arxiv.org/abs/2505.24680
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: verification, acceptance
 one_line: LinearPatch is a lightweight matrix-multiply patch that aligns activation statistics at the interface of a pruned layer to recover performance in layer-pruned LLMs.
 ---
-
 
 ## What it does
 
@@ -83,3 +82,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2505.24680 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2505.24680v2 (full text, read in three WebFetch calls at offsets 0, 39956 and 79912; no other URL fetched); a second reader confirmed 13 of 13 numbers; sections seen: Read in full as HTML text: Abstract; 1 Introduction; 2 Related Work (Weight Pruning, Layer Pruning); 3 Method (3.1 Preliminaries with Pruning Metrics and Layer Pruning; 3.2 Channel Magnitude Alignment with Layer-wise Channel Mismatch and Quantitative Evaluation; 3.3 Token Magnitude Smoothing with Token-wise Scaling Mismatch and Hadamard Transformation; 3.4 LinearPatch with Memory-Efficient Offline Knowledge Distillation); 4 Experiments (4.1 Setup: Models and Baselines, Evaluation; 4.2 Implementation Details: Calibration and Fine-tuning, Resource Consumption, Pruning Configurations; Tables 1 to 6; 4.3 Main Results: 4.3.1 training-free QA and PPL, 4.3.2 post-training QA and PPL; 4.4 Discussions: Tunable Parameters and Loss Functions, The Ingredients of LinearPatch, Online Inference Overhead, Offline Storage Overhead); 5 Conclusion; 6 Limitation and Broader Impact; 7 Acknowledgment; References; NeurIPS checklist; Appendix A (Tables 7-8), B, C (Table 9), D (Table 10), E (Table 11), F (Table 12), G (one equation and a short stub), H (H.1-H.3, Tables 13-15), I (I.1 Table 16, I.2 Table 17), J (Figure 4 caption). Figures 1-4 are images and were not seen. The page was not cut off across the three reads. Two reporting issues on the page: the abstract says LinearPatch beats the previous state of the art 'by 4%', while Table 1 gives 94.15 vs 90.84 (3.31 points); and Section 4.3.1 quotes LLaMA-2-13B PPL values (18.10, 35.06, 36.61) that do not appear in Table 2, which covers only LLaMA-2-7B and LLaMA-3-8B at 7/32.
+- 2026-12-11: arXiv returned this title for 2505.24680 (lab/fetch.py); nothing was read.

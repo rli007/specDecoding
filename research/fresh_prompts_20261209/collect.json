@@ -1,0 +1,43 @@
+{
+ "stage": "fresh_sphinx_topk_20261209",
+ "data_stage": "fresh_data_sphinx_20261209",
+ "prompts": 160,
+ "positions": 22401,
+ "gpu": "NVIDIA A100 80GB PCIe",
+ "tool_seconds": 2588.9,
+ "target_top_32_saved": true,
+ "by_source_and_half": {
+  "svamp, open": {
+   "prompts": 14,
+   "tokens": 1417
+  },
+  "cnn_dailymail, open": {
+   "prompts": 15,
+   "tokens": 1673
+  },
+  "vicuna_bench, locked": {
+   "prompts": 38,
+   "tokens": 6080
+  },
+  "svamp, locked": {
+   "prompts": 14,
+   "tokens": 1285
+  },
+  "humaneval, open": {
+   "prompts": 14,
+   "tokens": 2240
+  },
+  "vicuna_bench, open": {
+   "prompts": 37,
+   "tokens": 5844
+  },
+  "humaneval, locked": {
+   "prompts": 14,
+   "tokens": 2234
+  },
+  "cnn_dailymail, locked": {
+   "prompts": 14,
+   "tokens": 1628
+  }
+ }
+}

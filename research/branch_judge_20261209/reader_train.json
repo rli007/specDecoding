@@ -1,0 +1,36 @@
+{
+ "answers_held_out": 300,
+ "epochs": [
+  {
+   "epoch": 1,
+   "held_out_nll": 5.1703,
+   "held_out_top1_pct": 23.75
+  },
+  {
+   "epoch": 2,
+   "held_out_nll": 5.0057,
+   "held_out_top1_pct": 25.27
+  },
+  {
+   "epoch": 3,
+   "held_out_nll": 4.9202,
+   "held_out_top1_pct": 25.95
+  },
+  {
+   "epoch": 4,
+   "held_out_nll": 4.9417,
+   "held_out_top1_pct": 26.27
+  },
+  {
+   "epoch": 5,
+   "held_out_nll": 4.9313,
+   "held_out_top1_pct": 26.45
+  }
+ ],
+ "best_held_out_nll": 4.9202,
+ "word_pair_counts_held_out_nll": 4.9962,
+ "numbers_in_the_net": 82240,
+ "numbers_per_word": 129,
+ "words_used": 49478,
+ "seconds": 308
+}

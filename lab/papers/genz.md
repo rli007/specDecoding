@@ -5,13 +5,12 @@ authors: Abhimanyu Bambhaniya, Ritik Raj, Geonhwa Jeong et al.
 year: 2024
 id: arXiv:2406.01698
 url: https://arxiv.org/abs/2406.01698
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: hardware, tooling
 one_line: Introduces GenZ, an analytical tool for projecting LLM inference performance across model architectures, serving optimizations and hardware platform parameters.
 ---
-
 
 ## What it does
 
@@ -51,3 +50,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2406.01698 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2406.01698 (lab/fetch.py); nothing was read.

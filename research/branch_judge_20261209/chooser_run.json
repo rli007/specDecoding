@@ -1,0 +1,119 @@
+{
+ "b16": {
+  "bits": 16,
+  "layers": 16,
+  "memory": 0,
+  "checked": 2999,
+  "same_top": 2986,
+  "largest_gap": 0.06953567266464233,
+  "seconds": 51.0
+ },
+ "b4": {
+  "bits": 4,
+  "layers": 16,
+  "memory": 0,
+  "checked": 2999,
+  "same_top": 2988,
+  "largest_gap": 0.05858081579208374,
+  "seconds": 53.0
+ },
+ "b3": {
+  "bits": 3,
+  "layers": 16,
+  "memory": 0,
+  "checked": 2999,
+  "same_top": 2959,
+  "largest_gap": 0.14689341187477112,
+  "seconds": 53.2
+ },
+ "b2": {
+  "bits": 2,
+  "layers": 16,
+  "memory": 0,
+  "checked": 2999,
+  "same_top": 2944,
+  "largest_gap": 0.03598833084106445,
+  "seconds": 52.9
+ },
+ "b4_m128": {
+  "bits": 4,
+  "layers": 16,
+  "memory": 128,
+  "checked": 2999,
+  "same_top": 2982,
+  "largest_gap": 0.06210970878601074,
+  "seconds": 53.4
+ },
+ "b4_m64": {
+  "bits": 4,
+  "layers": 16,
+  "memory": 64,
+  "checked": 2999,
+  "same_top": 2977,
+  "largest_gap": 0.09887689352035522,
+  "seconds": 53.8
+ },
+ "b4_m32": {
+  "bits": 4,
+  "layers": 16,
+  "memory": 32,
+  "checked": 2999,
+  "same_top": 2975,
+  "largest_gap": 0.05661705136299133,
+  "seconds": 53.6
+ },
+ "b4_l14": {
+  "bits": 4,
+  "layers": 14,
+  "memory": 0,
+  "checked": 2999,
+  "same_top": 2967,
+  "largest_gap": 0.08622422814369202,
+  "seconds": 49.3
+ },
+ "b4_l12": {
+  "bits": 4,
+  "layers": 12,
+  "memory": 0,
+  "checked": 2999,
+  "same_top": 2927,
+  "largest_gap": 0.06089666485786438,
+  "seconds": 44.8
+ },
+ "b4_l8": {
+  "bits": 4,
+  "layers": 8,
+  "memory": 0,
+  "checked": 2999,
+  "same_top": 2905,
+  "largest_gap": 0.0858808159828186,
+  "seconds": 36.2
+ },
+ "b3_m64": {
+  "bits": 3,
+  "layers": 16,
+  "memory": 64,
+  "checked": 2999,
+  "same_top": 2956,
+  "largest_gap": 0.09710292518138885,
+  "seconds": 53.6
+ },
+ "b3_m32": {
+  "bits": 3,
+  "layers": 16,
+  "memory": 32,
+  "checked": 2999,
+  "same_top": 2940,
+  "largest_gap": 0.10310372710227966,
+  "seconds": 53.5
+ },
+ "b3_l14_m64": {
+  "bits": 3,
+  "layers": 14,
+  "memory": 64,
+  "checked": 2999,
+  "same_top": 2936,
+  "largest_gap": 0.1182059645652771,
+  "seconds": 49.3
+ }
+}

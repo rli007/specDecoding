@@ -1,0 +1,17 @@
+{
+  "basis": "NF4, 32 GB/s",
+  "rows": 24,
+  "baseline_tokens_per_round": 4.4247,
+  "baseline_round_ms": 194.798201,
+  "baseline_tokens_per_s": 22.71427547731819,
+  "draft_ms": 31.482011,
+  "layer_ms": 4.826179,
+  "attention_only_layer_ms": 1.79616,
+  "half_width_ffn_layer_ms": 3.343543,
+  "ffn_ms_per_layer": 3.030019,
+  "ffn_ms_per_round": 96.960608,
+  "ffn_share_of_round_pct": 49.774899101865934,
+  "attention_side_ms_per_round": 57.47712,
+  "head_and_rest_ms": 8.878462,
+  "half_width_ffn_cost_ratio": 0.5106842564353558
+}

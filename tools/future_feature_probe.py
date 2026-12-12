@@ -275,6 +275,8 @@ def topk_lists(records, target, draft, horizons, k, parts=None):
         features = rec['features'].to(target.device)
         entry = {'question_id':rec['question_id'], 'split':rec['split'], 'category':rec['category'],
                  'tokens':rec['tokens']}
+        if 'target_topk' in rec:
+            entry['target_topk'] = rec['target_topk']
         for h in horizons:
             ids, logprobs, best = [], [], []
             for offset in range(len(rec['tokens'])):
@@ -343,7 +345,7 @@ def prompt_ids(tokenizer, question, prompt_format, template_kwargs=None):
 
 
 def prepare(target, draft, tokenizer, prompts, directory, max_tokens, limit, quantize='none',
-            prompt_format='user_only', question_ids=None, spec=LLAMA):
+            prompt_format='user_only', question_ids=None, spec=LLAMA, target_topk=0):
     directory.mkdir(parents=True, exist_ok=True)
     manifest = {'target': spec.target, 'target_revision': target.config._commit_hash, 'draft': spec.dflash,
                 'draft_revision': spec.dflash_revision, 'max_tokens': max_tokens, 'limit': limit,
@@ -356,6 +358,8 @@ def prepare(target, draft, tokenizer, prompts, directory, max_tokens, limit, qua
         manifest['question_ids'] = sorted(question_ids)
     if spec.template_kwargs:
         manifest['template_kwargs'] = spec.template_kwargs
+    if target_topk:
+        manifest['target_topk'] = target_topk   # the target's own top tokens and log chances, beside each reference token
     if (directory/'manifest.json').exists():
         old = json.loads((directory/'manifest.json').read_text())
         if any(old.get(k) != manifest[k] for k in manifest if k != 'records'):
@@ -369,7 +373,7 @@ def prepare(target, draft, tokenizer, prompts, directory, max_tokens, limit, qua
             ids = prompt_ids(tokenizer, item['turns'][0], prompt_format, spec.template_kwargs).to(target.device)
             if ids.shape[1] > 1024:
                 raise ValueError('Unexpected long prompt; do not silently truncate it')
-            tokens, parts, cache = [], [], None
+            tokens, parts, cache, own = [], [], None, []
             incoming = ids
             with torch.no_grad():
                 for _ in range(max_tokens):
@@ -378,12 +382,17 @@ def prepare(target, draft, tokenizer, prompts, directory, max_tokens, limit, qua
                     parts.append(torch.cat([out.hidden_states[i+1] for i in draft.target_layer_ids], -1).cpu())
                     cache = out.past_key_values
                     incoming = out.logits[:, -1:].argmax(-1)
+                    if target_topk:   # from the very logits that chose the token, so rank 0 is the reference token
+                        i, v, _ = topk_with_argmax_first(out.logits[0, -1:], target_topk)
+                        own.append((i.int().cpu(), v.half().cpu()))
                     token = int(incoming.item())
                     tokens.append(token)
                     if token in spec.stop_ids:
                         break
             record = {'question_id':qid, 'split':split(qid), 'category':item['category'],
                       'prompt_ids':ids[0].tolist(), 'tokens':tokens, 'features':torch.cat(parts, 1)}
+            if target_topk:
+                record['target_topk'] = {'ids':torch.cat([i for i, _ in own]), 'logprobs':torch.cat([v for _, v in own])}
             torch.save(record, path)
             del cache, out, parts
         record = torch.load(path, weights_only=True)
@@ -658,6 +667,8 @@ def main():
     parser.add_argument('--prompt-format',choices=('user_only','system'),default='user_only',
                         help="system = EAGLE's default template (system: 'You are a helpful assistant.')")
     parser.add_argument('--question-ids',default='',help='comma list; overrides --limit for prepare')
+    parser.add_argument('--target-topk',type=int,default=0,
+                        help='prepare_topk: also save the target\'s own top tokens and log chances at every reference position')
     parser.add_argument('--target',choices=sorted(TARGETS),default=DEFAULT,
                         help='target + DFlash drafter pair from tools/sd_targets.py')
     args = parser.parse_args()
@@ -701,7 +712,7 @@ def main():
         if args.phase == 'prepare_topk':
             prepare(target,draft,tokenizer,args.prompts,args.data,args.max_tokens,args.limit,args.quantize,
                     args.prompt_format,{int(q) for q in args.question_ids.split(',')} if args.question_ids else None,
-                    spec=spec)
+                    spec=spec, target_topk=args.target_topk)
         records = load_records(args.data)
         records = records if args.question_ids else records[:args.limit]
         horizons = [int(h) for h in args.topk_horizons.split(',')]

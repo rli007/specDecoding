@@ -1,0 +1,7 @@
+{
+ "stops": 2575,
+ "stops_with_wrong_child_pct": 57.55,
+ "stops_with_matching_tail_pct": 11.81,
+ "loose_prompts": 32,
+ "rows_24_to_64_cost_pct": 17.78
+}

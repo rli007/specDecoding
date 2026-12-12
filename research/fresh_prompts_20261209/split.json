@@ -1,0 +1,1696 @@
+{
+ "card": "H02",
+ "made": "2026-12-09",
+ "seed": 20261209,
+ "max_tokens": 160,
+ "prompt_format": "user_only",
+ "halves": {
+  "open": {
+   "prompts": 80,
+   "vicuna_bench": 37,
+   "humaneval": 14,
+   "svamp": 14,
+   "cnn_dailymail": 15
+  },
+  "locked": {
+   "prompts": 80,
+   "vicuna_bench": 38,
+   "humaneval": 14,
+   "svamp": 14,
+   "cnn_dailymail": 14
+  }
+ },
+ "total": 160,
+ "not_from": "MT-Bench question ids 81 to 160; UltraChat, GSM8K train and CodeAlpaca (the word-pair table)",
+ "sources": {
+  "vicuna_bench": {
+   "file": "vicuna_bench_question.jsonl",
+   "from": "FastChat, fastchat/llm_judge/data/vicuna_bench/question.jsonl (Apache-2.0)",
+   "sha256": "c248c5c98ba45bb0c2aadae2f270e643bd32679c6c306a3b2a503ac4254cdaa5",
+   "rows": 80,
+   "take": 75,
+   "dropped": {
+    "61": "near MT-Bench 2nd turns: a program that reads text files and counts words",
+    "64": "near MT-Bench: nth Fibonacci number program",
+    "67": "the same question as an MT-Bench first turn (common elements of two arrays)",
+    "68": "the same template as an MT-Bench question (find f(2) for a cubic)",
+    "77": "the same question as an MT-Bench first turn (travel blog post about Hawaii)"
+   },
+   "similarity_over_0.6_to_an_mt_bench_turn": {
+    "5": 0.62,
+    "6": 0.61,
+    "61": 0.61,
+    "64": 0.8,
+    "67": 1.0,
+    "68": 0.92,
+    "77": 1.0
+   },
+   "kept_after_reading": "ids 5 and 6 share only an opening phrase with an MT-Bench turn"
+  },
+  "humaneval": {
+   "dataset": "openai/openai_humaneval",
+   "config": "openai_humaneval",
+   "split": "test",
+   "rows": 164,
+   "take": 28,
+   "revision": "7dce6050a7d6d172f3cc5c32aa97f52fa1a2e544",
+   "category": "coding",
+   "prompt": "Complete the following Python function.\n\n{prompt}",
+   "check": "the dataset's `test` and `entry_point`"
+  },
+  "svamp": {
+   "dataset": "ChilleD/SVAMP",
+   "config": "default",
+   "split": "test",
+   "rows": 300,
+   "take": 28,
+   "revision": "5e0bf1e5e7c0e9c4bc39180d224f41f3f801b7ef",
+   "category": "math",
+   "prompt": "{Body} {Question}",
+   "check": "the dataset's `Answer`"
+  },
+  "cnn_dailymail": {
+   "dataset": "abisee/cnn_dailymail",
+   "config": "3.0.0",
+   "split": "test",
+   "rows": 11490,
+   "take": 29,
+   "revision": "96df5e686bee6baa90b8bee7c28b81fa3fa6223d",
+   "category": "summary",
+   "prompt": "Summarize the following news article in three sentences.\n\n{article}",
+   "filter": "article of 150 to 450 words; candidates are tried in the listed order until `take` pass",
+   "min_words": 150,
+   "max_words": 450,
+   "candidates": 400,
+   "candidate_rows": [
+    8641,
+    8614,
+    189,
+    3344,
+    9770,
+    4235,
+    10691,
+    10237,
+    347,
+    2072,
+    320,
+    8463,
+    1050,
+    10847,
+    10535,
+    2657,
+    5508,
+    1198,
+    5419,
+    4546,
+    1379,
+    9965,
+    6584,
+    1555,
+    10683,
+    10958,
+    3290,
+    9083,
+    2184,
+    8761,
+    2393,
+    10766,
+    8233,
+    1339,
+    10931,
+    10947,
+    8825,
+    10390,
+    10915,
+    4180,
+    1679,
+    4107,
+    1470,
+    2409,
+    9682,
+    5651,
+    2086,
+    10193,
+    146,
+    4777,
+    1786,
+    5144,
+    6188,
+    3532,
+    9265,
+    8740,
+    10178,
+    5917,
+    11237,
+    10106,
+    4781,
+    2954,
+    9346,
+    4608,
+    4373,
+    10487,
+    10855,
+    10151,
+    6770,
+    3984,
+    9952,
+    9008,
+    1259,
+    1431,
+    11313,
+    4809,
+    3709,
+    2533,
+    8278,
+    10349,
+    8322,
+    9802,
+    7942,
+    2622,
+    6501,
+    4934,
+    771,
+    4016,
+    6813,
+    102,
+    9541,
+    9290,
+    6176,
+    1082,
+    10425,
+    675,
+    8729,
+    965,
+    9150,
+    11028,
+    42,
+    1148,
+    11086,
+    3611,
+    4798,
+    3007,
+    7988,
+    7320,
+    9815,
+    180,
+    11470,
+    11198,
+    2113,
+    9734,
+    4115,
+    6782,
+    6091,
+    6882,
+    5416,
+    372,
+    4266,
+    374,
+    3105,
+    11143,
+    9748,
+    5197,
+    242,
+    748,
+    1072,
+    3476,
+    8007,
+    6937,
+    9393,
+    4125,
+    9837,
+    5251,
+    2553,
+    5087,
+    6209,
+    1131,
+    2359,
+    9654,
+    2066,
+    9532,
+    3131,
+    1828,
+    2798,
+    9652,
+    989,
+    4675,
+    6609,
+    10832,
+    11130,
+    11077,
+    11125,
+    2455,
+    4339,
+    10923,
+    10905,
+    10205,
+    7042,
+    5596,
+    997,
+    11451,
+    10662,
+    6803,
+    9909,
+    9630,
+    3891,
+    2137,
+    3959,
+    1374,
+    6030,
+    10736,
+    614,
+    8286,
+    4641,
+    9576,
+    2785,
+    3933,
+    4386,
+    5861,
+    222,
+    3739,
+    4021,
+    6605,
+    9253,
+    4966,
+    2384,
+    7246,
+    5605,
+    9319,
+    8579,
+    3756,
+    7435,
+    7654,
+    1151,
+    10410,
+    8436,
+    10327,
+    6806,
+    10695,
+    2563,
+    6067,
+    1188,
+    6396,
+    6629,
+    11350,
+    2685,
+    8602,
+    5727,
+    4020,
+    9314,
+    4312,
+    10543,
+    8375,
+    8369,
+    4182,
+    5341,
+    3210,
+    4673,
+    2178,
+    8209,
+    6135,
+    4851,
+    6347,
+    6925,
+    10005,
+    4015,
+    683,
+    1812,
+    2552,
+    1675,
+    10827,
+    2270,
+    9417,
+    7530,
+    3718,
+    2927,
+    6713,
+    8418,
+    1075,
+    8403,
+    1150,
+    9551,
+    2023,
+    7696,
+    8918,
+    10056,
+    737,
+    2796,
+    4492,
+    1479,
+    7094,
+    4594,
+    1146,
+    5724,
+    2734,
+    3652,
+    8670,
+    47,
+    10754,
+    1415,
+    5603,
+    9478,
+    10312,
+    5918,
+    8458,
+    217,
+    6969,
+    8062,
+    8986,
+    7513,
+    326,
+    1894,
+    9017,
+    2230,
+    2165,
+    1823,
+    1849,
+    8429,
+    4041,
+    6351,
+    9602,
+    3700,
+    5658,
+    3351,
+    8377,
+    3645,
+    7978,
+    7559,
+    10124,
+    7464,
+    2052,
+    7640,
+    3165,
+    1195,
+    3232,
+    8619,
+    6461,
+    6552,
+    2312,
+    3724,
+    6400,
+    10062,
+    6934,
+    7935,
+    4974,
+    10760,
+    2374,
+    2511,
+    5608,
+    7861,
+    4121,
+    1289,
+    4956,
+    2893,
+    10229,
+    3434,
+    8794,
+    944,
+    980,
+    5590,
+    2932,
+    723,
+    5838,
+    3647,
+    319,
+    494,
+    2603,
+    5595,
+    8120,
+    5915,
+    453,
+    11128,
+    485,
+    8467,
+    8680,
+    4144,
+    9157,
+    9109,
+    3972,
+    8399,
+    3568,
+    1765,
+    10148,
+    2772,
+    8618,
+    1923,
+    6437,
+    753,
+    7120,
+    5480,
+    1227,
+    7678,
+    6019,
+    2033,
+    226,
+    5904,
+    9537,
+    5744,
+    7339,
+    11218,
+    1783,
+    5376,
+    3014,
+    2627,
+    10578,
+    8231,
+    10585,
+    2586,
+    10657,
+    4805,
+    2746,
+    1801,
+    5331,
+    7577,
+    7400,
+    3552,
+    3754,
+    9628,
+    7137,
+    9951,
+    6221,
+    1634,
+    5147,
+    1878,
+    8773,
+    7152,
+    2902,
+    7726,
+    10733,
+    9650,
+    6336,
+    3485,
+    2619,
+    8328,
+    6708,
+    3024,
+    6487
+   ]
+  }
+ },
+ "prompts": [
+  {
+   "source": "svamp",
+   "row": 18,
+   "slot": 25,
+   "category": "math",
+   "half": "open",
+   "question_id": 201
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 22,
+   "category": "summary",
+   "half": "open",
+   "question_id": 202
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 23,
+   "category": "roleplay",
+   "half": "locked",
+   "question_id": 203
+  },
+  {
+   "source": "svamp",
+   "row": 6,
+   "slot": 0,
+   "category": "math",
+   "half": "locked",
+   "question_id": 204
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 29,
+   "category": "roleplay",
+   "half": "locked",
+   "question_id": 205
+  },
+  {
+   "source": "svamp",
+   "row": 120,
+   "slot": 5,
+   "category": "math",
+   "half": "open",
+   "question_id": 206
+  },
+  {
+   "source": "humaneval",
+   "row": 38,
+   "slot": 3,
+   "category": "coding",
+   "half": "open",
+   "question_id": 207
+  },
+  {
+   "source": "humaneval",
+   "row": 8,
+   "slot": 1,
+   "category": "coding",
+   "half": "open",
+   "question_id": 208
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 5,
+   "category": "generic",
+   "half": "locked",
+   "question_id": 209
+  },
+  {
+   "source": "humaneval",
+   "row": 19,
+   "slot": 25,
+   "category": "coding",
+   "half": "open",
+   "question_id": 210
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 26,
+   "category": "summary",
+   "half": "open",
+   "question_id": 211
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 24,
+   "category": "roleplay",
+   "half": "open",
+   "question_id": 212
+  },
+  {
+   "source": "humaneval",
+   "row": 45,
+   "slot": 19,
+   "category": "coding",
+   "half": "open",
+   "question_id": 213
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 52,
+   "category": "counterfactual",
+   "half": "locked",
+   "question_id": 214
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 80,
+   "category": "writing",
+   "half": "locked",
+   "question_id": 215
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 73,
+   "category": "writing",
+   "half": "locked",
+   "question_id": 216
+  },
+  {
+   "source": "svamp",
+   "row": 211,
+   "slot": 2,
+   "category": "math",
+   "half": "locked",
+   "question_id": 217
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 0,
+   "category": "summary",
+   "half": "open",
+   "question_id": 218
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 40,
+   "category": "common-sense",
+   "half": "locked",
+   "question_id": 219
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 57,
+   "category": "counterfactual",
+   "half": "locked",
+   "question_id": 220
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 10,
+   "category": "generic",
+   "half": "open",
+   "question_id": 221
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 18,
+   "category": "summary",
+   "half": "open",
+   "question_id": 222
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 24,
+   "category": "summary",
+   "half": "open",
+   "question_id": 223
+  },
+  {
+   "source": "humaneval",
+   "row": 145,
+   "slot": 20,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 224
+  },
+  {
+   "source": "humaneval",
+   "row": 73,
+   "slot": 10,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 225
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 38,
+   "category": "common-sense",
+   "half": "open",
+   "question_id": 226
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 6,
+   "category": "generic",
+   "half": "locked",
+   "question_id": 227
+  },
+  {
+   "source": "humaneval",
+   "row": 115,
+   "slot": 24,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 228
+  },
+  {
+   "source": "svamp",
+   "row": 227,
+   "slot": 7,
+   "category": "math",
+   "half": "open",
+   "question_id": 229
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 35,
+   "category": "common-sense",
+   "half": "locked",
+   "question_id": 230
+  },
+  {
+   "source": "humaneval",
+   "row": 11,
+   "slot": 21,
+   "category": "coding",
+   "half": "open",
+   "question_id": 231
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 75,
+   "category": "writing",
+   "half": "open",
+   "question_id": 232
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 26,
+   "category": "roleplay",
+   "half": "open",
+   "question_id": 233
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 71,
+   "category": "writing",
+   "half": "open",
+   "question_id": 234
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 14,
+   "category": "knowledge",
+   "half": "locked",
+   "question_id": 235
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 12,
+   "category": "knowledge",
+   "half": "open",
+   "question_id": 236
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 22,
+   "category": "roleplay",
+   "half": "open",
+   "question_id": 237
+  },
+  {
+   "source": "humaneval",
+   "row": 135,
+   "slot": 15,
+   "category": "coding",
+   "half": "open",
+   "question_id": 238
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 11,
+   "category": "knowledge",
+   "half": "locked",
+   "question_id": 239
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 60,
+   "category": "counterfactual",
+   "half": "locked",
+   "question_id": 240
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 1,
+   "category": "generic",
+   "half": "locked",
+   "question_id": 241
+  },
+  {
+   "source": "svamp",
+   "row": 239,
+   "slot": 19,
+   "category": "math",
+   "half": "open",
+   "question_id": 242
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 70,
+   "category": "math",
+   "half": "open",
+   "question_id": 243
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 45,
+   "category": "fermi",
+   "half": "locked",
+   "question_id": 244
+  },
+  {
+   "source": "humaneval",
+   "row": 120,
+   "slot": 18,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 245
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 58,
+   "category": "counterfactual",
+   "half": "locked",
+   "question_id": 246
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 16,
+   "category": "knowledge",
+   "half": "locked",
+   "question_id": 247
+  },
+  {
+   "source": "humaneval",
+   "row": 127,
+   "slot": 7,
+   "category": "coding",
+   "half": "open",
+   "question_id": 248
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 5,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 249
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 34,
+   "category": "common-sense",
+   "half": "locked",
+   "question_id": 250
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 74,
+   "category": "writing",
+   "half": "open",
+   "question_id": 251
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 2,
+   "category": "generic",
+   "half": "locked",
+   "question_id": 252
+  },
+  {
+   "source": "svamp",
+   "row": 140,
+   "slot": 11,
+   "category": "math",
+   "half": "open",
+   "question_id": 253
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 7,
+   "category": "generic",
+   "half": "open",
+   "question_id": 254
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 72,
+   "category": "writing",
+   "half": "open",
+   "question_id": 255
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 9,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 256
+  },
+  {
+   "source": "svamp",
+   "row": 64,
+   "slot": 24,
+   "category": "math",
+   "half": "locked",
+   "question_id": 257
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 10,
+   "category": "summary",
+   "half": "open",
+   "question_id": 258
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 53,
+   "category": "counterfactual",
+   "half": "open",
+   "question_id": 259
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 20,
+   "category": "summary",
+   "half": "open",
+   "question_id": 260
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 15,
+   "category": "knowledge",
+   "half": "open",
+   "question_id": 261
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 23,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 262
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 25,
+   "category": "roleplay",
+   "half": "locked",
+   "question_id": 263
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 65,
+   "category": "coding",
+   "half": "open",
+   "question_id": 264
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 6,
+   "category": "summary",
+   "half": "open",
+   "question_id": 265
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 13,
+   "category": "knowledge",
+   "half": "open",
+   "question_id": 266
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 62,
+   "category": "coding",
+   "half": "open",
+   "question_id": 267
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 11,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 268
+  },
+  {
+   "source": "svamp",
+   "row": 183,
+   "slot": 3,
+   "category": "math",
+   "half": "open",
+   "question_id": 269
+  },
+  {
+   "source": "humaneval",
+   "row": 60,
+   "slot": 14,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 270
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 12,
+   "category": "summary",
+   "half": "open",
+   "question_id": 271
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 32,
+   "category": "common-sense",
+   "half": "open",
+   "question_id": 272
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 31,
+   "category": "common-sense",
+   "half": "open",
+   "question_id": 273
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 19,
+   "category": "knowledge",
+   "half": "open",
+   "question_id": 274
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 3,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 275
+  },
+  {
+   "source": "svamp",
+   "row": 61,
+   "slot": 13,
+   "category": "math",
+   "half": "open",
+   "question_id": 276
+  },
+  {
+   "source": "svamp",
+   "row": 49,
+   "slot": 8,
+   "category": "math",
+   "half": "locked",
+   "question_id": 277
+  },
+  {
+   "source": "humaneval",
+   "row": 50,
+   "slot": 2,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 278
+  },
+  {
+   "source": "svamp",
+   "row": 106,
+   "slot": 20,
+   "category": "math",
+   "half": "locked",
+   "question_id": 279
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 13,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 280
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 43,
+   "category": "fermi",
+   "half": "open",
+   "question_id": 281
+  },
+  {
+   "source": "humaneval",
+   "row": 139,
+   "slot": 16,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 282
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 4,
+   "category": "generic",
+   "half": "locked",
+   "question_id": 283
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 15,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 284
+  },
+  {
+   "source": "humaneval",
+   "row": 131,
+   "slot": 27,
+   "category": "coding",
+   "half": "open",
+   "question_id": 285
+  },
+  {
+   "source": "humaneval",
+   "row": 109,
+   "slot": 22,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 286
+  },
+  {
+   "source": "svamp",
+   "row": 119,
+   "slot": 6,
+   "category": "math",
+   "half": "locked",
+   "question_id": 287
+  },
+  {
+   "source": "svamp",
+   "row": 221,
+   "slot": 22,
+   "category": "math",
+   "half": "locked",
+   "question_id": 288
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 27,
+   "category": "roleplay",
+   "half": "locked",
+   "question_id": 289
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 79,
+   "category": "writing",
+   "half": "locked",
+   "question_id": 290
+  },
+  {
+   "source": "svamp",
+   "row": 147,
+   "slot": 10,
+   "category": "math",
+   "half": "locked",
+   "question_id": 291
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 47,
+   "category": "fermi",
+   "half": "locked",
+   "question_id": 292
+  },
+  {
+   "source": "humaneval",
+   "row": 78,
+   "slot": 6,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 293
+  },
+  {
+   "source": "humaneval",
+   "row": 25,
+   "slot": 4,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 294
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 56,
+   "category": "counterfactual",
+   "half": "locked",
+   "question_id": 295
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 21,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 296
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 33,
+   "category": "common-sense",
+   "half": "open",
+   "question_id": 297
+  },
+  {
+   "source": "svamp",
+   "row": 59,
+   "slot": 15,
+   "category": "math",
+   "half": "open",
+   "question_id": 298
+  },
+  {
+   "source": "svamp",
+   "row": 234,
+   "slot": 12,
+   "category": "math",
+   "half": "locked",
+   "question_id": 299
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 48,
+   "category": "fermi",
+   "half": "open",
+   "question_id": 300
+  },
+  {
+   "source": "humaneval",
+   "row": 4,
+   "slot": 26,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 301
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 20,
+   "category": "knowledge",
+   "half": "locked",
+   "question_id": 302
+  },
+  {
+   "source": "svamp",
+   "row": 126,
+   "slot": 27,
+   "category": "math",
+   "half": "open",
+   "question_id": 303
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 69,
+   "category": "math",
+   "half": "open",
+   "question_id": 304
+  },
+  {
+   "source": "svamp",
+   "row": 30,
+   "slot": 18,
+   "category": "math",
+   "half": "locked",
+   "question_id": 305
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 16,
+   "category": "summary",
+   "half": "open",
+   "question_id": 306
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 19,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 307
+  },
+  {
+   "source": "svamp",
+   "row": 56,
+   "slot": 21,
+   "category": "math",
+   "half": "open",
+   "question_id": 308
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 44,
+   "category": "fermi",
+   "half": "locked",
+   "question_id": 309
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 17,
+   "category": "knowledge",
+   "half": "open",
+   "question_id": 310
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 8,
+   "category": "summary",
+   "half": "open",
+   "question_id": 311
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 17,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 312
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 1,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 313
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 28,
+   "category": "roleplay",
+   "half": "locked",
+   "question_id": 314
+  },
+  {
+   "source": "humaneval",
+   "row": 132,
+   "slot": 9,
+   "category": "coding",
+   "half": "open",
+   "question_id": 315
+  },
+  {
+   "source": "svamp",
+   "row": 124,
+   "slot": 14,
+   "category": "math",
+   "half": "locked",
+   "question_id": 316
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 49,
+   "category": "fermi",
+   "half": "open",
+   "question_id": 317
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 66,
+   "category": "coding",
+   "half": "open",
+   "question_id": 318
+  },
+  {
+   "source": "humaneval",
+   "row": 15,
+   "slot": 0,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 319
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 28,
+   "category": "summary",
+   "half": "open",
+   "question_id": 320
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 39,
+   "category": "common-sense",
+   "half": "locked",
+   "question_id": 321
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 37,
+   "category": "common-sense",
+   "half": "locked",
+   "question_id": 322
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 59,
+   "category": "counterfactual",
+   "half": "open",
+   "question_id": 323
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 21,
+   "category": "roleplay",
+   "half": "open",
+   "question_id": 324
+  },
+  {
+   "source": "svamp",
+   "row": 105,
+   "slot": 26,
+   "category": "math",
+   "half": "locked",
+   "question_id": 325
+  },
+  {
+   "source": "humaneval",
+   "row": 22,
+   "slot": 11,
+   "category": "coding",
+   "half": "open",
+   "question_id": 326
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 2,
+   "category": "summary",
+   "half": "open",
+   "question_id": 327
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 7,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 328
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 78,
+   "category": "writing",
+   "half": "open",
+   "question_id": 329
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 55,
+   "category": "counterfactual",
+   "half": "locked",
+   "question_id": 330
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 30,
+   "category": "roleplay",
+   "half": "locked",
+   "question_id": 331
+  },
+  {
+   "source": "humaneval",
+   "row": 96,
+   "slot": 13,
+   "category": "coding",
+   "half": "open",
+   "question_id": 332
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 18,
+   "category": "knowledge",
+   "half": "locked",
+   "question_id": 333
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 46,
+   "category": "fermi",
+   "half": "open",
+   "question_id": 334
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 4,
+   "category": "summary",
+   "half": "open",
+   "question_id": 335
+  },
+  {
+   "source": "svamp",
+   "row": 149,
+   "slot": 1,
+   "category": "math",
+   "half": "open",
+   "question_id": 336
+  },
+  {
+   "source": "svamp",
+   "row": 229,
+   "slot": 23,
+   "category": "math",
+   "half": "open",
+   "question_id": 337
+  },
+  {
+   "source": "svamp",
+   "row": 111,
+   "slot": 9,
+   "category": "math",
+   "half": "open",
+   "question_id": 338
+  },
+  {
+   "source": "svamp",
+   "row": 241,
+   "slot": 16,
+   "category": "math",
+   "half": "locked",
+   "question_id": 339
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 3,
+   "category": "generic",
+   "half": "open",
+   "question_id": 340
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 8,
+   "category": "generic",
+   "half": "locked",
+   "question_id": 341
+  },
+  {
+   "source": "humaneval",
+   "row": 31,
+   "slot": 23,
+   "category": "coding",
+   "half": "open",
+   "question_id": 342
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 9,
+   "category": "generic",
+   "half": "locked",
+   "question_id": 343
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 36,
+   "category": "common-sense",
+   "half": "locked",
+   "question_id": 344
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 14,
+   "category": "summary",
+   "half": "open",
+   "question_id": 345
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 25,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 346
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 41,
+   "category": "fermi",
+   "half": "locked",
+   "question_id": 347
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 51,
+   "category": "counterfactual",
+   "half": "open",
+   "question_id": 348
+  },
+  {
+   "source": "humaneval",
+   "row": 86,
+   "slot": 8,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 349
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 63,
+   "category": "coding",
+   "half": "open",
+   "question_id": 350
+  },
+  {
+   "source": "humaneval",
+   "row": 44,
+   "slot": 12,
+   "category": "coding",
+   "half": "locked",
+   "question_id": 351
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 50,
+   "category": "fermi",
+   "half": "open",
+   "question_id": 352
+  },
+  {
+   "source": "humaneval",
+   "row": 103,
+   "slot": 17,
+   "category": "coding",
+   "half": "open",
+   "question_id": 353
+  },
+  {
+   "source": "cnn_dailymail",
+   "row": null,
+   "slot": 27,
+   "category": "summary",
+   "half": "locked",
+   "question_id": 354
+  },
+  {
+   "source": "svamp",
+   "row": 144,
+   "slot": 4,
+   "category": "math",
+   "half": "locked",
+   "question_id": 355
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 54,
+   "category": "counterfactual",
+   "half": "locked",
+   "question_id": 356
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 76,
+   "category": "writing",
+   "half": "open",
+   "question_id": 357
+  },
+  {
+   "source": "vicuna_bench",
+   "row": 42,
+   "category": "fermi",
+   "half": "open",
+   "question_id": 358
+  },
+  {
+   "source": "humaneval",
+   "row": 37,
+   "slot": 5,
+   "category": "coding",
+   "half": "open",
+   "question_id": 359
+  },
+  {
+   "source": "svamp",
+   "row": 40,
+   "slot": 17,
+   "category": "math",
+   "half": "open",
+   "question_id": 360
+  }
+ ]
+}

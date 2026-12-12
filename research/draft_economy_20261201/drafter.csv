@@ -1,0 +1,73 @@
+split,variant,prompts,tokens_per_round_24,tokens_per_round_change_pct,tpr_lo95,tpr_hi95,tokens_per_round_64,chain_tokens_per_round,draft_ms,gain_pct,gain_lo95,gain_hi95,price_note,exact_top1_kept_pct,exact_top10_kept_pct
+validation,control,8,4.3469,0.0,0.0,0.0,4.6985,3.2938,31.482,0.0,0.0,0.0,,,
+validation,gate@0.25,8,4.1902,-3.61,-7.07,0.34,4.548,3.195,25.04,-0.31,-3.89,3.77,"gate projection in full, the rest by neuron",,
+validation,gate@0.5,8,4.3322,-0.34,-1.98,1.42,4.6473,3.2685,27.188,1.91,0.23,3.71,"gate projection in full, the rest by neuron",,
+validation,gate@0.75,8,4.3176,-0.68,-2.65,1.09,4.7159,3.3023,29.335,0.43,-1.57,2.21,"gate projection in full, the rest by neuron",,
+validation,oracle@0.25,8,4.303,-1.01,-4.55,2.74,4.548,3.1556,21.82,4.16,0.44,8.1,needs a selector that costs nothing,,
+validation,oracle@0.5,8,4.3322,-0.34,-1.34,0.81,4.6985,3.2685,25.04,3.07,2.03,4.26,needs a selector that costs nothing,,
+validation,oracle@0.75,8,4.303,-1.01,-3.27,1.47,4.7159,3.2853,28.261,0.65,-1.64,3.18,needs a selector that costs nothing,,
+validation,static@0.5,8,3.683,-15.27,-19.62,-10.77,4.1494,2.7134,25.04,-12.38,-16.87,-7.72,fixed set,,
+validation,noffn 0,8,3.0142,-30.66,-33.83,-26.91,3.408,2.0713,28.905,-29.73,-32.95,-25.93,one layer has no FFN,,
+validation,noffn 1,8,4.0831,-6.07,-10.71,-1.78,4.303,3.1095,28.905,-4.81,-9.52,-0.46,one layer has no FFN,,
+validation,noffn 2,8,3.8727,-10.91,-14.29,-7.31,4.2742,2.9447,28.905,-9.71,-13.14,-6.07,one layer has no FFN,,
+validation,noffn 3,8,3.7588,-13.53,-16.44,-11.11,4.1093,2.9112,28.905,-12.37,-15.32,-9.92,one layer has no FFN,,
+validation,noffn 4,8,3.7923,-12.76,-16.72,-9.15,4.1359,2.7662,28.905,-11.59,-15.6,-7.93,one layer has no FFN,,
+validation,noattn 0,8,1.3271,-69.47,-74.34,-65.15,1.4539,1.0767,30.185,-69.27,-74.17,-64.92,one layer streams no attention projections (upper bound on the saving),,
+validation,noattn 1,8,2.3236,-46.55,-53.21,-41.19,2.6029,1.6055,30.185,-46.19,-52.89,-40.79,one layer streams no attention projections (upper bound on the saving),,
+validation,noattn 2,8,3.5798,-17.65,-24.63,-12.76,3.8727,2.7019,30.185,-17.1,-24.12,-12.18,one layer streams no attention projections (upper bound on the saving),,
+validation,noattn 3,8,3.2519,-25.19,-31.82,-20.28,3.5207,2.4023,30.185,-24.69,-31.36,-19.75,one layer streams no attention projections (upper bound on the saving),,
+validation,noattn 4,8,3.8727,-10.91,-15.44,-6.42,4.3469,2.9178,30.185,-10.31,-14.87,-5.8,one layer streams no attention projections (upper bound on the saving),,
+validation,preview weights/128/256,8,2.4961,-42.58,-49.43,-36.42,2.5458,2.1959,23.244,-40.04,-47.19,-33.61,preview 3.1% of the head plus up to 3072 exact rows,63.43,56.51
+validation,preview weights/128/1024,8,3.2602,-25.0,-33.73,-17.06,3.4263,2.6625,23.871,-21.95,-31.03,-13.69,preview 3.1% of the head plus up to 12288 exact rows,78.11,73.68
+validation,preview weights/128/4096,8,3.7259,-14.29,-21.41,-8.2,4.0571,2.986,26.38,-11.98,-19.29,-5.73,preview 3.1% of the head plus up to 49152 exact rows,88.9,87.44
+validation,preview weights/256/256,8,2.7783,-36.09,-41.63,-31.29,2.8337,2.453,23.525,-33.37,-39.14,-28.37,preview 6.2% of the head plus up to 3072 exact rows,67.75,59.53
+validation,preview weights/256/1024,8,3.4541,-20.54,-29.44,-12.61,3.6724,2.8088,24.152,-17.43,-26.69,-9.19,preview 6.2% of the head plus up to 12288 exact rows,80.75,76.48
+validation,preview weights/256/4096,8,3.8727,-10.91,-18.87,-3.51,4.1902,3.0071,26.661,-8.65,-16.81,-1.07,preview 6.2% of the head plus up to 49152 exact rows,90.38,89.56
+validation,preview weights/512/256,8,3.1324,-27.94,-32.76,-24.16,3.2602,2.6962,24.088,-25.1,-30.11,-21.17,preview 12.5% of the head plus up to 3072 exact rows,72.97,64.06
+validation,preview weights/512/1024,8,3.7368,-14.04,-21.74,-7.54,3.9937,2.9447,24.715,-10.94,-18.92,-4.21,preview 12.5% of the head plus up to 12288 exact rows,85.13,81.26
+validation,preview weights/512/4096,8,4.0701,-6.37,-11.03,-1.8,4.3918,3.1324,27.224,-4.28,-9.05,0.4,preview 12.5% of the head plus up to 49152 exact rows,93.09,92.36
+validation,preview inputs/128/256,8,3.6307,-16.48,-21.76,-10.36,3.8963,2.9583,23.244,-12.79,-18.31,-6.4,preview 3.1% of the head plus up to 3072 exact rows,83.78,77.43
+validation,preview inputs/128/1024,8,4.1359,-4.85,-7.01,-2.59,4.4069,3.1712,23.871,-0.99,-3.23,1.37,preview 3.1% of the head plus up to 12288 exact rows,92.33,88.7
+validation,preview inputs/128/4096,8,4.2742,-1.67,-3.47,0.0,4.6304,3.2602,26.38,0.97,-0.87,2.69,preview 3.1% of the head plus up to 49152 exact rows,98.38,96.35
+validation,preview inputs/256/256,8,4.1494,-4.55,-6.78,-1.67,4.4375,3.2111,23.525,-0.48,-2.81,2.52,preview 6.2% of the head plus up to 3072 exact rows,90.68,84.0
+validation,preview inputs/256/1024,8,4.2886,-1.34,-3.23,0.43,4.6642,3.2938,24.152,2.52,0.56,4.36,preview 6.2% of the head plus up to 12288 exact rows,97.46,93.94
+validation,preview inputs/256/4096,8,4.3322,-0.34,-0.97,0.0,4.6642,3.2769,26.661,2.19,1.54,2.54,preview 6.2% of the head plus up to 49152 exact rows,99.6,98.63
+validation,preview inputs/512/256,8,4.2742,-1.67,-2.99,0.0,4.6642,3.3023,24.088,2.21,0.84,3.95,preview 12.5% of the head plus up to 3072 exact rows,96.72,91.64
+validation,preview inputs/512/1024,8,4.3322,-0.34,-0.97,0.0,4.6985,3.2938,24.715,3.25,2.59,3.6,preview 12.5% of the head plus up to 12288 exact rows,99.24,97.83
+validation,preview inputs/512/4096,8,4.3176,-0.68,-1.93,0.0,4.6642,3.2853,27.224,1.54,0.26,2.23,preview 12.5% of the head plus up to 49152 exact rows,99.77,99.58
+test,control,16,4.1876,0.0,0.0,0.0,4.5538,3.2035,31.482,0.0,0.0,0.0,,,
+test,gate@0.25,16,4.0783,-2.61,-4.9,-0.43,4.4539,3.068,25.04,0.72,-1.65,2.98,"gate projection in full, the rest by neuron",,
+test,gate@0.5,16,4.1876,0.0,-1.71,1.59,4.4834,3.1784,27.188,2.25,0.51,3.88,"gate projection in full, the rest by neuron",,
+test,gate@0.75,16,4.1876,0.0,-1.22,1.29,4.5234,3.1984,29.335,1.11,-0.12,2.42,"gate projection in full, the rest by neuron",,
+test,oracle@0.25,16,4.128,-1.42,-3.09,0.0,4.5133,3.1343,21.82,3.72,1.97,5.22,needs a selector that costs nothing,,
+test,oracle@0.5,16,4.1876,0.0,-1.63,1.5,4.5234,3.1784,25.04,3.42,1.73,4.98,needs a selector that costs nothing,,
+test,oracle@0.75,16,4.1876,0.0,-1.36,1.43,4.5335,3.2548,28.261,1.68,0.3,3.13,needs a selector that costs nothing,,
+test,static@0.5,16,3.4718,-17.09,-21.04,-12.95,3.876,2.5612,25.04,-14.26,-18.34,-9.97,fixed set,,
+test,noffn 0,16,2.8809,-31.21,-33.76,-29.02,3.2444,2.0412,28.905,-30.28,-32.87,-28.07,one layer has no FFN,,
+test,noffn 1,16,3.7335,-10.85,-14.47,-7.31,4.1197,2.786,28.905,-9.65,-13.32,-6.07,one layer has no FFN,,
+test,noffn 2,16,3.7403,-10.68,-13.53,-7.96,4.0701,2.8406,28.905,-9.48,-12.37,-6.73,one layer has no FFN,,
+test,noffn 3,16,3.6661,-12.45,-16.27,-8.68,4.0539,2.7225,28.905,-11.28,-15.14,-7.45,one layer has no FFN,,
+test,noffn 4,16,3.6463,-12.93,-14.7,-11.11,4.062,2.7558,28.905,-11.76,-13.55,-9.92,one layer has no FFN,,
+test,noattn 0,16,1.3388,-68.03,-71.23,-65.05,1.4591,1.0763,30.185,-67.81,-71.03,-64.81,one layer streams no attention projections (upper bound on the saving),,
+test,noattn 1,16,2.3616,-43.6,-47.8,-40.0,2.6689,1.6953,30.185,-43.23,-47.45,-39.6,one layer streams no attention projections (upper bound on the saving),,
+test,noattn 2,16,3.5078,-16.23,-20.28,-12.74,3.8105,2.6689,30.185,-15.67,-19.75,-12.15,one layer streams no attention projections (upper bound on the saving),,
+test,noattn 3,16,3.2548,-22.28,-26.33,-18.97,3.5883,2.4382,30.185,-21.75,-25.83,-18.43,one layer streams no attention projections (upper bound on the saving),,
+test,noattn 4,16,3.7821,-9.68,-12.12,-7.35,4.2225,2.9392,30.185,-9.08,-11.53,-6.73,one layer streams no attention projections (upper bound on the saving),,
+test,preview weights/128/256,16,2.4648,-41.14,-46.26,-35.9,2.5167,2.1981,23.244,-38.54,-43.89,-33.07,preview 3.1% of the head plus up to 3072 exact rows,62.12,58.15
+test,preview weights/128/1024,16,3.2035,-23.5,-27.57,-19.52,3.3515,2.6724,23.871,-20.39,-24.62,-16.25,preview 3.1% of the head plus up to 12288 exact rows,79.32,76.01
+test,preview weights/128/4096,16,3.7611,-10.19,-13.36,-6.72,4.0458,2.9956,26.38,-7.77,-11.03,-4.22,preview 3.1% of the head plus up to 49152 exact rows,92.04,90.13
+test,preview weights/256/256,16,2.8326,-32.36,-36.52,-28.03,2.9014,2.447,23.525,-29.48,-33.82,-24.97,preview 6.2% of the head plus up to 3072 exact rows,66.56,61.12
+test,preview weights/256/1024,16,3.5322,-15.65,-18.27,-12.72,3.7542,2.8565,24.152,-12.35,-15.08,-9.31,preview 6.2% of the head plus up to 12288 exact rows,83.79,79.62
+test,preview weights/256/4096,16,3.8983,-6.91,-9.71,-3.84,4.2313,3.0587,26.661,-4.55,-7.42,-1.4,preview 6.2% of the head plus up to 49152 exact rows,94.61,92.7
+test,preview weights/512/256,16,3.2653,-22.03,-25.24,-18.6,3.4134,2.708,24.088,-18.95,-22.29,-15.39,preview 12.5% of the head plus up to 3072 exact rows,74.01,66.55
+test,preview weights/512/1024,16,3.8034,-9.18,-11.55,-6.56,4.062,2.9693,24.715,-5.91,-8.37,-3.19,preview 12.5% of the head plus up to 12288 exact rows,88.63,84.49
+test,preview weights/512/4096,16,4.0059,-4.34,-6.56,-1.93,4.349,3.1246,27.224,-2.2,-4.47,0.26,preview 12.5% of the head plus up to 49152 exact rows,97.06,95.52
+test,preview inputs/128/256,16,3.8034,-9.18,-12.3,-6.23,4.0378,3.0268,23.244,-5.17,-8.43,-2.09,preview 3.1% of the head plus up to 3072 exact rows,86.62,82.62
+test,preview inputs/128/1024,16,4.0458,-3.39,-5.65,-1.25,4.4442,3.1685,23.871,0.54,-1.82,2.77,preview 3.1% of the head plus up to 12288 exact rows,96.53,93.48
+test,preview inputs/128/4096,16,4.1534,-0.82,-1.55,-0.2,4.5538,3.1984,26.38,1.85,1.1,2.48,preview 3.1% of the head plus up to 49152 exact rows,99.74,98.68
+test,preview inputs/256/256,16,4.062,-3.0,-5.08,-1.03,4.4056,3.1343,23.525,1.13,-1.04,3.19,preview 6.2% of the head plus up to 3072 exact rows,93.6,88.76
+test,preview inputs/256/1024,16,4.1449,-1.02,-2.12,0.0,4.5335,3.1984,24.152,2.85,1.71,3.91,preview 6.2% of the head plus up to 12288 exact rows,99.13,96.92
+test,preview inputs/256/4096,16,4.1619,-0.61,-1.26,0.0,4.5335,3.2035,26.661,1.91,1.25,2.54,preview 6.2% of the head plus up to 49152 exact rows,99.91,99.53
+test,preview inputs/512/256,16,4.1365,-1.22,-2.2,-0.39,4.5234,3.2085,24.088,2.68,1.66,3.54,preview 12.5% of the head plus up to 3072 exact rows,98.64,95.24
+test,preview inputs/512/1024,16,4.179,-0.21,-0.92,0.47,4.5436,3.2035,24.715,3.39,2.65,4.08,preview 12.5% of the head plus up to 12288 exact rows,99.9,99.18
+test,preview inputs/512/4096,16,4.179,-0.21,-0.61,0.0,4.5538,3.2035,27.224,2.02,1.61,2.23,preview 12.5% of the head plus up to 49152 exact rows,100.0,99.92

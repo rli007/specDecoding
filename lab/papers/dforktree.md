@@ -5,13 +5,12 @@ authors: Zhicheng Zheng, Cheng Zhang, Chenkai Tang et al.
 year: 2026
 id: arXiv:2611.12356
 url: https://arxiv.org/abs/2611.12356
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: rows
 one_line: The paper proposes DForkTree, a training-free method that rescores block-diffusion draft-tree branches after a fork using target-generated n-gram statistics.
 ---
-
 
 ## What it does
 
@@ -87,3 +86,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2611.12356 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2611.12356v2 (read in two calls on this same URL: the first returned characters 0 to 39956, and the second, with offset 39956, returned characters 39956 to 79912. Both were partly model-summarized. The final stretch, from about the middle of the Appendix C proof of Proposition 4.2 through Appendices D to I, was only returned as a model-extracted summary.); a second reader confirmed 13 of 13 numbers; sections seen: Verbatim, in order: title and abstract; 1 Introduction; 2 Background; 3 Where the Marginals Fail; 4 DForkTree (4.1 Path Statistics from Self-Generated Text; 4.2 Fork-Aware Path Scores; 4.3 Building the Optimal Tree Exactly, including Table 1 caption and Table 1 at temperature 0 for Qwen3.5-4B and 9B); 4.4 Verifying Trees on Hybrid Models; 5 Experiments (5.1 Setup, with Models and serving, Benchmarks and metrics, Baselines; 5.2 Main Results; 5.3 Ablations with Table 2; 5.4 Where the Extra Tokens Come From; 5.5 Comparison with Learned Corrections with Table 3; 5.6 Node Budget, Corpus and Sampling with Table 4); 6 Related Work; 7 Conclusion; References; Appendix A Results at Temperature 1 (Table 5, Sampling check); Appendix B Output Agreement and In-Budget Accuracy (Table 6, Repeated runs, Prompt sets, Confidence intervals); Appendix C Proofs, from its start through the proof of Proposition 4.1. Not seen verbatim: the rest of Appendix C (Propositions 4.2 and 4.3 proofs), Appendices D (implementation, kernels, offline replay), E (system details, Tables 7 and 8), F (baselines), G (corpus size), H (sensitivity, Tables 9 to 13), and I (Limitations). Those were covered only by the summary, and every statement drawn from them is flagged as summary-based below. The page did not say how to read past the second cut.
+- 2026-12-11: arXiv returned this title for 2611.12356 (lab/fetch.py); nothing was read.

@@ -5,13 +5,12 @@ authors: Akshat Ramachandran, Reena Elangovan, Rangharajan Venkatesan et al.
 year: 2026
 id: arXiv:2611.10165
 url: https://arxiv.org/abs/2611.10165
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: quantization, hardware
 one_line: It proposes runtime per-layer precision adaptation for LLM inference, realized on GPU kernels and an accelerator.
 ---
-
 
 ## What it does
 
@@ -88,3 +87,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2611.10165 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2611.10165v1; a second reader confirmed 12 of 13 numbers; sections seen: Read verbatim, in order: the full table of contents; Abstract; 1 Introduction; 2 Motivating Analyses (2.1, 2.2, 2.3); 3 AutoEMatic Quantization (3.1 Runtime Precision Adaptation Policy, 3.2 AutoFP Quantization Format); 4 System Implementation (4.1, 4.2); 5 Accuracy and GPU Performance (5.1 Experimental Setup, 5.2 Main Accuracy Results, with Table 2). The page was cut off at about 39,956 of 122,394 characters, inside the Table 3 (SWE-bench) header in 5.2. Not read verbatim: 5.3 GPU Performance Analysis, 6 Accelerator Architecture (6.1 to 6.5), 7, 8, 9, and the appendices (A to K). For those, I only have a model-extracted summary of the rest of the page, which is untrusted and is not verbatim. Anything I attribute to that summary is marked "summary, unverified" below. The method and the main accuracy experiments were read verbatim, so read is true.
+- 2026-12-11: arXiv returned this title for 2611.10165 (lab/fetch.py); nothing was read.

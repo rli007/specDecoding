@@ -1,0 +1,1 @@
+{"question_id":136,"answer_tokens":20,"rounds":{"control":{"0":8,"24":6,"64":5},"gate@0.5":{"0":8,"24":6,"64":5},"preview inputs/512/1024":{"0":8,"24":6,"64":5},"gate@0.5 + preview inputs/512/1024":{"0":8,"24":6,"64":5},"preview inputs/256/1024":{"0":8,"24":6,"64":5},"gate@0.5 + preview inputs/256/1024":{"0":8,"24":6,"64":5}},"mean_exact_head_rows":{"512":3168.5,"256":2980.8}}

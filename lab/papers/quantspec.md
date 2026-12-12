@@ -5,13 +5,12 @@ authors: Rishabh Tiwari, Haocheng Xi, Aditya Tomar et al.
 year: 2025
 id: arXiv:2502.10424
 url: https://arxiv.org/abs/2502.10424
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: quantization, verification
 one_line: QuantSpec is a self-speculative decoder whose draft model uses a 4-bit hierarchical quantized KV cache and 4-bit weights to speed up long-context inference.
 ---
-
 
 ## What it does
 
@@ -68,3 +67,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2502.10424 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2502.10424 (lab/fetch.py); nothing was read.

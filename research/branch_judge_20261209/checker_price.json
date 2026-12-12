@@ -1,0 +1,147 @@
+{
+ "tokens_per_round": {
+  "today": 4.3428,
+  "tiny_judge": 4.7671,
+  "one_billion": 5.7083
+ },
+ "systems": {
+  "32": {
+   "round_ms": 194.8,
+   "sizes": {
+    "256": {
+     "million_numbers": 35.7,
+     "read_ms": 0.56,
+     "compute_ms": 1.11,
+     "one_read_ms": 1.67,
+     "eight_reads_ms": 1.98,
+     "tokens_per_round_for_20_pct": 5.256,
+     "for_20_pct_over_today_pct": 21.0,
+     "gain_pct_if": {
+      "tiny_judge": 8.84,
+      "a_third": 16.0,
+      "half": 19.58,
+      "three_quarters": 24.95,
+      "all": 30.32
+     }
+    },
+    "512": {
+     "million_numbers": 39.8,
+     "read_ms": 0.62,
+     "compute_ms": 1.24,
+     "one_read_ms": 1.86,
+     "eight_reads_ms": 2.62,
+     "tokens_per_round_for_20_pct": 5.261,
+     "for_20_pct_over_today_pct": 21.1,
+     "gain_pct_if": {
+      "tiny_judge": 8.73,
+      "a_third": 15.89,
+      "half": 19.46,
+      "three_quarters": 24.83,
+      "all": 30.2
+     }
+    },
+    "1024": {
+     "million_numbers": 52.0,
+     "read_ms": 0.81,
+     "compute_ms": 1.62,
+     "one_read_ms": 2.44,
+     "eight_reads_ms": 4.53,
+     "tokens_per_round_for_20_pct": 5.277,
+     "for_20_pct_over_today_pct": 21.5,
+     "gain_pct_if": {
+      "tiny_judge": 8.41,
+      "a_third": 15.55,
+      "half": 19.12,
+      "three_quarters": 24.47,
+      "all": 29.82
+     }
+    },
+    "2048": {
+     "million_numbers": 92.1,
+     "read_ms": 1.44,
+     "compute_ms": 2.88,
+     "one_read_ms": 4.32,
+     "eight_reads_ms": 10.8,
+     "tokens_per_round_for_20_pct": 5.327,
+     "for_20_pct_over_today_pct": 22.7,
+     "gain_pct_if": {
+      "tiny_judge": 7.39,
+      "a_third": 14.46,
+      "half": 17.99,
+      "three_quarters": 23.29,
+      "all": 28.59
+     }
+    }
+   }
+  },
+  "64": {
+   "round_ms": 167.84,
+   "sizes": {
+    "256": {
+     "million_numbers": 35.7,
+     "read_ms": 0.28,
+     "compute_ms": 1.11,
+     "one_read_ms": 1.39,
+     "eight_reads_ms": 1.55,
+     "tokens_per_round_for_20_pct": 5.255,
+     "for_20_pct_over_today_pct": 21.0,
+     "gain_pct_if": {
+      "tiny_judge": 8.87,
+      "a_third": 16.03,
+      "half": 19.61,
+      "three_quarters": 24.99,
+      "all": 30.36
+     }
+    },
+    "512": {
+     "million_numbers": 39.8,
+     "read_ms": 0.31,
+     "compute_ms": 1.24,
+     "one_read_ms": 1.55,
+     "eight_reads_ms": 1.93,
+     "tokens_per_round_for_20_pct": 5.26,
+     "for_20_pct_over_today_pct": 21.1,
+     "gain_pct_if": {
+      "tiny_judge": 8.76,
+      "a_third": 15.92,
+      "half": 19.5,
+      "three_quarters": 24.87,
+      "all": 30.24
+     }
+    },
+    "1024": {
+     "million_numbers": 52.0,
+     "read_ms": 0.41,
+     "compute_ms": 1.62,
+     "one_read_ms": 2.03,
+     "eight_reads_ms": 3.08,
+     "tokens_per_round_for_20_pct": 5.274,
+     "for_20_pct_over_today_pct": 21.5,
+     "gain_pct_if": {
+      "tiny_judge": 8.46,
+      "a_third": 15.6,
+      "half": 19.17,
+      "three_quarters": 24.52,
+      "all": 29.87
+     }
+    },
+    "2048": {
+     "million_numbers": 92.1,
+     "read_ms": 0.72,
+     "compute_ms": 2.88,
+     "one_read_ms": 3.6,
+     "eight_reads_ms": 6.84,
+     "tokens_per_round_for_20_pct": 5.323,
+     "for_20_pct_over_today_pct": 22.6,
+     "gain_pct_if": {
+      "tiny_judge": 7.47,
+      "a_third": 14.54,
+      "half": 18.08,
+      "three_quarters": 23.38,
+      "all": 28.69
+     }
+    }
+   }
+  }
+ }
+}

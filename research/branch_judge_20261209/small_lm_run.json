@@ -1,0 +1,35 @@
+{
+ "llama32_1b": {
+  "repo": "meta-llama/Llama-3.2-1B-Instruct",
+  "numbers": 1235814400,
+  "layers": 16,
+  "width": 2048,
+  "vocab": 128256,
+  "checked": 6000,
+  "largest_gap": 0.059723883867263794,
+  "same_top": 5973,
+  "seconds": 56.3
+ },
+ "axcel_500m": {
+  "repo": "Axcel7766/Llama3.1-8b-drafter-500m",
+  "numbers": 494310912,
+  "layers": 12,
+  "width": 1536,
+  "vocab": 128256,
+  "checked": 6000,
+  "largest_gap": 0.020417451858520508,
+  "same_top": 5951,
+  "seconds": 92.1
+ },
+ "axcel_340m": {
+  "repo": "Axcel7766/Llama3.1-8b-drafter-340m",
+  "numbers": 337864960,
+  "layers": 10,
+  "width": 1280,
+  "vocab": 128256,
+  "checked": 6000,
+  "largest_gap": 0.02245497703552246,
+  "same_top": 5945,
+  "seconds": 122.9
+ }
+}

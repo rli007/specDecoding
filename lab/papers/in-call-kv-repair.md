@@ -5,13 +5,12 @@ authors: Sungwon Woo, Seyeon Kim
 year: 2026
 id: arXiv:2611.35587
 url: https://arxiv.org/abs/2611.35587
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: hardware, rows
 one_line: The paper presents a tree speculative-decoding verifier for a static-graph NPU that repairs KV order inside the next fixed-shape call.
 ---
-
 
 ## What it does
 
@@ -89,3 +88,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2611.35587 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2611.35587v1; a second reader confirmed 14 of 14 numbers; sections seen: Full text read (HTTP 200, about 39,465 characters, not cut off). Section headings in order: Abstract; 1 Introduction; 2 Background; 3 Direct-Start Linear Baseline; 4 Verification Contracts; 5 Execution Costs (5.1 Target verification latency by query shape; 5.2 Projection and host-side overheads); 6 Confirmation; 7 Numerical Behavior; 8 Related Work; 9 Limitations; 10 Conclusion; Acknowledgments; References. The page contains no instructions aimed at the reader. Quotes are kept to one short phrase.
+- 2026-12-11: arXiv returned this title for 2611.35587 (lab/fetch.py); nothing was read.

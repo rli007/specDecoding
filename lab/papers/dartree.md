@@ -5,13 +5,12 @@ authors: Tianyi Li, Yaxin Luo, Xinyi Shang et al.
 year: 2026
 id: arXiv:2608.13524
 url: https://arxiv.org/abs/2608.13524
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: rows, drafters
 one_line: DARTree extends a pretrained autoregressive correction head to draft trees for diffusion-based speculative decoding without training.
 ---
-
 
 ## What it does
 
@@ -84,3 +83,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2608.13524 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2608.13524v1 (read in full in two WebFetch passes: the first from the start, the second from character offset 39956 of 76124; the abstract page was not needed); a second reader confirmed 13 of 13 numbers; sections seen: Read in full; the page was not cut off in the end. Section headings in order: Abstract; Introduction; Related Work (Speculative Decoding; Diffusion Language Models; Diffusion-Based Parallel Drafting); Preliminaries (Speculative Sampling; Parallel Drafting and Causal Correction; Tree Verification and DDTree); Methodology (Decoupling Causal Correction from Best-First Search; Depth-Wise Parallel Supertree Construction, with Algorithm 1; Deferred Best-First Pruning, with Lemma 1); Experiments (Experimental Setup; Main Results, with Table 1; Ablation Study: Tree-construction Strategy with Tables 2 and 3, Correction-head Transfer, Influence of Hyperparameters with Figure 4, Acceptance Patterns with Figure 5); Conclusion; References; Appendix A Limitations, B When Should We Use DARTree? (Table 4), C Proof of Lemma 1, D Additional Experiments (Figures 6-7), E Implementation Details, F Future Work (Figures 8-11). Figures 1-2 and the figure images are not readable as text, so their values are not reported. Note: the model-generated summary attached to the first fetch said the page began mid-Table 2 and lacked Methodology and Table 1. That is wrong; the verbatim text contains those sections, and this report relies on the verbatim text. The page contains no instructions to the reader. Quote budget: one short phrase used.
+- 2026-12-11: arXiv returned this title for 2608.13524 (lab/fetch.py); nothing was read.

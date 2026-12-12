@@ -5,7 +5,7 @@ authors: Chao Fang, Xiaodong Liu, Robin Geens et al.
 year: 2026
 id: arXiv:2611.39994
 url: https://arxiv.org/abs/2611.39994
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: hardware, rows, verification, exactness
@@ -33,3 +33,4 @@ The paper already combines two logical row roles on the same-size edge array. Co
 
 - 2026-12-01: Two independent readers opened the primary full text and confirmed Figure 14. Algorithm 1 and Sections III–V distinguish measured BF16 acceptance from modeled edge latency. https://arxiv.org/html/2611.39994v1
 - 2026-12-01: arXiv returned this title for 2611.39994 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2611.39994 (lab/fetch.py); nothing was read.

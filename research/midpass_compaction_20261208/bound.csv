@@ -1,0 +1,17 @@
+schedule,round_ms,tokens_per_round,tokens_per_s,gain_vs_ddtree24_pct
+64 rows throughout,229.43,4.705,20.507,-8.01
+24 rows throughout,194.798,4.3428,22.294,0.0
+"64 for 0 layers, then 12",185.366,4.705,25.382,13.85
+"64 for 0 layers, then 16",188.45,4.705,24.967,11.99
+"64 for 0 layers, then 24",194.798,4.705,24.153,8.34
+"64 for 4 layers, then 12",190.81,4.705,24.658,10.6
+"64 for 4 layers, then 16",193.513,4.705,24.314,9.06
+"64 for 4 layers, then 24",199.078,4.705,23.634,6.01
+"64 for 8 layers, then 12",196.253,4.705,23.974,7.54
+"64 for 8 layers, then 16",198.576,4.705,23.694,6.28
+"64 for 8 layers, then 24",203.357,4.705,23.137,3.78
+"64 for 16 layers, then 12",207.141,4.705,22.714,1.88
+"64 for 16 layers, then 16",208.703,4.705,22.544,1.12
+"64 for 16 layers, then 24",211.917,4.705,22.202,-0.41
+"64 for 8, 24 for 8, 12 for 16 (proposal)",198.582,4.705,23.693,6.28
+"64 for 8, 16 for 8, 8 for 16 (proposal)",195.452,4.705,24.072,7.98

@@ -1,0 +1,58 @@
+{
+ "helper_ms_compiled_64_rows_256_slots": 33.182,
+ "helper_ms_compiled_64_rows_2048_slots": 53.699,
+ "log_softmax_64_rows_ms": 1.027,
+ "helper_ms_compiled_256_slots_plus_log_softmax": 34.209,
+ "helper_ms_compiled_one_row_256_slots": 22.977,
+ "helper_ms_compiled_one_row_2048_slots": 29.388,
+ "helper_ms_charged_128_slots": 28.077,
+ "helper_ms_at_2048_slots": 50.483,
+ "helper_ms_formula_at_256_slots": 29.57,
+ "unpriced_work_low_ms": 1.31,
+ "unpriced_work_high_ms": 1.82,
+ "note": "the unpriced work is the audit's arithmetic, not a compile: the head on 64 rows, the log-softmax over the vocabulary, small kernels; judge_look on the old 80 is +11.18 (results.csv)",
+ "groups": {
+  "old 80, champion": {
+   "ms_a_round": 230.66,
+   "gain_pct_compiled_256_slots": 17.39,
+   "gain_pct_compiled_256_slots_plus_log_softmax": 16.88,
+   "gain_pct_compiled_2048_slots": 7.99,
+   "gain_pct_as_charged": 19.99,
+   "gain_pct_with_unpriced_work_low": 19.31,
+   "gain_pct_with_unpriced_work_high": 19.05,
+   "gain_pct_helper_at_2048_slots": 9.37,
+   "points_lost_per_ms": 0.52,
+   "tiny_judge_alone_gain_pct": 11.18,
+   "helper_ms_at_which_the_1b_stops_paying_over_the_tiny_judge": 46.4,
+   "helper_ms_at_which_the_gain_is_20_pct": 28.06
+  },
+  "fresh locked, champion": {
+   "ms_a_round": 230.52,
+   "gain_pct_compiled_256_slots": 18.16,
+   "gain_pct_compiled_256_slots_plus_log_softmax": 17.65,
+   "gain_pct_compiled_2048_slots": 8.7,
+   "gain_pct_as_charged": 20.78,
+   "gain_pct_with_unpriced_work_low": 20.1,
+   "gain_pct_with_unpriced_work_high": 19.83,
+   "gain_pct_helper_at_2048_slots": 10.08,
+   "points_lost_per_ms": 0.52,
+   "tiny_judge_alone_gain_pct": 13.16,
+   "helper_ms_at_which_the_1b_stops_paying_over_the_tiny_judge": 43.6,
+   "helper_ms_at_which_the_gain_is_20_pct": 29.58
+  },
+  "fresh open, champion": {
+   "ms_a_round": 230.14,
+   "gain_pct_compiled_256_slots": 19.66,
+   "gain_pct_compiled_256_slots_plus_log_softmax": 19.14,
+   "gain_pct_compiled_2048_slots": 10.06,
+   "gain_pct_as_charged": 22.31,
+   "gain_pct_with_unpriced_work_low": 21.62,
+   "gain_pct_with_unpriced_work_high": 21.35,
+   "gain_pct_helper_at_2048_slots": 11.46,
+   "points_lost_per_ms": 0.53,
+   "tiny_judge_alone_gain_pct": 13.2,
+   "helper_ms_at_which_the_1b_stops_paying_over_the_tiny_judge": 46.6,
+   "helper_ms_at_which_the_gain_is_20_pct": 32.51
+  }
+ }
+}

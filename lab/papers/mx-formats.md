@@ -5,13 +5,12 @@ authors: Bita Darvish Rouhani, Ritchie Zhao, Ankit More et al.
 year: 2023
 id: arXiv:2310.10537
 url: https://arxiv.org/abs/2310.10537
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: quantization, background
 one_line: It evaluates microscaling data formats, which share a scaling factor across small blocks of narrow numeric elements, for deep learning.
 ---
-
 
 ## What it does
 
@@ -50,3 +49,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2310.10537 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2310.10537 (lab/fetch.py); nothing was read.

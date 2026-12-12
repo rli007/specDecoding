@@ -5,13 +5,12 @@ authors: Roy Eisenstadt, Harel Lidar, Tal Gonen et al.
 year: 2026
 id: arXiv:2610.12570
 url: https://arxiv.org/abs/2610.12570
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: rows
 one_line: Proposes a lightweight parallel re-scoring step that picks tokens from multiple candidates per draft position using compatibility with neighboring positions.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2610.12570 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2610.12570 (lab/fetch.py); nothing was read.

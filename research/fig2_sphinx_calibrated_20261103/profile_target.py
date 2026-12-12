@@ -51,7 +51,7 @@ def parse():
                    help="target = Llama-3.1-8B-Instruct; draft = Llama-3.2-1B chain-SD drafter")
     p.add_argument("--model", default=None, help="HF id override (config must be in the local HF cache)")
     p.add_argument("--config-json", type=Path, default=None,
-                   help="LlamaConfig JSON to use instead of the HF cache (default: the bundled one for --kind)")
+                   help="model config JSON (any architecture transformers knows, by its model_type) to use instead of the HF cache (default: the bundled one for --kind)")
     p.add_argument("--tokens", type=int, required=True, help="N: rows in the step (1 = plain decode)")
     p.add_argument("--precision", choices=sorted(hw.PRECISIONS), default="nf4")
     p.add_argument("--qconfig", default=None, help="explicit upstream qconfig name (overrides --precision)")
@@ -73,6 +73,8 @@ def main():
     own.output.mkdir(parents=True, exist_ok=True)
     started = time.monotonic()
     qconfig = own.qconfig or hw.PRECISIONS[own.precision][0]
+    if qconfig in hw.EXTRA_QCONFIGS:
+        hw.register_extra_qconfig(own.compiler_root, qconfig)
     model_id, bundled = MODELS[own.kind]
     model_id = own.model or model_id
     manifest = {
@@ -130,7 +132,8 @@ def run(own, qconfig, model_id, bundled):
 
     # Model config: HF cache first, bundled JSON as the offline fallback.
     if own.config_json is not None:
-        config_model = LlamaConfig(**json.loads(Path(own.config_json).read_text()))
+        fields = json.loads(Path(own.config_json).read_text())
+        config_model = AutoConfig.for_model(fields.pop("model_type", "llama"), **fields)
         config_source = str(own.config_json)
     else:
         try:

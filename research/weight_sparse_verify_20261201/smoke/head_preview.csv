@@ -1,0 +1,9 @@
+split,basis,directions,decisions,winner_in_preview_top_1_pct,winner_in_preview_top_8_pct,winner_in_preview_top_64_pct,winner_in_preview_top_256_pct,winner_in_preview_top_1024_pct,winner_in_preview_top_4096_pct,worst_rank
+validation,weights,64,318,9.434,26.101,43.082,58.176,72.956,88.679,114788
+validation,weights,128,318,12.579,33.019,48.428,64.78,76.415,91.824,108283
+validation,weights,256,318,17.296,36.792,56.289,70.126,82.39,95.597,60303
+validation,weights,512,318,20.126,40.881,62.893,77.044,90.566,98.113,26356
+validation,inputs,64,318,26.101,44.34,57.547,69.811,88.05,96.541,62910
+validation,inputs,128,318,33.333,47.17,65.409,83.333,92.767,98.742,15014
+validation,inputs,256,318,37.107,56.918,80.503,92.767,98.428,99.686,4796
+validation,inputs,512,318,45.912,71.384,92.767,97.799,100.0,100.0,891

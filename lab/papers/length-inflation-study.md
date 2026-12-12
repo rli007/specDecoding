@@ -5,13 +5,12 @@ authors: Chiatzen Wang, Bill Xu, Haochen Gu et al.
 year: 2026
 id: arXiv:2610.23818
 url: https://arxiv.org/abs/2610.23818
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: acceptance
 one_line: It shows that relaxed speculative-decoding verification inflates completion length, so tokens accepted per round alone misstate real decoding speed.
 ---
-
 
 ## What it does
 
@@ -89,3 +88,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2610.23818 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2610.23818v1; a second reader confirmed 10 of 13 numbers; sections seen: The fetch returned HTTP 200 with 151,808 characters. The first 39,956 characters are verbatim page text. The rest (39,956 to 139,956) is a model-extracted summary, and the final 11,852 characters were not read at all. Verbatim headings, in order: Abstract; 1 Introduction; 2 Relaxed Speculative Decoding (2.1 Strict speculative decoding, 2.2 Relaxed speculative decoding, 2.3 Training-free methods); 3 Experimental Evaluation (3.1 Setup, 3.2 Matching on mean accepted length, 3.3 Completion length, 3.4 Verifier rounds and time). The verbatim text is cut off mid-sentence in 3.4 at character 39,956. The page's table of contents, which is verbatim, also lists 3.5 Accuracy retention, 3.6 Analysis, 3.7 Why completions get longer, 4 What the Extra Length Buys, 5 Conclusion, Limitations, References, and Appendices A to F. Headings after 3.4 and their contents come only from the summary. The summary says the page starts mid-3.4 and that Section 2 is only partly visible; both statements are wrong, since the verbatim text includes all of Section 2. Appendix F is listed in the table of contents, but the summary says it is not included. I found no instructions addressed to an AI reader in the text.
+- 2026-12-11: arXiv returned this title for 2610.23818 (lab/fetch.py); nothing was read.

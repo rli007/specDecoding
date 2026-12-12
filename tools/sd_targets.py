@@ -6,14 +6,16 @@ entrypoint and ``eagle3_tree_replay.py fetch-embed``); the default,
 llama31_8b, reproduces every earlier run unchanged. Standard library only:
 the Modal entrypoint and the stdlib-only importers of eagle3_search load it.
 
-Requirements for a new entry (checked on the Hub 2026-11-28 for qwen3_8b,
-from configs and file lists; nothing has been run yet):
+Both Qwen3 entries were first run on 2026-12-09 (research/family_sweep_20261209).
+
+Requirements for a new entry (checked on the Hub from configs and file lists):
   - both drafters were trained for exactly this target checkpoint;
   - the EAGLE-3 drafter is in the SafeAILab layout (one-layer Llama-style
     config.json with draft_vocab_size, plus pytorch_model.bin) and its
     head_dim equals hidden_size / num_attention_heads, which the pinned
-    EAGLE code assumes. AngelSlim's Qwen3-4B drafter breaks that rule
-    (head_dim 128, quotient 80); its 8B, 14B and 32B ones keep it;
+    EAGLE code assumes. AngelSlim's current Qwen3-4B drafter breaks that rule
+    (head_dim 128, quotient 80) but its first upload, pinned below, keeps it;
+    its 8B, 14B and 32B ones keep it;
   - the pinned EAGLE package has a model class for the target (Llama,
     Qwen2, Qwen3 dense);
   - the DFlash drafter is in the z-lab layout (dflash.py, loaded with
@@ -40,6 +42,7 @@ class Target:
     hidden: int
     results_root: str            # folder on the specdecoding-results volume
     template_kwargs: dict = field(default_factory=dict)   # extra chat-template arguments
+    eagle_rope_theta: float | None = None   # RoPE base of the EAGLE-3 drafter; None = what its config.json says
 
 
 DEFAULT = 'llama31_8b'
@@ -66,7 +69,22 @@ TARGETS = {t.key: t for t in (
            dflash_revision='9b41424b7109f9c5413454f481b09a82b85333f4',
            stop_tokens=('<|im_end|>', '<|endoftext|>'), stop_ids=(151645, 151643),
            vocab=151936, hidden=4096, results_root='eagle3_search_qwen3_8b',
-           template_kwargs={'enable_thinking': False}),
+           # EAGLE's training code ignores the config's 1e6 and trains at 10000. Measured 2026-12-09: 10000
+           # commits 2% to 7% more tokens per round at every tree size, on both Qwen3 targets.
+           template_kwargs={'enable_thinking': False}, eagle_rope_theta=10000.0),
+    # Added 2026-12-09 (card H31). The EAGLE-3 repo is pinned before its 2025-11-04 re-upload: that commit's
+    # drafter has head_dim 80 = hidden/heads, which the official code can build; the later one has 128. The
+    # target ties its output head to its embedding; eagle3_quantization.install unties them before quantizing.
+    Target(key='qwen3_4b',
+           target='Qwen/Qwen3-4B',
+           target_revision='1cfa9a7208912126459214e8b04321603b3df60c',
+           eagle='AngelSlim/Qwen3-4B_eagle3',
+           eagle_revision='70a870b1c172b69a5f5fadc9145e725ff0f6f70d',
+           dflash='z-lab/Qwen3-4B-DFlash-b16',
+           dflash_revision='b74e3a329c4d963783143b1e970d95b002be72bd',
+           stop_tokens=('<|im_end|>', '<|endoftext|>'), stop_ids=(151645, 151643),
+           vocab=151936, hidden=2560, results_root='eagle3_search_qwen3_4b',
+           template_kwargs={'enable_thinking': False}, eagle_rope_theta=10000.0),
 )}
 
 

@@ -1,0 +1,40 @@
+{
+  "source": "research/fig2_sphinx_calibrated_20261103/runs_bw32/dflash_block_nf4_b13_c5/operations.json",
+  "basis": "NF4, 32 GB/s",
+  "block": 13,
+  "pass_ms": 31.482011,
+  "ms": {
+    "ffn_projections": 12.883,
+    "output_head": 8.729,
+    "attention_k_v": 3.498,
+    "attention_q_o": 2.985,
+    "feature_fusion": 1.402,
+    "other_streams": 1.148,
+    "small_kernels": 0.837
+  },
+  "share_pct": {
+    "ffn_projections": 40.9,
+    "output_head": 27.7,
+    "attention_k_v": 11.1,
+    "attention_q_o": 9.5,
+    "feature_fusion": 4.5,
+    "other_streams": 3.6,
+    "small_kernels": 2.7
+  },
+  "kernels": {
+    "small_kernels": 233,
+    "feature_fusion": 1,
+    "attention_q_o": 10,
+    "attention_k_v": 25,
+    "other_streams": 6,
+    "ffn_projections": 15,
+    "output_head": 1
+  },
+  "head_ms": 8.728857,
+  "ffn_ms": 12.883295,
+  "saved_ms_head_16k_of_128k": 7.639927733532934,
+  "saved_ms_half_ffn": 6.4416475,
+  "saved_ms_half_ffn_gate_first": 4.294431666666667,
+  "saved_ms_head_16k_plus_half_ffn": 14.081575233532934,
+  "gain_pct_head_16k_plus_half_ffn_at_unchanged_acceptance": 7.79207511971256
+}

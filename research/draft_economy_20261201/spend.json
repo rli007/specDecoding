@@ -1,0 +1,25 @@
+{
+  "card": "H10",
+  "rate_usd_per_second": 0.0007912399999999999,
+  "rate_basis": "A100-80GB at $0.000694/s, 2 CPU at $0.0000131/s each, 32 GiB at $0.00000222/s per GiB (the formula in scripts/run_eagle3_search_on_modal.py)",
+  "assumed_startup_seconds_per_app": 60,
+  "apps": [
+    {
+      "file": "resource_1796187631.json",
+      "limit": 1,
+      "function_seconds": 131.7
+    },
+    {
+      "file": "resource_1796188058.json",
+      "limit": 0,
+      "function_seconds": 349.4
+    },
+    {
+      "file": "resource_1796188362.json",
+      "limit": 0,
+      "function_seconds": 236.1
+    }
+  ],
+  "estimated_usd": 0.71,
+  "note": "Estimate from function time plus an assumed startup per app; excludes credits, storage and egress. The offline replays cost nothing."
+}

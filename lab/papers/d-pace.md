@@ -5,13 +5,12 @@ authors: Tianyu Wu, Yu Yao, Zhenting Qi et al.
 year: 2026
 id: arXiv:2605.18810
 url: https://arxiv.org/abs/2605.18810
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: drafters
 one_line: Trains parallel drafters with a cross-entropy loss whose per-position weights adapt during training to the positions limiting acceptance.
 ---
-
 
 ## What it does
 
@@ -52,3 +51,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2605.18810 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2605.18810 (lab/fetch.py); nothing was read.
