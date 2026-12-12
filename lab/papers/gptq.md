@@ -5,13 +5,12 @@ authors: Elias Frantar, Saleh Ashkboos, Torsten Hoefler et al.
 year: 2022
 id: arXiv:2210.17323
 url: https://arxiv.org/abs/2210.17323
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: quantization, background
 one_line: It is a one-shot weight quantization method for GPT-style models that reaches 3 or 4 bits per weight with small accuracy loss.
 ---
-
 
 ## What it does
 
@@ -56,3 +55,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2210.17323 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2210.17323 (lab/fetch.py); nothing was read.

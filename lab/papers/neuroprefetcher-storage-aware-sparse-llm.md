@@ -5,13 +5,12 @@ authors: Nobel Dhar, Md Romyull Islam, Xuechen Zhang et al.
 year: 2026
 id: arXiv:2608.22643
 url: https://arxiv.org/abs/2608.22643
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: NeuroPrefetcher is a storage-backed LLM inference system that predicts which sparse MLP weights a token needs and prefetches only the new ones from NVMe.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2608.22643 (lab/fetch.py); nothing was read.

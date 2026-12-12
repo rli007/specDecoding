@@ -3,7 +3,7 @@ id: H37
 title: How far can a model be compressed if it only has to choose?
 idea: Crush the 1B model: fewer bits, fewer layers, shorter memory, since a bad pick only costs time
 proposed_by: claude
-so_far: +13.5% speed (estimated): the best so far. 4 bits and a 128-token memory work; fewer bits or layers break it
+so_far: At its compiled price a 1B that only ranks gains +10.1%, less than the tiny judge alone (+11.0%). It pays only when it also suggests tokens (card H39)
 cost: Free to write, about $5 to train
 kind: hypothesis
 thread: 2 make rows pay
@@ -100,4 +100,21 @@ prompts are short (answers of at most 160 words), so the memory test is mild; th
 -1.4% = research/branch_judge_20261209/gate.json :: arms.gate.over_always_ci[0]
 +0.32% = research/branch_judge_20261209/gate.json :: arms.gate.over_always_ci[1]
 0.177 = research/branch_judge_20261209/gate.json :: guess_against_truth_correlation
+-->
+
+- 2026-12-11: the price this card rested on was a formula, and it was too low. Compiled on 2026-12-10, the squeezed 1B's
+  64-row pass costs 33.2 ms at a short cache plus its log-softmax, where the formula charged 28.1 (card H39's Log). Scored
+  again on the old 80 prompts with that price, a 1B that only ranks gains +10.14% (+8.51 to +11.61) against +10.98% for the
+  tiny judge alone, so squeezing a ready-made model does not by itself beat the judge. What still holds from this card: 4
+  bits keeps the 1B's help, and a short memory is what makes its pass affordable (53.7 ms with the usual cache). The 1B
+  earns its time only when its own guesses join the tree, which is card H39.
+
+<!-- checks
+33.2 = research/tree_picker_20261209/h39_price.json :: helper_ms_compiled_64_rows_256_slots
+28.1 = research/tree_picker_20261209/h39_price.json :: helper_ms_charged_128_slots
++10.14% = research/tree_picker_20261209/rescore.json :: pickers.squeezed_1b.gain_pct
++8.51 = research/tree_picker_20261209/rescore.json :: pickers.squeezed_1b.lo95
++11.61 = research/tree_picker_20261209/rescore.json :: pickers.squeezed_1b.hi95
++10.98% = research/tree_picker_20261209/rescore.json :: pickers.judge_look.gain_pct
+53.7 = research/tree_picker_20261209/h39_price.json :: helper_ms_compiled_64_rows_2048_slots
 -->

@@ -35,7 +35,7 @@ def main():
     pool = lambda same: {k: ({w: sum(x[k][w] for x in same) for w in same[0][k]} if isinstance(same[0][k], dict) else sum(x[k] for x in same)) for k in same[0]}
     by = {s: [pool(done[s][p.q]) for p in h.PROMPTS] for s in GRID}
     base = by[a.base]
-    out = {'basis': 'Llama-3.1-8B-Instruct, NF4 target, DFlash drafter, 32 GB/s, 80 MT-Bench first turns, oracle replay, five folds by prompt',
+    out = {'basis': 'Llama-3.1-8B-Instruct, NF4 target, DFlash drafter, 32 GB/s, 80 MT-Bench first turns, five folds by prompt; tokens by oracle replay, time a projection (target and drafter from lab/price.py; the 1B from pickers.helper_ms, not compiled)',
            'picker': a.picker, 'rows_asked': a.rows, 'seeds': a.seeds, 'base_stop': a.base, 'grid': {str(s): h.score(by[s], base) for s in GRID}}
     chosen = {f: max(GRID, key=lambda s: h.tps([d for d, p in zip(by[s], h.PROMPTS) if h.fold(p.q) != f])) for f in range(5)}
     mix = [by[chosen[h.fold(p.q)]][i] for i, p in enumerate(h.PROMPTS)]

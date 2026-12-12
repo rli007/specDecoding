@@ -5,13 +5,12 @@ authors: Shijing Hu, Xuancheng Ren, Zhihui Lu et al.
 year: 2026
 id: arXiv:2610.11750
 url: https://arxiv.org/abs/2610.11750
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: verification
 one_line: Proposes an exact, level-parallel tree verifier (TEV) and a drafter-training method (ExitTrain) that uses missing target probability to speed up tree-based speculative decoding.
 ---
-
 
 ## What it does
 
@@ -74,3 +73,4 @@ The paper gives no reduction in target passes or weights streamed per pass: TEV 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2610.11750 (lab/fetch.py); nothing was read.
 - 2026-12-01: full text read at https://arxiv.org/html/2610.11750v1 (read in two calls: offset 0, then offset 39956; the second call's verbatim text ends at about character 79912 of 118526, and the rest came as a model-extracted summary); a second reader confirmed 13 of 14 numbers; sections seen: Verbatim text read, in order: Abstract; 1 Introduction; 2 Background and Fixed-Tree Setup; 3 The Canonical Exit Law and the Fixed-Tree Ceiling (3.1, 3.2, 3.3); 4 TEV; 5 ExitTrain (through Eq. 15 and the discussion of the root); 6 Experiments (setup, metrics, Table 1, 6.1 Main Results including the crossed evaluation, Table 2, 6.2 Ablation: exit-guided training, verifier-stage efficiency, tree-budget robustness); 7 Conclusion; Limitations; AI Use Statement; Ethics Statement; Reproducibility Statement; References; Appendix A heading and A.1, cut off mid-equation at about character 79912. Not read verbatim: A.2 to A.5, Appendix B, Appendix C, and Appendix D (D.1 to D.3, including hardware and training details). For those parts I have only a model-extracted summary, so anything about Appendix D (Tables 3, 4, 5, H20 GPUs, BF16, batch size one, SDPA and FlashAttention-2, training hours) rests on that summary. Correction: the summary attached to the first call said Sections 1 to 4 were missing. That was wrong; the first verbatim text includes the abstract, Sections 1 to 4, and the start of Section 5.
+- 2026-12-11: arXiv returned this title for 2610.11750 (lab/fetch.py); nothing was read.

@@ -3,7 +3,7 @@ id: H34
 title: A tiny trained judge that picks tree branches, seeing whether their words go together
 idea: Train a tiny judge to pick the tree branches that make sense
 proposed_by: owner
-so_far: +11.2% speed with the tiny judge alone, +13.5% with the squeezed 1B (H37)
+so_far: Replay with compiled prices: the tiny judge alone gains +12.9% on fresh prompts (+11.0% on the old 80); with a 1B helper at a short cache, +17.5% (+16.8%). Under the +20% bar
 cost: Free (next step is H35)
 kind: hypothesis
 thread: 2 make rows pay

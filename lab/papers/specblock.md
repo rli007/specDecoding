@@ -5,7 +5,7 @@ authors: Weijie Shi, Qiang Xu, Fan Deng et al.
 year: 2026
 id: arXiv:2605.07243
 url: https://arxiv.org/abs/2605.07243
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-09
 bears_on: rows
@@ -32,3 +32,4 @@ Not assessed yet.
 
 - 2026-12-09: abstract page opened
 - 2026-12-09: arXiv returned this title for 2605.07243 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2605.07243 (lab/fetch.py); nothing was read.

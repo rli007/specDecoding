@@ -5,13 +5,12 @@ authors: Gang Liu, Chen Yang, Junyan Hu et al.
 year: 2026
 id: arXiv:2610.16159
 url: https://arxiv.org/abs/2610.16159
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: hardware
 one_line: Proposes LizTail, a segment-reconfigurable systolic array that adapts array shape and parallelism for CNN and LLM decoding workloads.
 ---
-
 
 ## What it does
 
@@ -49,3 +48,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2610.16159 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2610.16159 (lab/fetch.py); nothing was read.

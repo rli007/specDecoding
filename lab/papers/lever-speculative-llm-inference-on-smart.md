@@ -5,13 +5,12 @@ authors: Tuowei Wang, Fengzu Li, Yanfan Sun et al.
 year: 2026
 id: arXiv:2605.16786
 url: https://arxiv.org/abs/2605.16786
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: verification
 one_line: Lever is a smartphone system that speeds up flash-backed LLM inference by applying speculative decoding with I/O-aware drafting and early-exit verification pruning.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2605.16786 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2605.16786 (lab/fetch.py); nothing was read.

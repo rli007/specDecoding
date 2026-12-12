@@ -5,13 +5,12 @@ authors: Yudi Zhang, Weilin Zhao, Xu Han et al.
 year: 2025
 id: arXiv:2505.22179
 url: https://arxiv.org/abs/2505.22179
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: quantization, verification, rows
 one_line: It shows that tree-style speculative drafts erode the speed gain of 4-bit quantization and proposes a hierarchical draft-to-chain design to recover it.
 ---
-
 
 ## What it does
 
@@ -120,3 +119,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2505.22179 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2505.22179v2; a second reader confirmed 13 of 14 numbers; sections seen: Read verbatim, in order: Abstract; 1 Introduction (Table 1: quantization quality); 2 Preliminary, 2.1 Speculative Decoding, 2.2 Quantization (Figure 1 caption); 3 Experimental Study for Integration, 3.1 Experimental Setup (Figure 2 caption), 3.2 Experimental Observation, 3.3 Factors behind Integration Conflict (Figure 3 caption); 4 Hierarchical Framework, 4.1 Methodology (Figure 4 caption), Table 2 (accepted length and tok/s, Llama-3-70B W4A16), Table 3 (draft latency), 4.2 Experimental Setup (text, then cut inside the Figure 5 caption). The verbatim text stops at about 39,956 of 62,927 characters. Not read verbatim: the rest of the 4.2 caption, 4.3 Main Results (prose), 4.4 Integration with EAGLE-3, 5 Related Work (5.1, 5.2), 6 Conclusion, Limitations, References, Appendix A. For those I have only a model-extracted summary of the rest of the page, so any statement below that rests on it is marked "summary only". The summary says the cut falls inside Table 2 of Section 4.3, but Tables 2 and 3 appear verbatim before the 4.2 heading, so that description does not match the page. Section headings seen in the summary and not read: 4.3, 4.4, 5, 5.1, 5.2, 6, Limitations, Appendix A.
+- 2026-12-11: arXiv returned this title for 2505.22179 (lab/fetch.py); nothing was read.

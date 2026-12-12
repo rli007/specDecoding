@@ -1,17 +1,16 @@
 ---
 key: training-free-activation-sparsity-in-lar
 title: Training-Free Activation Sparsity in Large Language Models
-authors: James Liu, Pragaash Ponnusamy, Tianle Cai, et al.
+authors: James Liu, Pragaash Ponnusamy, Tianle Cai et al.
 year: 2024
 id: arXiv:2408.14690
 url: https://arxiv.org/abs/2408.14690
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: It introduces TEAL, a training-free magnitude-based activation sparsity method for LLMs with decoding speed-ups.
 ---
-
 
 ## What it does
 
@@ -33,3 +32,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2408.14690 (lab/fetch.py); nothing was read.

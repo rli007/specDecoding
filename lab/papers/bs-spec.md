@@ -5,13 +5,12 @@ authors: Jiwoo Kim, Gunho Park, Sunwoo Yoo et al.
 year: 2026
 id: arXiv:2610.22877
 url: https://arxiv.org/abs/2610.22877
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: quantization, drafters
 one_line: Builds self-speculative decoding by sharing bits of one block-floating-point model between draft and target, paired with a custom mixed-precision accelerator.
 ---
-
 
 ## What it does
 
@@ -52,3 +51,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2610.22877 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2610.22877 (lab/fetch.py); nothing was read.

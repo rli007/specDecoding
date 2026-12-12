@@ -5,13 +5,12 @@ authors: Haoyun Jiang, Junqi He, Feng Hong et al.
 year: 2026
 id: arXiv:2601.23180
 url: https://arxiv.org/abs/2601.23180
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-09
 bears_on: verification
 one_line: A smaller model of the same family verifies drafts and fixes them itself when confident; the target is called only at low-margin words. Lossy, on GPU.
 ---
-
 
 ## What it does
 
@@ -61,3 +60,4 @@ It takes the margin signal, calling the target only when a cheaper model is unsu
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2601.23180 (lab/fetch.py); nothing was read.
 - 2026-12-09: full text read at https://arxiv.org/html/2601.23180; a second reader confirmed 11 of 11 numbers and corrected the description; sections seen: main text and Appendices A to G
+- 2026-12-11: arXiv returned this title for 2601.23180 (lab/fetch.py); nothing was read.

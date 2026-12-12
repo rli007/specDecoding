@@ -1,17 +1,16 @@
 ---
 key: efficient-llm-inference-using-dynamic-in
 title: Efficient LLM Inference using Dynamic Input Pruning and Cache-Aware Masking
-authors: Marco Federici, Davide Belli, Mart van Baalen, et al.
+authors: Marco Federici, Davide Belli, Mart van Baalen et al.
 year: 2024
 id: arXiv:2412.01380
 url: https://arxiv.org/abs/2412.01380
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: It proposes predictor-free dynamic input pruning with cache-aware masking to cut DRAM traffic and raise token rate for LLM inference on mobile devices.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2412.01380 (lab/fetch.py); nothing was read.

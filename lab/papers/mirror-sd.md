@@ -5,13 +5,12 @@ authors: Nikhil Bhendawade, Kumari Nishu, Arnav Kundu et al.
 year: 2025
 id: arXiv:2510.13161
 url: https://arxiv.org/abs/2510.13161
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: drafters, background, hardware
 one_line: Proposes Mirror-SD, which runs draft and target in parallel across GPU and NPU to speed up speculative decoding.
 ---
-
 
 ## What it does
 
@@ -57,3 +56,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2510.13161 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2510.13161 (lab/fetch.py); nothing was read.

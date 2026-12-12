@@ -5,13 +5,12 @@ authors: Jaeyeon Kim, Jewon Lee, Bo-Kyeong Kim
 year: 2026
 id: arXiv:2607.04244
 url: https://arxiv.org/abs/2607.04244
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: quantization, drafters
 one_line: It builds a quantized Qwen3.5-4B target with a quantized, sliding-window block-diffusion drafter for speculative decoding on an A10G.
 ---
-
 
 ## What it does
 
@@ -83,3 +82,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2607.04244 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2607.04244v2; a second reader confirmed 11 of 11 numbers; sections seen: Full text read. The fetch returned 32,085 characters with no cut or summary note. Section headings in order: Abstract; 1 Competition Overview; 2 Our Approach (2.1 Target Model Optimization with QAD; 2.2 Speculative Decoding with DFlash; 2.3 Drafter Optimization with PTQ and SWA); 3 Experimental Setup (3.1 Target-Model QAD; 3.2 Drafter Training; 3.3 Drafter Optimization; 3.4 Evaluation); 4 Results; 5 Conclusion; Acknowledgments; References. Tables 1 to 6 are all present. The page also showed an ICML-style layout warning and a LaTeXML footer; these are rendering artifacts, not paper content. I also fetched the abstract page https://arxiv.org/abs/2607.04244 in parallel as a fallback. It was not needed, and I used it only to confirm the v2 date and the full-text link.
+- 2026-12-11: arXiv returned this title for 2607.04244 (lab/fetch.py); nothing was read.

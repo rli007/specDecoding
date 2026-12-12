@@ -5,13 +5,12 @@ authors: Amirmohsen Sattarifard, Sepehr Lavasani, Kunlin Zhang et al.
 year: 2025
 id: arXiv:2508.14302
 url: https://arxiv.org/abs/2508.14302
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: GLASS is a training-free method that picks FFN neurons to keep during LLM inference by rank-aggregating prompt-based and global importance scores.
 ---
-
 
 ## What it does
 
@@ -37,3 +36,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2508.14302 (lab/fetch.py); nothing was read.

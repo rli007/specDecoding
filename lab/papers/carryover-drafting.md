@@ -5,13 +5,12 @@ authors: Jahyun Koo, Sunghyeon Woo, Jaeeun Kil et al.
 year: 2026
 id: arXiv:2609.14717
 url: https://arxiv.org/abs/2609.14717
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: drafters, rows
 one_line: Carryover Drafting lets a speculative drafter attend to recycled hidden states from rejected tokens as temporary context to improve its next draft.
 ---
-
 
 ## What it does
 
@@ -85,3 +84,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-12-01: arXiv returned this title for 2609.14717 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: full text read at https://arxiv.org/html/2609.14717v1; a second reader confirmed 12 of 12 numbers; sections seen: Fetched https://arxiv.org/html/2609.14717v1 (HTTP 200, text/html, 84,411 characters). Verbatim text was read through character 39,956 (about 47%), and the cut is in Section 5.1 ("Controlling the decoding point"). Section headings seen verbatim, in order: Abstract; 1 Introduction; 2 Carryover Drafting (Preliminaries; Acceptance and the cost of reuse; 2.1 One-round reuse through the existing interface, with "A lightweight recycling interface"; 2.2 Parallel training on recorded target responses, with "Parallel draft–verify–draft" and Table 1); 3 Experimental setup (Targets and drafters; Training configuration; Evaluation); 4 Results (4.1 Acceptance across tasks and drafting regimes; 4.2 End-to-end speedup and throughput, with Table 2; 4.3 Carryover interface ablation, with Table 3, "What should be recycled?" and "How should rejected states be distinguished?"); 5 How do rejected states contribute to drafting? (5.1 heading, "Controlling the decoding point" partly). The rest (rest of 5.1, 5.2, 6 Discussion, 7 Related work, 8 Conclusion, Appendices A to F) was NOT read verbatim. The tool returned a model-extracted summary of that remainder, and it is untrusted. That summary says the page starts mid-paragraph in 5.1 and that Sections 1 to 4 are missing, and it says Table 1 values are not visible. Both statements are wrong, since the verbatim text shows Sections 1 to 4 and Table 1 in full. Numbers, limits and claims taken only from that summary are marked as unverified below. No instructions addressed to the reader were found in the page text. The abstract page was not fetched because the full text was read.
+- 2026-12-11: arXiv returned this title for 2609.14717 (lab/fetch.py); nothing was read.

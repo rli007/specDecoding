@@ -1,17 +1,16 @@
 ---
 key: cats-contextually-aware-thresholding
 title: CATS: Contextually-Aware Thresholding for Sparsity in Large Language Models
-authors: Donghyun Lee, Je-Yong Lee, Genghan Zhang, et al.
+authors: Donghyun Lee, Je-Yong Lee, Genghan Zhang et al.
 year: 2024
 id: arXiv:2404.08763
 url: https://arxiv.org/abs/2404.08763
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: verification
 one_line: Sparsifies LLM activations with a contextually aware threshold function, skipping neurons without fine-tuning, with a GPU kernel that yields wall-clock speedups.
 ---
-
 
 ## What it does
 
@@ -65,3 +64,4 @@ CATS skips reads of only the W_up and W_down rows/columns for low-magnitude gate
 ## Source log
 
 - 2026-12-01: full text read at https://arxiv.org/html/2404.08763v4; a second reader confirmed 14 of 14 numbers; sections seen: Full text (arXiv HTML, v4) was fetched. The first 39,956 of 83,854 characters came back verbatim and end partway through Section 5.3 ("...CATS can accelerate the generation stage by ~18% for Llama2-7B and ~21% for Mi"). The rest was returned only as a model-extracted summary, so the claims drawn from it are marked below. Verbatim headings seen, in order: Abstract; 1 Introduction; 2 Related Work; 3 Background; 4 Method (4.1 Stage 1: Determining Cutoff Threshold; 4.2 Stage 2: Sparsifying Gate-MLP Blocks; 4.3 Custom Kernel Design); 5 Experiments (5.1 Downstream Task Performance; 5.2 Generation task performance; 5.3 Wall-clock Time Speedups for Inference, cut off). The summary's note that the page "begins mid-sentence in the Experiments section" is wrong: the verbatim text covers Sections 1 to 5.3. Summary-only headings, not verified verbatim: 6 Discussion and Conclusion; References; Appendix A; B (Accelerating Attention Layers, B.1, B.2); C (Target sparsity vs. actual sparsity); D (Details on Custom GPU Kernel Design); E (Additional Experiments). Page footer text: "Instructions for reporting errors". No instructions addressed to the reader were found in the page text. The identifier "cats-contextually-aware-thresholding" does not appear on the page; the title is "CATS: Contextually-Aware Thresholding for Sparsity in Large Language Models" (arXiv 2404.08763).
+- 2026-12-11: arXiv returned this title for 2404.08763 (lab/fetch.py); nothing was read.

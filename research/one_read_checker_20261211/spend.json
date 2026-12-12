@@ -1,0 +1,15 @@
+{
+ "card": "H35",
+ "rate_usd_per_second": 0.00081744,
+ "jobs": [
+  {
+   "stage": "checker_modal.py, smoke",
+   "wall_seconds_from_the_laptop": 118.8,
+   "questions_seconds": 33.4,
+   "function_seconds": 109.3,
+   "estimated_usd": 0.1
+  }
+ ],
+ "estimated_usd": 0.1,
+ "rate_basis": "A100-80GB, 4 CPU, 32 GiB by the formula in scripts/run_eagle3_search_on_modal.py; start-up included; the Modal dashboard has the bill"
+}

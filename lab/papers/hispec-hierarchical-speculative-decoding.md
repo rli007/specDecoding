@@ -5,13 +5,12 @@ authors: Avinash Kumar, Sujay Sanghavi, Poulami Das
 year: 2025
 id: arXiv:2510.01336
 url: https://arxiv.org/abs/2510.01336
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: verification
 one_line: HiSpec speeds up speculative decoding by using early-exit models for cheap intermediate verification with periodic full-model checks.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2510.01336 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2510.01336 (lab/fetch.py); nothing was read.

@@ -5,13 +5,12 @@ authors: Raja Gond, Aditya K Kamath, Ramachandran Ramjee et al.
 year: 2026
 id: arXiv:2601.17768
 url: https://arxiv.org/abs/2601.17768
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: acceptance, background, quantization
 one_line: It enforces deterministic LLM inference by verifying speculative tokens under a fixed-shape reduction schedule and rolling back inconsistent ones.
 ---
-
 
 ## What it does
 
@@ -55,3 +54,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2601.17768 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2601.17768 (lab/fetch.py); nothing was read.

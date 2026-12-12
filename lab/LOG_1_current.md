@@ -326,6 +326,108 @@ sq: _ = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis=
 - **Reopen if:** A far stronger prior than bigram counts is available for the coupling.
 - **Where:** `research/coupled_draft_20261209/README.md` · card [H26](cards/H26_coupled_draft_trees.md)
 
+### The checker's smoke test: the job works, and one-pass reading is not the target that wrote the answers (2026-12-11, infrastructure)
+
+- **Asked:** Does the job that records, trains and scores the one-read checker work end to end, and what would the run cost?
+- **Did:** One Modal A100-80GB for 109 seconds, about $0.10: the 4-bit target read 8 saved answers of card H06 after their re-derived questions, two tiny checkers were trained, and each scored the saved guesses of old prompts 81 and 82. NF4 target and drafter, simulated. Measured on the job itself; no number here is about the checker.
+- **Found:** The questions belong to the answers (the 4-bit target follows 90% of an answer's tokens at the median). The drafter's first choice came back as saved in all 3,636 slots; the 16 best came back in the saved order in 14.4% of slots, which ties in bfloat16 scores most likely explain (96.1% of those slots have one among the 17 best). Reading a text in one pass, the 4-bit target agrees with the token-by-token target on only 86.9% and 92.4% of tokens. Start-up, recording and scoring would take 27.5 minutes ($1.35) for 2,500 answers.
+- **Takeaway:** The job works. A 4-bit target read in one pass is a different labeller from the one that writes token by token, by about one token in ten, the same sensitivity to how a pass is laid out that cards H01 and H15 found. Anything that records training data from the 4-bit target in one pass (card H33 plans to) inherits that. Recording costs half what was budgeted, so twice the text fits the money.
+- **Reopen if:** Not applicable. Next is the owner's yes to the run (about $2 to $4.30 by how much text is read), then the laptop replay that reads card H35's kill rule.
+- **Where:** `research/one_read_checker_20261211/README.md`, `research/one_read_checker_20261211/smoke.json`, `research/one_read_checker_20261211/pace.json` · card [H35](cards/H35_one_read_checker.md)
+
+### A small checker in the 1B helper's place: the bound, and the code for the test (2026-12-11, infrastructure)
+
+- **Asked:** What would a cheap trained reader be worth in the 1B helper's place, now that the 1B's price is compiled, and what would testing one take?
+- **Did:** Arithmetic on the saved replays of the old 80 prompts with the 1B's compiled 34.2 ms taken out and c ms a round put in (`bound.py`; at the 1B's own price it returns `rescore.json` again). Wrote the checker, its recording, training and scoring steps, the Modal job and the laptop replay; exercised them on random numbers and a toy target. Nothing trained, replayed, compiled or sent to Modal. NF4 target, 32 GB/s; a projection of a hypothetical, on development prompts.
+- **Found:** A checker as good as the 1B and free would read +36.49% tokens/s over today's 24 rows (+34.49 to +38.43), losing 0.67 points for each ms it takes; one that ranked as well and suggested nothing, +29.18%. Reaching +20% takes 35.5% of the 1B's help if the checker is free and 47.1% at 5 ms. The checker's own time is not priced: it needs a compile.
+- **Takeaway:** The room over the bar is large, so the open question is only how much of the 1B's help a one-layer reader keeps. Card H35 now carries a prediction (40% that it passes) and a kill rule read with the checker charged no time: under the champion with the 1B, +16.79%, the card closes without a compile.
+- **Reopen if:** Not applicable: nothing is closed. Next is the owner's yes to a smoke test (my estimate $0.30), then one run (my estimate $4 to $5).
+- **Where:** `research/one_read_checker_20261211/README.md`, `research/one_read_checker_20261211/bound.json` · card [H35](cards/H35_one_read_checker.md)
+
+### A TreeGraft-style baseline on the tree picker's bench (2026-12-11, positive)
+
+- **Asked:** TreeGraft, found by the survey of 2026-12-11, publishes the champion's mechanism: a stronger model rescores a cheaper drafter's guesses and adds its own to one tree. What are its two differences, its rule for building the tree and its call pattern, worth on our drafter, our saved 1B scores and our prices?
+- **Did:** Added `Grafted` to `pickers.py`: where the 1B read a branch its chances replace the drafter's and its own top tokens join, elsewhere the drafter's chances stand, guesses ranked by path chance with no trained judge, nothing fitted. Replayed it with the 1B's top 10 and top 4 joining, stops chosen out of fold, paired with the champion's saved results; then priced the same tokens with TreeGraft's 5 middle-model calls a round, each at the compiled 1-row price (a lower bound). A second adaptation, also replayed, lets only branches the 1B read grow, so DFlash's branch-blind chances never rank a guess. NF4 target, 32 GB/s, 80 MT-Bench first turns. Oracle-replay tokens with compiled passes: a projection, on development prompts. Prediction written first.
+- **Found:** With one 1B pass a round, TreeGraft's rule gains +2.98% tokens/s over today's 24 rows, 11.83 points under the champion (interval -15.41 to -8.75); the top-10 and top-4 arms tie. The second adaptation gains +6.69%, still 8.65 points under the champion (-10.97 to -6.56). With TreeGraft's call pattern every version reads below -20% at 256 slots (-23.63% for the first).
+- **Takeaway:** The mechanism is TreeGraft's, but on this chip what makes it pay is ours: the trained judge that mixes the 1B with the drafter and word pairs, and reading every guess in one pass. A paper can claim those two, with this table, as long as it cites TreeGraft for the mechanism. Even the fairer adaptation leaves the judge worth about 9 points over the 1B's chances alone. TreeGraft's learned scheduler is not modelled, and its cheap drafter is an n-gram table where ours is DFlash.
+- **Where:** `research/tree_picker_20261209/treegraft.py`, `research/tree_picker_20261209/treegraft.json`, `research/tree_picker_20261209/treegraft_read.json`, `research/tree_picker_20261209/NOTES.md` · card [H39](cards/H39_the_chooser_also_suggests.md) · paper record `lab/papers/treegraft-adaptive-multi-drafter-graftin.md`
+
+### The fresh prompts scored again under corrected scoring (2026-12-11, mixed)
+
+- **Asked:** What do the pickers read on the fresh prompts once the 1B's time is compiled and the last round is charged evenly, and with what interval?
+- **Did:** One Modal CPU job replayed the first look's saved guesses and 1B scores for the 160 fresh prompts of card H02 under the scoring of 2026-12-11, and added today's tree with the size rule. Pickers and settings unchanged. NF4 target, 32 GB/s. Oracle-replay tokens with compiled passes: a projection. It is card H39's second look at the locked half, so validation tier. Prediction written first.
+- **Found:** Locked half: champion +17.54% tokens/s over today's 24 rows (+14.72 to +20.21), tiny judge alone +12.91% (+11.55 to +14.40), today's tree with the size rule -0.65%. Open half: champion +19.01%. On locked summaries the champion gains +2.22% where the tiny judge alone gains +12.07%.
+- **Takeaway:** The corrected figures hold on fresh prompts as on the old ones: about +17.5% with the 1B helper and +13% without, under the +20% bar, against a baseline that sizing does not improve. The 1B is worth its time on chat and arithmetic and costs more than it gives on summaries, so asking it only where it helps is a live idea.
+- **Reopen if:** A cheaper reader is trained (card H35), or a rule for when to ask the 1B is developed on the open half.
+- **Where:** `research/tree_picker_20261209/README.md`, `research/tree_picker_20261209/fresh_look_H39_look2.json` · card [H39](cards/H39_the_chooser_also_suggests.md)
+
+### The old prompts scored again under corrected scoring (2026-12-11, mixed)
+
+- **Asked:** What do the pickers read on the old 80 prompts once the 1B's time is compiled, the last round is charged evenly, and today's tree gets the same size rule?
+- **Did:** Put the compiled 1B price into `lab/price.py`, fixed the last-round charge in the bench, and replayed today's tree, the tiny judge, the 1B that only ranks and the champion, with every tree-size setting chosen out of fold. NF4 target, 32 GB/s, 80 MT-Bench first turns, three seeds. Oracle-replay tokens with compiled passes: a projection, on development prompts. Prediction written first.
+- **Found:** Champion +16.79% tokens/s over today's 24 rows (+15.10 to +18.46); tiny judge alone +10.98% (+9.80 to +12.18); the 1B that only ranks +10.14% (+8.51 to +11.61). Today's tree with the size rule is 0.58% slower than at 24 rows.
+- **Takeaway:** The fixed 24-row tree is the stronger baseline, so none of the gain is sizing alone. A 1B that only ranks does not pay over the tiny judge at its compiled price; it pays when its own guesses join the tree. The method stands at about +17%, under the bar, with a tiny judge worth about +11% to +13% by itself.
+- **Reopen if:** A cheaper reader is trained (card H35), or the fresh prompts are scored again under this scoring.
+- **Where:** `research/tree_picker_20261209/README.md`, `research/tree_picker_20261209/rescore.json` · cards [H39](cards/H39_the_chooser_also_suggests.md), [H37](cards/H37_how_small_can_a_chooser_be.md)
+
+### A compiled price for the 1B helper (2026-12-10, mixed)
+
+- **Asked:** What does the 1B's 64-row pass cost when it is compiled and not extrapolated, and does the picker still reach +20%?
+- **Did:** Four one-layer compiles of Llama-3.2-1B on Voyager db08440, NF4 weights with INT6 inputs, 32 GB/s: one row and 64 rows, at 2,048 cache slots and at 256 slots with a 128-token prefix. Laptop, one at a time. Then re-priced the pooled gains of the saved replays. Compiled passes with oracle-replay tokens: a projection. Prediction written first.
+- **Found:** 53.699 ms at 2,048 slots and 33.182 ms at 256, where the formula had charged 28.1; the control reproduces the saved 29.388 ms. With the log-softmax the locked fresh half reads +17.65%, the old 80 prompts +16.88% and the open half +19.14%. At 2,048 slots it reads +8.70%. The tiny judge alone is +13.16%.
+- **Takeaway:** The picker is a real gain under the +20% bar. The 1B helper earns about 4.5 points over the tiny judge, and only when it is built with a short cache. A helper's time is taken from a compile from now on, never from a formula.
+- **Reopen if:** The helper's price enters `lab/price.py` and the results are re-scored with intervals, or a cheaper reader is trained (card H35).
+- **Where:** `research/tree_picker_20261209/README.md`, `research/tree_picker_20261209/helper_compiled.json`, `research/tree_picker_20261209/h39_price.json` · card [H39](cards/H39_the_chooser_also_suggests.md)
+
+### Audit of the tree picker result (2026-12-10, mixed)
+
+- **Asked:** Does the fresh-prompt result, +20.78% on the locked half, stand up to independent checkers before it becomes a claim?
+- **Did:** `/audit` with six lenses on research/tree_picker_20261209: agents with a clean context recomputed the numbers from the files and tried to refute the conclusion, and a second checker re-tested each objection. Read-only. Then arithmetic on the saved results at other prices for the 1B (`h39_price.py`).
+- **Found:** 77 objections, 17 upheld, none dismissed; no headline number disagrees with its file. The 1B's 28.1 ms is not from `lab/price.py`: it assumes a 128-slot cache that no compile has. At the compiled 2,048 slots the formula gives 50.5 ms, and the champion reads +10.08% on the locked half, below the tiny judge alone at +13.16%. Work the charge leaves out takes the as-charged figure to between +19.83% and +20.10%.
+- **Takeaway:** What stands is the tiny judge alone on fresh prompts and the 1B's 42.9% more tokens per round. Whether the 1B is worth its time is an open pricing question, so nothing goes into CLAIMS.md. The compile that settles it is the entry above.
+- **Reopen if:** A compile of the 1B at 64 rows prices a short cache.
+- **Where:** `research/tree_picker_20261209/README.md`, `research/tree_picker_20261209/h39_price.json` · card [H39](cards/H39_the_chooser_also_suggests.md)
+
+### The tree picker on fresh prompts: one look (2026-12-10, positive)
+
+- **Asked:** Does the picker that reads +19.99% on the worn 80 prompts hold on prompts that no choice has seen?
+- **Did:** Committed the code and a prediction, then one Modal job scored the frozen pickers on the 160 fresh prompts of card H02, fitted on the old 80 only, against today's 24-row decoder on the same prompts. NF4 target, 32 GB/s. Oracle replay; the 1B's time is an estimate. One look at the locked half.
+- **Found:** Locked half, 80 prompts: 6.647 tokens per round against 4.651, +20.78% tokens/s (+17.89 to +23.51); the tiny judge alone +13.16%. Open half +22.31%. By source on the locked half: chat questions +23.45%, arithmetic +44.07%, code +16.90%, summaries +5.19%. Without the arithmetic problems the locked half reads +18.42%. I had predicted +14% to +19%.
+- **Takeaway:** The gain was not fitted to the old prompts: it holds, at the bar, on fresh ones. It depends on the task: the 1B helps most on short reasoning and hurts on summaries, where it cannot see the article. The audit that followed (the entry above) found the speed figure rests on an uncompiled price for the 1B: read that first.
+- **Where:** `research/tree_picker_20261209/README.md`, `research/tree_picker_20261209/fresh_look_H39.json` · cards [H39](cards/H39_the_chooser_also_suggests.md), [H02](cards/H02_locked_evaluation_set.md)
+
+### Fresh prompts collected (2026-12-10, infrastructure)
+
+- **Asked:** Collect the fresh prompt set fixed the day before, without bringing any of it to the laptop.
+- **Did:** Committed the split, ran a four-prompt smoke test, then one Modal A100-80GB run of the November collection tool with one new option. NF4/INT6 target, DFlash drafter, user-only prompts, 160 tokens.
+- **Found:** 160 prompts and 22401 answer positions in 43 minutes, about $2.13 plus $0.17 for the smoke test. The target's own top 32 with log chances is saved at every position, which no earlier run had. The open half has 11174 answer tokens and the locked half 11227.
+- **Takeaway:** There is now a test set nothing was tuned on. No tree has been built on it yet; the baseline has to be priced on it, and the locked half is looked at only by a Modal job, once per card.
+- **Where:** `research/fresh_prompts_20261209/README.md`, `research/fresh_prompts_20261209/collect.json` · card [H02](cards/H02_locked_evaluation_set.md)
+
+### Fresh prompts: sources and split fixed, collection priced (2026-12-09, infrastructure)
+
+- **Asked:** Which prompts should test results tuned on the 80 MT-Bench first turns, and what does collecting them cost?
+- **Did:** Chose four sources, checked them against the prompts and text already used, fixed the split by script, and wrote the Modal collection script. Cost projected from the November run's saved timings (NF4/INT6 target, A100-80GB). Nothing collected and nothing run.
+- **Found:** 160 prompts, 80 open and 80 locked: 75 Vicuna-bench questions (5 of its 80 repeat MT-Bench ones and are dropped), 28 HumanEval, 28 SVAMP and 29 CNN/DailyMail. About 57 minutes and $2.80; the timeout caps it at $5.89.
+- **Takeaway:** The picker that stands at the +20% bar is scored next on the locked half, once, by a Modal job. The open half replaces the worn 80 for development. The split goes into git before anything is generated.
+- **Where:** `research/fresh_prompts_20261209/README.md`, `research/fresh_prompts_20261209/split.json` · card [H02](cards/H02_locked_evaluation_set.md)
+
+### Tree size for the picker that also suggests (2026-12-09, positive)
+
+- **Asked:** The picker of card H39 checks 49 rows a round under a size rule set for a 28-row tree. What does the right rule give?
+- **Did:** Replayed it at six stop thresholds from 0.5% to 3%, three seeds; each fifth of the prompts used the threshold that was best on the other four fifths. NF4 target, 32 GB/s, 80 prompts, up to 64 rows. Oracle replay; the 1B's time is an estimate. Prediction written first.
+- **Found:** Every fifth chose 2%: 6.1702 tokens per round, 85.4% acceptance per token, 32.6 rows a round, +19.99% tokens/s (+18.26 to +21.70), and +1.51% over the 1% rule (+0.63 to +2.31). At 0.5% the tree is 60.2 rows and the gain +16.12%. I had predicted +18.2% to +18.8%.
+- **Takeaway:** The picker is at the +20% bar in replay with a tree of about 33 rows, not 64: a guess is worth a row only above roughly a 2% chance. These prompts have now served nine experiments, so the next step is fresh prompts, not another idea.
+- **Where:** `research/tree_picker_20261209/README.md`, `research/tree_picker_20261209/h39_stop.json` · card [H39](cards/H39_the_chooser_also_suggests.md)
+
+### The 1B chooser adds its own guesses (2026-12-09, positive)
+
+- **Asked:** The drafter's top 16 lacks about 9 of every 100 tokens the best picker tries. Can the 1B's own favourite tokens fill that in?
+- **Did:** One Modal A10 run (81 seconds, about $0.04) saved the squeezed 1B's 16 best tokens after each of the 63 guesses it reads. Replayed three arms with three seeds against the champion at the same tree size. NF4 target, 32 GB/s, 80 prompts, up to 64 rows. Oracle replay; the 1B's time is an estimate and its top-4 search is not priced. Prediction written first.
+- **Found:** With its top 4 added and unread branches growing by the tiny judge: 6.4549 tokens per round, 86.2% acceptance per token, +18.21% tokens/s (+16.33 to +19.97), and +4.13% over the champion (+2.88 to +5.42). Suggestions alone give +16.24%, growth alone +14.91%. Where the drafter's top 16 lacks the right token, the 1B's top 4 holds it 86.8% of the time.
+- **Takeaway:** The best lossless gain at the time, and still under the +20% bar (the entry above sets the tree size). With the 1B the list is no longer the limit; what it has read is, because it cannot score below a token it suggested itself. The tree now checks 49 rows a round under a size rule set for 28.
+- **Where:** `research/tree_picker_20261209/README.md`, `research/tree_picker_20261209/h39.json` · card [H39](cards/H39_the_chooser_also_suggests.md)
+
 ### One home for the tree picker, and two more clues (2026-12-09, positive)
 
 - **Asked:** Put everything on this idea in one place for an automatic loop, and push acceptance per token towards 88%.

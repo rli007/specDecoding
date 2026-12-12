@@ -5,13 +5,12 @@ authors: Jingwei Song, Xinyu Wang, Hanbin Wang et al.
 year: 2026
 id: arXiv:2601.15498
 url: https://arxiv.org/abs/2601.15498
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: acceptance
 one_line: A training-free verification rule for speculative decoding that accepts runner-up tokens when the target model's logits show low decisiveness.
 ---
-
 
 ## What it does
 
@@ -33,3 +32,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2601.15498 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2601.15498 (lab/fetch.py); nothing was read.

@@ -9,7 +9,7 @@ Never read p.T past position o inside options: that is the answer.  (The perfect
 """
 import bisect, collections, math, random
 import numpy as np, torch
-from harness import HERE, LIST, PROMPTS, S, SCORER_MS, V
+from harness import BASIS, HERE, LIST, PROMPTS, S, SCORER_MS, V, price
 
 # ---------------------------------------------------------------- the text behind the word-pair table
 _z = np.load(HERE/'inputs/text.npz')
@@ -347,10 +347,14 @@ class Judged:
         return options
 
 
-def helper_ms(past, rows=64, layers=16):
-    """Estimated time of the 4-bit 1B model reading `rows` guesses and `past` words back (card H37)."""
-    w = past/2048
-    return layers*(1.073 + .474*w) + 4.353 + (rows - 1)*layers*(16186*w + 5022)/1e6
+def helper_ms(past, rows=64):
+    """Time of the 4-bit 1B model reading `rows` guesses, from its compiles through lab/price.py (since 2026-12-11).
+    `past` 128 is the short cache: a 128-token prefix and 256 slots.  2048 is the cache every other price uses.  The
+    log-softmax over the vocabulary is charged; the search for its top tokens is not.  Before the compiles a formula stood
+    here (28.08 and 50.48 ms); h39_price.py keeps a copy to reproduce the older files."""
+    ms, note = price.helper_ms(BASIS, rows, {128: 256, 2048: 2048}[past])
+    assert ms is not None, note
+    return ms
 
 
 PICKERS = {
@@ -553,3 +557,35 @@ PICKERS.update({
     'suggest_1b_grow': Grown('suggest_1b, and branches the 1B has not read grow by judge_chat', PICKERS['suggest_1b'], PICKERS['judge_chat']),
     'squeezed_1b_grow': Grown('squeezed_1b, and branches the 1B has not read grow by judge_chat', PICKERS['squeezed_1b'], PICKERS['judge_chat']),
 })
+
+
+PICKERS['today_sized'] = Today()                                  # today's tree; fresh.py scores it with the size rule as a second baseline
+
+
+# ---------------------------------------------------------------- a TreeGraft-style baseline (2026-12-11, card H39)
+class Grafted:
+    """A baseline after TreeGraft (lab/papers/treegraft-adaptive-multi-drafter-graftin.md), on our drafter and saved 1B.
+    Where the 1B has read a branch, its own chances replace the drafter's for the drafter's top 16 and its own top `own`
+    tokens join them; where it has not, the drafter's chances stand, so such branches still grow.  Guesses are ranked by
+    the chance of the whole path, with no trained judge.  Nothing is fitted.  `ms` charges one 1B pass over 64 rows, as for
+    the champion; treegraft.py also charges TreeGraft's own call pattern."""
+
+    def __init__(self, own=10, grow_unread=True):
+        self.helper, self.ms, self.grow_unread = Suggester('suggest_1b.npz', own), SCORER_MS + helper_ms(128), grow_unread
+        self.about = (f"TreeGraft-style baseline: the 1B's chances replace the drafter's where it read, its top {own} join, no judge"
+                      + ('' if grow_unread else '; branches the 1B did not read do not grow'))
+
+    def fit(self, prompts, seed):
+        drafter_only = Today().fit(prompts, seed)
+
+        def options(p, o, path):
+            got = self.helper.lists(p, o, len(path), path)
+            if got is None:
+                return drafter_only(p, o, path) if self.grow_unread else []
+            c, lp = got
+            return [(float(lp[j]), int(c[j])) for j in np.argsort(-lp, kind='stable')]
+        return options
+
+
+PICKERS.update({'treegraft_1b': Grafted(10), 'treegraft_1b_m4': Grafted(4)})
+PICKERS.update({'treegraft_1b_read': Grafted(10, grow_unread=False), 'treegraft_1b_m4_read': Grafted(4, grow_unread=False)})   # 2026-12-11, second adaptation

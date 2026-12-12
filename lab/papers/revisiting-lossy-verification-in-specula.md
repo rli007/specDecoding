@@ -5,13 +5,12 @@ authors: Tianyu Wang, Yuxuan Zhou, Heng Li et al.
 year: 2026
 id: arXiv:2607.26627
 url: https://arxiv.org/abs/2607.26627
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: acceptance
 one_line: This paper analyzes lossy verification schemes for speculative decoding, sorts them into truncation-based and collaborative families, and diagnoses where their generation quality degrades.
 ---
-
 
 ## What it does
 
@@ -65,3 +64,4 @@ The paper says nothing about weight traffic, rows per pass, or drafting cost, so
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2607.26627 (lab/fetch.py); nothing was read.
 - 2026-12-01: full text read at https://arxiv.org/html/2607.26627v2; a second reader confirmed 11 of 11 numbers; sections seen: Verbatim text was read from the start of the page up to about character 39,956 of 186,285, and ends mid-Section 3.2. Abstract, 1 Introduction, 2 Preliminaries (2.1 to 2.3), 3 Unifying Lossy Verification (3.1, and 3.2 up to its opening) were read verbatim. The page was cut off there. The rest, from about character 39,956 to the end, was not read verbatim. It came back as a model-extracted summary, and that summary says the final 46,329 characters were not read at all. Sections seen only through that summary, in order: 4 Identifying the Key Factor in Collaborative Verification (4.1, 4.2); 5 Revealing the Pitfall in Truncation-Based Verification (5.1 Standard SD, 5.2 EAGLE-3); 6 Conclusion; Limitations; Ethics Statement; References; Appendices A (A.1 to A.3), B, C (Experimental Setup), D, E, F (F.1 to F.3), and G (cut off mid-proof). Appendix H (Extended Results) is referenced but not in the visible text. The summary also says the page starts mid-Figure 4 caption and lacks Sections 1 to 3. That conflicts with the verbatim text, which includes them. Re-fetching at offset 139956 would read only the last part, so I did not do it.
+- 2026-12-11: arXiv returned this title for 2607.26627 (lab/fetch.py); nothing was read.

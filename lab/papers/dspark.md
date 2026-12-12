@@ -5,13 +5,12 @@ authors: Xin Cheng, Xingkai Yu, Chenze Shao et al.
 year: 2026
 id: arXiv:2607.05147
 url: https://arxiv.org/abs/2607.05147
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: drafters, rows
 one_line: DSpark is a speculative decoding framework that pairs a parallel drafter with a lightweight sequential module and schedules verification length by confidence.
 ---
-
 
 ## What it does
 
@@ -107,3 +106,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2607.05147 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2607.05147v1 (read in three WebFetch calls: the first from the start, then offset 39956 and offset 79912 of the same URL; the tail after about character 79912 came back only as a model summary); a second reader confirmed 13 of 14 numbers; sections seen: Verbatim, in page order: Abstract; 1 Introduction; 2 Background (2.1 Speculative Decoding; 2.2 Drafter Architectures, with the subsections Autoregressive drafters and Parallel drafters); 3 Architecture (3.1 Semi-Autoregressive Generation, with Parallel stage and Sequential stage; 3.2 Confidence-Scheduled Verification; 3.2.1 Confidence Head, with Post-hoc Calibration; 3.2.2 Hardware-Aware Prefix Scheduler, read to its end, including Algorithm 1 as text); 3.3 Training; 4 Experiments (4.1 Experimental Setup, with Target and draft models, Training data, Evaluation protocol; 4.2 Experimental Results with Table 1 in full; 4.3 Experimental Analysis, covering 4.3.1, 4.3.2 with Drafter Depth, Proposal Length and Latency Overhead, and 4.3.3 with the threshold sweep and calibrated scheduling); 5 Real-World Deployment (5.1 Scalable and Flexible Training; 5.2 Hardware-Aware Prefix Scheduler in Practice; 5.3 High-Throughput and Low-Latency Inference; 5.4 Performance under Live User Traffic, up to its Figure 7 description and the start of the Serving Pareto Frontier paragraph). CUT: the page was cut at about character 79912, inside 5.4, and the rest came as a model-extracted summary, not verbatim. That summary covers the end of 5.4 (V4-Pro numbers, the Figure 8 caption), Section 6 Related Work, Section 7 Conclusion, Appendix A, and references. Parts of this report that rest only on that summary are marked below.
+- 2026-12-11: arXiv returned this title for 2607.05147 (lab/fetch.py); nothing was read.

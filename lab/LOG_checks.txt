@@ -1095,6 +1095,149 @@ $18.83 = research/four_way_accuracy_20261209/plan.json :: by_problems["1319"].us
 +8.55 = research/acceptance_failures_20261209/checker.json :: arms.T1_tree.lo95
 +20.82 = research/acceptance_failures_20261209/checker.json :: arms.T1_tree.hi95
 
+[The checker's smoke test: the job works, and one-pass reading is not the target that wrote the answers]
+109 = research/one_read_checker_20261211/smoke.json :: seconds.all ~ 0.5
+$0.10 = research/one_read_checker_20261211/spend.json :: jobs[0].estimated_usd
+90% = research/one_read_checker_20261211/smoke.json :: record.agreement_median * 100 ~ 0.5
+3,636 = research/one_read_checker_20261211/smoke.json :: score.drafter_lists_against_the_saved_ones.same_first_choice
+14.4% = research/one_read_checker_20261211/ties.json :: smoke_test_same_order_pct
+96.1% = research/one_read_checker_20261211/ties.json :: slots_with_a_tie_pct
+86.9% = research/one_read_checker_20261211/smoke.json :: score.one_pass_target_against_token_by_token[0].next_token_agreement * 100 ~ 0.05
+92.4% = research/one_read_checker_20261211/smoke.json :: score.one_pass_target_against_token_by_token[1].next_token_agreement * 100 ~ 0.05
+27.5 = research/one_read_checker_20261211/pace.json :: plans["2500"].timed_parts_minutes
+$1.35 = research/one_read_checker_20261211/pace.json :: plans["2500"].timed_parts_usd
+
+[A small checker in the 1B helper's place: the bound, and the code for the test]
+34.2 = research/one_read_checker_20261211/bound.json :: the_1b_helper_ms ~ 0.05
++36.49% = research/one_read_checker_20261211/bound.json :: old_80.arms.keeps_all.gain_pct_at_checker_ms["0"].gain_pct
++34.49 = research/one_read_checker_20261211/bound.json :: old_80.arms.keeps_all.gain_pct_at_checker_ms["0"].lo95
++38.43 = research/one_read_checker_20261211/bound.json :: old_80.arms.keeps_all.gain_pct_at_checker_ms["0"].hi95
+0.67 = research/one_read_checker_20261211/bound.json :: old_80.arms.keeps_all.points_lost_per_ms
++29.18% = research/one_read_checker_20261211/bound.json :: old_80.arms.ranks_only.gain_pct_at_checker_ms["0"].gain_pct
+35.5% = research/one_read_checker_20261211/bound.json :: old_80.by_share_of_the_1bs_help.share_pct_needed_for_20_pct["0"]
+47.1% = research/one_read_checker_20261211/bound.json :: old_80.by_share_of_the_1bs_help.share_pct_needed_for_20_pct["5"]
++16.79% = research/one_read_checker_20261211/bound.json :: old_80.the_1b_champion_gain_pct
+
+[The fresh prompts scored again under corrected scoring]
++17.54% = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.suggest_1b_grow.gain_pct
++14.72 = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.suggest_1b_grow.lo95
++20.21 = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.suggest_1b_grow.hi95
++12.91% = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.judge_look.gain_pct
++11.55 = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.judge_look.lo95
++14.40 = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.judge_look.hi95
+-0.65% = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.today_sized.gain_pct
++19.01% = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.open.suggest_1b_grow.gain_pct
++2.22% = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups["locked, cnn_dailymail"].suggest_1b_grow.gain_pct
++12.07% = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups["locked, cnn_dailymail"].judge_look.gain_pct
+
+[The old prompts scored again under corrected scoring]
++16.79% = research/tree_picker_20261209/rescore.json :: pickers.suggest_1b_grow.gain_pct
++15.10 = research/tree_picker_20261209/rescore.json :: pickers.suggest_1b_grow.lo95
++18.46 = research/tree_picker_20261209/rescore.json :: pickers.suggest_1b_grow.hi95
++10.98% = research/tree_picker_20261209/rescore.json :: pickers.judge_look.gain_pct
++9.80 = research/tree_picker_20261209/rescore.json :: pickers.judge_look.lo95
++12.18 = research/tree_picker_20261209/rescore.json :: pickers.judge_look.hi95
++10.14% = research/tree_picker_20261209/rescore.json :: pickers.squeezed_1b.gain_pct
++8.51 = research/tree_picker_20261209/rescore.json :: pickers.squeezed_1b.lo95
++11.61 = research/tree_picker_20261209/rescore.json :: pickers.squeezed_1b.hi95
+-0.58% = research/tree_picker_20261209/rescore.json :: pickers.today.gain_pct
+
+[A compiled price for the 1B helper]
+53.699 = research/tree_picker_20261209/helper_compiled.json :: runs["rows 64, prefix 1024, cache 2048"].extrapolated_full_model_ms
+33.182 = research/tree_picker_20261209/helper_compiled.json :: runs["rows 64, prefix 128, cache 256"].extrapolated_full_model_ms
+28.1 = research/tree_picker_20261209/h39_price.json :: helper_ms_charged_128_slots
+29.388 = research/tree_picker_20261209/helper_compiled.json :: runs["rows 1, prefix 1024, cache 2048"].extrapolated_full_model_ms
+a: +17.65% = research/tree_picker_20261209/h39_price.json :: groups["fresh locked, champion"].gain_pct_compiled_256_slots_plus_log_softmax
++16.88% = research/tree_picker_20261209/h39_price.json :: groups["old 80, champion"].gain_pct_compiled_256_slots_plus_log_softmax
++19.14% = research/tree_picker_20261209/h39_price.json :: groups["fresh open, champion"].gain_pct_compiled_256_slots_plus_log_softmax
++8.70% = research/tree_picker_20261209/h39_price.json :: groups["fresh locked, champion"].gain_pct_compiled_2048_slots
+j: +13.16% = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.judge_look.gain_pct
+4.5 = calc :: a - j
+
+[Audit of the tree picker result]
++20.78% = research/tree_picker_20261209/h39_price.json :: groups["fresh locked, champion"].gain_pct_as_charged
+28.1 = research/tree_picker_20261209/h39_price.json :: helper_ms_charged_128_slots
+50.5 = research/tree_picker_20261209/h39_price.json :: helper_ms_at_2048_slots
++10.08% = research/tree_picker_20261209/h39_price.json :: groups["fresh locked, champion"].gain_pct_helper_at_2048_slots
++13.16% = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.judge_look.gain_pct
++19.83% = research/tree_picker_20261209/h39_price.json :: groups["fresh locked, champion"].gain_pct_with_unpriced_work_high
++20.10% = research/tree_picker_20261209/h39_price.json :: groups["fresh locked, champion"].gain_pct_with_unpriced_work_low
+p: _ = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.suggest_1b_grow.tokens_per_round
+t: _ = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.today.tokens_per_round
+42.9% = calc :: 100 * (p / t - 1)
+
+[The tree picker on fresh prompts: one look]
+6.647 = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.suggest_1b_grow.tokens_per_round
+4.651 = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.today.tokens_per_round
++20.78% = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.suggest_1b_grow.gain_pct
++17.89 = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.suggest_1b_grow.lo95
++23.51 = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.suggest_1b_grow.hi95
++13.16% = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.judge_look.gain_pct
++22.31% = research/tree_picker_20261209/fresh_look_H39.json :: groups.open.suggest_1b_grow.gain_pct
++23.45% = research/tree_picker_20261209/fresh_look_H39.json :: groups["locked, vicuna_bench"].suggest_1b_grow.gain_pct
++44.07% = research/tree_picker_20261209/fresh_look_H39.json :: groups["locked, svamp"].suggest_1b_grow.gain_pct
++16.90% = research/tree_picker_20261209/fresh_look_H39.json :: groups["locked, humaneval"].suggest_1b_grow.gain_pct
++5.19% = research/tree_picker_20261209/fresh_look_H39.json :: groups["locked, cnn_dailymail"].suggest_1b_grow.gain_pct
++18.42% = research/tree_picker_20261209/fresh_look_H39_mix.json :: locked.suggest_1b_grow.without_svamp_gain_pct
+
+[Fresh prompts collected]
+160 = research/fresh_prompts_20261209/collect.json :: prompts
+22401 = research/fresh_prompts_20261209/collect.json :: positions
+secs: _ = research/fresh_prompts_20261209/collect.json :: tool_seconds
+43 = calc :: secs / 60
+$2.13 = research/fresh_prompts_20261209/spend.json :: jobs[stage=fresh_sphinx_topk_20261209].estimated_usd
+$0.17 = research/fresh_prompts_20261209/spend.json :: jobs[stage=fresh_sphinx_topk_20261209_smoke].estimated_usd
+a: _ = research/fresh_prompts_20261209/collect.json :: by_source_and_half["vicuna_bench, open"].tokens
+b: _ = research/fresh_prompts_20261209/collect.json :: by_source_and_half["humaneval, open"].tokens
+c: _ = research/fresh_prompts_20261209/collect.json :: by_source_and_half["svamp, open"].tokens
+d: _ = research/fresh_prompts_20261209/collect.json :: by_source_and_half["cnn_dailymail, open"].tokens
+11174 = calc :: a + b + c + d
+e: _ = research/fresh_prompts_20261209/collect.json :: by_source_and_half["vicuna_bench, locked"].tokens
+f: _ = research/fresh_prompts_20261209/collect.json :: by_source_and_half["humaneval, locked"].tokens
+g: _ = research/fresh_prompts_20261209/collect.json :: by_source_and_half["svamp, locked"].tokens
+h: _ = research/fresh_prompts_20261209/collect.json :: by_source_and_half["cnn_dailymail, locked"].tokens
+11227 = calc :: e + f + g + h
+
+[Fresh prompts: sources and split fixed, collection priced]
+160 = research/fresh_prompts_20261209/split.json :: total
+80 = research/fresh_prompts_20261209/split.json :: halves.locked.prompts
+75 = research/fresh_prompts_20261209/split.json :: sources.vicuna_bench.take
+28 = research/fresh_prompts_20261209/split.json :: sources.humaneval.take
+29 = research/fresh_prompts_20261209/split.json :: sources.cnn_dailymail.take
+el: _ = run_logs/dflash_topk_sphinx_20261113/resource.json :: elapsed_seconds
+tk: _ = run_logs/dflash_topk_sphinx_20261113/summary.json :: topk_seconds
+rate: _ = research/family_sweep_20261209/spend.json :: rate_usd_per_second
+57 = calc :: (2 * (el - tk) + tk) / 60
+$2.80 = calc :: (2 * (el - tk) + tk) * rate
+$5.89 = calc :: 7200 * rate
+
+[Tree size for the picker that also suggests]
+6.1702 = research/tree_picker_20261209/h39_stop.json :: out_of_fold.tokens_per_round
+85.4% = research/tree_picker_20261209/h39_stop.json :: out_of_fold.acceptance_per_token_pct
+32.6 = research/tree_picker_20261209/h39_stop.json :: out_of_fold.rows
++19.99% = research/tree_picker_20261209/h39_stop.json :: out_of_fold.gain_pct
++18.26 = research/tree_picker_20261209/h39_stop.json :: out_of_fold.lo95
++21.70 = research/tree_picker_20261209/h39_stop.json :: out_of_fold.hi95
++1.51% = research/tree_picker_20261209/h39_stop.json :: out_of_fold.over_pct
++0.63 = research/tree_picker_20261209/h39_stop.json :: out_of_fold.over_lo95
++2.31 = research/tree_picker_20261209/h39_stop.json :: out_of_fold.over_hi95
+60.2 = research/tree_picker_20261209/h39_stop.json :: grid["0.005"].rows
++16.12% = research/tree_picker_20261209/h39_stop.json :: grid["0.005"].gain_pct
+
+[The 1B chooser adds its own guesses]
+6.4549 = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.tokens_per_round
+86.2% = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.acceptance_per_token_pct
++18.21% = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.gain_pct
++16.33 = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.lo95
++19.97 = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.hi95
++4.13% = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.over_pct
++2.88 = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.over_lo95
++5.42 = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.over_hi95
++16.24% = research/tree_picker_20261209/h39.json :: pickers.suggest_1b.gain_pct
++14.91% = research/tree_picker_20261209/h39.json :: pickers.squeezed_1b_grow.gain_pct
+86.8% = research/tree_picker_20261209/h39_lists.json :: groups["all slots"].of_those_in_1b_top_4_pct
+49 = research/tree_picker_20261209/h39.json :: pickers.suggest_1b_grow.rows ~ 0.2
+
 [One home for the tree picker, and two more clues]
 +11.18% = research/tree_picker_20261209/results.csv :: where picker=judge_look, rows_asked=64, seeds=3 -> gain_pct
 +13.52% = research/tree_picker_20261209/results.csv :: where picker=squeezed_1b, rows_asked=64, seeds=3 -> gain_pct
@@ -1205,3 +1348,16 @@ $18.83 = research/four_way_accuracy_20261209/plan.json :: by_problems["1319"].us
 9.5% = research/family_sweep_20261209/headline.csv :: where model=Llama-3.1-8B -> dflash_lead_pct
 3.7% = research/family_sweep_20261209/acceptance.json :: eagle_rope_base_30_rows_nf4["Qwen3-8B"].change_pct
 5.6% = research/family_sweep_20261209/acceptance.json :: eagle_rope_base_30_rows_nf4["Qwen3-4B"].change_pct
+
+[A TreeGraft-style baseline on the tree picker's bench]
++2.98% = research/tree_picker_20261209/treegraft.json :: arms.treegraft_1b_m4.gain_pct
+under: _ = research/tree_picker_20261209/treegraft.json :: arms.treegraft_1b_m4.over_pct
+11.83 = calc :: 0 - under
+-15.41 = research/tree_picker_20261209/treegraft.json :: arms.treegraft_1b_m4.over_lo95
+-8.75 = research/tree_picker_20261209/treegraft.json :: arms.treegraft_1b_m4.over_hi95
+-23.63% = research/tree_picker_20261209/treegraft.json :: arms.treegraft_1b_m4.treegraft_calls["256"].gain_pct
++6.69% = research/tree_picker_20261209/treegraft_read.json :: arms.treegraft_1b_m4_read.gain_pct
+under2: _ = research/tree_picker_20261209/treegraft_read.json :: arms.treegraft_1b_m4_read.over_pct
+8.65 = calc :: 0 - under2
+-10.97 = research/tree_picker_20261209/treegraft_read.json :: arms.treegraft_1b_m4_read.over_lo95
+-6.56 = research/tree_picker_20261209/treegraft_read.json :: arms.treegraft_1b_m4_read.over_hi95

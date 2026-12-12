@@ -5,13 +5,12 @@ authors: Jikai Wang, Jianchao Tan, Yuxuan Hu et al.
 year: 2025
 id: arXiv:2512.21911
 url: https://arxiv.org/abs/2512.21911
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: verification
 one_line: This paper sparsifies attention, feed-forward and MoE computation during the verification step of speculative decoding to reduce its cost without retraining.
 ---
-
 
 ## What it does
 
@@ -85,3 +84,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2512.21911 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2512.21911v1 (read in two parts: characters 0-39956 verbatim, then from 39956 to the end; also https://arxiv.org/abs/2512.21911 for title, authors and version); a second reader confirmed 14 of 14 numbers; sections seen: The full HTML text was read, and it is not cut off. Section headings in order: Abstract; 1 Introduction; 2 Preliminary (2.1 Speculative Decoding, 2.2 KV Cache Eviction in Sparse Verification); 3 Sparse Verification (3.1 Sparse Attention, 3.2 Piecewise Budget Control, 3.3 Inter-layer Retrieval Reuse, 3.4 Sparse Feedforward Network, 3.5 Sparse Mixture of Experts); 4 Experiments (4.1 Performance of Sparse Attention, 4.2 Performance of Sparse FFN, 4.3 Performance of Sparse MoE, 4.4 Hybrid Sparse Methods, 4.5 Impact on Acceptance Length); 5 Related Work; 6 Conclusion; References. Figures 1 and 2 are images and their content was not visible; Tables 1-5 are text and were read. Note on the first fetch: its model-generated summary of the tail said sections 1-4 were missing and gave no numbers. That summary is wrong. The verbatim text in the same fetch contains sections 1-4 in full, and the numbers below come from that verbatim text. Items in the summary that are not in the verbatim text (for example the claim that the paper's own list of cited sources contains other items) were not used. The page contains no instructions addressed to the reader. The abs page shows the arXiv title, 9 authors (first author Jikai Wang, Soochow University and Meituan), submitted 26 Dec 2025, v1 only, marked "Pre-print".
+- 2026-12-11: arXiv returned this title for 2512.21911 (lab/fetch.py); nothing was read.

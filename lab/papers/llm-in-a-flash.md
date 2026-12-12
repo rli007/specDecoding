@@ -1,17 +1,16 @@
 ---
 key: llm-in-a-flash
 title: LLM in a flash: Efficient Large Language Model Inference with Limited Memory
-authors: Keivan Alizadeh, Iman Mirzadeh, Dmitry Belenko, et al.
+authors: Keivan Alizadeh, Iman Mirzadeh, Dmitry Belenko et al.
 year: 2023
 id: arXiv:2312.11514
 url: https://arxiv.org/abs/2312.11514
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: hardware
 one_line: Runs LLMs larger than DRAM by loading predicted-active parameters from flash on demand, using neuron reuse and row-column bundling.
 ---
-
 
 ## What it does
 
@@ -68,3 +67,4 @@ The paper cuts per-token weight reads by predicting active FFN neurons before re
 ## Source log
 
 - 2026-12-01: full text read at https://arxiv.org/html/2312.11514v3; a second reader confirmed 12 of 12 numbers; sections seen: Read in three WebFetch calls (offsets 0 and 39956; the page is 109260 characters). Verbatim text covers: Abstract; 1 Introduction; 2 Flash Memory & LLM Inference (2.1 Bandwidth and Energy Constraints, 2.2 Read Throughput); 3 Load From Flash (3.1 Reducing Data Transfer, 3.2 Increasing Transfer Throughput, 3.3 Optimized Data Management in DRAM); 4 Experiments and Results (4.1 Experimental Setup, 4.2 Faster Load From Flash, 4.3 The Memory-Latency Tradeoff); 5 Ablation analysis (5.1 body text, 5.2 Speculative Decoding, 5.3 A Note on Power Consumption); 6 Related Works; 7 Discussion; 8 Limitations; Acknowledgements; References; Appendix A; Appendix B (B.1, B.2, B.3, Table 4, Figure 9 and 10 captions); Appendix C intro and the start of C.1 (Predictors paragraph), cut mid-word ("Large Lan") at about character 79912. Everything after that point was given only as a model-generated summary, not verbatim: rest of C.1 (including the claimed 2.4% windowing figure and the Figure 3/Table 1 references), C.2 Falcon 7B, C.3 Persimmon 8B, C.4 Phi-2, C.5 Llama 2, Appendix D (only the Section 3.2 mention is verbatim), Appendix E, Appendix F (small-device, 4-bit argument and Table 6 quantized active-neuron percentages), and Appendix G. Items drawn only from that summary are labelled as such below. The first fetch's summary wrongly said Sections 1-4 were missing, and it gave k=4 where the Figure 4 caption prints k=5; I have used the verbatim text.
+- 2026-12-11: arXiv returned this title for 2312.11514 (lab/fetch.py); nothing was read.

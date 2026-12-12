@@ -5,13 +5,12 @@ authors: Zihao An, Huajun Bai, Ziqiong Liu et al.
 year: 2025
 id: arXiv:2504.18583
 url: https://arxiv.org/abs/2504.18583
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: drafters
 one_line: The paper proposes PARD, a target-independent parallel-token-prediction draft method that adapts small autoregressive draft models to predict several tokens per pass.
 ---
-
 
 ## What it does
 
@@ -63,3 +62,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2504.18583 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2504.18583 (lab/fetch.py); nothing was read.

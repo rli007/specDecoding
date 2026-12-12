@@ -5,13 +5,12 @@ authors: JuneHyung Kim, Sankeerth Durvasula, Nandita Vijaykumar
 year: 2026
 id: arXiv:2610.02598
 url: https://arxiv.org/abs/2610.02598
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: SpAx speeds up LLM decoding with offloaded weights by fully reading, approximating, or skipping each weight according to its activation magnitude.
 ---
-
 
 ## What it does
 
@@ -35,3 +34,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2610.02598 (lab/fetch.py); nothing was read.

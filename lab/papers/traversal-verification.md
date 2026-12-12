@@ -5,13 +5,12 @@ authors: Yepeng Weng, Qiao Hu, Xujie Chen et al.
 year: 2025
 id: arXiv:2505.12398
 url: https://arxiv.org/abs/2505.12398
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: acceptance, rows
 one_line: It proposes a leaf-to-root verification rule for speculative token trees that keeps valid draft subsequences and is proven lossless.
 ---
-
 
 ## What it does
 
@@ -55,3 +54,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2505.12398 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2505.12398 (lab/fetch.py); nothing was read.

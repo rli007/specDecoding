@@ -7,20 +7,20 @@ Below them, every experiment we ran.
 
 ## Ideas at a glance
 
-39 ideas: 28 still open, 11 resolved. One row per card in `lab/cards/`; the number opens the card.
+39 ideas: 27 still open, 12 resolved. One row per card in `lab/cards/`; the number opens the card.
 
 **Whose idea:** You = the owner. Claude = any Claude session. Both = the owner set the question and Claude proposed the method.
 
-### Still open (28)
+### Still open (27)
 
 | # | Main idea | Whose idea | Status | Result so far | Cost of the next step |
 |---|---|---|---|---|---|
-| [H37](cards/H37_how_small_can_a_chooser_be.md) | Crush the 1B model: fewer bits, fewer layers, shorter memory, since a bad pick only costs time | Claude | Ready to try | +13.5% speed (estimated): the best so far. 4 bits and a 128-token memory work; fewer bits or layers break it | Free to write, about $5 to train |
+| [H37](cards/H37_how_small_can_a_chooser_be.md) | Crush the 1B model: fewer bits, fewer layers, shorter memory, since a bad pick only costs time | Claude | Ready to try | At its compiled price a 1B that only ranks gains +10.1%, less than the tiny judge alone (+11.0%). It pays only when it also sugge… | Free to write, about $5 to train |
+| [H39](cards/H39_the_chooser_also_suggests.md) | The 1B model already works out its own best guesses. Use them, and stop throwing them away | Claude | Ready to try | Replay with compiled prices: +17.5% on fresh locked prompts (14.7 to 20.2) and +16.8% on the old 80; the tiny judge alone gives +… | About $5 for a cheaper reader (card H35, in its own session) |
 | [H06](cards/H06_fork_aware_scoring.md) | Rank tree branches by word patterns counted from Llama's own answers | Both | Ready to try | +6.2% speed in replay; the trained judge (H34) gets more from the same counts | About $6 |
-| [H34](cards/H34_branch_judge.md) | Train a tiny judge to pick the tree branches that make sense | You | Ready to try | +11.2% speed with the tiny judge alone, +13.5% with the squeezed 1B (H37) | Free (next step is H35) |
-| [H02](cards/H02_locked_evaluation_set.md) | Collect fresh test questions that nothing has been tuned on | Claude | Ready to try | Not started | One Modal run, not priced |
+| [H34](cards/H34_branch_judge.md) | Train a tiny judge to pick the tree branches that make sense | You | Ready to try | Replay with compiled prices: the tiny judge alone gains +12.9% on fresh prompts (+11.0% on the old 80); with a 1B helper at a sho… | Free (next step is H35) |
 | [H19](cards/H19_drafter_adapted_to_quantized_target.md) | Train DFlash to guess the 4-bit Llama's words | Claude | Ready to try | At most about 7% more words a round; nothing trained | Minutes of GPU to start, about $40 in full |
-| [H35](cards/H35_one_read_checker.md) | A small model reads all 63 guesses at once and picks the best 23 | Both | Ready to try | Planned. Weaver did something close on a GPU: 13 to 21% more words per round | Under $1 to try, then about $5 |
+| [H35](cards/H35_one_read_checker.md) | A small trained model reads all 63 guesses at once, in the 1B helper's place | Both | Ready to try | Smoke test passed; no checker worth scoring is trained yet. A checker as good as the 1B and free would read +36.5%; it needs abou… | $0.10 spent on the smoke test. The run: about $2 to $2.50 w… |
 | [H03](cards/H03_hardware_family.md) | Try other array sizes and memory speeds | You | Ready to try | A double-width array helps at 64 GB/s, barely at 32 | Free |
 | [H33](cards/H33_thin_drafter_with_previous_word_add_on.md) | A thinner DFlash plus an add-on that sees the previous word | Claude | Ready to try | Planned; you said not now | Under $1 to start, $10 cap |
 | [H04](cards/H04_deferred_deep_verification.md) | Check with half the layers most rounds, then catch up in one full pass | Both | Ready to try | Up to +43%, but only if the half-check is almost always right | One Modal run, not priced |
@@ -33,7 +33,6 @@ Below them, every experiment we ran.
 | [H17](cards/H17_row_independent_arithmetic.md) | Make each tree row's arithmetic independent of the others | Claude | Waiting on something | Needs an answer from the mentors | Free (a question) |
 | [H27](cards/H27_byte_light_recurrent_drafter.md) | A tiny drafter that guesses word by word | Claude | Waiting on something | Published already and probably too weak; waits for H33 | $5 to $10 |
 | [H24](cards/H24_midpass_row_pruning.md) | Start with 64 branches and drop the weak ones partway | You | Waiting on something | +6.3% at best, with a perfect picker; waits for H06 | About $3 |
-| [H39](cards/H39_the_chooser_also_suggests.md) | The 1B model already works out its own best guesses. Use them, and stop throwing them away | Claude | Rough idea | Untested. Aimed at 88% acceptance per token, where 83.7% is the best now | About $0.10 |
 | [H36](cards/H36_suggest_cheap_choose_smart.md) | Shrink DFlash, because it only has to list the right word, not rank it first | Claude | Rough idea | Promising on paper: up to about +20 to 26% if the smaller DFlash keeps 97% of its words | About $5 to $10 |
 | [H05](cards/H05_published_verifier_savings.md) | Copy a published way to make checking cheaper | Both | Rough idea | Not started; the published ones all change the answers | Not priced |
 | [H38](cards/H38_second_opinion_at_coin_flips.md) | When 4-bit Llama is nearly tied between two words, let a small model decide | Claude | Rough idea | 22% of rounds end at such a near tie; quality untested | Not priced |
@@ -44,7 +43,7 @@ Below them, every experiment we ran.
 | [H21](cards/H21_carry_over_rejected_rows.md) | Reuse rejected guesses in the next draft | Claude | Rough idea | Published elsewhere at about 9% longer accepted runs; untested here | One GPU run, not priced |
 | [H22](cards/H22_two_frontiers_per_weight_stream.md) | Use the idle rows for a second answer | Claude | Rough idea | Untested | Free to start |
 
-### Resolved (11)
+### Resolved (12)
 
 | # | Main idea | Whose idea | Status | Result so far | Cost of the next step |
 |---|---|---|---|---|---|
@@ -58,6 +57,7 @@ Below them, every experiment we ran.
 | [H14](cards/H14_conditional_blocks_in_idle_drafter_rows.md) | Use the drafter's idle rows for extra guesses | Claude | Resolved: no gain | +1% at best | None left |
 | [H13](cards/H13_weight_sparse_provisional_verification.md) | Check with part of each layer, confirm later | Both | Resolved: no gain | Too many wrong words to pay off | None left |
 | [H10](cards/H10_cheaper_drafting.md) | Make the drafter cheaper with smaller parts and reuse | Claude | Resolved: no gain | +4.4% at best, too uncertain to keep | None left |
+| [H02](cards/H02_locked_evaluation_set.md) | Collect fresh test questions that nothing has been tuned on | Claude | Resolved: built | Built: 160 fresh prompts on the Modal volume, 80 of them locked; the baseline is priced on both halves. One look taken (card H39) | None left |
 | [H01](cards/H01_exact_tree_verification.md) | Make tree checking give exactly the same words as one-at-a-time decoding | Claude | Resolved: answered | Found both causes of the mismatch; the only exact version is slow | None left |
 
 ## Every experiment
@@ -74,7 +74,7 @@ To find out whether something was tried: `grep -i -n -E "keyword|keyword" lab/LO
 To add a result: copy the form of any entry into the file where it belongs, then run `python3 lab/check.py --write`.
 Numbers tied to a file cell are listed per entry in `LOG_checks.txt` and tested by the checker; other numbers come from the README named under Where.
 
-### Current and promising (58 entries, in [LOG_1_current.md](LOG_1_current.md))
+### Current and promising (70 entries, in [LOG_1_current.md](LOG_1_current.md))
 
 | Result | Date | Verdict | Takeaway |
 |---|---|---|---|
@@ -108,6 +108,18 @@ Numbers tied to a file cell are listed per entry in `LOG_checks.txt` and tested 
 | Lossless tree verification at long context: compiled at 4K to 16K | 2026-12-08 | mixed | The slowdown with context is real for the attention path we compiled, but the two ceilings above were withdrawn on 2026-12-09: scores round-trip thro… |
 | A byte-light recurrent drafter: the bound | 2026-12-09 | mixed | Cheaper drafting alone cannot reach the bar; a drafter that is both small and path-aware could. Whether a small one drafts well enough is unmeasured… |
 | Coupling DFlash's slots by optimal transport | 2026-12-09 | negative | The normalisation of the prior does not matter. Better selection needs information the counts do not hold. |
+| The checker's smoke test: the job works, and one-pass reading is not the target that wrot… | 2026-12-11 | infrastructure | The job works. A 4-bit target read in one pass is a different labeller from the one that writes token by token, by about one token in ten, the same s… |
+| A small checker in the 1B helper's place: the bound, and the code for the test | 2026-12-11 | infrastructure | The room over the bar is large, so the open question is only how much of the 1B's help a one-layer reader keeps. Card H35 now carries a prediction (4… |
+| A TreeGraft-style baseline on the tree picker's bench | 2026-12-11 | positive | The mechanism is TreeGraft's, but on this chip what makes it pay is ours: the trained judge that mixes the 1B with the drafter and word pairs, and re… |
+| The fresh prompts scored again under corrected scoring | 2026-12-11 | mixed | The corrected figures hold on fresh prompts as on the old ones: about +17.5% with the 1B helper and +13% without, under the +20% bar, against a basel… |
+| The old prompts scored again under corrected scoring | 2026-12-11 | mixed | The fixed 24-row tree is the stronger baseline, so none of the gain is sizing alone. A 1B that only ranks does not pay over the tiny judge at its com… |
+| A compiled price for the 1B helper | 2026-12-10 | mixed | The picker is a real gain under the +20% bar. The 1B helper earns about 4.5 points over the tiny judge, and only when it is built with a short cache.… |
+| Audit of the tree picker result | 2026-12-10 | mixed | What stands is the tiny judge alone on fresh prompts and the 1B's 42.9% more tokens per round. Whether the 1B is worth its time is an open pricing qu… |
+| The tree picker on fresh prompts: one look | 2026-12-10 | positive | The gain was not fitted to the old prompts: it holds, at the bar, on fresh ones. It depends on the task: the 1B helps most on short reasoning and hur… |
+| Fresh prompts collected | 2026-12-10 | infrastructure | There is now a test set nothing was tuned on. No tree has been built on it yet; the baseline has to be priced on it, and the locked half is looked at… |
+| Fresh prompts: sources and split fixed, collection priced | 2026-12-09 | infrastructure | The picker that stands at the +20% bar is scored next on the locked half, once, by a Modal job. The open half replaces the worn 80 for development. T… |
+| Tree size for the picker that also suggests | 2026-12-09 | positive | The picker is at the +20% bar in replay with a tree of about 33 rows, not 64: a guess is worth a row only above roughly a 2% chance. These prompts ha… |
+| The 1B chooser adds its own guesses | 2026-12-09 | positive | The best lossless gain at the time, and still under the +20% bar (the entry above sets the tree size). With the 1B the list is no longer the limit; w… |
 | One home for the tree picker, and two more clues | 2026-12-09 | positive | The free clues are used up. Perfect picking from the drafter's top 16 is 87.7% acceptance, so going further takes a better list: the 1B's own guesses… |
 | Where right words are lost, and how far 80 prompts can be trusted | 2026-12-09 | mixed | Picking is the limit now and the list is the limit later. Contamination is real and small. More word-pair text is the cheapest gain in sight; more pr… |
 | Calling the 1B chooser only when it should pay | 2026-12-09 | negative | The prize is large but nothing at hand predicts it: the tiny judge does not know when it is wrong. A cheaper chooser, not a rarer one, is the way on. |

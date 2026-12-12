@@ -1,17 +1,16 @@
 ---
 key: prox-training-free-ffn-activation-sparsi
 title: Prox: Training-Free FFN Activation Sparsity via Approximate Intermediate-Channel Salience in LLMs
-authors: Jinyi Liu, Wei Chen, Pengyu Chen, et al.
+authors: Jinyi Liu, Wei Chen, Pengyu Chen et al.
 year: 2026
 id: arXiv:2607.27591
 url: https://arxiv.org/abs/2607.27591
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: Gives training-free FFN activation sparsity for SwiGLU models by choosing channels with a cheap quantized proxy and then computing them exactly.
 ---
-
 
 ## What it does
 
@@ -33,3 +32,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2607.27591 (lab/fetch.py); nothing was read.

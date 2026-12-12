@@ -5,13 +5,12 @@ authors: Hannah Atmer, Yuan Yao, Thiemo Voigt et al.
 year: 2026
 id: arXiv:2611.17097
 url: https://arxiv.org/abs/2611.17097
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: hardware
 one_line: It proposes an optical broadcast memory architecture that streams model weights from a central server to inference nodes to remove per-accelerator weight HBM in datacenter LLM serving.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2611.17097 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2611.17097 (lab/fetch.py); nothing was read.

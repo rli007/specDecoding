@@ -5,13 +5,12 @@ authors: Yuma Oda, Ryan Mathieu, Roman Knyazhitskiy et al.
 year: 2026
 id: arXiv:2607.06763
 url: https://arxiv.org/abs/2607.06763
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-09
 bears_on: rows
 one_line: A one-layer model picks among DFlash's own top words, seeing the branch so far, to build better draft trees; unquantized, on a B200.
 ---
-
 
 ## What it does
 
@@ -53,3 +52,4 @@ It is the small checker card H34 was heading towards, published: one layer that 
 - 2026-12-09: PDF text read by one reader; no second reader
 - 2026-12-09: arXiv returned this title for 2607.06763 (lab/fetch.py); nothing was read.
 - 2026-12-09: full PDF text read; a second reader confirmed the numbers and corrected the headline; figures not viewed
+- 2026-12-11: arXiv returned this title for 2607.06763 (lab/fetch.py); nothing was read.

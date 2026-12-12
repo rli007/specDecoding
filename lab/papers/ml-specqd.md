@@ -5,13 +5,12 @@ authors: Evangelos Georganas, Dhiraj Kalamkar, Alexander Kozlov et al.
 year: 2025
 id: arXiv:2503.13565
 url: https://arxiv.org/abs/2503.13565
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-09
 bears_on: quantization, drafters
 one_line: Three levels: a tiny drafter feeds a 4-bit copy of the target, and the BF16 target checks the copy; exact output, on a memory-bound CPU.
 ---
-
 
 ## What it does
 
@@ -73,3 +72,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-12-01: arXiv returned this title for 2503.13565 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-09: full text read at https://arxiv.org/html/2503.13565; a second reader confirmed 8 of 8 numbers and corrected the description; sections seen: all
+- 2026-12-11: arXiv returned this title for 2503.13565 (lab/fetch.py); nothing was read.

@@ -5,13 +5,12 @@ authors: Zheng Wang, Davis Wertheimer, Yu Chin Fabian Lim et al.
 year: 2026
 id: arXiv:2608.02438
 url: https://arxiv.org/abs/2608.02438
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: drafters
 one_line: It adds a lightweight parallel causal refiner to block-diffusion drafters so that draft tokens are less independent and get accepted more often.
 ---
-
 
 ## What it does
 
@@ -92,3 +91,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2608.02438 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2608.02438v2 (read in two parts: the first fetch returned text up to character 39,956 of 67,724 and a model-extracted summary of the rest; I then fetched the same URL with offset 39956 and read the remainder verbatim, so nothing below rests on the summary); a second reader confirmed 13 of 13 numbers; sections seen: Read in full, in order: Abstract; 1 Introduction (including the contributions list); 2 Related Works, 2.1 Diffusion drafters and 2.2 Causal information injection for diffusion drafters; 3 Background, 3.1 Speculative decoding, 3.2 Block-diffusion drafters, 3.3 Jacobi decoding; 4 XPress: Parallel Refinement for Diffusion Drafters (intro, Figure 2, 4.1 A lightweight causal refiner, 4.2 Parallel refinement via Jacobi decoding with Algorithm 1 and Propositions 1-2, 4.3 Training XPress with Eqs. 13-15); 5 Experiments, 5.1 Evaluation Settings (Models and Datasets; Baselines and Training Settings; Implementation Details), 5.2 Results (Table 1, Table 2, Single Batch, Large Batches on vLLM, Figure 3, How many iterations are needed?, Drafting-time latency, Table 3, Figure 4); 6 Conclusion; References [1]-[30]. Not cut off at the end. The page has no separate limitations section. The text labels the single-batch results as "Table 2", but that table is Table 1.
+- 2026-12-11: arXiv returned this title for 2608.02438 (lab/fetch.py); nothing was read.

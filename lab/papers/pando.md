@@ -5,13 +5,12 @@ authors: Joren Dumoulin, Hyoukjun Kwon, Subhankar Pal et al.
 year: 2026
 id: arXiv:2611.32269
 url: https://arxiv.org/abs/2611.32269
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: rows, hardware
 one_line: Pando builds noise-aware pruned draft trees on a parallel drafter to exceed chain-length limits for speculative decoding on edge devices.
 ---
-
 
 ## What it does
 
@@ -82,3 +81,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2611.32269 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2611.32269v1; a second reader confirmed 12 of 12 numbers; sections seen: Read through the HTML page in two WebFetch calls (the first stopped at character 39956, the second read from that offset). Verbatim text: Abstract; 1 Introduction; 2 Background; 3 Noise-Coupled Parallel Tree Drafting (3.1 Drafting under a computational budget of N nodes; 3.2 Pruning is blind to the sample; 3.3 Noise-coupled scoring; 3.4 Losslessness; 3.5 Computational overhead); 4 Methodology (4.1 Speedup and energy reduction; 4.2 Acceptance measurement; 4.3 Computational cost model); 5 Acceptance Length Across Computational Budgets (5.1 Acceptance against the computational budget; 5.2 Noise-coupled pruning); 6 Computational Cost of Iterations (6.1 Three regions of the computational cost map; 6.2 System implications); 7 End-to-End Speedup and Energy (7.1 Speed and energy across computational budgets; 7.2 Comparison with an autoregressive drafter); 8 Related Work; 9 Conclusion; References (verbatim up to about 'Zhang et al. (2025)'). The body (sections 1 to 9) is complete. Not read verbatim: the rest of the reference list and Appendices A (Noise Coupling Details), B (Acceptance Length per Benchmark), C (Devices and Computational Cost of Verification) and D (Accuracy of the Computational Cost Model). For those I only have a model-extracted summary from the fetch tool, so any claim resting on them is marked as summary-based. The Table 1 and Table 2 values come from that summary, not from the printed table. The paper has no separate Limitations heading in the verbatim body. The page contained no instructions aimed at me.
+- 2026-12-11: arXiv returned this title for 2611.32269 (lab/fetch.py); nothing was read.

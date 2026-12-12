@@ -1,17 +1,16 @@
 ---
 key: specpilot-autonomous-algorithm-discovery
 title: SpecPilot: Autonomous Algorithm Discovery and Systems Optimization for Speculative Decoding
-authors: Kunjun Li, Wenhao Chai, Yihao Liang, et al.
+authors: Kunjun Li, Wenhao Chai, Yihao Liang et al.
 year: 2026
 id: arXiv:2611.02501
 url: https://arxiv.org/abs/2611.02501
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: It is an agentic search system that finds lossless speculative-decoding speed-ups for specific deployments.
 ---
-
 
 ## What it does
 
@@ -33,3 +32,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2611.02501 (lab/fetch.py); nothing was read.

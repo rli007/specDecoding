@@ -5,7 +5,7 @@ authors: Feiye Huo, Jianchao Tan, Kefeng Zhang et al.
 year: 2025
 id: arXiv:2502.13652
 url: https://arxiv.org/abs/2502.13652
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-09
 bears_on: rows
@@ -32,3 +32,4 @@ Not assessed yet.
 
 - 2026-12-09: page opened in part; abstract and method sections seen by one reader
 - 2026-12-09: arXiv returned this title for 2502.13652 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2502.13652 (lab/fetch.py); nothing was read.

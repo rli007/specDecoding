@@ -5,13 +5,12 @@ authors: Tim Dettmers, Artidoro Pagnoni, Ari Holtzman et al.
 year: 2023
 id: arXiv:2305.14314
 url: https://arxiv.org/abs/2305.14314
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: quantization, background
 one_line: QLoRA finetunes large language models by backpropagating through a frozen 4-bit quantized base model into low-rank adapters, using the NF4 data type.
 ---
-
 
 ## What it does
 
@@ -50,3 +49,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2305.14314 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2305.14314 (lab/fetch.py); nothing was read.

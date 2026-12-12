@@ -5,13 +5,12 @@ authors: Liyuan Zhang, Jiarui Zhang, Jinwei Yao et al.
 year: 2026
 id: arXiv:2606.04446
 url: https://arxiv.org/abs/2606.04446
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: rows
 one_line: Adds a second diffusion drafter that re-drafts from the most likely rejection points of a first draft and verifies the resulting prefix tree in one pass.
 ---
-
 
 ## What it does
 
@@ -33,3 +32,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2606.04446 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2606.04446 (lab/fetch.py); nothing was read.

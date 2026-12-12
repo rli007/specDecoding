@@ -1,17 +1,16 @@
 ---
 key: batch-wise-adaptive-pruning-periodic-neu
 title: Batch-wise Adaptive Pruning: Periodic Neuron Activation-Aware Weight Pruning for Language Reasoning Model
-authors: Yongmin Kim, Shota Takashiro, Yusuke Iwasawa, et al.
+authors: Yongmin Kim, Shota Takashiro, Yusuke Iwasawa et al.
 year: 2026
 id: arXiv:2608.14003
 url: https://arxiv.org/abs/2608.14003
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: Prunes FFN neurons for a whole batch with periodically refreshed top-k masks and an activation memory, training-free, for reasoning models.
 ---
-
 
 ## What it does
 
@@ -33,3 +32,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2608.14003 (lab/fetch.py); nothing was read.

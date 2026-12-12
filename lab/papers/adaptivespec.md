@@ -5,13 +5,12 @@ authors: Oszkár Urbán, Young D. Kwon, Stylianos I. Venieris et al.
 year: 2026
 id: arXiv:2609.02897
 url: https://arxiv.org/abs/2609.02897
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: acceptance
 one_line: Proposes AdaptiveSpec, a training-free speculative decoding method that accepts near-miss draft tokens by a target probability-ratio margin and adapts the draft tree per step.
 ---
-
 
 ## What it does
 
@@ -84,3 +83,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2609.02897 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2609.02897v2; a second reader confirmed 12 of 13 numbers; sections seen: Read verbatim, in order: Abstract; 1 Introduction; 2 Related work (Speculative decoding; Adaptive draft trees; Lossy verification); 3 Method (Problem formulation; 3.1 Overview; 3.2 Margin-based lossy verification; 3.3 Dynamic draft tree-shaping; 3.4 AdaptiveSpec); 4 Experiments (4.1 Setup: Models, Evaluation, Metrics, Baselines, Implementation details; 4.2 Main results with its three sub-findings and Table 1; 4.3 Ablation study with Table 2, then Hyperparameter search up to "gives the"). The page was cut off there (39,956 of 81,062 characters). Everything after that point comes only from a model-extracted summary, not verbatim text: rest of 4.3 (batch size, T=1, run variance), 4.4, 5 Conclusion, 6 Future work, 7 Limitations, references, Appendices A-G. Note: that summary says the page starts mid-Section 4 and lacks the Abstract, Introduction, Method and 4.1; the verbatim text shows those sections are present, so the summary's coverage claim is wrong. Numbers and claims below cite verbatim sections unless marked as summary-only.
+- 2026-12-11: arXiv returned this title for 2609.02897 (lab/fetch.py); nothing was read.

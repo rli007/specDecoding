@@ -5,13 +5,12 @@ authors: Hossein Rajabzadeh, Maryam Dialameh, Chul B. Park et al.
 year: 2026
 id: arXiv:2601.02569
 url: https://arxiv.org/abs/2601.02569
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: verification
 one_line: LoRA-Drop speeds up LLM decoding by reusing hidden states in a fixed set of layers with a LoRA correction and periodic full refresh steps.
 ---
-
 
 ## What it does
 
@@ -74,3 +73,4 @@ The paper skips whole droppable layers on non-refresh decode steps by reusing th
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2601.02569 (lab/fetch.py); nothing was read.
 - 2026-12-01: full text read at https://arxiv.org/html/2601.02569v1; a second reader confirmed 12 of 13 numbers; sections seen: The fetch returned the arXiv HTML full text, marked as a non-preapproved source. The verbatim text runs from the title, abstract, Section I, Section II (II-A to II-E, including Algorithm 1 and Eqs. 1-11), Section III and III-A (Models, Datasets, Baselines), Table I, and the start of Implementation Details. Those 39,956 of 79,865 characters are the only text I read verbatim. The page was cut off mid-sentence in III-A's KV-cache paragraph. The rest comes from a model-extracted summary, not the page text: the rest of III-A and III (Table II, III-B, Tables III-IV), Section IV (IV-A to IV-C), Section V, and Appendix A (Table V). Everything about Tables II-V, IV-C, the conclusion, and the appendix rests on that summary and is unverified. Visible headings in order: Abstract; I Introduction; II Proposed Method: LoRA-Drop (II-A Model Formulation, II-B Temporal Scheduling of Layer Activation, II-C LoRA-Drop Inference Algorithm, II-D Computational Analysis, II-E Integration and Fine-Tuning); III Experiments (III-A Experimental Setup: Models, Datasets, Baselines, Implementation Details; Table I). Then cut off. Re-fetching returns the same split, so I did not re-fetch.
+- 2026-12-11: arXiv returned this title for 2601.02569 (lab/fetch.py); nothing was read.

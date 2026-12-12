@@ -5,13 +5,12 @@ authors: Norman P. Jouppi, Cliff Young, Nishant Patil et al.
 year: 2017
 id: arXiv:1704.04760
 url: https://arxiv.org/abs/1704.04760
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: hardware, background
 one_line: This paper analyzes the performance and efficiency of Google's Tensor Processing Unit for datacenter neural-network inference against a CPU and a GPU.
 ---
-
 
 ## What it does
 
@@ -57,3 +56,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 1704.04760 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 1704.04760 (lab/fetch.py); nothing was read.

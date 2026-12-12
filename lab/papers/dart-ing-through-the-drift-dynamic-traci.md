@@ -5,13 +5,12 @@ authors: Abhishek Tyagi, Yunuo Cen, Shrey Dhorajiya et al.
 year: 2026
 id: arXiv:2601.22632
 url: https://arxiv.org/abs/2601.22632
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: DART is a training-free method that dynamically updates FFN neuron masks during LLM generation by tracking attention-score shifts.
 ---
-
 
 ## What it does
 
@@ -35,3 +34,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2601.22632 (lab/fetch.py); nothing was read.

@@ -1,17 +1,16 @@
 ---
 key: vericache-turning-lossy-kv-cache-into-lo
 title: VeriCache: Turning Lossy KV Cache into Lossless LLM Inference
-authors: Jiayi Yao, Samuel Shen, Kuntai Du, et al.
+authors: Jiayi Yao, Samuel Shen, Kuntai Du et al.
 year: 2026
 id: arXiv:2605.17613
 url: https://arxiv.org/abs/2605.17613
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: It proposes a framework that drafts with a compressed KV cache and verifies against the full KV cache so outputs match full-KV decoding.
 ---
-
 
 ## What it does
 
@@ -32,3 +31,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2605.17613 (lab/fetch.py); nothing was read.

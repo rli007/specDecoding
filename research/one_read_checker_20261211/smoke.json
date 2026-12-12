@@ -1,0 +1,493 @@
+{
+ "tag": "smoke",
+ "config": {
+  "answers": 8,
+  "places": 4,
+  "cap": 256,
+  "min_agree": 0.6,
+  "shard": 4,
+  "epochs": 2,
+  "batch": 8,
+  "lr": 0.001,
+  "score_prompts": 2,
+  "fidelity_prompts": 2,
+  "models": [
+   [
+    "w256",
+    256,
+    true
+   ],
+   [
+    "w256_words",
+    256,
+    false
+   ]
+  ],
+  "record_until": 600,
+  "tag": "smoke"
+ },
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "seconds": {
+  "load": 46.8,
+  "record": 24.5,
+  "train": 9.0,
+  "score": 19.0,
+  "all": 109.3
+ },
+ "drafter_taps_target_layers": [
+  1,
+  8,
+  15,
+  22,
+  29
+ ],
+ "record": {
+  "answers_read": 8,
+  "dropped_long_or_short": 0,
+  "dropped_not_followed": 0,
+  "places": 32,
+  "target_seconds": 13.7,
+  "drafter_seconds": 3.12,
+  "agreement_median": 0.9006,
+  "agreement_tenth_percentile": 0.8164,
+  "first_8_tokens_agreement_mean": 0.9219,
+  "target_seconds_an_answer": 1.712,
+  "drafter_seconds_a_place": 0.0975
+ },
+ "train": {
+  "places": 32,
+  "answers": 8,
+  "held_out_answers": 1,
+  "held_out_places": 4,
+  "the_targets_token_is_in_the_drafters": {
+   "top_1": 0.3316,
+   "top_4": 0.4987,
+   "top_16": 0.7162,
+   "top_32": 0.8037,
+   "top_64": 0.8594,
+   "top_128": 0.8912
+  },
+  "by_slot": {
+   "top_1": [
+    0.75,
+    0.6562,
+    0.5625,
+    0.4375,
+    0.3438,
+    0.2903,
+    0.2581,
+    0.2581,
+    0.1613,
+    0.1613,
+    0.0645,
+    0.0
+   ],
+   "top_16": [
+    1.0,
+    0.9062,
+    0.8438,
+    0.7188,
+    0.875,
+    0.6774,
+    0.5806,
+    0.7097,
+    0.6774,
+    0.6129,
+    0.5484,
+    0.4194
+   ],
+   "top_128": [
+    1.0,
+    0.9688,
+    0.9375,
+    0.8125,
+    0.9375,
+    0.9355,
+    0.8065,
+    0.9355,
+    0.8065,
+    0.9355,
+    0.871,
+    0.7419
+   ]
+  },
+  "models": {
+   "w256": {
+    "width": 256,
+    "states": true,
+    "numbers": {
+     "weights": 4857346,
+     "gathered_head_rows": 6291456,
+     "gathered_word_rows": 262144
+    },
+    "before_training": {
+     "loss": 3.3544,
+     "first_choice_right_pct_by_slot": [
+      100.0,
+      75.0,
+      50.0,
+      25.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "right_in_its_best_4_pct_by_slot": [
+      100.0,
+      75.0,
+      75.0,
+      50.0,
+      100.0,
+      0.0,
+      0.0,
+      25.0,
+      0.0,
+      25.0,
+      0.0,
+      25.0
+     ],
+     "drafter_first_choice_right_pct_by_slot": [
+      100.0,
+      75.0,
+      50.0,
+      25.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "first_choice_right_pct": 25.0,
+     "drafter_first_choice_right_pct": 25.0
+    },
+    "epochs": [
+     {
+      "loss": 3.3865,
+      "first_choice_right_pct_by_slot": [
+       100.0,
+       75.0,
+       50.0,
+       25.0,
+       50.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "right_in_its_best_4_pct_by_slot": [
+       100.0,
+       75.0,
+       75.0,
+       50.0,
+       75.0,
+       0.0,
+       0.0,
+       25.0,
+       25.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "drafter_first_choice_right_pct_by_slot": [
+       100.0,
+       75.0,
+       50.0,
+       25.0,
+       50.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "first_choice_right_pct": 25.0,
+      "drafter_first_choice_right_pct": 25.0,
+      "epoch": 1,
+      "last_training_loss": 2.2238
+     },
+     {
+      "loss": 3.3304,
+      "first_choice_right_pct_by_slot": [
+       100.0,
+       75.0,
+       50.0,
+       25.0,
+       50.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "right_in_its_best_4_pct_by_slot": [
+       100.0,
+       75.0,
+       75.0,
+       50.0,
+       75.0,
+       0.0,
+       0.0,
+       25.0,
+       25.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "drafter_first_choice_right_pct_by_slot": [
+       100.0,
+       75.0,
+       50.0,
+       25.0,
+       50.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "first_choice_right_pct": 25.0,
+      "drafter_first_choice_right_pct": 25.0,
+      "epoch": 2,
+      "last_training_loss": 1.7279
+     }
+    ],
+    "seconds": 0.2,
+    "seconds_a_step": 0.0246,
+    "steps": 8,
+    "kept_epoch": 2
+   },
+   "w256_words": {
+    "width": 256,
+    "states": false,
+    "numbers": {
+     "weights": 2756866,
+     "gathered_head_rows": 6291456,
+     "gathered_word_rows": 262144
+    },
+    "before_training": {
+     "loss": 3.3544,
+     "first_choice_right_pct_by_slot": [
+      100.0,
+      75.0,
+      50.0,
+      25.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "right_in_its_best_4_pct_by_slot": [
+      100.0,
+      75.0,
+      75.0,
+      50.0,
+      100.0,
+      0.0,
+      0.0,
+      25.0,
+      0.0,
+      25.0,
+      0.0,
+      25.0
+     ],
+     "drafter_first_choice_right_pct_by_slot": [
+      100.0,
+      75.0,
+      50.0,
+      25.0,
+      50.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "first_choice_right_pct": 25.0,
+     "drafter_first_choice_right_pct": 25.0
+    },
+    "epochs": [
+     {
+      "loss": 3.3305,
+      "first_choice_right_pct_by_slot": [
+       100.0,
+       75.0,
+       50.0,
+       25.0,
+       50.0,
+       0.0,
+       0.0,
+       0.0,
+       25.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "right_in_its_best_4_pct_by_slot": [
+       100.0,
+       75.0,
+       75.0,
+       50.0,
+       75.0,
+       0.0,
+       0.0,
+       0.0,
+       25.0,
+       25.0,
+       0.0,
+       25.0
+      ],
+      "drafter_first_choice_right_pct_by_slot": [
+       100.0,
+       75.0,
+       50.0,
+       25.0,
+       50.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "first_choice_right_pct": 27.08,
+      "drafter_first_choice_right_pct": 25.0,
+      "epoch": 1,
+      "last_training_loss": 2.1273
+     },
+     {
+      "loss": 3.3257,
+      "first_choice_right_pct_by_slot": [
+       100.0,
+       75.0,
+       50.0,
+       25.0,
+       50.0,
+       0.0,
+       0.0,
+       0.0,
+       25.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "right_in_its_best_4_pct_by_slot": [
+       100.0,
+       75.0,
+       75.0,
+       50.0,
+       75.0,
+       0.0,
+       0.0,
+       25.0,
+       25.0,
+       25.0,
+       0.0,
+       25.0
+      ],
+      "drafter_first_choice_right_pct_by_slot": [
+       100.0,
+       75.0,
+       50.0,
+       25.0,
+       50.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "first_choice_right_pct": 27.08,
+      "drafter_first_choice_right_pct": 25.0,
+      "epoch": 2,
+      "last_training_loss": 1.4268
+     }
+    ],
+    "seconds": 0.1,
+    "seconds_a_step": 0.0068,
+    "steps": 8,
+    "kept_epoch": 2
+   }
+  }
+ },
+ "score": {
+  "prompts": [
+   81,
+   82
+  ],
+  "positions": 303,
+  "versions": [
+   "w256",
+   "w256_4bit",
+   "w256_words",
+   "w256_words_4bit"
+  ],
+  "failed": {},
+  "drafter_lists_against_the_saved_ones": {
+   "slots": 3636,
+   "same_first_choice": 3636,
+   "same_top_16": 523,
+   "saved_tokens": 58176,
+   "saved_tokens_outside_the_128": 0
+  },
+  "largest_gap_between_tree_and_single_branch": {
+   "w256": 0.00778,
+   "w256_4bit": 0.03515,
+   "w256_words": 0.00188,
+   "w256_words_4bit": 0.0676
+  },
+  "one_pass_target_against_token_by_token": [
+   {
+    "prompt": 81,
+    "next_token_agreement": 0.8688,
+    "state_cosine_mean": 0.9682,
+    "state_cosine_min": 0.8765,
+    "drafter_first_choice_same_from_one_pass_states": 1.0
+   },
+   {
+    "prompt": 82,
+    "next_token_agreement": 0.9241,
+    "state_cosine_mean": 0.9704,
+    "state_cosine_min": 0.9148,
+    "drafter_first_choice_same_from_one_pass_states": 1.0
+   }
+  ],
+  "drafter_seconds_a_position": 0.0327,
+  "checker_seconds_a_position_all_versions": 0.0009
+ },
+ "a_full_run_at_this_pace": {
+  "seconds": {
+   "load": 46.8,
+   "record": 8180.0,
+   "train": "not projected: the smoke models are small",
+   "score": 396.2
+  },
+  "seconds_a_training_step_here": 0.0157,
+  "usd_without_training": 7.05,
+  "usd_cap_by_the_time_limit": 5.4
+ }
+}

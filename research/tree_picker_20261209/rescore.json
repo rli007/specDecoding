@@ -1,0 +1,150 @@
+{
+ "basis": "Llama-3.1-8B-Instruct, NF4 target, DFlash drafter, 32 GB/s, 80 MT-Bench first turns, five folds by prompt; tokens by oracle replay, time a projection: target and drafter from lab/price.py, the 1B helper from its compiles through lab/price.py (64 rows, 256-slot cache, log-softmax borrowed)",
+ "scoring": "of 2026-12-11: the empty last round is charged as an ordinary round of each decoder; the tree size rule is chosen for each fifth of the prompts on the other four",
+ "grid": [
+  0.005,
+  0.0075,
+  0.01,
+  0.015,
+  0.02,
+  0.03,
+  0.05
+ ],
+ "helper_ms": {
+  "today": 0.0,
+  "judge_look": 0.5,
+  "squeezed_1b": 34.709,
+  "suggest_1b_grow": 34.709
+ },
+ "pickers": {
+  "today": {
+   "stop_by_fold": {
+    "0": 0.02,
+    "1": 0.02,
+    "2": 0.02,
+    "3": 0.02,
+    "4": 0.02
+   },
+   "seeds": 1,
+   "tokens_per_round": 4.3137,
+   "acceptance_per_token_pct": 77.4,
+   "listed_not_picked_pct": 17.5,
+   "rank_17_32_pct": 2.3,
+   "not_in_top_32_pct": 2.8,
+   "rows": 23.6,
+   "ms_a_round": 194.62,
+   "tokens_per_s": 22.17,
+   "gain_pct": -0.58,
+   "lo95": -1.09,
+   "hi95": -0.07,
+   "gain_pct_at_each_stop": {
+    "0.005": -7.09,
+    "0.0075": -4.92,
+    "0.01": -2.79,
+    "0.015": -1.12,
+    "0.02": -0.58,
+    "0.03": -1.19,
+    "0.05": -4.44
+   }
+  },
+  "judge_look": {
+   "stop_by_fold": {
+    "0": 0.015,
+    "1": 0.015,
+    "2": 0.015,
+    "3": 0.015,
+    "4": 0.02
+   },
+   "seeds": 3,
+   "tokens_per_round": 5.0576,
+   "acceptance_per_token_pct": 81.3,
+   "listed_not_picked_pct": 11.5,
+   "rank_17_32_pct": 3.0,
+   "not_in_top_32_pct": 4.2,
+   "rows": 34.8,
+   "ms_a_round": 204.42,
+   "tokens_per_s": 24.74,
+   "gain_pct": 10.98,
+   "lo95": 9.8,
+   "hi95": 12.18,
+   "over_pct": 11.62,
+   "over_lo95": 10.35,
+   "over_hi95": 12.88,
+   "gain_pct_at_each_stop": {
+    "0.005": 6.24,
+    "0.0075": 7.93,
+    "0.01": 9.31,
+    "0.015": 11.14,
+    "0.02": 11.03,
+    "0.03": 9.95,
+    "0.05": 6.24
+   }
+  },
+  "squeezed_1b": {
+   "stop_by_fold": {
+    "0": 0.015,
+    "1": 0.015,
+    "2": 0.01,
+    "3": 0.01,
+    "4": 0.01
+   },
+   "seeds": 3,
+   "tokens_per_round": 5.698,
+   "acceptance_per_token_pct": 83.6,
+   "listed_not_picked_pct": 7.2,
+   "rank_17_32_pct": 3.7,
+   "not_in_top_32_pct": 5.4,
+   "rows": 26.9,
+   "ms_a_round": 232.06,
+   "tokens_per_s": 24.55,
+   "gain_pct": 10.14,
+   "lo95": 8.51,
+   "hi95": 11.61,
+   "over_pct": 10.78,
+   "over_lo95": 9.08,
+   "over_hi95": 12.36,
+   "gain_pct_at_each_stop": {
+    "0.005": 8.63,
+    "0.0075": 9.63,
+    "0.01": 10.4,
+    "0.015": 10.37,
+    "0.02": 9.71,
+    "0.03": 8.87,
+    "0.05": 6.67
+   }
+  },
+  "suggest_1b_grow": {
+   "stop_by_fold": {
+    "0": 0.02,
+    "1": 0.02,
+    "2": 0.02,
+    "3": 0.02,
+    "4": 0.02
+   },
+   "seeds": 3,
+   "tokens_per_round": 6.1702,
+   "acceptance_per_token_pct": 85.4,
+   "listed_not_picked_pct": 7.3,
+   "rank_17_32_pct": 2.5,
+   "not_in_top_32_pct": 4.9,
+   "rows": 32.9,
+   "ms_a_round": 236.98,
+   "tokens_per_s": 26.04,
+   "gain_pct": 16.79,
+   "lo95": 15.1,
+   "hi95": 18.46,
+   "over_pct": 17.47,
+   "over_lo95": 15.77,
+   "over_hi95": 19.22,
+   "gain_pct_at_each_stop": {
+    "0.005": 13.21,
+    "0.0075": 14.29,
+    "0.01": 15.17,
+    "0.015": 16.27,
+    "0.02": 16.79,
+    "0.03": 15.98,
+    "0.05": 12.62
+   }
+  }
+ }
+}

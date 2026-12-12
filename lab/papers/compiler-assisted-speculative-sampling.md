@@ -5,13 +5,12 @@ authors: Alejandro Ruiz y Mesa, Guilherme Korol, Moritz Riesterer et al.
 year: 2026
 id: arXiv:2602.08060
 url: https://arxiv.org/abs/2602.08060
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: quantization, hardware
 one_line: It uses a cost model to decide when speculative sampling and heterogeneous CPU/GPU partitioning help LLM inference on an edge SoC.
 ---
-
 
 ## What it does
 
@@ -55,3 +54,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2602.08060 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2602.08060 (lab/fetch.py); nothing was read.

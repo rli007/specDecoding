@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Scoring pickers on prompts they were not fitted on (cards H02, H39).  The logic only: locked_modal.py runs it on Modal.
 
-    OMP_NUM_THREADS=1 python fresh.py --check     the same code on the old 80 prompts, fold by fold: it must give the numbers of
-                                                  h39_stop.json, and guess pools of the saved shape.  Saved data, about five minutes
+    OMP_NUM_THREADS=1 python fresh.py --check     the same code on the old 80 prompts, fold by fold: it must give the champion's
+                                                  numbers in rescore.json, and guess pools of the saved shape.  Saved data, two minutes
 
 A picker is fitted on one set of prompts and replayed on another; today's decoder is replayed on the same prompts in the
 same call, and every gain carries a paired bootstrap interval over prompts.  Nothing here is tuned: SCORED is frozen.
@@ -13,7 +13,8 @@ import harness as h
 import pickers
 
 N = 63                                                              # guesses the 1B reads at a position, plus the round's first token: 64 rows
-SCORED = {'today': (24, 0.0, 1), 'judge_look': (64, 0.02, 3), 'suggest_1b_grow': (64, 0.02, 3)}     # rows asked, stop, seeds.  Frozen 2026-12-10
+SCORED = {'today': (24, 0.0, 1), 'judge_look': (64, 0.02, 3), 'suggest_1b_grow': (64, 0.02, 3),     # rows asked, stop, seeds.  Frozen 2026-12-10
+          'today_sized': (64, 0.02, 1)}     # added 2026-12-11, before the second look: today's tree with the size rule, at the stop every fold of the old 80 chose
 pool_seeds = lambda same: {k: ({w: sum(x[k][w] for x in same) for w in same[0][k]} if isinstance(same[0][k], dict) else sum(x[k] for x in same)) for k in same[0]}
 
 
@@ -93,8 +94,10 @@ def report(results, groups):
 
 
 def check():
-    """The old 80 prompts, each fold scored by pickers fitted on the other four: must equal h39_stop.json at stop 0.02."""
-    want = json.loads((h.HERE/'h39_stop.json').read_text())['grid']['0.02']
+    """The old 80 prompts, each fold scored by pickers fitted on the other four: must equal rescore.json, where every fold
+    chose the stop of 0.02 that SCORED fixes.  (Before the scoring change of 2026-12-11 this compared with h39_stop.json.)"""
+    want = json.loads((h.HERE/'rescore.json').read_text())['pickers']['suggest_1b_grow']
+    assert set(want['stop_by_fold'].values()) == {SCORED['suggest_1b_grow'][1]}
     scored = {k: SCORED[k] for k in ('today', 'suggest_1b_grow')}
     got = {k: [None]*len(h.PROMPTS) for k in scored}
     for f in range(5):

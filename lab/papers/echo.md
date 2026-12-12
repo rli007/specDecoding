@@ -5,13 +5,12 @@ authors: Ziyang Ma, Zihong Zhang, Zuchao Li et al.
 year: 2026
 id: arXiv:2609.17241
 url: https://arxiv.org/abs/2609.17241
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: verification, drafters
 one_line: ECHO is a draft-model-free speculative decoding method that splits inference into an early-layer draft loop and a full-model verification loop that reuses states.
 ---
-
 
 ## What it does
 
@@ -88,3 +87,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2609.17241 (lab/fetch.py); nothing was read.
 - 2026-12-01: full text read at https://arxiv.org/html/2609.17241v1 (read verbatim from offset 0 and offset 39956; the page reports 127,300 characters, and verbatim text was returned through roughly character 79,912, with the rest of the reference list and appendices A to E returned only as a model-extracted summary); a second reader confirmed 14 of 14 numbers; sections seen: Verbatim text read, in order: title and author block; Abstract; 1 Introduction; 2 Related Work; 3 Preliminaries (3.1 Standard Speculative Decoding, 3.2 Retrieval-augmented Drafting Mechanisms, 3.3 Logits-based Drafting Mechanism, 3.4 Early Exit and Self-Speculative Decoding); 4 Methodology (4.1 Hierarchical Verification, with Phase 1: Early-layer Tree Verification, Phase 2: Subsequent-layer Causal Verification, Lossless Verification, Incremental Automaton Updating; 4.2 Asymmetric Bonus Logits; 4.3 Draft Tree Construction and Integration; 4.4 The ECHO Inference Pipeline, with Phase I, II, III); Table 1 (all rows for Llama-3.2-1B, Llama-2-7B, CodeLlama-7B, Llama-3-8B, Llama-2-13B); 5 Experiments (5.1 Experimental Setup; 5.2 Main Results and Analysis; 5.3 Case Study; 5.4 Ablation Study, with Component Contribution Analysis, Effectiveness of Hierarchical Verification, Comparison with Parameter-Augmented Baselines (Table 3), Scaling to Larger Parameter Models (Table 4), Overhead Analysis (Table 5)); 6 Conclusion; Acknowledgements; Limitations; References (verbatim up to the Xia et al. entry). Cut: verbatim text stops at about character 79,912 inside the reference list. NOT read verbatim: the rest of the references and Appendices A (A.1 to A.4), B (B.1 to B.10), C, D, E. Those appendix results and the Figure 4 and Figure 5 bar values are known only from a model-extracted summary, which I have not relied on for any number below. Both earlier summaries wrongly said Sections 1 to 4 or Sections 1 to 5 were missing; the verbatim text contained them.
+- 2026-12-11: arXiv returned this title for 2609.17241 (lab/fetch.py); nothing was read.

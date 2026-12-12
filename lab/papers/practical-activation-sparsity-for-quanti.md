@@ -5,13 +5,12 @@ authors: Rongxiang Wang, Kangyuan Shu, Felix Xiaozhu Lin
 year: 2025
 id: arXiv:2511.04477
 url: https://arxiv.org/abs/2511.04477
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: It makes activation sparsity fast on quantized LLMs on personal devices by changing the weight layout and kernel design.
 ---
-
 
 ## What it does
 
@@ -38,3 +37,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2511.04477 (lab/fetch.py); nothing was read.

@@ -14,7 +14,12 @@ replay, the price and the scoring.  Pickers live in pickers.py.
 
 Rules built in: five folds by prompt ((id % 10) // 2), so nothing is scored on a prompt it was fitted on; today's decoder
 is scored on the same prompts in the same call; the gain carries a paired bootstrap interval over prompts; every run adds
-a row to results.csv.
+a row to results_v2.csv.
+
+Scoring changed on 2026-12-11, after the audit of card H39.  (1) A round that starts on an answer's last token has nothing
+to guess.  Today's decoder was charged its 24 rows for it and a picker with --stop only 2; now each decoder is charged an
+ordinary round of its own.  (2) The 1B helper's time comes from its compiles through lab/price.py (pickers.helper_ms), not
+from a formula.  Runs before the change are in results.csv, which is frozen; nothing at 24 rows without a helper moved.
 """
 import argparse, csv, datetime, heapq, json, random, sys, time
 from pathlib import Path
@@ -67,6 +72,7 @@ def grow(options, p, o, budget, stop=0.0):
 def replay(options, p, rows, stop=0.0, extra_ms=0.0):
     """Decode the saved answer again.  Returns tokens, rounds, ms, and where each token tried was lost."""
     o, rounds, ms, why, used = 0, 0, 0.0, dict.fromkeys(('picked', 'left_out', 'rank_17_32', 'not_listed', 'all_12', 'over'), 0), 0
+    sizes = []                                                    # rows of the rounds that had something to guess
     while o < len(p.T):
         tree = grow(options, p, o, rows - 1, stop) if o < p.last else {}
         k = 0
@@ -80,7 +86,11 @@ def replay(options, p, rows, stop=0.0, extra_ms=0.0):
             break
         else:
             why['all_12' if k == S else 'over'] += 1
-        size = max(2, len(tree) + 1) if stop else rows
+        if o < p.last:
+            size = max(2, len(tree) + 1) if stop else rows
+            sizes.append(size)
+        else:                                                     # nothing left to guess: an ordinary round of this decoder
+            size = rows if not stop else max(2, round(sum(sizes)/len(sizes))) if sizes else 2
         o, rounds, ms, used = o + k + 1, rounds + 1, ms + VERIFY[size] + DRAFT_MS + extra_ms, used + size
     return {'tokens': len(p.T), 'rounds': rounds, 'ms': ms, 'why': why, 'rows': used}
 
@@ -139,7 +149,7 @@ def score(d, against=None):
 
 
 def log(name, rows, stop, seed, out, note=''):
-    path = HERE/'results.csv'
+    path = HERE/'results_v2.csv'                                  # results.csv: the runs before the scoring change of 2026-12-11
     cols = ['date', 'picker', 'rows_asked', 'stop', 'seeds', 'tokens_per_round', 'acceptance_per_token_pct', 'listed_not_picked_pct', 'rank_17_32_pct', 'not_in_top_32_pct', 'rows', 'ms_a_round', 'tokens_per_s', 'gain_pct', 'lo95', 'hi95', 'note']
     new = not path.exists()
     with path.open('a', newline='') as f:

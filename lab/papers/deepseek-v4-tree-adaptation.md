@@ -5,13 +5,12 @@ authors: Changxu Liu, Zhaogeng Li
 year: 2026
 id: arXiv:2609.24698
 url: https://arxiv.org/abs/2609.24698
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: rows, quantization
 one_line: The paper adapts tree-structured speculative decoding to DeepSeek-V4-Flash by keeping branch-level verification and compressed-state updates consistent.
 ---
-
 
 ## What it does
 
@@ -91,3 +90,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2609.24698 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2609.24698v1 (read in two parts: the first fetch stopped at character 39956 of 58897; a second fetch with offset 39956 returned the remainder verbatim); a second reader confirmed 12 of 12 numbers; sections seen: Read in full, verbatim, across both fetches: Abstract; 1 Introduction; 2 Background (2.1 Linear and Tree-Structured Speculative Decoding; 2.2 DeepSeek-V4 Inference Architecture); 3 Challenges (3.1 Branch-Aware Causal Verification and Isolation; 3.2 Compressed-State Consistency and Accepted-Path Refresh; 3.3 Execution Overhead and Optimized-Inference Compatibility); 4 Our Approach (4.1 Three-Stage Speculative Forward; 4.2 Temporary Branch States and Compressed-State Handling; 4.3 Performance Optimization; 4.4 Integration into SGLang); 5 Experiments (5.1 Setup and Metrics; 5.2 Accepted Length, with Table 1; 5.3 Decode Throughput); 6 Discussion and Future Work (four unnumbered subsections); 7 Conclusion; References [1]-[13]. Nothing was left unread. The first fetch's model-generated summary wrongly said Sections 1-5 were absent; I used the verbatim text instead. Figures 1-4 are images; I read only their captions and the text describing them, not the plotted values. Author line as printed on the page: Changxu Liu (Baige AI Team, Baidu Inc.; Fudan University) and Zhaogeng Li.
+- 2026-12-11: arXiv returned this title for 2609.24698 (lab/fetch.py); nothing was read.

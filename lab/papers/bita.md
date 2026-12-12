@@ -5,13 +5,12 @@ authors: Feng Lin, Hanling Yi, Hongbin Li et al.
 year: 2024
 id: arXiv:2401.12522
 url: https://arxiv.org/abs/2401.12522
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: drafters, rows
 one_line: Proposes BiTA, a parameter-efficient tuning module that lets an LLM draft and verify tokens in parallel for lossless speedup.
 ---
-
 
 ## What it does
 
@@ -83,3 +82,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-12-01: arXiv returned this title for 2401.12522 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: full text read at https://arxiv.org/html/2401.12522v2 (fetched in two parts: characters 0 to 39956, then from offset 39956 to the end of the page; the second part read verbatim); a second reader confirmed 14 of 14 numbers; sections seen: Read in full as verbatim page text across both parts, in order: Abstract; 1 Introduction; 2 Related Work (2.1 LLM Acceleration, 2.2 Speculative Decoding, 2.3 Prompt Tuning); 3 Method (3.1 Bi-directional Tuning, 3.2 Streamlined Generation & Verification); 4 Experiments (4.1.1 Datasets, 4.1.2 Implementation Details, 4.1.3 Evaluation Settings, 4.2.1 Speedup Across Diverse LLMs and Tasks, 4.2.2 Comparison with Speculative Decoding, 4.3.1 Impact of Prompting Design, 4.3.2 Speedup vs. Prompt Tokens, 4.3.3 Speedup vs. Mask Tokens, 4.3.4 Superiority of Efficient Tree-based Decoding); 5 Conclusion; References; Appendix A; Appendix B; Appendix C (C.1, C.2, C.3); Algorithm 1; end of page (LaTeXML footer). Not seen: the figures as images (Figures 1-10 were available only as captions or in-text descriptions). The first fetch's model-generated summary claimed the page began mid-Table 2 and lacked Sections 3 and 4.1-4.2; that is contradicted by the verbatim text, so I did not use the summary for any reported item. Table 2's row labels for Lookahead and the row ending in "b8)" are cut off in the page, so those baselines are unidentified.
+- 2026-12-11: arXiv returned this title for 2401.12522 (lab/fetch.py); nothing was read.

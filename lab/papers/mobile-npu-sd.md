@@ -5,13 +5,12 @@ authors: Zhiyang Chen, Daliang Xu, Haiyang Shen et al.
 year: 2025
 id: arXiv:2510.15312
 url: https://arxiv.org/abs/2510.15312
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: hardware
 one_line: The paper accelerates on-device RAG on mobile NPUs by pipelining NPU graph switching and adding an NPU-centric speculative decoding mechanism.
 ---
-
 
 ## What it does
 
@@ -74,3 +73,4 @@ The paper's cost model matches the group's assumption that verification stays ne
 
 - 2026-12-01: full text read at https://arxiv.org/html/2510.15312v4 (read in three WebFetch calls: the first from the start, then offset 39956 and offset 79912 in the same URL; the paper's title on the page is "Accelerating Mobile Language Model via Speculative Decoding and NPU-Coordinated Execution", arXiv 2510.15312v4); a second reader confirmed 12 of 12 numbers; sections seen: Verbatim text was returned for characters 0 to 39,956 and 39,956 to 79,912 of 113,866. Seen in order: Abstract; 1 Introduction; 2 Background (2.1 RAG for Mobile Applications, 2.2 Mobile NPUs, 2.3 Accelerating RAG on Mobile NPUs); 3 Challenges of RAG on NPU (3.1 Overhead of Static Graph Management, 3.2 Ineffectiveness of Speculative Decoding on Mobile NPUs); 4 Methodology (4.1 Overview, 4.2 Progressive Graph Scheduling, 4.3 In-Context Distribution Calibration, 4.4 NPU-Optimized Draft Extension); 5 Evaluation (5.1 Experiment Setup, 5.2 Overall Performance, 5.3 Memory Overhead, 5.4 Latency Breakdown, 5.5 Ablation Study); 6 Related Work; 7 Conclusion; References (partial, cut mid-entry at the He et al. entry). NOT read verbatim: the rest of the references and Appendix A (NP-hardness proof). For characters 79,912 to 113,866 the tool returned only a model-written summary; I used nothing from it for any number or answer, and I cite only the verbatim sections. Figures are captions and in-text references only: Figures 5, 7, 11, 12, 13, 14 bar values are not visible.
 - 2026-12-01: arXiv returned this title for 2510.15312 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2510.15312 (lab/fetch.py); nothing was read.

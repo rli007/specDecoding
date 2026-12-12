@@ -5,13 +5,12 @@ authors: Seifeldin Abdellatif
 year: 2026
 id: arXiv:2609.04263
 url: https://arxiv.org/abs/2609.04263
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: verification, acceptance, quantization
 one_line: It adapts low-rank attention projections to recover perplexity lost from quantized KV caches while the packed cache stays in use.
 ---
-
 
 ## What it does
 
@@ -88,3 +87,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2609.04263 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2609.04263v1; a second reader confirmed 13 of 13 numbers; sections seen: Full text read, from the abstract through the references; the page was not cut off. Section headings in order: Abstract; 1 Introduction; 2 Related Work (Cache quantization; Cache-error correction; Low-rank adaptation and evaluation); 3 Method (3.1 Physical incremental cache; 3.2 Quantizer interface and compatibility, with "Compatibility observation"; 3.3 Calibration objective; 3.4 Deployment overhead); 4 Experimental Protocol (Main models and training; Established quantizers; Two-bit capacity study; Evaluation; Recovery metric; Ablations; Synthetic retrieval); 5 Results (5.1 Three-seed quality recovery; 5.2 Where should the adapter be placed?; 5.3 Recovery transfers to KIVI and KVarN; 5.4 Bit width and adapter capacity; 5.5 Behavioral retrieval beyond perplexity); 6 Discussion and Limitations; 7 Conclusion; References. Figures 1-4 were seen only as captions and image links, not as plotted data. The page contained no instructions addressed to this reader.
+- 2026-12-11: arXiv returned this title for 2609.04263 (lab/fetch.py); nothing was read.

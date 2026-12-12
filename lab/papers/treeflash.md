@@ -5,13 +5,12 @@ authors: Peer Rheinboldt, Frédéric Berdoz, Roger Wattenhofer
 year: 2026
 id: arXiv:2606.03819
 url: https://arxiv.org/abs/2606.03819
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-09
 bears_on: rows
 one_line: Adds a small layer that sees the previous word to the released DFlash drafter, so draft trees hang together better; unquantized, on GPU.
 ---
-
 
 ## What it does
 
@@ -69,3 +68,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-12-01: arXiv returned this title for 2606.03819 (lab/fetch.py); nothing was read.
 - 2026-12-01: merged with the stub that the repo had under this name; one record per paper.
 - 2026-12-09: full text read at https://arxiv.org/html/2606.03819; a second reader confirmed 7 of 7 numbers; sections seen: all, figures not viewed
+- 2026-12-11: arXiv returned this title for 2606.03819 (lab/fetch.py); nothing was read.

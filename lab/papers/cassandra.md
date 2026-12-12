@@ -5,13 +5,12 @@ authors: Soongyu Choi, Yuntae Kim, Muyoung Son et al.
 year: 2026
 id: arXiv:2605.26558
 url: https://arxiv.org/abs/2605.26558
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: hardware, quantization
 one_line: Cassandra is a training-free, lossless self-speculative decoding framework with a hardware co-design aimed at low-batch reasoning LLM inference on edge devices.
 ---
-
 
 ## What it does
 
@@ -73,3 +72,4 @@ The paper gives no reduction in target passes: each round still runs one full BF
 
 - 2026-12-01: full text read at https://arxiv.org/html/2605.26558v1 (read in two WebFetch calls: offset 0 and offset 39956). Both returned verbatim text up to a cut point. The rest of the page was a model-extracted summary, which I did not rely on.; a second reader confirmed 13 of 13 numbers; sections seen: Verbatim text, in order: title and authors; Abstract; I Introduction; II Background (II-A, II-B, with the rejection-sampling equation); III Motivation (III-A, III-B, III-C, with Table I and Table II captions only); IV Cassandra Speculative Decoding Algorithm (IV-A, IV-B, IV-C); V Cassandra Hardware Architecture (V-A with Algorithm 1, V-B, V-C); VI Evaluation (VI-A, VI-B, VI-C, VI-D); VII Analysis and Discussion (VII-A1, VII-A2, VII-A3, VII-B1, VII-B2, VII-B3); VIII Related Work; IX Conclusion; Acknowledgment; References [1] to [5]. The second call cut off inside reference [5]. References [6] to [68] were not read. Tables I to V and Figs. 3, 6, 7, 12, 13, 14 appear only as titles or captions; their plotted or tabulated values are not in the text I read. Note: the first fetch's model summary said the page starts mid-paper at IV-C. That was wrong. The abstract and introduction were present verbatim.
 - 2026-12-01: arXiv returned this title for 2605.26558 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2605.26558 (lab/fetch.py); nothing was read.

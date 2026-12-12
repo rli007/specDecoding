@@ -5,13 +5,12 @@ authors: Zhendong Tan, Xingjun Zhang, Chaoyi Hu et al.
 year: 2025
 id: arXiv:2512.02337
 url: https://arxiv.org/abs/2512.02337
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: verification
 one_line: Proposes SpecPV, a self-speculative decoding method that verifies with partial KV states and periodically performs full verification for long-context generation.
 ---
-
 
 ## What it does
 
@@ -85,3 +84,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2512.02337 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2512.02337v2 (read in two WebFetch calls: characters 0 to 39,956, then from 39,956 to the end of the 75,854-character page); a second reader confirmed 13 of 13 numbers; sections seen: Read in full, in order. The first call returned characters 0 to 39,956 verbatim and then a model-extracted summary of the rest. I re-read from offset 39,956 and got the remainder verbatim, so the summary is not relied on. Headings seen in order: Abstract; 1 Introduction (Figures 1 and 2 captions); 2 Related Work (Speculative Decoding; Efficient Long-Context Generation); 3 SpecPV (3.1 Self-Speculative Decoding Framework, Figure 3; 3.2 Partial Verification; 3.3 Rectified with Full Verification); 4 Experiments (4.1 Setup: Models, Tasks, Baselines, Metrics, Implementations, Figure 4 caption; 4.2 Generation Efficiency, Tables 1 to 3, Figure 5 caption; 4.3 Generation Quality; 4.4 Case Study, Figure 6 caption); 5 Conclusion; Limitations; References; Appendix A (Algorithm 1, printed up to line 23); Appendix B (Table 4, Equation 5, Figure 7 caption); Appendix C (Table 5, Figure 8 caption); Appendix D (generation settings); Appendix E (Table 6, Table 7). Figures 1 to 3, 5, 6 and 8 are images or captions only, so their plotted values were not read. The page footer is arXiv HTML boilerplate with no instructions addressed to me.
+- 2026-12-11: arXiv returned this title for 2512.02337 (lab/fetch.py); nothing was read.

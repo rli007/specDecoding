@@ -5,13 +5,12 @@ authors: Zirui Liu, Jiayi Yuan, Hongye Jin et al.
 year: 2024
 id: arXiv:2402.02750
 url: https://arxiv.org/abs/2402.02750
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: quantization, verification, background
 one_line: It is a tuning-free 2-bit quantization scheme for the KV cache that keys per channel and values per token to reduce serving memory.
 ---
-
 
 ## What it does
 
@@ -62,3 +61,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2402.02750 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2402.02750 (lab/fetch.py); nothing was read.

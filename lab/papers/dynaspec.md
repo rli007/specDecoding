@@ -5,13 +5,12 @@ authors: Jinbin Zhang, Nasib Ullah, Erik Schultheis et al.
 year: 2025
 id: arXiv:2510.13847
 url: https://arxiv.org/abs/2510.13847
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: drafters
 one_line: Replaces a fixed draft vocabulary shortlist with a context-dependent one while the target still verifies over the full vocabulary.
 ---
-
 
 ## What it does
 
@@ -55,3 +54,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2510.13847 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2510.13847 (lab/fetch.py); nothing was read.

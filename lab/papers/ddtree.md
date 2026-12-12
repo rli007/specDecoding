@@ -5,13 +5,12 @@ authors: Liran Ringel, Yaniv Romano
 year: 2026
 id: arXiv:2604.12989
 url: https://arxiv.org/abs/2604.12989
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: rows, drafters
 one_line: DDTree builds a best-first draft tree from a block diffusion drafter's per-position distributions and verifies it in one target pass.
 ---
-
 
 ## What it does
 
@@ -102,3 +101,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2604.12989 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2604.12989v1; a second reader confirmed 13 of 13 numbers; sections seen: Read in full as HTML, in two WebFetch calls (offset 0, then offset 39956). Both returned verbatim text, so no part is summary-only. Section headings in order: Abstract; 1 Introduction (Contributions); 2 Related Work; 3 Background: Block Diffusion Drafting; 4 The Proposed Method: Diffusion Draft Tree (4.1 Overview, 4.2 Surrogate objective for draft-tree selection, 4.3 Efficient and optimal tree construction, 4.4 Efficient verification and cache update); 5 Experiments (5.1 Experimental setup, 5.2 Main results with Table 1, 5.3 Budget-quality tradeoff with Figure 3, 5.4 Acceptance length distribution with Figure 4); Acknowledgments; References; Appendix A Mathematical proofs; Appendix B Benchmark details with Table 2. Figures 1 to 4 are images, so only their captions were read. Algorithm 1 is present as text. The first call's model-extracted summary said Sections 1 to 4 were absent, which conflicts with the verbatim text it also returned; I relied on the verbatim text. No instructions addressed to the reader appeared in the page text. The page ends after the appendices and site boilerplate.
+- 2026-12-11: arXiv returned this title for 2604.12989 (lab/fetch.py); nothing was read.

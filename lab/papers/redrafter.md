@@ -5,7 +5,7 @@ authors: Yunfei Cheng, Aonan Zhang, Xuanyu Zhang et al.
 year: 2024
 id: arXiv:2403.09919
 url: https://arxiv.org/abs/2403.09919
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-09
 bears_on: drafters
@@ -54,3 +54,4 @@ A small recurrent drafter for memory-bound devices is published, so card H27 can
 
 - 2026-12-09: full text read at https://arxiv.org/html/2403.09919v5; a second reader confirmed 8 of 8 numbers and corrected the description; sections seen: all, figures not viewed
 - 2026-12-09: arXiv returned this title for 2403.09919 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2403.09919 (lab/fetch.py); nothing was read.

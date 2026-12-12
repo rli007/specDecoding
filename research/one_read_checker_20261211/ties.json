@@ -1,0 +1,19 @@
+{
+ "what": "the saved drafter lists of the two smoke-test prompts (research/tree_picker_20261209/inputs/rounds.pt): slots where two of the 17 best tokens have exactly the same saved log chance. Equal log chances in one slot mean equal bf16 scores, whose order torch.topk does not fix. A count on saved files; nothing was run.",
+ "prompts": {
+  "81": {
+   "slots": 1908,
+   "slots_with_a_tie_in_the_top_17": 1845
+  },
+  "82": {
+   "slots": 1728,
+   "slots_with_a_tie_in_the_top_17": 1650
+  }
+ },
+ "slots": 3636,
+ "slots_with_a_tie_in_the_top_17": 3495,
+ "slots_with_a_tie_pct": 96.1,
+ "slots_without_one": 141,
+ "smoke_test_slots_with_the_same_top_16_in_the_same_order": 523,
+ "smoke_test_same_order_pct": 14.4
+}

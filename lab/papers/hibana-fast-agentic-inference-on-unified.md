@@ -5,13 +5,12 @@ authors: Yahya Emara, Chi-Chih Chang, Anthony Fei et al.
 year: 2026
 id: arXiv:2611.10469
 url: https://arxiv.org/abs/2611.10469
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: acceptance
 one_line: An inference engine for unified-memory devices that combines model surgery, persistent per-agent memory and adaptive speculation to speed up local agentic workloads.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2611.10469 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2611.10469 (lab/fetch.py); nothing was read.

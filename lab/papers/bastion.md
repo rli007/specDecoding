@@ -5,7 +5,7 @@ authors: Soowon Oh, Nam Cao, Yujin Kim et al.
 year: 2026
 id: arXiv:2605.29727
 url: https://arxiv.org/abs/2605.29727
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: rows
@@ -47,3 +47,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2605.29727 (lab/fetch.py); nothing was read.
 - 2026-12-01: merged with the stub that the repo had under this name; one record per paper.
+- 2026-12-11: arXiv returned this title for 2605.29727 (lab/fetch.py); nothing was read.

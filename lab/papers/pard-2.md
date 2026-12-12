@@ -5,13 +5,12 @@ authors: Zihao An, Taichi Liu, Ziqiong Liu et al.
 year: 2026
 id: arXiv:2605.08632
 url: https://arxiv.org/abs/2605.08632
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: drafters
 one_line: The paper proposes PARD-2, a single parallel draft model that reweights training toward acceptance length and supports both target-dependent and target-independent speculative decoding.
 ---
-
 
 ## What it does
 
@@ -94,3 +93,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2605.08632 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2605.08632v1 (read in two parts: characters 0-39956, then from offset 39956 to the end); a second reader confirmed 12 of 12 numbers; sections seen: Full text read. Headings in order: Abstract; 1 Introduction; 2 Preliminaries (2.1 Speculative Decoding, 2.2 Parallel Draft Models); 3 Method (3.1 Observation, 3.2 Confidence-Adaptive Token Optimization Strategy, 3.3 PARD-2 Training, 3.4 Dual-mode inference); 4 Experiments (4.1 Experimental Setup, 4.2 Experimental Results, 4.3 Ablation Studies); 5 Related Work; 6 Conclusion; References; Appendix A (Table 6). The first read was cut at character 39956, in the last row of Table 5; the second read began there. One cell is split across the cut ("2." then "86"), so the last Table 5 row's MT-Bench speedup is reassembled as 2.86 (inferred from the split). Note: the model-written summary attached to the first fetch said Sections 1-4 and the abstract were missing. That is wrong: the verbatim text contains them. Figure 1 and Figure 2 are referenced, but their numeric content is not in the text. Page ends with LaTeXML boilerplate.
+- 2026-12-11: arXiv returned this title for 2605.08632 (lab/fetch.py); nothing was read.

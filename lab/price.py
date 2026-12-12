@@ -214,6 +214,59 @@ def dflash_draft_ms(basis, block=13, carry=5):
     return (ms, 'compiled') if ms is not None else (None, f'missing: no DFlash block {block}, carry {carry} compile on {basis.label}')
 
 
+HELPER_MODEL = 'meta-llama/Llama-3.2-1B'
+HELPER_RUNS = ROOT/'research'/'tree_picker_20261209'/'compiles'       # the 1B helper of card H39, compiled 2026-12-10
+
+
+def _same_hardware(js, basis):
+    hw = js.get('hardware', {})
+    array = hw.get('pe_array_size', [0, 0])
+    return (js.get('precision'), float(hw.get('dram_bandwidth', 0)), int(array[1]), int(hw.get('bank_width', 0)), int(array[0]),
+            variant_of(hw)) == (basis.precision, basis.gbps, basis.cols, basis.bank, basis.pe_rows, basis.variant)
+
+
+@lru_cache(maxsize=None)
+def _helper_tables(basis):
+    """({(rows, cache slots): ms} for the compiled 1B helper passes, ms per row of a vocabulary log-softmax or None)."""
+    passes, per_row = {}, None
+    if HELPER_RUNS.is_dir():
+        for run in sorted(HELPER_RUNS.iterdir()):
+            js = json.loads((run/'summary.json').read_text()) if (run/'summary.json').exists() else {}
+            if (js.get('status') == 'complete' and js.get('compiler_commit', '').startswith(COMPILER) and js.get('kind') == 'draft'
+                    and js.get('model') == HELPER_MODEL and js.get('probe_layers') == 1 and _same_hardware(js, basis)):
+                passes[int(js['tokens']), int(js['cache_slots'])] = float(js['extrapolated_full_model_ms'])
+    for base in RUN_FOLDERS:                              # the log-softmax kernel of the DFlash block compile on this basis
+        for run in sorted(base.iterdir()) if base.is_dir() else ():
+            js = json.loads((run/'summary.json').read_text()) if (run/'summary.json').exists() else {}
+            if (js.get('status') == 'complete' and js.get('kind') == 'dflash_block' and DFLASH_NAME.match(run.name) and _same_hardware(js, basis)
+                    and (int(js['block']), int(js['carry'])) == (13, 5) and (run/'operations.json').exists()):
+                span = [k['span'] for k in json.loads((run/'operations.json').read_text())['kernels'] if k['kernel'] == 'log_softmax']
+                if len(span) == 1:
+                    per_row = span[0]*float(js['latency_ms'])/float(js['total_cycles'])/int(js['head_rows'])
+    return passes, per_row
+
+
+def helper_ms(basis, rows=64, cache_slots=256, log_softmax=True):
+    """(ms, note) for one pass of the 1B helper that ranks a tree's guesses (card H39): Llama-3.2-1B over `rows` rows
+    with a static cache of `cache_slots`.
+
+    Rule 3 applies: priced only where compiled, with no line between row counts or cache sizes.  A 256-slot cache is a
+    128-token prefix plus one window for the rows; 2,048 slots is the cache every other price here uses.  The 1B's
+    compiles hold no log-softmax over the vocabulary, which a ranker needs on every row; `log_softmax=True` adds it at
+    the per-row price of the DFlash block's compiled kernel on the same basis, and the note says so.  Not included
+    (rule 6): the search for the helper's own top tokens, and rows to catch up on accepted tokens it never read.
+    """
+    passes, per_row = _helper_tables(basis)
+    ms = passes.get((rows, cache_slots))
+    if ms is None:
+        return None, f'missing: no 1B helper compile at {rows} rows and {cache_slots} cache slots on {basis.label}'
+    if not log_softmax:
+        return ms, 'compiled'
+    if per_row is None:
+        return None, f'missing: no compiled log-softmax kernel on {basis.label}'
+    return ms + rows*per_row, 'compiled pass; log-softmax borrowed per row from the DFlash block compile'
+
+
 def eagle_draft_ms(basis, depth, width):
     """(ms, note) for one EAGLE-3 round of drafting: depth x frontier(width) + carry(4).  Depth d drafts d+1 tokens."""
     table = costs()[2].get(basis, {})

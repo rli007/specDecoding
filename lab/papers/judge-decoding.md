@@ -5,13 +5,12 @@ authors: Gregor Bachmann, Sotiris Anagnostidis, Albert Pumarola et al.
 year: 2025
 id: arXiv:2501.19309
 url: https://arxiv.org/abs/2501.19309
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: acceptance
 one_line: Judge Decoding adds a trained judge module on the target model's embeddings that accepts draft tokens which are valid but not aligned with the target distribution.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2501.19309 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2501.19309 (lab/fetch.py); nothing was read.

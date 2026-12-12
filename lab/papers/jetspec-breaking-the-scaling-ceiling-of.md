@@ -5,13 +5,12 @@ authors: Lanxiang Hu, Zhaoxiang Feng, Yulun Wu et al.
 year: 2026
 id: arXiv:2606.18394
 url: https://arxiv.org/abs/2606.18394
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: rows
 one_line: Trains a causal parallel draft head on a frozen target's hidden states so one drafter pass yields larger, better-scoring draft trees.
 ---
-
 
 ## What it does
 
@@ -34,3 +33,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2606.18394 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2606.18394 (lab/fetch.py); nothing was read.

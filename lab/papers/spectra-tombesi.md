@@ -5,13 +5,12 @@ authors: Gabriele Tombesi, William Baisi, Je Yang et al.
 year: 2026
 id: arXiv:2609.24847
 url: https://arxiv.org/abs/2609.24847
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: hardware
 one_line: Proposes SPECTRA, a tiled architecture that reconfigures between systolic and vector modes to run speculative decoding efficiently on an FPGA prototype.
 ---
-
 
 ## What it does
 
@@ -74,3 +73,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2609.24847 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; the full text could not be read (The page was cut off at about 39,956 of 77,019 characters, in the middle of Section 4.1 (Experimental Setup), at "proFP". I read the following headings verbatim, in order: Abstract; 1 Introduction; 2 Background (Prefill and Decode; Speculative Decoding; Roofline Analysis and Architectural Challenges); 3 The SPECTRA Architecture; 3.1 Accelerator Tile; 3.1.1 Reconfigurable Compute Engine; 3.1.2 Fused Post-Processing Unit; 3.2 System-Level Reconfigurability; 3.2.1 Communication Primitives; 3.2.2 Intra-Kernel Parallelism; 3.2.3 Inter-Kernel Pipelining; 4 Evaluation; 4.1 Experimental Setup (first paragraph only). Sections 4.2, 4.2.1, 4.2.2, 4.3, 4.4, 5, 6 appear in the page's table of contents, but their text was not read verbatim. Everything I report from 4.1 onward (including the experiments, all of Table 1-3, Figures 6-7, and the limitations) comes from a model-extracted summary that the fetch tool supplied, not from the page text. That summary wrongly says the page opens mid-4.1; it opens with the abstract. Because the experiments were not read verbatim, read is set to false. The method (Section 3) was read verbatim.)
+- 2026-12-11: arXiv returned this title for 2609.24847 (lab/fetch.py); nothing was read.

@@ -5,13 +5,12 @@ authors: Bole Ma, Ayesha Afzal, Jan Eitzinger et al.
 year: 2026
 id: arXiv:2610.40287
 url: https://arxiv.org/abs/2610.40287
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: hardware
 one_line: It measures the energy cost of speculative decoding on H100/H200 GPUs under latency targets and shows that the energy saving depends on how many drafted tokens are accepted.
 ---
-
 
 ## What it does
 
@@ -69,3 +68,4 @@ Speculation saves energy here only by dividing one target weight read over token
 
 - 2026-12-01: full text read at https://arxiv.org/html/2610.40287v1; a second reader confirmed 13 of 13 numbers; sections seen: Fetched https://arxiv.org/html/2610.40287v1 (HTTP 200). The page is non-preapproved and was cut: verbatim text covers about the first 39,956 of 95,165 characters and stops in Section 4.1, mid-paragraph at "EAGLE3". Verbatim sections, in order: Abstract; 1 Introduction; 2 Background: Decode, Speculation, and Draft Cost; 3 Measurement (Figure 1 caption, Table 1, Table 2, CUDA-graph text); 4 What Speculation Saves, and Where the Saving Ends (Table 3, Figure 2 caption, batch-64 text); 4.1 Does the Served Text Change the Answer? (heading and opening paragraphs only). Not read verbatim: 5 How Much Batching Does It Replace?; 6 Which Drafter, and Does It Change With Batch?; 6.1 How Many Tokens Should a Draft Hold?; 7 Which Metric Predicts the Energy Ranking?; 8 Where the Energy Goes; 9 Does Speculation Reach the Compute-Bound Regime?; 10 Measurement Pitfalls; 11 Related Work; 12 Conclusion; References. Headings 5-12 are confirmed by the page's contents list. Their content, and the Section 4.1 Romansh results, come only from a model-extracted summary of the rest of the page and are marked as such below. The page's math markup doubles some digits (printed "1010 Hz", "2525 ms", "1.31.3"); I read these as 10 Hz, 25 ms and 1.3. No instructions addressed to an AI agent were found in the page.
 - 2026-12-01: arXiv returned this title for 2610.40287 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2610.40287 (lab/fetch.py); nothing was read.

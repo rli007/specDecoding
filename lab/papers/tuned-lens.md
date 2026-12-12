@@ -5,13 +5,12 @@ authors: Nora Belrose, Igor Ostrovsky, Lev McKinney et al.
 year: 2023
 id: arXiv:2303.08112
 url: https://arxiv.org/abs/2303.08112
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: verification, background
 one_line: Introduces the tuned lens, a per-layer affine probe that decodes hidden states of a frozen transformer into vocabulary predictions.
 ---
-
 
 ## What it does
 
@@ -47,3 +46,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2303.08112 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2303.08112 (lab/fetch.py); nothing was read.

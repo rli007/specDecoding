@@ -1,0 +1,60 @@
+W1210 18:03:05.466000 2544 site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+W1210 18:03:05.483000 2544 site-packages/torch/utils/_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W1210 18:03:09.224000 2544 site-packages/torch/utils/_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+[transformers] Offline mode: forcing local_files_only=True
+[transformers] loading configuration file config.json from cache at /Users/rli7/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B/snapshots/4e20de362430cd3b72f300e6b0f18e50e7166e08/config.json
+[transformers] Model config LlamaConfig {
+  "architectures": [
+    "LlamaForCausalLM"
+  ],
+  "attention_bias": false,
+  "attention_dropout": 0.0,
+  "bos_token_id": 128000,
+  "dtype": "bfloat16",
+  "eos_token_id": 128001,
+  "head_dim": 64,
+  "hidden_act": "silu",
+  "hidden_size": 2048,
+  "initializer_range": 0.02,
+  "intermediate_size": 8192,
+  "max_position_embeddings": 131072,
+  "mlp_bias": false,
+  "model_type": "llama",
+  "num_attention_heads": 32,
+  "num_hidden_layers": 16,
+  "num_key_value_heads": 8,
+  "pad_token_id": null,
+  "pretraining_tp": 1,
+  "rms_norm_eps": 1e-05,
+  "rope_parameters": {
+    "factor": 32.0,
+    "high_freq_factor": 4.0,
+    "low_freq_factor": 1.0,
+    "original_max_position_embeddings": 8192,
+    "rope_theta": 500000.0,
+    "rope_type": "llama3"
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.13.0",
+  "use_cache": true,
+  "vocab_size": 128256
+}
+
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+[transformers] Generate config GenerationConfig {
+  "bos_token_id": 128000,
+  "eos_token_id": 128001,
+  "output_attentions": false,
+  "output_hidden_states": false,
+  "use_cache": true
+}
+
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/output_graph.py:2242: UserWarning: While compiling, we found certain side effects happened in the model.forward. Here are the list of potential sources you can double check: ["G['__import_transformers_dot_utils_dot_output_capturing']._active_collector"]
+  warnings.warn(
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/output_graph.py:2242: UserWarning: While compiling, we found certain side effects happened in the model.forward. Here are the list of potential sources you can double check: ["G['__import_transformers_dot_utils_dot_output_capturing']._active_collector"]
+  warnings.warn(
+Cannot fuse transpose with cat
+/opt/anaconda3/lib/python3.13/site-packages/torch/_dynamo/variables/higher_order_ops.py:2262: UserWarning: Pred is a Python constant. When used with torch.cond, it specializes on one of the branches. If you want torch.cond to preserve two branches, please make the predicate a boolean tensor or a SymBool.
+  warnings.warn(
+No valid tiling for dim 2 (size=64, multiple_of=128); keeping full size.
+RESULT {"status": "complete", "kind": "draft", "model": "meta-llama/Llama-3.2-1B", "config_source": "hf-cache:meta-llama/Llama-3.2-1B", "tokens": 1, "precision": "nf4", "qconfig": "mxlut4_int6_e5m3_attn_head_int6", "layout": "chain", "context": 128, "cache_slots": 256, "residual_length": 128, "probe_layers": 1, "extrapolated_layers": 16, "latency_ms": 5.523738, "decoder_layer_ms": 1.16352, "rest_ms": 4.360218, "extrapolated_full_model_ms": 22.976538, "extrapolation": "rest + (full/probe) x decoder-block span", "hardware": {"pe_array_size": [64, 64], "vector_unit_width": 128, "matrix_vector_unit_width": 128, "accumulator_width": null, "frequency": 1.0, "input_buffer_size": 512, "weight_buffer_size": 1152, "accum_buffer_size": 512, "double_buffered_accum_buffer": true, "scratchpad_size": 2097152, "scratchpad_offset": 0, "num_banks": 16, "bank_width": 128, "double_buffered_l2": true, "dram_size": 16.0, "dram_bandwidth": 32.0, "dram_access_latency": 100.0, "dram_energy_per_bit": 6.25}, "scratchpad_bytes": 1572864, "compiler_commit": "db08440dba23e82e7c692e43519a01bf71794a9d", "total_cycles": 5523738, "busy_compute": 5162510, "busy_dram": 5458594, "busy_any": 5523738, "dram_read_bytes": 167801728, "dram_write_bytes": 708180, "dram_weight_bytes": 166834216, "dram_kv_bytes": 627080, "dram_activation_bytes": 1048612, "gemm_dispatch_counts": {"mma": 1, "vector": 16}}

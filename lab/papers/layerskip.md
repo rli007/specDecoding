@@ -5,13 +5,12 @@ authors: Mostafa Elhoushi, Akshat Shrivastava, Diana Liskovich et al.
 year: 2024
 id: arXiv:2404.16710
 url: https://arxiv.org/abs/2404.16710
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: verification, drafters
 one_line: It trains LLMs with layer dropout and early-exit loss so that early layers can be used for self-speculative decoding.
 ---
-
 
 ## What it does
 
@@ -90,3 +89,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2404.16710 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2404.16710v4 (read in two WebFetch calls, the second with offset 39956); a second reader confirmed 12 of 12 numbers; sections seen: Verbatim text covered the Abstract, 1 Introduction, 2 Motivation (2.1, 2.2), 3 Related Work, 4 Proposed Solution (4.1 with 4.1.1 and 4.1.2; 4.2; 4.3 with 4.3.1, 4.3.2, 4.3.3), 5 Experiments, 6 Results (6.1 and 6.2, with Tables 1 to 6), 7 Ablation Studies (Table 7), 8 Limitations, 9 Conclusion, Acknowledgements, and the start of References. The verbatim text stops at character 79,912 of 102,896, partway through the reference list (Schuster et al.). Appendix A.1.1 (Table 10, model architectures) and A.4 (self-speculation pseudo code) were only seen in a model-written summary, not verbatim. Appendix A.1.2, A.2 and A.3 were not seen. The method and all main experiments were read verbatim. The second fetch's summary wrongly said Sections 1 to 5 were missing; they were present in the first fetch.
+- 2026-12-11: arXiv returned this title for 2404.16710 (lab/fetch.py); nothing was read.

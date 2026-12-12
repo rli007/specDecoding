@@ -8,18 +8,24 @@ need nothing else in the repo to start. The repo's `CLAUDE.md` rules still apply
 **Maximise `gain_pct` in `results.csv`**: tokens per second over today's decoder. The bar is **+20%**. A useful second measure is
 `acceptance_per_token_pct`: 77.6 today, 85.4 for the champion, and 87.7 is perfect picking from the drafter's top 16.
 
-Fixed, not yours to change: the **4-bit Llama-3.1-8B has the final say on every token**, so its output never changes; the
+Fixed, not yours to change: the **4-bit Llama-3.1-8B has the final say on every token**, so in replay its output does not change (assumed: CLAIMS.md B2); the
 hardware is the reference system in `lab/price.py`; the original unquantized model is never used while decoding.
 
 ## Champions to beat
 
 | | Command | Gain |
 |---|---|---:|
-| No extra model | `python harness.py judge_look --rows 64 --stop 0.02 --seeds 3` | +11.18% |
-| Any | `python harness.py suggest_1b_grow --rows 64 --stop 0.02 --seeds 3` | +19.99% |
+| No extra model: `judge_look` | `python rescore.py` (all four decoders, stops out of fold) | +10.98% |
+| Any: `suggest_1b_grow` | the same | +16.79% |
 
-**Status, 2026-12-09: the champion is at the bar (+19.99%, 95% +18.26 to +21.70) after nine experiments on these prompts. Try
-nothing more on them. Fresh prompts were collected on 2026-12-10 (`../fresh_prompts_20261209`, card H02). The locked half is
+These are the scoring of 2026-12-11 (`rescore.json`): compiled 1B price, even last-round charge. Before it they read +11.18% and +19.99%.
+
+**After the audit and the compiles of 2026-12-10, read the README's Answer before anything else. The gains in the tables below
+were charged by a formula. Under the corrected scoring the champion reads +17.54% on the fresh locked half and the tiny judge alone +12.91%.**
+
+**Status, 2026-12-10: the champion had its one look at fresh prompts: +20.78% on the locked half (+17.89 to +23.51). On the old
+prompts it reads +19.99% (95% +18.26 to +21.70) after nine experiments. Try nothing more on the old prompts; develop on the
+open half of the fresh set, which the owner has to approve fetching. Fresh prompts were collected on 2026-12-10 (`../fresh_prompts_20261209`, card H02). The locked half is
 scored once, by a Modal job the owner approves (`locked_modal.py`); it is never downloaded. Do not run that job from a loop.**
 
 ## Budget (the owner sets this when starting the loop)

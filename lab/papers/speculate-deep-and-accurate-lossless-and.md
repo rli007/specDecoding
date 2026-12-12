@@ -5,13 +5,12 @@ authors: Pei-Shuo Wang, Jian-Jia Chen, Chun-Che Yang et al.
 year: 2025
 id: arXiv:2509.18344
 url: https://arxiv.org/abs/2509.18344
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: verification
 one_line: SubSpec speeds up offloaded LLM inference without training by using low-bit substitute layers as a draft model that shares the target's resident layers and KV cache.
 ---
-
 
 ## What it does
 
@@ -38,3 +37,4 @@ Not assessed yet.
 
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-01: arXiv returned this title for 2509.18344 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2509.18344 (lab/fetch.py); nothing was read.

@@ -5,13 +5,12 @@ authors: Bowen Duan, Cong Guo, Chiyue Wei et al.
 year: 2026
 id: arXiv:2605.24144
 url: https://arxiv.org/abs/2605.24144
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: hardware
 one_line: EVA accelerates LLM decoding by computing directly with a weight codebook of vector-quantized weights instead of reconstructing the weights.
 ---
-
 
 ## What it does
 
@@ -53,3 +52,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2605.24144 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2605.24144 (lab/fetch.py); nothing was read.

@@ -1,0 +1,32 @@
+{
+ "what": "seconds and dollars for the parts of the run the smoke test timed: start-up, recording and scoring.  Training is not in them",
+ "rate_usd_per_second": 0.00081744,
+ "target_seconds_an_answer": 0.1141,
+ "drafter_seconds_a_place": 0.0229,
+ "warm_up_seconds_once": 15.2,
+ "score_seconds_a_position": 0.0336,
+ "score_positions": 11485,
+ "load_seconds": 46.8,
+ "the_jobs_own_projection_usd_with_the_warm_up_averaged_in": 7.05,
+ "plans": {
+  "2500": {
+   "answers": 2500,
+   "places": 40000,
+   "record_minutes": 20.2,
+   "score_minutes": 6.4,
+   "timed_parts_minutes": 27.5,
+   "timed_parts_usd": 1.35,
+   "minutes_left_for_training_under_the_time_limit": 82.5
+  },
+  "5000": {
+   "answers": 5000,
+   "places": 80000,
+   "record_minutes": 40.2,
+   "score_minutes": 6.4,
+   "timed_parts_minutes": 47.4,
+   "timed_parts_usd": 2.33,
+   "minutes_left_for_training_under_the_time_limit": 62.6
+  }
+ },
+ "time_limit_usd": 5.4
+}

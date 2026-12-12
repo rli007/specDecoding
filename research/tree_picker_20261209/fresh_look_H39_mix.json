@@ -1,0 +1,38 @@
+{
+ "locked": {
+  "judge_look": {
+   "reported_gain_pct": 13.16,
+   "recomputed_gain_pct": 13.19,
+   "without_vicuna_bench_gain_pct": 15.04,
+   "without_humaneval_gain_pct": 12.57,
+   "without_svamp_gain_pct": 12.8,
+   "without_cnn_dailymail_gain_pct": 13.34
+  },
+  "suggest_1b_grow": {
+   "reported_gain_pct": 20.78,
+   "recomputed_gain_pct": 20.79,
+   "without_vicuna_bench_gain_pct": 17.28,
+   "without_humaneval_gain_pct": 21.42,
+   "without_svamp_gain_pct": 18.42,
+   "without_cnn_dailymail_gain_pct": 24.7
+  }
+ },
+ "open": {
+  "judge_look": {
+   "reported_gain_pct": 13.2,
+   "recomputed_gain_pct": 13.2,
+   "without_vicuna_bench_gain_pct": 16.42,
+   "without_humaneval_gain_pct": 12.06,
+   "without_svamp_gain_pct": 12.61,
+   "without_cnn_dailymail_gain_pct": 13.42
+  },
+  "suggest_1b_grow": {
+   "reported_gain_pct": 22.31,
+   "recomputed_gain_pct": 22.32,
+   "without_vicuna_bench_gain_pct": 20.26,
+   "without_humaneval_gain_pct": 22.07,
+   "without_svamp_gain_pct": 20.21,
+   "without_cnn_dailymail_gain_pct": 26.0
+  }
+ }
+}

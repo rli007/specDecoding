@@ -11,14 +11,24 @@ inputs), 32 GB/s, 64x64 array, Voyager `db08440`, 1,024-token prefix. Bar: +20% 
 ## The list, in order
 
 1. **A tiny judge that picks tree branches ([H34](cards/H34_branch_judge.md)).** Home: [research/tree_picker_20261209](../research/tree_picker_20261209/README.md). The owner's idea. The judge and the
-   small checker are published (GRAFT, Weaver); what suits a memory-bound chip with a 4-bit target is not. Bottleneck: tokens per
+   small checker are published (GRAFT, Weaver), and so is the 1B helper adding its own guesses to the tree (TreeGraft, found by
+   `/survey` on 2026-12-11); what suits a memory-bound chip with a 4-bit target is not. Bottleneck: tokens per
    round. 85.5% of the tree's guesses are wasted, and word pairs help tell which. A judge of 1,665 weights that
    weighs the drafter's confidence against how often the words go together, in general and in this conversation, gives
    **+9.49% tokens/s** at 24 rows (oracle replay, out of fold); item 3's word-pattern table alone gives +6.20%. A 1B
    model picks far better (+31.44% tokens per round); at 4 bits and looking back 128 words it gives **+12.57%** tokens/s
-   by estimate ([H37](cards/H37_how_small_can_a_chooser_be.md)). Next: a small
-   checker that reads every guess at once ([H35](cards/H35_one_read_checker.md)), planned: a smoke test under $1, then about
-   $5 (owner's yes for each).
+   by estimate ([H37](cards/H37_how_small_can_a_chooser_be.md)). When the 1B's own top 4 tokens join the candidates and
+   branches it has not read keep growing, **+19.99%** tokens/s (+18.26 to +21.70) with the tree size set out of fold: the best
+   so far and at the bar, on prompts that every choice has used ([H39](cards/H39_the_chooser_also_suggests.md)). **On 80 fresh
+   locked prompts, one look: +20.78%** (+17.89 to +23.51), with +23.45% on chat questions and +5.19% on summaries
+   ([H02](cards/H02_locked_evaluation_set.md)). **Audited and re-priced on 2026-12-10: with the 1B's 64-row pass compiled at a short cache (33.2 ms, where a formula
+   had charged 28.1) and its log-softmax charged, the locked half reads +17.54% (+14.72 to +20.21) on a second look under
+   corrected scoring. The tiny judge alone gives +12.91%** (+11.55 to +14.40). On summaries the 1B does worse than the judge. With the usual 2,048-slot cache the 1B does not pay (+8.70%). Scored again on the old 80 with compiled
+   prices and a fixed last-round charge: +16.79% (+15.10 to +18.46); the tiny judge alone, +10.98%; a 1B that only ranks,
+   +10.14%, no better than the judge. Giving today's tree the same size rule makes it 0.58% slower, so the baseline is fair. Next: a small
+   checker that reads every guess at once, in the 1B's place ([H35](cards/H35_one_read_checker.md)). Re-framed on 2026-12-11 and the code is written; nothing is trained. A
+   checker as good as the 1B and free would read +36.49% on the old 80, and reaching +20% takes 35.5% of the 1B's help if it
+   is free; its own time needs a compile. Its smoke test passed on 2026-12-11. Waiting for the owner's yes to the run ($2 to $4.30 by how much text is read).
 2. **A thinner DFlash plus a small add-on that sees the previous word
    ([H33](cards/H33_thin_drafter_with_previous_word_add_on.md)).** Bottleneck: draft ms and tokens per round together.
    Two layers instead of five, plus a 0.58 ms add-on that keeps tree branches coherent: +6.77% tokens/s at DFlash's
@@ -54,10 +64,12 @@ inputs), 32 GB/s, 64x64 array, Voyager `db08440`, 1,024-token prefix. Bar: +20% 
    losses may overlap. Next: the staged test on
    card [H29](cards/H29_four_way_accuracy.md), first stage about $0.50 (owner's yes); 16 saved questions lean against it.
 
-No single lever reaches +20%; the case for a method rests on stacking 1 to 4 with the fixes in 5; item 2 could reach it only by
+Item 1 holds on fresh prompts in replay: +12.91% with the tiny judge alone and +17.54% with a 1B helper built with a short cache. Neither reaches +20%, so the case for a method still rests on stacking 1 to 4 with the fixes in 5; item 2 could reach it only by
 drafting better as well as cheaper. Items 1 and 3 are the only ones with a measured gain so far, and they overlap.
 
 <!-- checks
++36.49% = research/one_read_checker_20261211/bound.json :: old_80.arms.keeps_all.gain_pct_at_checker_ms["0"].gain_pct
+35.5% = research/one_read_checker_20261211/bound.json :: old_80.by_share_of_the_1bs_help.share_pct_needed_for_20_pct["0"]
 84.0 = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=ddtree_24 -> cut_by_rows_pct
 6.282 = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=perfect_top10 -> tokens_per_round
 4.705 = research/make_rows_pay_20261130/dflash_bound.csv :: where precision=nf4, split=all80, selection=ddtree_64 -> tokens_per_round
@@ -70,6 +82,29 @@ drafting better as well as cheaper. Items 1 and 3 are the only ones with a measu
 +9.49% = research/branch_judge_20261209/context.json :: arms.all_24.tokens_per_s_gain_vs_ddtree24_pct
 +31.44% = research/branch_judge_20261209/small_lm_judge.json :: arms.llama32_1b_24.gain_vs_ddtree_pct
 +12.57% = research/branch_judge_20261209/chooser_judge.json :: versions.b4_m128.best.tokens_per_s_gain_pct
++19.99% = research/tree_picker_20261209/h39_stop.json :: out_of_fold.gain_pct
++18.26 = research/tree_picker_20261209/h39_stop.json :: out_of_fold.lo95
++21.70 = research/tree_picker_20261209/h39_stop.json :: out_of_fold.hi95
++20.78% = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.suggest_1b_grow.gain_pct
++17.89 = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.suggest_1b_grow.lo95
++23.51 = research/tree_picker_20261209/fresh_look_H39.json :: groups.locked.suggest_1b_grow.hi95
++23.45% = research/tree_picker_20261209/fresh_look_H39.json :: groups["locked, vicuna_bench"].suggest_1b_grow.gain_pct
++5.19% = research/tree_picker_20261209/fresh_look_H39.json :: groups["locked, cnn_dailymail"].suggest_1b_grow.gain_pct
+28.1 = research/tree_picker_20261209/h39_price.json :: helper_ms_charged_128_slots
+33.2 = research/tree_picker_20261209/h39_price.json :: helper_ms_compiled_64_rows_256_slots
++17.54% = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.suggest_1b_grow.gain_pct
++14.72 = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.suggest_1b_grow.lo95
++20.21 = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.suggest_1b_grow.hi95
++12.91% = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.judge_look.gain_pct
++11.55 = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.judge_look.lo95
++14.40 = research/tree_picker_20261209/fresh_look_H39_look2.json :: groups.locked.judge_look.hi95
++8.70% = research/tree_picker_20261209/h39_price.json :: groups["fresh locked, champion"].gain_pct_compiled_2048_slots
++16.79% = research/tree_picker_20261209/rescore.json :: pickers.suggest_1b_grow.gain_pct
++15.10 = research/tree_picker_20261209/rescore.json :: pickers.suggest_1b_grow.lo95
++18.46 = research/tree_picker_20261209/rescore.json :: pickers.suggest_1b_grow.hi95
++10.98% = research/tree_picker_20261209/rescore.json :: pickers.judge_look.gain_pct
++10.14% = research/tree_picker_20261209/rescore.json :: pickers.squeezed_1b.gain_pct
+-0.58% = research/tree_picker_20261209/rescore.json :: pickers.today.gain_pct
 10.37% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> targets_differ_pct
 39.45% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> first_slot_hit_where_targets_differ_pct
 86.41% = research/target_input_bits_20261201/disagreement.csv :: where prompt_set=test40, target=T0 -> first_slot_hit_where_targets_agree_pct

@@ -5,13 +5,12 @@ authors: Xuming Ye, Zeming Ma, Runjie Yu et al.
 year: 2026
 id: arXiv:2608.20375
 url: https://arxiv.org/abs/2608.20375
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-09
 bears_on: rows, drafters
 one_line: A tiny trained scorer of which words follow which, added to DFlash's scores, builds better draft trees; a second part sets the tree size each round. GPU.
 ---
-
 
 ## What it does
 
@@ -67,3 +66,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-12-01: arXiv returned this title for 2608.20375 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
 - 2026-12-09: full text read; a second reader confirmed the numbers
+- 2026-12-11: arXiv returned this title for 2608.20375 (lab/fetch.py); nothing was read.

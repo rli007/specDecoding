@@ -1,17 +1,16 @@
 ---
 key: triforce-lossless-acceleration-of-long-s
 title: TriForce: Lossless Acceleration of Long Sequence Generation with Hierarchical Speculative Decoding
-authors: Hanshi Sun, Zhuoming Chen, Xinyu Yang, et al.
+authors: Hanshi Sun, Zhuoming Chen, Xinyu Yang et al.
 year: 2024
 id: arXiv:2404.11912
 url: https://arxiv.org/abs/2404.11912
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-01
 bears_on: verification
 one_line: It proposes a lossless hierarchical speculative decoding system for long-context generation that uses the target's own weights with a retrieved sparse KV cache as an intermediate draft tier.
 ---
-
 
 ## What it does
 
@@ -35,3 +34,4 @@ Not assessed yet.
 ## Source log
 
 - 2026-12-01: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2404.11912 (lab/fetch.py); nothing was read.

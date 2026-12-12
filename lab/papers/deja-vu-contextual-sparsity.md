@@ -1,17 +1,16 @@
 ---
 key: deja-vu-contextual-sparsity
 title: Deja Vu: Contextual Sparsity for Efficient LLMs at Inference Time
-authors: Zichang Liu, Jue Wang, Tri Dao, et al.
+authors: Zichang Liu, Jue Wang, Tri Dao et al.
 year: 2023
 id: arXiv:2310.17157
 url: https://arxiv.org/abs/2310.17157
-identity: verified 2026-12-01
+identity: verified 2026-12-11
 depth: read
 checked: 2026-12-01
 bears_on: verification
 one_line: Proposes DejaVu, which predicts input-dependent contextual sparsity on the fly to speed up LLM inference in wall-clock time without losing quality.
 ---
-
 
 ## What it does
 
@@ -67,3 +66,4 @@ The paper's skip is per token and per layer, with structured neuron and head set
 ## Source log
 
 - 2026-12-01: full text read at https://arxiv.org/html/2310.17157v1 (read verbatim at offset 0 and offset 39956; the arXiv abstract page was not needed because the full text loaded); a second reader confirmed 13 of 13 numbers; sections seen: Verbatim text read through about character 79,912 of the HTML page, which covers the main paper: Abstract; 1 Introduction; 2 Related Work and Problem Formulation (2.1, 2.2, 2.3); 3 Pre-trained LLMs are Contextually Sparse (3.1, 3.2, 3.3, Lemma 3.1); 4 dejavu (4.1 MLP prediction, 4.2 attention prediction, 4.3 asynchronous execution, 4.4 hardware-efficient implementation); 5 Empirical Evaluation (5.1 End-to-End Result, 5.2 Ablation Results); 6 Conclusion; Acknowledgements; start of References. Appendices A to I were NOT read verbatim. The fetch tool gave only a model-generated summary for roughly characters 79,912 to 179,912 (references and appendices A to C, D, E, F, G, H, I). The final roughly 28,900 characters (end of Appendix I, from about character 179,912) were not read at all. Appendix C.2, D and E figures used below come from that summary, not verbatim text, and are not quoted. No instructions aimed at the reader were found in the page text.
+- 2026-12-11: arXiv returned this title for 2310.17157 (lab/fetch.py); nothing was read.

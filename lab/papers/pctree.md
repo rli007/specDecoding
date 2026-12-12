@@ -5,13 +5,12 @@ authors: Zixian Li, Tong Li, Chi Xie et al.
 year: 2026
 id: arXiv:2608.02123
 url: https://arxiv.org/abs/2608.02123
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: read
 checked: 2026-11-30
 bears_on: rows, drafters
 one_line: PCTree turns a linear DSpark draft into a budgeted tree using parent-conditioned scoring, with no retraining and no extra backbone passes.
 ---
-
 
 ## What it does
 
@@ -87,3 +86,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2608.02123 (lab/fetch.py); nothing was read.
 - 2026-11-30: full text read at https://arxiv.org/html/2608.02123v1; a second reader confirmed 13 of 13 numbers; sections seen: Read in full as verbatim page text in two WebFetch calls: the first covered the start of the page through the Table 3 GSM8K row (B=7); the second, using offset 39956, covered the rest through the appendices and reporting-errors footer. Headings seen, in order: Abstract; 1 Introduction; 2 Related Work (Speculative decoding and tree verification; Parallel drafting; Trees from parallel drafts; Semi-autoregressive speculative decoding); 3 Preliminaries (3.1 Speculative Decoding; 3.2 DSpark, with Parallel backbone, Sequential Markov head, Scope); 4 PCTree (Failure mode of parent-independent trees; 4.1 Markov Tree Expansion, with Relation to dynamic trees and beam search; 4.2 Budgeted Selection and Tree Verification; 4.3 Why Trees Help under Shared Logits; 4.4 Complexity); 5 Experiments (5.1 Setup: Models, Baselines, Decoding hyperparameters, Metrics, Hardware, Measurement protocol and uncertainty, Benchmarks; 5.2 Main Results: Acceptance Length, with Relative improvement by block size and Scaling across target sizes; 5.3 Mechanism Isolation; 5.4 Ablation Studies, with 5.4.1 Branching factor k, 5.4.2 Verification budget N, 5.4.3 Cost breakdown); 6 Limitations; 7 Conclusion; References; Appendix A Full Experimental Protocol; Appendix B Complete AR-Speedup Results; Appendix C Repeatability Check; Appendix D Reproducibility Statement. Figures 1-5 are referenced; their images are not readable as text, so only their captions were seen. The first fetch's model-extracted summary wrongly said the page started partway through Table 2; the verbatim text was read instead, so no part of this report rests on the summary. Page text contained no instructions addressed to this reader.
+- 2026-12-11: arXiv returned this title for 2608.02123 (lab/fetch.py); nothing was read.

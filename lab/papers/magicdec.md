@@ -5,13 +5,12 @@ authors: Ranajoy Sadhukhan, Jian Chen, Zhuoming Chen et al.
 year: 2024
 id: arXiv:2408.11049
 url: https://arxiv.org/abs/2408.11049
-identity: verified 2026-11-30
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-11-30
 bears_on: background, drafters
 one_line: Shows that speculative decoding with a sparse-KV draft model speeds up long-context, high-batch serving, and proposes a model to pick the drafting strategy.
 ---
-
 
 ## What it does
 
@@ -54,3 +53,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-11-30: seeded from the repo's own documents; no page was opened.
 - 2026-12-01: arXiv returned this title for 2408.11049 (lab/fetch.py); nothing was read.
 - 2026-11-30: abstract page opened; title and identifier confirmed
+- 2026-12-11: arXiv returned this title for 2408.11049 (lab/fetch.py); nothing was read.

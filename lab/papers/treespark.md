@@ -5,7 +5,7 @@ authors: Huapeng Zhou, Huayu Wang, Xinyu Wang
 year: 2026
 id: arXiv:2609.22098
 url: https://arxiv.org/abs/2609.22098
-identity: verified 2026-12-09
+identity: verified 2026-12-11
 depth: abstract
 checked: 2026-12-09
 bears_on: rows
@@ -49,3 +49,4 @@ Copied from the repo's own documents on 2026-11-30. None of it has been checked 
 - 2026-12-01: merged with the stub that the repo had under this name; one record per paper.
 - 2026-12-09: abstract page opened
 - 2026-12-09: arXiv returned this title for 2609.22098 (lab/fetch.py); nothing was read.
+- 2026-12-11: arXiv returned this title for 2609.22098 (lab/fetch.py); nothing was read.

@@ -22,7 +22,7 @@ def main():
     a = ap.parse_args()
     seeds, path = tuple(range(a.seeds)), h.HERE/a.out
     champ = h.run_seeds(pickers.PICKERS[a.champion], a.rows, a.stop, seeds)
-    out = {'basis': 'Llama-3.1-8B-Instruct, NF4 target, DFlash drafter, 32 GB/s, 80 MT-Bench first turns, oracle replay, five folds by prompt',
+    out = {'basis': 'Llama-3.1-8B-Instruct, NF4 target, DFlash drafter, 32 GB/s, 80 MT-Bench first turns, five folds by prompt; tokens by oracle replay, time a projection (target and drafter from lab/price.py; the 1B from pickers.helper_ms, not compiled)',
            'rows_asked': a.rows, 'stop': a.stop, 'seeds': a.seeds, 'champion': {'picker': a.champion, **h.score(champ)}, 'pickers': {}}
     for name in a.pickers:
         out['pickers'][name] = h.score(h.run_seeds(pickers.PICKERS[name], a.rows, a.stop, seeds), champ)
