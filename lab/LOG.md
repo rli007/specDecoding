@@ -7,11 +7,11 @@ Below them, every experiment we ran.
 
 ## Ideas at a glance
 
-39 ideas: 27 still open, 12 resolved. One row per card in `lab/cards/`; the number opens the card.
+40 ideas: 28 still open, 12 resolved. One row per card in `lab/cards/`; the number opens the card.
 
 **Whose idea:** You = the owner. Claude = any Claude session. Both = the owner set the question and Claude proposed the method.
 
-### Still open (27)
+### Still open (28)
 
 | # | Main idea | Whose idea | Status | Result so far | Cost of the next step |
 |---|---|---|---|---|---|
@@ -42,6 +42,7 @@ Below them, every experiment we ran.
 | [H12](cards/H12_gpu_tree_decoding.md) | Measure the speedup on a real GPU | You | Rough idea | Not started | Not priced |
 | [H21](cards/H21_carry_over_rejected_rows.md) | Reuse rejected guesses in the next draft | Claude | Rough idea | Published elsewhere at about 9% longer accepted runs; untested here | One GPU run, not priced |
 | [H22](cards/H22_two_frontiers_per_weight_stream.md) | Use the idle rows for a second answer | Claude | Rough idea | Untested | Free to start |
+| [H40](cards/H40_prefetch_weights_during_attention.md) | Fill the memory idle time inside attention with the next layer's weights | Both | Rough idea | In the compiled schedules, memory is idle 8% of a pass, mostly inside attention; ceiling about 8% faster, plain and tree alike | Free (a question to Jeffrey) before any compile |
 
 ### Resolved (12)
 
@@ -74,7 +75,7 @@ To find out whether something was tried: `grep -i -n -E "keyword|keyword" lab/LO
 To add a result: copy the form of any entry into the file where it belongs, then run `python3 lab/check.py --write`.
 Numbers tied to a file cell are listed per entry in `LOG_checks.txt` and tested by the checker; other numbers come from the README named under Where.
 
-### Current and promising (70 entries, in [LOG_1_current.md](LOG_1_current.md))
+### Current and promising (71 entries, in [LOG_1_current.md](LOG_1_current.md))
 
 | Result | Date | Verdict | Takeaway |
 |---|---|---|---|
@@ -87,6 +88,7 @@ Numbers tied to a file cell are listed per entry in `LOG_checks.txt` and tested 
 | Is one-row decoding priced at the right weight feed rate? | 2026-11-03 | mixed | Every NF4 number quoted relative to plain NF4 decoding at 64 GB/s rests on this unconfirmed one-row price. If the real unit is limited like the array… |
 | Wider arrays for narrower numbers (iso-area) at 64 GB/s | 2026-11-03 | positive | The NF4 verification penalty at 64 GB/s comes from memory outrunning a 64-column array, not from 4-bit arithmetic itself: double the columns and veri… |
 | The balance rule on other array sizes, precisions and models | 2026-12-09 | positive | The rule is about bandwidth over array columns, not about one chip. A bigger array pays off only through speculation, because plain decoding is limit… |
+| Idle memory time between and inside kernels in the compiled schedules | 2026-12-12 | mixed | A generic megakernel buys nothing here; the remaining lever is streaming the next layer's weights while attention runs, worth up to about 8% of absol… |
 | Judge scores for EAGLE-3 typical acceptance against plain greedy decoding | 2026-11-17 | mixed | Report typical acceptance as a lossy option with no overall quality loss detectable by this judge, not as free: the test cannot rule out a loss small… |
 | First judge scores for the NF4/INT6 quantized target against BF16 | 2026-11-17 | mixed | The quantized target's answer quality is not established either way: this sample cannot separate a loss of a third of a point from no loss. Compare o… |
 | DFlash chain, DDTree and EAGLE-3 greedy priced on seven accelerator bases | 2026-11-13 | positive | Use DFlash + DDTree as the lossless baseline to beat, but treat its lead over EAGLE-3 as small: 4 to 10 percent on 16 prompts, with no error bars. Al… |

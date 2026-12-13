@@ -132,6 +132,15 @@ sq: _ = research/sphinx_vllm_methods_20261113/sphinx_numbers.csv :: where basis=
 - **Caveat:** The compiler is calibrated on 64x64 only; what scales with the array is our choice. With a 64-lane matrix-vector unit the cost of being above balance disappears (CLAIMS.md B1).
 - **Where:** `research/family_sweep_20261209/README.md` · card H31 · CLAIMS.md A2, B1, B7
 
+### Idle memory time between and inside kernels in the compiled schedules (2026-12-12, mixed)
+
+- **Asked:** The compiler runs a step as separate kernels, one after another. Would a megakernel-style schedule, with the next kernel's weights streaming early, save time, and how much?
+- **Did:** Read the saved compiles' timelines and summed busy time per unit (memory, array, vector unit), kernel by kernel, including the loop periods the scheduler folds. No compile. *Basis:* Llama-3.1-8B-Instruct, Voyager db08440, NF4 and BF16 at 32 GB/s and NF4 at 64 GB/s, 1 to 64 rows, 1,024-token prefix, one layer scaled to 32. *Evidence:* projection.
+- **Found:** On the reference (NF4, 32 GB/s) memory is never idle at kernel edges (0.00 ms at 24 rows): each kernel opens with a load and closes with a store. Memory is idle 8.29% of a 24-row pass, 9.10 ms of it inside attention, where the vector unit is busy. If that time were filled, the pass would fall from 163.32 to 149.78 ms. Above balance (64 GB/s, 16 rows) memory is idle 42.75% of the pass, nearly all inside the weight-streaming linears, where the array's weight port binds.
+- **Takeaway:** A generic megakernel buys nothing here; the remaining lever is streaming the next layer's weights while attention runs, worth up to about 8% of absolute speed for plain and tree passes alike, so the speculation multiplier hardly moves.
+- **Caveat:** A ceiling only: scratchpad room and cross-kernel DMA were not checked. The attention time depends on the open vector-unit read-width question (card H07). Each transfer's 100 ns latency is charged one after another.
+- **Where:** `research/kernel_gaps_20261212/README.md` · card H40
+
 ## Methods compared, and answer quality
 
 ### Judge scores for EAGLE-3 typical acceptance against plain greedy decoding (2026-11-17, mixed)

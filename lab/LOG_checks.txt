@@ -1361,3 +1361,11 @@ under2: _ = research/tree_picker_20261209/treegraft_read.json :: arms.treegraft_
 8.65 = calc :: 0 - under2
 -10.97 = research/tree_picker_20261209/treegraft_read.json :: arms.treegraft_1b_m4_read.over_lo95
 -6.56 = research/tree_picker_20261209/treegraft_read.json :: arms.treegraft_1b_m4_read.over_hi95
+
+[Idle memory time between and inside kernels in the compiled schedules]
+0.00 = research/kernel_gaps_20261212/gaps.csv :: where run=research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n24_bw32 -> idle_at_kernel_edges_ms
+8.29% = research/kernel_gaps_20261212/gaps.csv :: where run=research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n24_bw32 -> dram_idle_pct
+9.10 = research/kernel_gaps_20261212/gaps.csv :: where run=research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n24_bw32 -> idle_in_attention_ms
+163.32 = research/kernel_gaps_20261212/gaps.csv :: where run=research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n24_bw32 -> step_ms
+149.78 = research/kernel_gaps_20261212/gaps.csv :: where run=research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n24_bw32 -> dram_busy_ms
+42.75% = research/kernel_gaps_20261212/gaps.csv :: where run=research/fig2_sphinx_calibrated_20261103/runs/target_nf4_n16_r256 -> dram_idle_pct

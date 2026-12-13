@@ -34,6 +34,7 @@ How to pick, frame, run and close a card: [PROTOCOL.md](PROTOCOL.md).
 | 12 | [H24 Enter the target with 64 rows and prune to the likely rows after a fe…](cards/H24_midpass_row_pruning.md) | 1 row price | parked | With a perfect, free probe and the 64-row DDTree yield, 64 rows for 8 layers, 24 for 8 and 12 for 16 gives +6… | Not run. If it is: a probe on layer-8 states and DFlash scores keeps under 85% of the accepted tokens within… | Wait for H06. The prize is the 64-row yield over the 24-row yield; if path priors widen that gap, re-price th… |
 | 13 | [H21 Feed the next draft with what the verifier computed on rejected tree…](cards/H21_carry_over_rejected_rows.md) | 2 make rows pay | idea | — | — | — |
 | 14 | [H22 Two trees per weight stream: a second request, or a second answer fro…](cards/H22_two_frontiers_per_weight_stream.md) | 2 make rows pay | idea | — | — | — |
+| 15 | [H40 Stream the next layer's weights while attention runs](cards/H40_prefetch_weights_during_attention.md) | hardware | idea | — | — | — |
 
 ## What the goal needs, and which open cards serve it
 
@@ -44,7 +45,7 @@ How to pick, frame, run and close a card: [PROTOCOL.md](PROTOCOL.md).
 | A live decoder whose output equals the sequential quantized target | H17 (parked) |
 | Prompts and a baseline that a result can be trusted on | **no card yet** |
 | The same story across array sizes, weight ports and bandwidths | H03 (framed) |
-| Cost-model questions only the compiler author can settle | H16 (parked), H08 (parked) |
+| Cost-model questions only the compiler author can settle | H16 (parked), H08 (parked), H40 (idea) |
 | Evidence on a second target model | H11 (idea) |
 | A measured GPU speedup | H12 (idea) |
 
